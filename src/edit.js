@@ -11,6 +11,8 @@ import { moveShape, shapeFoot, wordOf, hangsOn } from './shapes.js';
 import { against } from './roofs.js';
 import { memberOf, wordFor, moveMember, isColumn } from './structure.js';
 import { footOfMember } from './framing.js';
+import { stairPlan } from './stairs.js';
+import { isLift } from './lifts.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -86,6 +88,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const P = parts(s, ids);
   // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
   const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.shapes.length && !P.members.length;
+  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up)) return { error: 'A garage door is the same either way round' };
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only) return { error: 'A window is the same either way round' };
   const cx = Math.round(b.cx * 2) / 2, cy = Math.round(b.cy * 2) / 2;
@@ -96,6 +99,8 @@ export function mirrorOp(s, ids, axis = 'x') {
 // ---------- duplicate ----------
 // Copies walls (with the doors and windows on them), furniture, and openings selected alone (placed in the next free
 // spot along their own wall). Returns the op and the new ids, so the copies become the selection.
+const stairCopy = (st, id, dx, dy) => { const { id: _, lock, hide, ...rest } = structuredClone(st); return { t: 'addStair', ...rest, id, x: tidy(st.x + dx), y: tidy(st.y + dy) }; };
+function beside(st) { const p = stairPlan(st, 120), n = [-Math.sin(st.a), Math.cos(st.a)], d = [p.outline, ...(p.room?.above === false ? [p.room.poly] : [])].flat().map((q) => q[0] * n[0] + q[1] * n[1]), k = Math.max(...d) - Math.min(...d) + (isLift(st) ? 1 : 0); return [n[0] * k, n[1] * k]; }
 export function duplicateOp(s, ids, dx = 4, dy = 4) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), ops = [], map = {}, out = [];
   for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
@@ -115,6 +120,8 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'); out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
   ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come), ...memberCopies([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, map, P.members)], tidy(dx), tidy(dy), map, out));
+  // a stair, a lift or an escalator goes beside the first, as wide as it is; with walls it goes where they go
+  for (const id of P.stairs) { const st = s.stairs[id], [x, y] = P.walls.length ? [dx, dy] : beside(st), nid = rid('st'); out.push(nid); ops.push(stairCopy(st, nid, x, y)); }
   if (!ops.length) return { error: 'Nothing to duplicate' };
   return { op: { t: 'batch', ops, label: 'Duplicated ' + what(s, ids) }, ids: out };
 }
@@ -147,7 +154,7 @@ export function copyOf(s, ids) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), b = bounds(s, ids); if (!b) return null;
   const walls = P.walls.map((id) => structuredClone(s.walls[id])), wset = new Set(P.walls);
   const opens = [...Object.values(s.doors).map((o) => ({ ...o, door: true })), ...Object.values(s.wins)].filter((o) => wset.has(o.wall)).map((o) => structuredClone(o));
-  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), members: structuredClone([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, Object.fromEntries(opens.map((o) => [o.id, 1])), P.members)]), cx: b.cx, cy: b.cy };
+  return { walls, opens, furn: P.furn.map((id) => structuredClone(s.furn[id])), stairs: P.stairs.map((id) => structuredClone(s.stairs[id])), ...(P.shapes.length ? { shapes: P.shapes.map((id) => structuredClone(s.shapes[id])), come } : {}), members: structuredClone([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, Object.fromEntries(opens.map((o) => [o.id, 1])), P.members)]), cx: b.cx, cy: b.cy };
 }
 // s: the floor it is pasted on
 export function pasteOp(clip, at, s = null) {
@@ -155,6 +162,7 @@ export function pasteOp(clip, at, s = null) {
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
   for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); map[o.id] = nid; ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, up: o.up, head: o.head } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
+  for (const st of clip.stairs || []) { const nid = rid('st'); out.push(nid); ops.push(stairCopy(st, nid, dx, dy)); }
   ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come), ...memberCopies(clip.members || [], dx, dy, map, out));
   return { op: { t: 'batch', ops, label: 'Pasted' }, ids: out };
 }

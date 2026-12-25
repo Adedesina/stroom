@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · garage doors, lifts and escalators: the hard cases
+- Stroom now says more of what stands in the way. Nothing is stopped, moved or corrected.
+- **Garage doors:** a wall lower than the door, a column, a stair or tall furniture where the door goes when it is open, two doors that open into the same place, and a wall, a column or the lot line where the foot of a swing-up door comes out.
+- In a curved wall a garage door stays straight, hangs clear of the wall on the inside, and Stroom says how far the wall bends behind it.
+- **Lifts:** a pit that hangs into the level below, a shaft that runs on into the level above its top floor, a machine room with a wall through it or outside the building, a door wider than the car, a column in the shaft, and a lift that opens at one level or none.
+- **Escalators:** a column in the way, less than 7 ft clear over the steps of the escalator below, and a level that escalators reach one way only.
+- **Duplicate, copy and paste** now work for stairs, lifts and escalators. A duplicate lands beside the first, with room for both.
+- A garage door is as high as the roof over its wall lets it be. Mirror on a garage door says that it is the same either way round.
+
 ## Not released yet · escalators
 - **Escalator** is a new tile in Lifts. Click the middle of its lower end, then the way it climbs. It climbs to the next level, and its length follows from the height between the two floors.
 - Choose steps 24, 32 or 40 in wide, a slope of 30° or 27.3°, and whether it runs up or down. You can change each of them later.

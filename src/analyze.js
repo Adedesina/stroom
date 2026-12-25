@@ -14,6 +14,7 @@ import { overlapArea, overlapDepth, inPoly } from './stairs.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { sideSay } from './sideways.js';
+import { movingChecks } from './moving.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
 import { footOfMember } from './framing.js';
 import { shapeFoot } from './shapes.js';
@@ -819,12 +820,10 @@ export function analyze(s, opts = {}) {
       if (!pl.esc && blocked(pl.top)) add({ key: `${k}:top`, level: 'hard', rule: 'stairLanding', msg: `No ${RULES.stairLanding.value} in landing where the stair arrives: a wall is in the way`, at: ctr(pl.top), stair: pl.id });
     }
   }
-  // a garage door that has no room to open: under the ceiling, or beside and behind it, where a wall as high as the door stands in its way
-  const ups = doors.filter((g) => g.up && g.valid); if (ups.length) geoS ||= solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]);
-  for (const g of ups) {
-    const at = { x: g.mid[0], y: g.mid[1] }, free = (s.clearH ?? s.walls[g.wall]?.height ?? null) != null ? (s.clearH ?? s.walls[g.wall].height) - g.head : null, say = (k, msg) => add({ key: `garage:${g.id}:${k}`, level: 'soft', rule: 'garageRoom', msg, at, door: g.id }), kind = { sectional: 'sectional', rollup: 'roll-up', swingup: 'swing-up' }[g.up];
-    if (free != null && free < g.need.over - 1e-6) say('over', `A ${kind} garage door needs ${g.need.over} in over it: there is ${Math.max(0, Math.round(free * 10) / 10)} in`);
-    if ([...geoS.walls.values()].some((x) => x.id !== g.wall && !(x.w?.height != null && x.w.height < g.head) && overlapDepth(x.rings, g.room) > 0.02)) say('room', `A wall stands where the ${kind} garage door opens: it needs ${g.need.side} in each side and ${Math.round(g.need.back)} in behind it`);
+  // garage doors, lifts and escalators: what stands in the way of what moves (moving.js)
+  if (ownSt.length || inSt.length || doors.some((g) => g.up)) {
+    geoS ||= solveWalls(s, [...ownDoors, ...wins, ...solids, ...liftDoors]); const solved = [...geoS.walls.values()];
+    movingChecks(s, { add, doors, ownSt, inSt, lifts, opts, walls: solved, rings: solved.flatMap((g) => g.rings), furn: furn.map((p) => ({ ...p, ring: [[p.fp.x, p.fp.y], [p.fp.x + p.fp.w, p.fp.y], [p.fp.x + p.fp.w, p.fp.y + p.fp.h], [p.fp.x, p.fp.y + p.fp.h]] })), inside: (q) => { const c = cellAt(q.x, q.y), r = c >= 0 ? roomOf[c] : -1; return r >= 0 && !rooms[r].out; } });
   }
   // can a body walk from the front door to the foot of each stair?
   if (open && front.length && nav4) for (const pl of ownSt) if (!pl.lift && pl.footCell >= 0 && !nav4.cover[pl.footCell] && roomOf[pl.footCell] >= 0)
