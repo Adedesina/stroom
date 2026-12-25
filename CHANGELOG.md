@@ -2,6 +2,7 @@
 
 ## Not released yet · furniture, doors and a brush
 - **352 light pieces of furniture and things**, from plain to luxury: sofas, tables, beds, lamps, baths, shop and office pieces, down to vases, books and bowls. Each part has a color of its own to change: a chair with three colors has three to pick. All of them together are smaller than one photograph.
+- **Search puts what you asked for first.** Bed finds beds before a bed end bench, and shed finds the roof as well as the garden shed.
 - **Things stand on things.** A vase goes on a table, a shelf or a counter, never in the air. Move or turn the table and it goes along. Take the table away and Check says so.
 - **Place furniture in 3D.** It lands on whatever you point at, and a picture goes to the wall. Drag to move it.
 - **Doors that slide, go into the wall, hang on a rail or fold**, besides those that swing. Only a door that moves into the room keeps room free there. A pocket door says so when there is not enough wall for it.

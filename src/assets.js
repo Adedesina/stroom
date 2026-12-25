@@ -36,12 +36,12 @@ export function pieceOf(id, last = {}) {
 }
 
 const plain = (t) => String(t).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9 ]+/g, ' ');
-const TEXT = new Map(ASSETS.map((a) => [a.id, { name: plain(a.name), all: plain([a.name, a.alias, a.kind, a.rooms.join(' '), `${a.w}x${a.d}`].join(' ')) }]));
-// every word typed must begin a word of the piece's names, kind or rooms; a hit in the name itself comes first
+const TEXT = new Map(ASSETS.map((a) => [a.id, { name: plain(a.name), head: plain(a.name.split(/,| (?:with|on|for|in) /)[0]).trim().split(' ').pop(), all: plain([a.name, a.alias, a.kind, a.rooms.join(' '), `${a.w}x${a.d}`].join(' ')) }]));
+// every word typed must begin a word of the piece's names, kind or rooms. What the piece is comes first (a bed, not a bed end bench), then a whole word, then the start of one
 export function search(q = '', { room = '', kind = '', fav = null } = {}) {
   const words = plain(q).split(' ').filter(Boolean), hit = (t, w) => (' ' + t).includes(' ' + w);
   return ASSETS.filter((a) => (!room || a.rooms.includes(room)) && (!kind || a.kind === kind) && (!fav || fav.includes(a.id)) && words.every((w) => hit(TEXT.get(a.id).all, w)))
-    .map((a, i) => [a, words.length && words.every((w) => hit(TEXT.get(a.id).name, w)) ? 0 : 1, i]).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map((x) => x[0]);
+    .map((a, i) => { const t = TEXT.get(a.id), at = (s, w) => ` ${s} `.includes(` ${w} `); return [a, words.reduce((n, w) => n + (t.head === w ? 0 : at(t.name, w) ? 1 : at(t.all, w) ? 2 : hit(t.name, w) ? 3 : 4), 0), i]; }).sort((x, y) => x[1] - y[1] || x[2] - y[2]).map((x) => x[0]);
 }
 
 // favourites and the last pieces placed: this browser's own list, never part of a drawing

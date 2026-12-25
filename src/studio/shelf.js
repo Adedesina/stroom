@@ -12,9 +12,9 @@ import { goodOf } from '../goods.js';
 import { goodPicture } from './goodpic.js';
 import { Flora } from './flora.js';
 // the engine's plain types that are drawn as a detailed piece already on the shelf: shown once
-const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toilet', 'vanity', 'shower', 'tub', 'dining4',
+export const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toilet', 'vanity', 'shower', 'tub', 'dining4',
   // an older drawing of a product that is there in color (goods.js); drawings that have it keep it
-  'chair_windsor', 'chair_rocking', 'chair_slipper', 'stool_round', 'chair_wishbone', 'chair_shell', 'stool_bar', 'bed_bunk', 'desk_l', 'chair_task', 'sink_pedestal', 'tub_alcove']);
+  'chair_windsor', 'chair_rocking', 'chair_slipper', 'stool_round', 'chair_wishbone', 'chair_shell', 'stool_bar', 'bed_bunk', 'desk_l', 'chair_task', 'sink_pedestal', 'tub_alcove', 'daybed', 'chair_club', 'chair_barrel', 'pouf', 'bed_bench', 'bookcase', 'crib', 'reception', 'wc_wall', 'bidet']);
 // what a piece is, in the words of the chips, from the kinds the list already has
 export const GROUPS = [
   ['Seating', ['Seating']], ['Beds', ['Beds']], ['Tables', ['Tables', 'Dining tables', 'Meeting tables', 'Desks']], ['Bath', ['Bath', 'Toilets', 'Sinks', 'Showers and tubs', 'Laundry']],
