@@ -28,18 +28,22 @@
   "functions": {
     "api/site.py": {
       "maxDuration": 60,
-      "includeFiles": "sitekit/**"
+      "includeFiles": "sitekit/**",
+      "excludeFiles": "{docs,lab,site,src,tests,tools,vendor,dist}/**"
     },
     "api/parcels.py": {
       "maxDuration": 30,
-      "includeFiles": "sitekit/**"
+      "includeFiles": "sitekit/**",
+      "excludeFiles": "{docs,lab,site,src,tests,tools,vendor,dist}/**"
     },
     "api/geocode.py": {
       "maxDuration": 30,
-      "includeFiles": "sitekit/**"
+      "includeFiles": "sitekit/**",
+      "excludeFiles": "{docs,lab,site,src,tests,tools,vendor,dist}/**"
     },
     "api/tile.py": {
-      "maxDuration": 15
+      "maxDuration": 15,
+      "excludeFiles": "{docs,lab,site,src,tests,tools,vendor,dist}/**"
     }
   }
 }

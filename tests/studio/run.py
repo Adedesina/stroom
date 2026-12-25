@@ -3427,6 +3427,17 @@ def t(a):
         a.p.mouse.up(); a.p.wait_for_function("() => { const q = __rg.v3d.eye().az, k = Math.abs((((q - 45) % 90) + 90) % 90), on = Math.min(k, 90 - k) < .01; window.__on = on && window.__at === q ? (window.__on || 0) + 1 : 0; window.__at = q; return window.__on > 20; }", timeout=30000); return az()
     s = az(); o['a flick'] = pull(180, 2) == (s - 90) % 360 or [s, az()]; o['back'] = pull(-180, 2) == s or [s, az()]; o['a nudge'] = pull(20, 2) == s or [s, az()]; o['slowly'] = pull(180, 12, 60) == (s - 90) % 360 or [s, az()]; o['a long flick'] = pull(-350, 2) == (s + 90) % 360 or [s, az()]; o['no errors'] = not a.errors or a.errors; return yes(o)
 
+@test('SR133', 'The four helpers behind the live site (address, lot, lots on the map, map picture) carry only their own files, far below the 250 MB a helper may weigh, and each starts with nothing but those')
+def t(a):
+    import shutil, tempfile; V = json.loads((ROOT / 'vercel.json').read_text())['functions']; o = {}
+    for f, c in V.items():
+        no = re.match(r'^\{([^}]+)\}/\*\*$', c.get('excludeFiles', '')); no = no[1].split(',') if no else []; L = [p for p in ROOT.rglob('*') if p.is_file() and '__pycache__' not in p.parts and '.git' not in p.parts and p.relative_to(ROOT).parts[0] not in no]; mb = sum(p.stat().st_size for p in L) / 1e6
+        with tempfile.TemporaryDirectory() as d:
+            for p in L: q = Path(d) / p.relative_to(ROOT); q.parent.mkdir(parents=True, exist_ok=True); shutil.copy(p, q)
+            r = subprocess.run([sys.executable, '-c', f'import runpy; print("handler" in runpy.run_path({str(Path(d) / f)!r}))'], cwd=d, capture_output=True, text=True, timeout=60)
+        o[f] = mb < 20 and r.stdout.strip() == 'True' or [round(mb, 1), r.stderr[-200:]]
+    o['the built site is left out too'] = all('dist' in c.get('excludeFiles', '') for c in V.values()); return yes(o)
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
