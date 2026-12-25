@@ -168,7 +168,7 @@ export class Studio {
     if (k === 'level') L = [];
     const sees = this.mode === 'axon' ? 'The 3D view' : this.mode === 'elev' ? 'This wall, at a drawing scale' : 'The plan, at a drawing scale';
     if (k === 'more') L = [r('fit', 'Fit the view', () => S.fit(), { key: '0', id: 'mFit' }), r('alone', 'Only the drawing', () => this.alone(true), { key: '\\', id: 'mAlone' }), r('night', 'Dark drawing', () => this.setDark(!this.dark), { on: this.dark, id: 'mDark' }), r('detail', 'Look', () => this.sheet('look'), { sub: LOOKS.find(([k]) => k === this.look)[1], id: 'mLook' }), r('words', 'Room names', () => { S.density(); this.say(`Room names: ${S.densityName().toLowerCase()}`); }, { sub: S.densityName(), id: 'mWords' }), hr(), r('sheet', 'Drawing sheet', () => S.sheet(), { on: S.ui.sheet, id: 'mSheet' }), r('style', 'Drawing style', () => this.sheet('style'), { sub: S.styleName(), id: 'mStyle' }), r('picture', 'Save a picture', () => S.shot(), { sub: sees, id: 'mShot' }), r('print', 'Print', () => S.print(), { sub: sees, key: '⌘P', id: 'mPrint' }), r('export', 'Export IFC', () => S.ifc(), { sub: 'For other building programs. Experimental', id: 'mIfc' }), hr(), r('solid', 'Solid panels', () => this.set('solid'), { on: force.solid }), r('still', 'No motion', () => this.set('calm'), { on: force.calm }), r('sound', 'Click sounds', () => { setSound(!sounding()); tick(); }, { on: sounding() }), r('help', 'Keys', () => this.keys(), { key: '?', id: 'mKeys' })];
-    this.menuP = this.panel(`menu-p m-${k}`, 'text', L, { label: { job: 'Drawing', level: 'Levels', more: 'View, pictures and files' }[k], as: 'menu', glass: { frost: 6 } }); this.menuK = k; if (k === 'level') this.levels(); this.sync();
+    this.menuP = this.panel(`menu-p m-${k}`, 'text', k === 'level' ? L : [h('div', { class: 'menu-b' }, ...L)], { label: { job: 'Drawing', level: 'Levels', more: 'View, pictures and files' }[k], as: 'menu', glass: { frost: 6 } }); this.menuK = k; if (k === 'level') this.levels(); this.sync();
     this.menuP.addEventListener('keydown', (e) => { const D = { ArrowDown: 1, ArrowUp: -1 }[e.key], B = [...this.menuP.querySelectorAll('.mi:not(:disabled)')]; if (D) { e.preventDefault(); e.stopPropagation(); B[(B.indexOf(document.activeElement) + D + B.length) % B.length].focus(); } }); if (this.stage.classList.contains('tabbed')) this.menuP.querySelector('.mi')?.focus();
   }
   // the levels, the highest first, as they stand
@@ -226,7 +226,12 @@ export class Studio {
   // ---- where the panels stand ----
   standing(all = false) { return [this.home, this.view, this.dock, this.trayP, this.libP, this.cmd, this.menuP, this.sheetP, this.startP, ...(this.reads?.els || []), ...(all ? [this.ctx] : [])].filter((p) => p && !p.hidden).map((p) => this.rect(p)); }
   // an open panel ends above the tray and scrolls inside, so that neither covers the other. In a window too low for that it keeps its height
-  fitSheet() { const p = this.sheetP, t = this.trayP; if (!p) return; p.style.maxHeight = ''; if (!t || t.offsetLeft > p.offsetLeft + p.offsetWidth + 8) return; const room = t.offsetTop - p.offsetTop - 10; if (p.offsetHeight > room && room >= 200) p.style.maxHeight = `${room}px`; }
+  fitSheet() {
+    const t = this.trayP; for (const [p, b] of [[this.sheetP, this.sheetP], [this.menuP, this.menuP?.querySelector('.menu-b')]]) {
+      if (!p || !b) continue; b.style.maxHeight = ''; if (!t || t.offsetLeft > p.offsetLeft + p.offsetWidth + 8 || p.offsetLeft > t.offsetLeft + t.offsetWidth + 8) continue;
+      const room = t.offsetTop - p.offsetTop - 10; if (p.offsetHeight > room && room >= 200) b.style.maxHeight = `${room - (p.offsetHeight - b.offsetHeight)}px`;
+    }
+  }
   stood() {
     if (!this.ctx || !this.card) return; const back = (el, over) => { const a = this.rect(el); el.classList.toggle('under', over.some((b) => a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h)); };      // a menu or a sheet lies over a reading: the reading steps back, or both would be read at once
     { const over = [this.menuP, this.sheetP, this.cmd].filter((p) => p && !p.hidden).map((p) => this.rect(p)); for (const el of this.reads?.els || []) back(el, over); }
