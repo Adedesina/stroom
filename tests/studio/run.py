@@ -2920,7 +2920,7 @@ def _(a):
 
 @test('SH82j', 'Doors and windows in 3D are things: a leaf, a frame and a lever, a frame round the pane; roofs have a tone of their own; the light is the same whichever tool is open')
 def _(a):
-    a.reset(R6('m', (0, 0, 360, 240), 108) + [{'t': 'addDoor', 'id': 'd1', 'wall': 'ms', 's': 20, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addWin', 'id': 'n1', 'wall': 'ms', 's': 35, 'width': 8}]); over_walls(a); away(a); in3(a); a.shot('SH82j'); q = a.ev("""async () => { const B = await import('/src/built.js'), C = await import('/src/carve.js'), A = __rg.A, K = C.cutLevel(__rg.state, A.geo, __rg.state.clearH ?? null, { all: true }); const F = B.fittings(A.geo, __rg.state.clearH ?? null, K); return JSON.parse(JSON.stringify(F, (k, v) => (k === 'mesh' ? v.t.length : v))); }"""); o = {}; txt = json.dumps(q); o['a leaf, frames and a pane'] = all(k in txt for k in ('leaf', 'frame', 'pane'))
+    a.reset(R6('m', (0, 0, 360, 240), 108) + [{'t': 'addDoor', 'id': 'd1', 'wall': 'ms', 's': 20, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addWin', 'id': 'n1', 'wall': 'ms', 's': 35, 'width': 8}]); over_walls(a); away(a); in3(a); a.shot('SH82j'); q = a.ev("""async () => { const B = await import('/src/built.js'), C = await import('/src/carve.js'), A = __rg.A, K = C.cutLevel(__rg.state, A.geo, __rg.state.clearH ?? null, { all: true }); const F = B.fittings(A.geo, __rg.state.clearH ?? null, K), D = (await import('/src/doors.js')).doorPieces(A.geo, { clearIn: __rg.state.clearH ?? null }); return { frames: F.t.length, door: [...new Set(D.map((p) => p.m))].sort() }; }"""); o = {}; txt = json.dumps(q); o['a leaf, its frame and lever, and frames round the panes'] = q['frames'] > 0 and q['door'] == ['frame', 'leaf', 'metal']
     tone = lambda p: a.ev("""async ([b, p]) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return [...g.getImageData(Math.round(p[0] * k), Math.round(p[1] * k), 1, 1).data].slice(0, 3); }""", [__import__('base64').b64encode(a.p.screenshot()).decode(), p]); r, w = tone(px(a, (240, 60 + 200, 108 + 8 + 16))), tone(px(a, (60 + 60, 300, 40))); o['the roof is darker than the wall below it'] = sum(w) - sum(r) > 12; a.tool('roof'); a.w(900); w2 = tone(px(a, (60 + 60, 300, 40))); o['the wall is lit the same in the Roof tray'] = max(abs(x - y) for x, y in zip(w, w2)) <= 3
     return res(o) if all(o.values()) else (False, f'{json.dumps(o)} roof {r} wall {w} {w2} {txt[:300]}')
 
@@ -3620,6 +3620,56 @@ def _(a):
     out, ok = [], True
     for w in ('40 in', '24 in'):
         mall(a); a.tool('lifts') if not a.p.is_visible('.tac-lifts') else None; a.tile('Escalator'); a.p.locator('.tac').get_by_role('radio', name=w, exact=True).click(); a.w(100); i = put_esc(a); rise = a.ev('__rg.stack.levels[1].elev'); good, go, say = ifc_check(a, f'SP83-{w[:2]}', 'escalator.py', {'esc': a.st('stairs')[i], 'rise': rise, 'elev': 0}); good = good and any('1 escalator' in x for x in go) and a.st('stairs')[i]['width'] == int(w[:2]); ok = ok and good; out.append(f'{w}: {[x for x in go if "scalator" in x]} {say}')
+    return ok, '; '.join(out)
+
+# ---------- trust: what Stroom says is so (2026-12-25) ----------
+@test('TR01', 'Find: Enter takes the first line, also when the list opens under a pointer that lies still; a hand that moves chooses')
+def _(a):
+    a.reset(); a.p.evaluate("localStorage.removeItem('used')"); out = []
+    for q, first in (('shower', 'shower'), ('door', 'door'), ('wall', 'wall')):
+        a.ev('(__rg.studio.find(), 0)'); a.w(200); box = a.p.locator('.find-p .hits').bounding_box(); a.p.keyboard.press('Escape'); a.w(150)
+        a.p.mouse.move(box['x'] + 80, box['y'] + 60, steps=3); a.w(60); a.ev('(__rg.studio.find(), 0)'); a.w(150); a.p.keyboard.type(q, delay=30); a.w(250); L = a.p.locator('.find-p .hit').all_inner_texts(); sel = a.p.locator('.find-p .hit[aria-selected=true]').inner_text(); out.append((q, sel.split('\n')[0], sel == L[0] and first in sel.lower()))
+        if q == 'wall': b = a.p.locator('.find-p .hit').nth(2).bounding_box(); a.p.mouse.move(b['x'] + 40, b['y'] + 12, steps=4); a.w(80); hand = a.p.locator('.find-p .hit').nth(2).get_attribute('aria-selected') == 'true'
+        a.p.keyboard.press('Escape'); a.w(150)
+    return all(o[2] for o in out) and hand, f'{out}; a hand that moves chooses: {hand}'
+
+@test('TR02', 'Compare: every kind of edit is told in words, and only two drawings that are the same are called the same')
+def _(a):
+    a.reset(ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 10, 'width': 6}, {'t': 'addWin', 'id': 'g', 'wall': 's', 's': 20, 'width': 8, 'sill': 30, 'head': 84}, {'t': 'addFurn', 'id': 'f', 'type': 'sofa', 'x': 10, 'y': 20, 'rot': 0}, W('i', (20, 0), (20, 20))])
+    r = a.ev("""async () => { const H = await import('/src/history.js'), M = await import('/src/model.js'), AN = await import('/src/analyze.js'), s0 = __rg.state, A0 = AN.analyze(s0), o = {}, go = (k, op) => { const s = M.cloneState(s0); M.applyOp(s, op); o[k] = H.diffSentences(A0, AN.analyze(s), s0, s); };
+      go('sill', { t: 'setWin', id: 'g', set: { sill: 12 } }); go('window width', { t: 'setWin', id: 'g', set: { width: 10 } }); go('door width', { t: 'setDoor', id: 'd', set: { width: 7 } }); go('wall height', { t: 'editWall', id: 'n', set: { height: 144 } }); go('thickness', { t: 'editWall', id: 'n', set: { thick: 8 } });
+      go('glass', { t: 'editWall', id: 'n', set: { kind: 'glass' } }); go('sofa', { t: 'moveFurn', id: 'f', x: 14, y: 20 }); go('wall gone', { t: 'delWall', id: 'i' }); go('wall moved', { t: 'editWall', id: 'i', set: { x1: 21, x2: 21 } }); go('locked', { t: 'editWall', id: 'i', set: { lock: true } });
+      go('same', { t: 'editWall', id: 'n', set: { thick: 6 } }); return o; }""")
+    want = {'sill': 'sill', 'window width': 'window: wide', 'door width': 'door: wide', 'wall height': 'wall: high', 'thickness': 'wall: thick', 'glass': 'glass partition', 'sofa': 'moved', 'wall gone': 'Gone: 1 wall', 'wall moved': 'wall: moved', 'locked': 'locked'}
+    bad = {k: r[k] for k, w in want.items() if not any(w in x for x in r[k])}; same = len(r['same']) == 1 and r['same'][0].startswith('No diff')
+    return not bad and same, f"{bad or 'all told'}; sill: {r['sill']}; same: {r['same']}"
+
+FLOORS = "() => __rg.lv.levelList(__rg.project).map(l => [l.name, Object.keys(__rg.levelState(l.id).walls).length, __rg.lv.twinsOf(__rg.project, l.id).length])"
+@test('TR03', 'Undo and redo take levels away and bring them back: added, repeated, given its own drawing, deleted; what was drawn on since stays')
+def _(a):
+    o = {}; L = lambda: a.ev(FLOORS); at = lambda: a.ev('__rg.lv.activeLevel(__rg.project).name'); un = lambda: (a.key('Meta+z'), a.w(150)); re_ = lambda: (a.key('Meta+Shift+z'), a.w(150)); go = lambda n: a.ev('n => (__rg.switchLevel(__rg.project.levelOrder[n]), 0)', n); said = lambda: a.ev("__rg.studio.note.textContent")
+    a.reset(); a.ev('(__rg.addLevelAbove(), 0)'); a.w(200); o['added'] = L() == [['Level 1', 4, 1], ['Level 2', 4, 1]] and at() == 'Level 2' or L()
+    un(); o['undo: the level is gone, one is back below, the walls there stay'] = L() == [['Level 1', 4, 1]] and at() == 'Level 1' or [L(), at()]; re_(); o['redo: it is back, with its walls, and one stands on it'] = L() == [['Level 1', 4, 1], ['Level 2', 4, 1]] and at() == 'Level 2' or [L(), at()]
+    un(); un(); o['once more undo: the drawing before it'] = L() == [['Level 1', 0, 1]] or L(); re_(); re_(); o['and all of it again'] = L() == [['Level 1', 4, 1], ['Level 2', 4, 1]] or L()
+    commit(a, W('i', (20, 0), (20, 32))); go(0); un(); o['drawn on since: it stays, and that is said'] = L() == [['Level 1', 4, 1], ['Level 2', 5, 1]] and 'drawn on since' in said() or [L(), said()]
+    a.reset(); a.ev('(__rg.repeatFloor(3, true), 0)'); a.w(200); o['repeated, linked'] = [q[2] for q in L()] == [4] * 4 or L(); un(); o['undo takes all three away at once'] = L() == [['Level 1', 4, 1]] or L(); re_(); o['redo: all three, linked again'] = [q[2] for q in L()] == [4] * 4 or L()
+    go(2); a.ev('(__rg.ownFloor(), 0)'); a.w(150); o['its own'] = [q[2] for q in L()] == [3, 3, 1, 3] or L(); un(); o['undo: the same floor again'] = [q[2] for q in L()] == [4] * 4 and at() == 'Level 3' or [L(), at()]; re_(); o['redo: its own again'] = [q[2] for q in L()] == [3, 3, 1, 3] or L(); un()
+    go(0); a.ev('(__rg.ownFloor(), 0)'); a.w(150); un(); o['the first one, that the others follow: the same'] = [q[2] for q in L()] == [4] * 4 or L()
+    a.reset(); a.ev('(__rg.repeatFloor(2, false), 0)'); a.w(150); un(); o['repeated, each its own: undo'] = L() == [['Level 1', 4, 1]] or L(); re_()
+    # a level deleted, work done elsewhere, then the deleting is undone: nothing of that work may go
+    go(2); a.ev('(__rg.dropLevel(), 0)'); a.w(150); go(1); commit(a, W('z', (20, 0), (20, 32))); a.ev('(__rg.addLevelAbove(), 0)'); commit(a, W('y', (10, 0), (10, 32))); go(0); un(); o['a deleted level comes back beside newer work'] = sorted(q[1] for q in L()) == [4, 4, 5, 5] or L()
+    a.reset(); a.ev('(__rg.studio.api.rename("First"), __rg.studio.api.rename("Second"), 0)'); un(); n1 = a.ev('__rg.project.name'); un(); n2 = a.ev('__rg.project.name || null'); re_(); o['a name is a step too'] = (n1, n2, a.ev('__rg.project.name')) == ('First', None, 'First') or [n1, n2]
+    a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); o['kept in the file'] = a.ev('__rg.project.name') == 'First'
+    bad = {k: v for k, v in o.items() if v is not True}; return not bad, bad or f'{len(o)} ways, all as they should be'
+
+@test('TR04', 'A saved picture holds all of it: the section above the plan, one level or four, small or large, none of it cut or left out')
+def _(a):
+    LOOK = """async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const col = (x) => { const d = g.getImageData(Math.round(x * i.width), 0, 1, i.height).data, R = []; let n = 0; for (let y = 0; y <= i.height; y++) { const k = y < i.height && d[y * 4] < 70; if (k) n++; else { if (n > 9) R.push([y - n, n]); n = 0; } } return R; }; return { runs: col(0.47).length, top: col(0.47)[0]?.[0], end: Math.max(...col(0.47).map(q => q[0] + q[1])), H: i.height }; }"""
+    out, ok = [], True
+    for name, (w, h), n in (('small', (40, 30), 1), ('large', (100, 60), 1), ('small', (40, 30), 4), ('large', (100, 60), 4)):
+        a.reset([W('n', (0, 0), (w, 0)), W('e', (w, 0), (w, h)), W('s', (w, h), (0, h)), W('w', (0, h), (0, 0))]); [a.ev('(__rg.addLevelAbove(), 0)') for _ in range(n - 1)]; a.ev("n => { __rg.studio.api.sheet(); for (const [id, v] of [['stSecOn', true], ['stAll', n > 1]]) { const c = document.getElementById(id); if (c.checked !== v) c.click(); } }", n); a.w(400)
+        with a.p.expect_download(timeout=20000) as d: a.ev('(__rg.studio.api.shot(), 0)')
+        r = a.ev(LOOK, base64.b64encode(Path(d.value.path()).read_bytes()).decode()); good = r['runs'] == n + 1 + 2 and r['top'] > 0.075 * r['H'] and r['end'] < 0.96 * r['H']; ok = ok and good; out.append(f"{name}, {n}: {r['runs']} floors, roofs and walls cut, from {r['top'] / r['H']:.0%} to {r['end'] / r['H']:.0%} down the page")
     return ok, '; '.join(out)
 
 

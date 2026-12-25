@@ -1,6 +1,7 @@
 // Spatial Git: branches of ops. State at any step = replay. Editing the past forks.
 import { baseState, applyOp, rid } from './model.js';
 import { shapeSentences } from './shapes.js';
+import { partSentences, isSame } from './compare.js';
 
 // v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
 // only its site lookup is carried over, so a site you found is not lost.
@@ -164,6 +165,7 @@ export function diffSentences(A, B, sa = null, sb = null) {
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);
-  out.push(...shapeSentences(sa?.shapes, sb?.shapes));
-  return out.length ? out : ['No difference in rooms, checks or metrics.'];
+  out.push(...partSentences(sa, sb), ...shapeSentences(sa?.shapes, sb?.shapes)); if (out.length) return out;
+  if (!sa || !sb) return ['No difference in rooms, checks or metrics.'];
+  return [isSame(sa, sb) ? 'No difference: the two are drawn the same.' : 'Something small is different that this list has no words for yet.'];      // never "the same" of two that are not
 }

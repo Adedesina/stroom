@@ -47,11 +47,12 @@ export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ?
 // every level drawn from the same stream as this one, itself included
 export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
 const STORE = ['shell', 'branches', 'current', 'head'];
-// A copy of a level's history leaves out the steps that set level heights and slabs or deleted a level: those are about the building, not this floor.
+// A copy of a level's history leaves out the steps about the building, not this floor: heights and slabs, levels added, deleted or given their own drawing, the name.
+const BUILDING = new Set(['setLevel', 'dropLevel', 'addLevels', 'ownLevel', 'setName']);
 const take = (st) => {
   const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
   for (const b of Object.values(c.branches || {})) {
-    const mine = (o) => o.t !== 'setLevel' && o.t !== 'dropLevel', keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    const mine = (o) => !BUILDING.has(o.t), keep = (n) => b.ops.slice(0, n).filter(mine).length;
     if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine); if (b.redo) b.redo = b.redo.filter(mine);
   }
   return c;
@@ -109,10 +110,46 @@ export function levelBack(p, id) {
   const keep = twinsOf(p, id);
   return { order: [...p.levelOrder], comps: Object.fromEntries(keep.map((x) => [x, structuredClone(p.compartments[x])])), names: Object.fromEntries(p.levelOrder.map((x) => [x, p.compartments[x].levelName ?? null])) };
 }
+// Only what the deleting took away is put back. A level drawn on or added since, from another floor, stays as it now is.
 export function putLevelBack(p, b) {
-  for (const [k, c] of Object.entries(b.comps)) p.compartments[k] = structuredClone(c);
-  p.levelOrder = b.order.filter((x) => p.compartments[x]);
-  for (const [k, n] of Object.entries(b.names)) { const c = p.compartments[k]; if (!c) continue; if (n == null) delete c.levelName; else c.levelName = n; }
+  const id = b.order.find((x) => b.comps[x] && !p.compartments[x]); if (!id) return;
+  const was = b.comps[id], src = was.sameAs, heir = p.compartments[b.order.find((x) => x !== id && b.comps[x]?.sameAs === id && p.compartments[x])], has = (x) => x === L1 || !!p.compartments[x]?.branches, c = structuredClone(was);
+  if (src && !has(src)) { delete c.sameAs; Object.assign(c, take(b.comps[src])); }      // the floor it followed is gone too: it keeps the drawing they shared
+  else if (!src && heir) {
+    if (told(heir) === told(take(was))) for (const [k, x] of Object.entries(b.comps)) { const q = p.compartments[k]; if (q && x.sameAs === id) { for (const f of STORE) delete q[f]; q.sameAs = id; } }
+    else { for (const k of STORE) delete c[k]; c.sameAs = heir.sameAs || heir.id; }      // the floor they share was drawn on since: it shows that, as it would have
+  }
+  p.compartments[id] = c; insert(p, id, b.order);
+  if (p.levelOrder.join() === b.order.join()) for (const [k, n] of Object.entries(b.names)) { const q = p.compartments[k]; if (!q) continue; if (n == null) delete q.levelName; else q.levelName = n; } else renumber(p);
+}
+const told = (st) => JSON.stringify([st.current, Object.values(st.branches || {}).map((b) => [b.id, b.ops])]);
+// back into the order, above the nearest level that was under it
+function insert(p, id, order) { const under = order.slice(0, order.indexOf(id)).reverse().find((x) => p.levelOrder.includes(x)); p.levelOrder.splice(under ? p.levelOrder.indexOf(under) + 1 : 1, 0, id); }
+
+// ---------- adding levels, repeating one and giving one its own drawing are steps too ----------
+// Such a step lies on the floor one stood on. Undo takes the levels away and keeps them in the step (now), so that redo puts them back as they were.
+// mark: how a level's drawing stood. A level drawn on since is not taken away: that work is nobody's to lose to an undo.
+const mark = (p, id) => { const c = p.compartments[id]; if (!c) return null; if (c.sameAs) return `=${c.sameAs}`; const st = storeOf(p, id), b = st.branches[st.current], s = JSON.stringify(b.ops[b.ops.length - 1] ?? 0); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return [Object.keys(st.branches).length, st.head, b.ops.length, h].join(); };
+export const addedStep = (p, ids, from, go, label) => ({ t: 'addLevels', ids, from, go, marks: Object.fromEntries(ids.map((id) => [id, mark(p, id)])), label });
+export const untouched = (p, op, id) => !!p.compartments[id] && mark(p, id) === op.marks[id];
+export function takeAdded(p, op) {
+  const here = op.ids.filter((id) => p.compartments[id]), kept = here.filter((id) => !untouched(p, op, id)), gone = here.filter((id) => !kept.includes(id)), at = p.activeLevel, names = kept.map((id) => p.compartments[id].levelName);
+  if (gone.length) op.now = { order: [...p.levelOrder], comps: { ...(op.now?.comps || {}), ...Object.fromEntries(gone.map((id) => [id, structuredClone(p.compartments[id])])) } };
+  for (const id of gone) removeLevel(p, id); if (gone.includes(at)) p.activeLevel = p.compartments[op.from] ? op.from : L1; return { gone, kept, names };
+}
+export function giveAdded(p, op) {
+  const back = op.now ? op.ids.filter((id) => op.now.comps[id] && !p.compartments[id]) : []; for (const id of back) { p.compartments[id] = op.now.comps[id]; insert(p, id, op.now.order); } delete op.now; renumber(p); if (op.go && p.compartments[op.ids[0]]) p.activeLevel = op.ids[0]; return back;
+}
+// The step that added this level, if nothing was drawn on it since and nothing was done after it where it was added: { from, op }. There is nothing left to undo here but the level itself
+export function bornBy(p, id) {
+  for (const from of new Set(p.levelOrder.map((x) => sourceOf(p, x)))) { const st = storeOf(p, from), b = st.branches[st.current], op = b.ops[b.ops.length - 1]; if (st.head === b.ops.length && op?.t === 'addLevels' && op.ids.includes(id) && untouched(p, op, id)) return { from: p.compartments[op.from] ? op.from : from, op }; } return null;
+}
+// its own drawing: to: the level whose drawing it shared, or heir: the one that took over a copy because the others followed this one
+export function ownStep(p, id, label) { const to = p.compartments[id].sameAs || null, tw = twinsOf(p, id).filter((x) => x !== id); if (!unlinkLevel(p, id)) return null; return { t: 'ownLevel', id, ...(to ? { to } : { heir: tw[0], mark: mark(p, tw[0]) }), label }; }
+export function relink(p, op) {
+  const c = p.compartments[op.id], follow = (who, whom) => { const q = p.compartments[who]; for (const k of STORE) delete q[k]; q.sameAs = whom; for (const x of p.levelOrder) if (x !== whom && p.compartments[x].sameAs === who) p.compartments[x].sameAs = whom; }; if (!c || c.sameAs) return false;
+  if (op.to) { if (!p.compartments[op.to]) return false; follow(op.id, sourceOf(p, op.to)); return true; }
+  if (!p.compartments[op.heir] || mark(p, op.heir) !== op.mark) return false; follow(op.heir, op.id); return true;
 }
 // Level 1 is the ground and stays; any other level can go (the ones above it come down by its height)
 export function removeLevel(p, id) {

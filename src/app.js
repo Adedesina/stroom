@@ -373,11 +373,13 @@ function switchLevel(id) {
   project.activeLevel = id; ui.selSet.clear(); preview = null; forks = [];
   recompute(); renderLevels();
 }
+// a step about the building, put on the floor one stands on: undo there takes it back
+const onLevel = (at, op) => hist.commit(lv.storeOf(project, at), stamp(op));
 function addLevelAbove() {
   const list = lv.levelList(project), top = list[list.length - 1];
   const s = levelState(top.id), a = top.id === project.activeLevel ? A : analyze(s);
-  const r = lv.outsideWallOps(s, a, top.height);
-  lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
+  const r = lv.outsideWallOps(s, a, top.height), from = project.activeLevel, id = lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
+  onLevel(from, lv.addedStep(project, [id], from, true, `Added ${lv.activeLevel(project).name}`));
   ui.selSet.clear(); preview = null;
   recompute(); renderLevels();
   toast(r.ops.length ? `${lv.activeLevel(project).name}: ${r.walls} ${r.all ? '' : 'outside '}wall${r.walls === 1 ? '' : 's'} copied from ${top.name}, with their windows` : `${lv.activeLevel(project).name} added`);
@@ -422,11 +424,15 @@ function seated(change) {
   change(); const up = seats.map(([id, z, was]) => [state.shapes?.[id], z() - was]).filter(([sh]) => sh).flatMap(([sh, d]) => { const slope = restarted(s0, state, sh), set = { ...(Math.abs(d) > 0.01 ? { at: { ...sh.at, o: [sh.at.o[0], sh.at.o[1], sh.at.o[2] + d] } } : {}), ...(slope ? { slope } : {}) }; return Object.keys(set).length ? [{ t: 'setShape', id: sh.id, set }] : []; }); if (up.length) commit({ t: 'batch', ops: up, label: 'The roof went with its walls' });
 }
 function changeLevel(change, label) { const op = lv.levelStep(project, change, label); if (op) commit(op); return op; }
+function repeatFloor(n, linked) {
+  const l = lv.activeLevel(project); if (!Object.keys(state.walls).length && !Object.keys(state.shapes || {}).length) return toast('Draw this floor first'); const ids = lv.repeatLevel(project, l.id, n, linked); onLevel(l.id, lv.addedStep(project, ids, l.id, false, `Repeated ${l.name}${n > 1 ? ` ${n} times` : ''}`)); recompute(); renderLevels(); toast(`${l.name} repeated ${n} time${n > 1 ? 's' : ''}${linked ? ': edit one and all of them change' : ', each its own'}`);
+}
+function ownFloor() { const l = lv.activeLevel(project), op = lv.ownStep(project, l.id, `${l.name} is now its own floor`); if (op) onLevel(l.id, op); lvCache.clear(); recompute(); renderLevels(); toast(`${l.name} is now its own floor`); }
 function wireLevelPanel() {
   $('repN').onchange = () => { ui.repN = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)); $('repN').value = ui.repN; };
   $('repN').onkeydown = (e) => e.stopPropagation(); $('repL').onchange = () => { ui.repSep = !$('repL').value; };
-  $('repGo').onclick = () => { const n = Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)), linked = !!$('repL').value, l = lv.activeLevel(project); if (!Object.keys(state.walls).length && !Object.keys(state.shapes || {}).length) return toast('Draw this floor first'); lv.repeatLevel(project, l.id, n, linked); recompute(); renderLevels(); toast(`${l.name} repeated ${n} time${n > 1 ? 's' : ''}${linked ? ': edit one and all of them change' : ', each its own'}`); };
-  if ($('lvOwn')) $('lvOwn').onclick = () => { const l = lv.activeLevel(project); lv.unlinkLevel(project, l.id); lvCache.clear(); recompute(); renderLevels(); toast(`${l.name} is now its own floor`); };
+  $('repGo').onclick = () => repeatFloor(Math.max(1, Math.min(60, Math.round(+$('repN').value) || 1)), !!$('repL').value);
+  if ($('lvOwn')) $('lvOwn').onclick = ownFloor;
   const l = lv.activeLevel(project);
   num2($('lvName'), (v) => { if (changeLevel(() => lv.renameLevel(project, l.id, v), 'Renamed a level')) renderLevels(); });
   num2($('lvH'), (v) => { const i = lenIn(v); if (i == null || i < lv.MIN_H || i > lv.MAX_H) return toast(`Type a height between ${lv.MIN_H / 12} and ${lv.MAX_H / 12} ft, like 10' or 9'6`); seated(() => changeLevel(() => lv.setLevelHeight(project, l.id, i), `${l.name}: ${ftIn(Math.round(i))} floor to floor`)); renderLevels(); toast(`${l.name}: ${ftIn(Math.round(i))} floor to floor`); });
@@ -2125,11 +2131,34 @@ function underWay() {
 // Undo while something is being drawn takes the last point of it back
 function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring) && shapes.back()) return; if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
   if (chain) { const { was } = chain; if (!was) { endChain(); return; } doUndo(); chain = { ...was, id: rid('w'), op: null }; ui.chain = was.a; ui.snap = null; setState('chain'); paint(); return; } doUndo(); }
-function doUndo() { if (asking) { leaveIt(); return; } const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set'); }
-function doRedo() { const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo'); }
+function doUndo() {
+  if (asking) { leaveIt(); return; } const by = lv.bornBy(project, project.activeLevel); if (by) project.activeLevel = by.from;      // nothing was drawn on this level yet: what there is to undo is the level
+  const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set');
+}
+function doRedo() {
+  const b = hist.branch(L()), op = L().head === b.ops.length ? b.redo?.[b.redo.length - 1] : null;
+  if (op?.t === 'ownLevel' && op.to) {      // the level had its drawing back in common with this one, so the step waited here (settle)
+    b.redo.pop(); if (!project.compartments[op.id]?.sameAs || !lv.unlinkLevel(project, op.id)) return doRedo(); project.activeLevel = op.id; const c = hist.branch(L()); c.ops.push(op); c.redo = []; L().head = c.ops.length; return levelsMoved(op.label);
+  }
+  const n = hist.branch(L()).ops.length; if (hist.redo(L())) settle(hist.branch(L()).ops.length > n ? tipOf() : null, 'set', 'was'); else toast('Nothing to redo');
+}
+function levelsMoved(say) { lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(say); }
 // the newest step, when that is where we stand; and a level's height, slab or name put back or done again with its step
 const tipOf = () => { const b = hist.branch(L()); return L().head === b.ops.length ? b.ops[b.ops.length - 1] : null; };
-function settle(op, to, from) { preview = null; if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since'); }
+function settle(op, to, from) {
+  preview = null; const names = (ids) => ids.map((id) => project.compartments[id]?.levelName || 'A level').join(', ');
+  if (op?.t === 'addLevels') {
+    if (to !== 'was') { lv.giveAdded(project, op); return levelsMoved(op.label); } const r = lv.takeAdded(project, op), n = r.gone.length, k = r.kept.length;
+    return levelsMoved(k ? `${names(r.kept)} ${k > 1 ? 'stay: they were' : 'stays: it was'} drawn on since` : n > 1 ? `${n} levels taken away. Redo brings them back` : 'The level is taken away. Redo brings it back');
+  }
+  if (op?.t === 'ownLevel') {
+    if (to !== 'was') { const again = lv.ownStep(project, op.id, op.label); if (again) op.mark = again.mark; return levelsMoved(op.label); }
+    const ok = lv.relink(project, op); if (ok && op.to) (hist.branch(L()).redo ||= []).push(op);      // its own history went with its own drawing: the step waits with the one they share
+    return levelsMoved(ok ? `${names([op.id])} shows the same floor again` : `${names([op.id])} stays its own: the other was drawn on since`);
+  }
+  if (op?.t === 'setName') { if ((project.name || '') === (op[from] || '')) { if (op[to]) project.name = op[to]; else delete project.name; } recompute(); studio?.sync(); return; }
+  if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : 0; recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since');
+}
 function setTool(t) {
   disarm(); ground?.drop(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -2612,12 +2641,9 @@ function forkList() {
 const metricCache = new Map();
 function branchSummary(b) {
   if (b.id === L().current && L().head === b.ops.length && !preview) return A;      // the floor on screen is already worked out
-  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '');
-  if (!metricCache.has(key)) {
-    const p = { ...L(), current: b.id, head: b.ops.length };
-    metricCache.set(key, analyze(hist.stateAt(p), { code: ui.lens.code }));
-  }
-  return metricCache.get(key);
+  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : ''), had = metricCache.get(key);
+  if (had && had.ops.every((op, i) => op === b.ops[i])) return had.A;      // as many steps are not the same steps: one may have been undone and another made
+  const r = analyze(hist.stateAt({ ...L(), current: b.id, head: b.ops.length }), { code: ui.lens.code }); metricCache.set(key, { ops: [...b.ops], A: r }); return r;
 }
 function renderBranches() {
   const el = $('branches'); if (!el) return;
@@ -2801,7 +2827,7 @@ $('bRedo').onclick = doRedo;
 $('bFit').onclick = () => { fit(); if (ui.in3d) v3d?.frame(shapes.spread()); paint(); };
 // the name of the drawing: what one called it, or else the lot it stands on
 const drawingName = () => { const d = siteSt.data; return project.name || (d ? d.lot?.address || (d.lot ? `Lot ${d.lot.id}` : d.query?.matched) : '') || ''; }, fileName = (what) => `${(drawingName() || 'stroom').normalize('NFKD').replace(/[^\w\s-]+/g, '').trim().replace(/\s+/g, '-').slice(0, 60) || 'stroom'}${what}`;
-function rename(t) { const n = t.trim().slice(0, 80); if (n === (project.name || '')) return; if (n) project.name = n; else delete project.name; hist.save(project); studio?.sync(); renderAll(); }
+function rename(t) { const n = t.trim().slice(0, 80); const was = project.name || ''; if (n === was) return; if (!blankNow()) onLevel(project.activeLevel, { t: 'setName', set: n, was }); if (n) project.name = n; else delete project.name; hist.save(project); studio?.sync(); renderAll(); }
 const blankNow = () => project.levelOrder.length === 1 && !hist.branch(L()).ops.length && Object.keys(project.branches).length === 1;
 // an empty drawing. The one that was open is put aside first and offered again, as when a file is opened
 async function newDrawing() {
@@ -2850,7 +2876,7 @@ const pointIn = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 1; 
 let soonAt = 0, soonFlat = true; const soon = (flat = false) => { if (!flat) soonFlat = false; soonAt ||= requestAnimationFrame(() => { const only = soonFlat; soonAt = 0; soonFlat = true; if (ui.in3d) { if (!only && v3d) show3(); } else paint(); if (!only) studio?.tray?.live?.(); }); };
 const api = {
   cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || drag?.mode === 'wallDraw'; }, get project() { return project; },
-  get site() { return siteSt.data; }, get called() { return project.name; }, get level() { return lv.activeLevel(project); }, get canRedo() { return L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
+  get site() { return siteSt.data; }, get called() { return project.name; }, get level() { return lv.activeLevel(project); }, get canUndo() { return L().head > 0 || !!lv.bornBy(project, project.activeLevel); }, get canRedo() { return L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },
   rooms: () => A.rooms.filter((r) => r.area >= 6 && !r.out), levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, height: l.height, index: l.index, up: l.elev ? `+${ftIn(l.elev)}` : '0', twin: lv.twinsOf(project, l.id).length > 1 && l.id !== project.activeLevel && lv.sourceOf(project, l.id) === lv.sourceOf(project, project.activeLevel) })),
   undo: backOne, redo: doRedo, underWay, get reach() { return reach(); }, disarm, toggle3D, showElevation, setTool, arm, run, commit, previewOp, drop: () => { preview = null; paint(); renderTop(); },
@@ -2948,5 +2974,5 @@ recompute(); fit(); paint();
   $('bAxes').onclick = () => toggleAxesPanel();
   $('startQ').onkeydown = (e) => { if (e.key === 'Enter') go(); e.stopPropagation(); };
 }
-window.__rg = { get studio() { return studio; }, api, openMap, printPlan, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, get placing() { return placing; }, get catalog() { return catalog; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
+window.__rg = { get studio() { return studio; }, api, openMap, printPlan, ax, setAxes, chooseMode, toggleAxesPanel, refreshAxes, lv, switchLevel, addLevelAbove, repeatFloor, ownFloor, dropLevel: () => dropLevel(lv.activeLevel(project)), get stack() { return stack; }, levelState, get project() { return project; }, set project(p) { project = p; }, get A() { return A; }, get state() { return state; }, get preview() { return preview; }, get placing() { return placing; }, get catalog() { return catalog; }, ui, view, commit, recompute, undo: doUndo, redo: doRedo, setTool, toCell, snapPoint, fit, get v3d() { return v3d; },
   toScreen: (x, y) => { const r = cv.getBoundingClientRect(); return [r.left + view.ox + x * view.scale, r.top + view.oy + y * view.scale]; } };
