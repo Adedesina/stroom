@@ -3,7 +3,7 @@
 // Everything else about it is worked out here and never stored: which part of its outline is really its own when pieces, the house and what stands there overlap; how big that is; what lies
 // along every edge; what it is laid of and how much; what grows on it and what only reaches over it. carve.js asks here for its solids, so plan, 3D, section and IFC show the same ground.
 import { shapeFoot } from './shapes.js';
-import { union, difference, intersect, ringArea, solveWalls, centerline, pathLength, pointAt, wallT, CELL_IN } from './walls.js';
+import { union, shutOf, difference, intersect, ringArea, solveWalls, centerline, pathLength, pointAt, wallT, CELL_IN } from './walls.js';
 import { useOf } from './spaces.js';
 import { rulerOf, walkOf } from './groundfollow.js';
 import { stackNow, siteNow } from './standing.js';
@@ -35,7 +35,7 @@ export function houseOf(state) {
   const k = `${wallSig(state)}|${state.shell?.open ? 1 : 0}`; let r = homes.get(k); if (r) return r; try { r = homeOf(state); } catch { r = { rings: [], walls: [], courts: [] }; } if (homes.size > 30) homes.delete(homes.keys().next().value); homes.set(k, r); return r;
 }
 function homeOf(state) {
-  const W = Object.fromEntries(Object.entries(state.walls || {}).filter(([, w]) => !w.hide)), geo = solveWalls({ ...state, walls: W }), of = new Map(), rings = []; for (const g of geo.walls.values()) { const L = [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || [])]; of.set(g.id, L); rings.push(...L); }
+  const W = Object.fromEntries(Object.entries(state.walls || {}).filter(([, w]) => !w.hide)), geo = solveWalls({ ...state, walls: W }), of = new Map(), rings = []; for (const g of geo.walls.values()) { const L = shutOf(g); of.set(g.id, L); rings.push(...L); }
   if (!rings.length) return { rings: [], walls: [], courts: [] }; const solid = union([...rings, ...(geo.joins || []).flatMap((q) => (q.seal ? [q.seal] : []))]).filter(solidRing), big = solid.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a)), way = Math.sign(ringArea(big));
   const rooms = solid.filter((r) => Math.sign(ringArea(r)) !== way && Math.abs(ringArea(r)) * SF > 4), at = (q) => { let best = -1; rooms.forEach((r, i) => { if (inside([r], q) && (best < 0 || Math.abs(ringArea(r)) < Math.abs(ringArea(rooms[best])))) best = i; }); return best; };
   // which room lies on either side of each wall; -1 is the open air

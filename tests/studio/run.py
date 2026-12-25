@@ -3704,6 +3704,21 @@ def _(a):
     for name, op in (('over head height', sh(90, 180, 60, 24, 10, 90)), ('flat on the floor', sh(90, 180, 60, 24, 2)), ('a raised floor', sh(90, 180, 60, 24, 20, 0, 'floor')), ('beside it', sh(20, 160, 60, 24)), ('across the room', sh(90, 60, 60, 24))): a.reset(ROOM + D + [op]); q = a.ev(Q); o[name] = not q['c'] and q['r'] and q['r']['n'] == 1 or q
     bad = {k: v for k, v in o.items() if v is not True}; return not bad, bad or '; '.join(o)
 
+@test('TR08', 'Every plan saved with the project opens: each level, in plan and in 3D, without an error; the clear floor of a level is never more than its outside; no gap or blocked door is claimed in them')
+def _(a):
+    bad, n = {}, 0
+    for f in sorted((ROOT / 'docs').rglob('*.stroom.json')):
+        k = f.name.split('.')[0]; a.reset([]); e0 = len(a.errors); n += 1
+        try:
+            a.p.set_input_files('input[type=file]', str(f)); a.p.wait_for_function("() => ['walls', 'shapes', 'stairs', 'roofs'].some(k => Object.keys(__rg.state[k] || {}).length)", timeout=8000); a.w(300)
+            for i in a.ev('__rg.lv.levelList(__rg.project).map(l => l.id)'):
+                a.ev('(id) => { __rg.switchLevel(id); }', i); q = a.ev("({ i: __rg.A.metrics.inside, g: __rg.A.metrics.gross, said: __rg.A.checks.filter(c => ['wallGap', 'doorSolid'].includes(c.rule)).map(c => c.msg) })")
+                if q['said'] or (q['g'] and q['i'] > q['g']): bad[f'{k} {i}'] = q
+            a.key('3'); a.w(700)
+        except Exception as e: bad[k] = str(e)[:160]
+        if len(a.errors) > e0: bad[k] = a.errors[e0:e0 + 2]
+    return n > 20 and not bad, bad or f'{n} plans'
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

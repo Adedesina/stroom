@@ -18,7 +18,7 @@
 // any level, the slab follows it to the outside face of the walls, with no gap and no overhang left behind.
 import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
-import { union, difference, ringArea, centerline, pathLength, pointAt, closest, floorOf } from './walls.js';
+import { union, difference, shutRings, ringArea, centerline, pathLength, pointAt, closest, floorOf } from './walls.js';
 import { RULES } from './rules.js';
 
 export const L1 = 'unit-1';
@@ -216,10 +216,8 @@ export function outsideWallOps(s, A, tall = Infinity) {
 // nothing is built over it unless the level above reaches that far.
 export const guardsOf = (s) => new Set(Object.values(floorOf(s).walls).filter((w) => w.kind === 'guard').map((w) => w.id));
 export function footprint(geo, skip = null) {
-  const rings = [];
-  for (const g of geo.walls.values()) { if (skip?.has(g.id)) continue; rings.push(...g.rings); for (const o of g.openings || []) if (o.rings) rings.push(...o.rings); }
+  const rings = shutRings(geo, skip);
   if (!rings.length) return [];
-  for (const j of geo.joins || []) if (j.seal && !(skip?.has(j.a) || skip?.has(j.b))) rings.push(j.seal);
   const out = outersOf(union(rings)).map(smoothRing);
   return out.length > 1 ? union(out) : out;      // a wall standing free inside is on the floor, not a second floor
 }

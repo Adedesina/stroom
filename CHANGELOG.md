@@ -3,6 +3,7 @@
 ## Not released yet · numbers and undo you can trust
 - **A room is as large as its clear floor**, from wall face to wall face. A 10 by 10 ft room, measured to the middle of its walls, used to read 100 sf however thick they were. It now reads 93 sf with 4½ in walls and 81 with 12 in walls. Round rooms are exact, and a wall that stands free is taken off.
 - **A gap between two walls is found**, however small, when it keeps a room from closing. Check says how wide it is, and *Close the gap* closes it. Such a room used to look closed and had no floor.
+- A door in a curved glass wall could leave a crack too fine to see, and the floor on that side was missing. It is there now.
 - **A solid or a column in a door blocks it.** Check says so, and the walk through the rooms no longer goes through it.
 - **Undo** also takes back a repeated floor, an added level, *Make this level its own* and a new name. What you drew on those levels since is kept.
 - **Compare** names every kind of change. It says *No difference* only when there is none.

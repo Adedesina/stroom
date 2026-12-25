@@ -93,6 +93,10 @@ export function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { co
 export const area = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);     // outers and holes come with opposite signs
 // Union for the plan's poché: the walls' own exact outlines merged; shared faces and mitre edges vanish.
 export const union = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));
+// The walls with every opening shut and every join filled: what they close in is a room, what they stand on is floor. An opening is shut with the wall's own outline
+// from before it was cut: pieces laid beside each other leave a crack a ten-thousandth of a cell wide on a curved wall, and a floor runs out through it.
+export const shutOf = (g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || []), ...(g.openings?.length ? g.whole || [] : [])];
+export const shutRings = (geo, skip = null) => [...[...geo.walls.values()].flatMap((g) => (skip?.has(g.id) ? [] : shutOf(g))), ...(geo.joins || []).flatMap((j) => (j.seal && !(skip?.has(j.a) || skip?.has(j.b)) ? [j.seal] : []))];
 // drop repeated points and points on a straight run (Clipper can leave both after a cut)
 export function tidyRing(r) {
   let o = r.filter((q, i) => { const p = r[(i - 1 + r.length) % r.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6; });
@@ -396,7 +400,7 @@ export function solveWalls(s, doorGeoms = []) {
     const others = items.filter((x) => x !== it && nearBox(o.rings, x)).flatMap((x) => x.solid);
     if (others.length) o.rings = difference(o.rings, others);
   }
-  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, ...(it.jambs ? { jambs: it.jambs } : {}), off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
+  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, whole: it.whole, ends: it.ends, openings: it.openings, ...(it.jambs ? { jambs: it.jambs } : {}), off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);

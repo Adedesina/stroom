@@ -3,7 +3,7 @@
 // Rooms are found on a 6 inch grid (analyze.js): quick, and good enough to say which room is which. Their size was read off the same grid, from the middle of one
 // wall to the middle of the next, so a room was as large with thick walls as with thin ones, and a corner left a few inches open still made a room, though no floor.
 // Here the walls are taken as they are built (walls.js): a room is what is clear between their faces, doorways not counted, less what stands free in it. Curves are exact.
-import { union, thickenSq, ringArea, closest, dist, centerline, CELL_IN, GEO_EPS } from './walls.js';
+import { union, shutRings, thickenSq, ringArea, closest, dist, centerline, CELL_IN, GEO_EPS } from './walls.js';
 import { isCurved } from './curve.js';
 import { inWords } from './units.js';
 
@@ -13,7 +13,7 @@ const holds = ({ r, b }, x, y) => { if (x < b[0] || x > b[2] || y < b[1] || y > 
 
 // every wall with its openings shut and its joins filled, as one: { holes: what they close in, body: the walls' own outlines }
 const shut = (geo, more = []) => {
-  const R = [...more]; for (const g of geo.walls.values()) { R.push(...g.rings); for (const o of g.openings || []) if (o.rings) R.push(...o.rings); } for (const j of geo.joins || []) if (j.seal) R.push(j.seal);
+  const R = [...more, ...shutRings(geo)];
   if (!R.length) return { holes: [], body: [] }; const U = union(R), big = U.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a)), sg = Math.sign(ringArea(big)), of = (s) => U.filter((r) => Math.sign(ringArea(r)) === s).map((r) => ({ r, b: bbox(r), a: Math.abs(ringArea(r)) }));
   return { holes: of(-sg), body: of(sg) };
 };

@@ -605,7 +605,7 @@ export function analyze(s, opts = {}) {
           for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
             const o = thing(occ[(j - oy) * W + i - ox]); if (o && p.whole && (o.whole || o.Q) && !mine(o)) { why = o.def.name; break; }
           }
-          if (!why) why = furn.find((o) => !o.flat && !(p.whole && o.whole) && !mine(o) && meets(o.stands, T))?.def.name || (p.whole ? null : cases.find((o) => (o.c.z || 0) < 78 && !o.Q.say && o.Q.built.some((b) => overlapDepth([[T.x, T.y], [T.x + T.w, T.y], [T.x + T.w, T.y + T.h], [T.x, T.y + T.h]], b) > 0.05))?.def.name) || null;
+          if (!why) why = furn.find((o) => !o.flat && !(p.whole && o.whole) && !mine(o) && meets(o.stands, T))?.def.name || (p.whole ? null : cases.find((o) => (o.c.z || 0) < 78 && !o.Q.say && o.Q.built.some((b) => overlapDepth([[[T.x, T.y], [T.x + T.w, T.y], [T.x + T.w, T.y + T.h], [T.x, T.y + T.h]]], b) > 0.05))?.def.name) || null;
         }
         if (why) {
           const rule = RULES[z.rule], inch = lvl === 'hard' ? rule.hard : rule.soft;

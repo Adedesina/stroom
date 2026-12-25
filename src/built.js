@@ -12,7 +12,7 @@ import { closed, volume, clipMesh, plate, areaOf, normals, named, oneSurface } f
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
 import { doorPieces } from './doors.js';
-import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
+import { union, shutRings, ringArea, intersect, CELL_IN, centerline } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, allGlass, doorTop, CUT } from './prisms.js';
 import { inView, wellSmooth } from './stairdraw.js';
@@ -256,7 +256,7 @@ export function fittings(geo, clearIn, K = null) {
 }
 const holds = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [e, f] = r[j]; if (b > y !== f > y && x < ((e - a) * (y - b)) / (f - b) + a) c = !c; } return c; };
 // the outer outline of the walls: what is inside it is indoors
-const footprintOf = (geo) => { const R = union([...geo.walls.values()].flatMap((g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || [])])), sign = R.length ? Math.sign(ringArea(R.reduce((m, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(m)) ? r : m)))) : 1; return R.filter((r) => Math.sign(ringArea(r)) === sign); };
+const footprintOf = (geo) => { const R = union(shutRings(geo)), sign = R.length ? Math.sign(ringArea(R.reduce((m, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(m)) ? r : m)))) : 1; return R.filter((r) => Math.sign(ringArea(r)) === sign); };
 // a solid with four upright sides over a four-sided foot
 function box8(foot, z1) { if (ringArea(foot) < 0) foot = [...foot].reverse(); const v = [...foot, ...foot.map(([x, y]) => [x, y, z1])], t = []; const put = (s, ...L) => L.forEach((q) => { q.s = s; t.push(q); }); put(0, [0, 2, 1], [0, 3, 2]); put(1, [4, 5, 6], [4, 6, 7]); for (let i = 0; i < 4; i++) { const n = (i + 1) % 4; put(2 + i, [i, n, n + 4], [i, n + 4, i + 4]); } return { v, t }; }
 // glass, frames and leaves, as meshes in inches
