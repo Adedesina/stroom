@@ -12,7 +12,7 @@
 - **Garden advice**: off until you ask. Trees too near the house, plants that grow over a window, soil at the siding. Each number says where it comes from, and nothing is changed without a tap.
 - Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
 - In the sun line of the 3D view the time the sun sets is no longer cut off on long days.
-- **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
+- **Plants and furniture stand straight on the panel**, without white cards behind them. Where nothing is drawn behind it, the panel has the colour of the page.
 - The style *Blueprint*, white on pure blue, is gone. Six styles are left.
 - On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
 - Garden has a key of its own, **Q**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
