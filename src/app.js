@@ -25,6 +25,7 @@ import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { GARAGE, bowAt, tooBent } from './garage.js';
 import { bestWay } from './sidedoor.js';
+import { openOf, setOpen, meets } from './doormove.js';
 import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
 import { aimAt, canHost, hostAt, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
@@ -2855,6 +2856,9 @@ const api = {
   axes: () => ax.axesPref(project), chooseMode, setAxes, pickAxes: (k) => { ui.axesPick = !k || ui.axesPick === k ? null : k; ui.axesPts = null; ui.axesHover = null; if (k) setTool('select'); paint(); },
   wallGaps: (id) => { const P = centerline(state.walls[id]), near = (a, b, n = 6) => Math.min(...Array.from({ length: n + 1 }, (_, i) => closest(P, [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]).d)); return A.furn.map((f) => { const R = rectOf(f.draw); return { name: names[f.f.sym] || f.def.name, d: Math.min(...R.map((a, i) => near(a, R[(i + 1) % 4]))) * CELL_IN }; }); },
   bestWay: (o) => bestWay(state, o),
+  // a garage door on its way: how far open it is looked at, and what it meets. No op: the drawing does not change
+  doorOpen: openOf, doorWay: (id) => { const g = A.doors.find((q) => q.id === id); return g?.up && g.valid ? meets(state, A, g) : null; },
+  openDoor: (id, t) => { setOpen(id, t); if (ui.in3d && v3d) v3d.doors(); else paint(); },
   openOp: (id, k, v) => { const door = !!state.doors[id], o = state.doors[id] || state.wins[id]; if (k !== 'width') { if (door) return o.up && k === 'head' && v >= 60 ? { t: 'setDoor', id, set: { head: v }, label: `Garage door height ${fmtIn(v)}` } : null; const n = { sill: o.sill, head: o.head, [k]: v }; if (n.head - n.sill < 6) return null; return { t: 'setWin', id, set: { [k]: v, ...(o.shape?.rise > n.head - n.sill ? { shape: { ...o.shape, rise: n.head - n.sill } } : {}) }, label: `Changed a ${k}` }; } const w = v / CELL_IN, pl = placeOn(state, o.wall, o.s + o.width / 2, w, { skip: id, tol: 0, free: true }); return pl && { t: door ? 'setDoor' : 'setWin', id, set: { width: w, s: pl.s, ...(o.shape?.rise ? { shape: { ...o.shape, rise: Math.min(o.head - o.sill, (o.shape.rise * w) / o.width) } } : {}) }, label: `${door ? 'Door' : 'Opening'} width ${fmtIn(v)}` }; },
   headMost: (o) => headMost(o),
   openBad: (id, v) => { const o = state.doors[id] || state.wins[id]; return o && !placeOn(state, o.wall, o.s + o.width / 2, v / CELL_IN, { skip: id, tol: 0, free: true }) ? 'does not fit on this wall' : false; },

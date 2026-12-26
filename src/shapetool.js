@@ -256,7 +256,7 @@ export class ShapeTool {
     if (this.open && !held) this.point(e); return false;
   }
   up(e) {
-    const here = [e.clientX, e.clientY], was = this.at0, tap = !this.moved; this.at0 = null; const D = this.drag, P = this.press; this.press = null; if (this.in3d && !this.open) { const h = tap && was && this.pickNear(...here, e.pointerType === 'touch'); if (h?.kind === 'shape' && h.mine) { this.S.select([h.id]); this.S.openShape(); } return false; }
+    const here = [e.clientX, e.clientY], was = this.at0, tap = !this.moved; this.at0 = null; const D = this.drag, P = this.press; this.press = null; if (this.in3d && !this.open) { const h = tap && was && this.pickNear(...here, e.pointerType === 'touch'); if (h?.kind === 'shape' && h.mine) { this.S.select([h.id]); this.S.openShape(); } else { const d = tap && was && this.S.ui.tool === 'select' && this.v.doorAt(...here); if (d && this.S.state.doors[d]) this.S.select([d]); } return false; }
     if (D) { this.drag = null; return this.dropped(D, tap, P, e); }
     if (this.wait) { this.pressed = false; if (tap) this.picked(e); return true; }
     if (this.path) { if (this.pressed) { this.pressed = false; this.fixPath(e, tap); } return true; }

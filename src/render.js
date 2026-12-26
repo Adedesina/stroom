@@ -12,6 +12,9 @@ import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
+import { openOf, mostOpen, leafRoom, touching } from './doormove.js';
+import { slideLine } from './sidedoor.js';
+import { RULES } from './rules.js';
 import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
@@ -336,7 +339,7 @@ export function draw(cv, view, s, A, ui) {
     for (const w of Q.wrong) if (!Q.bodies.some((b) => b.ids.includes(w.id)) && !s.shapes[w.id].hide) { RP(footOf(s.shapes[w.id])); g.strokeStyle = RED; g.lineWidth = 1.5; g.setLineDash([5, 4]); g.stroke(); g.setLineDash([]); }
   }
   const en = A.entry;
-  for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), d.inside || s.doors[d.id]?.glass);
+  for (const d of A.doors) if (!s.doors[d.id]?.hide) drawDoor(g, d, X, Y, S, isSel(d.id), d.inside || s.doors[d.id]?.glass, d.up && d.valid && !SH && openOf(d.id) ? touching(s, A, d) : []);
   // entry: the shell's entry, or on a real site the first door to the outside
   if (en && !A.open) {
     const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
@@ -549,7 +552,15 @@ export function draw(cv, view, s, A, ui) {
 }
 
 // a garage door: closed on its line, its tracks, and dashed the place it takes overhead when it is open; a swing-up one also comes out in front
-function drawGarage(g, d, X, Y, S, sel) {
+// a garage door part way open: what still stands at the plan's height is inked, what hangs over the floor is an outline; what it touches is ringed in red
+function drawOpened(g, d, t, X, Y, S, sel, hits) {
+  const way = (P, shut) => { g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); if (shut) g.closePath(); }, C = hits.length ? RED : INK; g.save(); g.lineJoin = 'round'; g.strokeStyle = INK; g.setLineDash([6, 4]); g.lineWidth = 1; way(d.open, true); g.stroke(); if (d.outward) { g.setLineDash([2, 3]); way(d.outward, true); g.stroke(); } g.setLineDash([]); g.strokeStyle = C;
+  if (d.slide) { const P = slideLine(d, t * d.slide.shut); if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; way(P); g.stroke(); g.strokeStyle = C; } g.lineWidth = Math.max(1.6, S * 0.2); way(P); g.stroke(); }
+  else { const Q = leafRoom(d, t), low = Q.filter((q) => q.z[0] < RULES.garageMove.cut), up = Q.filter((q) => q.z[0] >= RULES.garageMove.cut), one = (L) => [L[0].ring[0], L[0].ring[1], L.at(-1).ring[2], L.at(-1).ring[3]]; if (up.length) { way(one(up), true); g.fillStyle = hits.length ? 'rgba(210,74,58,0.10)' : 'rgba(17,18,17,0.08)'; g.fill(); g.lineWidth = 1.2; g.stroke(); } if (low.length) { way(one(low), true); g.fillStyle = C; g.globalAlpha = low.some((q) => q.z[0] < 1) && low.length === Q.length && !d.outward ? 1 : 0.3; g.fill(); g.globalAlpha = 1; g.lineWidth = 1; g.stroke(); } }
+  g.strokeStyle = RED; g.lineWidth = 2; for (const h of hits) for (const r of h.rings || []) { way(r, true); g.stroke(); } g.restore();
+}
+function drawGarage(g, d, X, Y, S, sel, hits = []) {
+  const t = d.valid ? Math.min(openOf(d.id), mostOpen(d)) : 0; if (t > 0) return drawOpened(g, d, t, X, Y, S, sel, hits);
   if (d.up === 'slider') {      // shut, along its wall; dashed, where it stands when it is open
     const way = (P) => { g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.stroke(); }; g.save(); g.lineJoin = 'round'; if (sel) { g.fillStyle = 'rgba(17,18,17,0.07)'; poly(g, d.open, X, Y); g.fill(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; way(d.leafPts); g.lineCap = 'butt'; }
     g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(1.6, S * 0.2); way(d.leafPts); g.setLineDash([6, 4]); g.lineWidth = 1; poly(g, d.open, X, Y); g.stroke(); g.restore(); return;
@@ -563,8 +574,8 @@ function hatched(g, path, R, X, Y, ink, step = 7) {
   const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), x0 = Math.max(-50, Math.min(...x)), x1 = Math.min(6000, Math.max(...x)), y0 = Math.max(-3000, Math.min(...y)), y1 = Math.min(6000, Math.max(...y)); if (!(x1 > x0 && y1 > y0)) return;
   g.save(); path(); g.clip('evenodd'); g.strokeStyle = ink; g.globalAlpha = 0.55; g.lineWidth = 0.8; g.beginPath(); for (let c = Math.floor((x0 + y0) / step) * step; c < x1 + y1; c += step) { g.moveTo(c - y0, y0); g.lineTo(c - y1, y1); } g.stroke(); g.restore();
 }
-function drawDoor(g, d, X, Y, S, sel, glass) {
-  if (d.up) return drawGarage(g, d, X, Y, S, sel);
+function drawDoor(g, d, X, Y, S, sel, glass, hits) {
+  if (d.up) return drawGarage(g, d, X, Y, S, sel, hits);
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }

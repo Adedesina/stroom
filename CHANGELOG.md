@@ -4,6 +4,13 @@
 - **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
 - **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
 
+## Not released yet · open and shut a garage door
+
+- Pick a garage door, in plan or in 3D, and its card has a **slider that opens and shuts it**. Drag it, or press *Open it* and watch. All four kinds move their own way: up and back under the ceiling, rolled up, swung out and in, or along the wall and round the corner.
+- **It says what it hits**, and how far open it is then: furniture, a closet, a wall, a column, a beam, a stair, a lift, a low ceiling, or another garage door that stands open. The places are marked in red under the slider, and what it hits is outlined in red in plan and in 3D, also through a wall.
+- It is only a way of looking. Nothing is moved, stopped or stored, and undo has nothing to undo. The section, the IFC file and the checks still have every door shut.
+- A garage door can now be picked by a click in 3D.
+
 ## Not released yet · a garage door that slides to the side
 
 - **Side-sliding** is a fourth way for a garage door to open. Upright laths run on a track along the inside of the wall, so nothing hangs under the ceiling.

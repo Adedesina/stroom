@@ -3501,6 +3501,32 @@ def t(a):
     a.p.locator('.shelf [aria-label^="Cards"]').click(); a.w(900); R = a.p.eval_on_selector_all('.pc.pl', 'L => L.slice(0, 5).map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.width]; })'); o['one row: they stand side by side'] = len(R) == 5 and all(w < 200 for _, w in R) and all(8 <= R[i + 1][0] - R[i][0] - R[i][1] < 30 for i in range(4)) or R
     h = a.ev("document.querySelector('.shelf-p').offsetHeight"); a.p.fill('#shQ', 'zzqxvv'); a.w(900); o['and the row keeps its height'] = a.ev("document.querySelector('.shelf-p').offsetHeight") == h or h; a.p.locator('.shelf [aria-label^="Cards"]').click(); return yes(o)
 
+# a garage door opened and shut, to look at
+WAY = "async (id) => { const M = await import('/src/doormove.js'), A = __rg.A, g = A.doors.find(d => d.id === id), w = M.meets(__rg.state, A, g); return { end: w.end, hits: w.hits.map(h => [h.name, h.from, h.to]) }; }"
+LEAF3 = """() => { const b = [1e9, -1e9]; let red = 0; window.__scene3.traverse(m => { if (m.userData.hit) red++; if (!m.isMesh || m.userData.part !== 'leaf') return; const p = m.geometry.attributes.position; for (let i = 0; i < p.count; i++) { b[0] = Math.min(b[0], p.getY(i)); b[1] = Math.max(b[1], p.getY(i)); } }); return { lo: b[0] * 12, hi: b[1] * 12, red }; }"""
+def open_to(a, v):      # the slider on the card, by its keys after a click on its track
+    r = a.p.locator('#sOpen'); b = r.bounding_box(); a.p.mouse.click(b['x'] + 8 + (b['width'] - 16) * v / 100, b['y'] + b['height'] / 2); a.w(250); return a.p.inner_text('.gdo output')
+@test('SP98', 'Each garage door opens and shuts by a slider on its card, in plan and in 3D: the leaf goes its own way, in closed parts of one length, and the drawing is not changed by it')
+def _(a):
+    out, ok = [], True
+    for name, k in UPS:
+        garage_room(a); a.ev(SCENE3); i = put_garage(a, name); a.key('Escape'); a.key('v'); a.click(20, 31.4) if not a.ids() else None; s0, n0 = a.st('doors'), a.ev('__rg.studio.api.steps[0]'); shut = a.p.inner_text('.gdo output'); half = open_to(a, 50); a.shot(f'SP98-plan-{k}')
+        m = a.ev("""async (id) => { const M = await import('/src/doormove.js'), L = await import('/src/loft.js'), g = __rg.A.doors.find(d => d.id === id), len = [], bad = []; for (let i = 0; i <= 20; i++) { const P = M.leafMesh(g, i / 20); if (!P.length || !P.every(q => L.closed(q))) bad.push(i); if (!g.slide && g.up !== 'rollup') len.push(M.profile(g, i / 20).seg.reduce((n, [p, q]) => n + Math.hypot(q[0] - p[0], q[1] - p[1]), 0)); if (M.leafRoom(g, i / 20).some(q => q.ring.flat().some(v => !isFinite(v)))) bad.push('nan' + i); } const low = M.leafRoom(g, 1), one = M.leafMesh(g, 0); return { bad, spread: len.length ? Math.max(...len) - Math.min(...len) : 0, len: len[0], clear: Math.min(...low.map(q => q.z[0])), back: g.need.back, laths: one.length }; }""", i)
+        a.key('3'); a.w(1500); h = a.ev(LEAF3); full = open_to(a, 100); f = a.ev(LEAF3); a.shot(f'SP98-3d-{k}'); a.p.click('#sOpenRun'); a.w(3600); back = a.p.inner_text('.gdo output'); z = a.ev(LEAF3); a.key('1')
+        good = shut == 'Shut' and half in ('49%', '50%', '51%') and full == 'Open' and back == 'Shut' and not m['bad'] and m['spread'] < .001 and abs(z['lo']) < .1 and (h['lo'] < .1 and m['clear'] == 0 if k == 'slider' else h['lo'] > 20 and f['lo'] > 80 and m['clear'] > 80) and a.st('doors') == s0 and a.ev('__rg.studio.api.steps[0]') == n0 and f['red'] == 0; ok = ok and good; out.append(f'{k} {good}: {shut} {half} {full} {back} {m} half {h} open {f} shut {z}')
+    return ok and not a.errors, f'{out} {a.errors}'
+
+@test('SP99', 'A garage door on its way says what it hits and where, and rings it in red in plan and 3D: furniture, a wall, a column, a ceiling, another garage door; nothing is moved, and a free door says so')
+def _(a):
+    got, ok = {}, True; fr = lambda x, y: {'t': 'addFurn', 'id': 'f', 'type': 'fridge', 'x': x, 'y': y, 'rot': 0}; D = lambda up, **k: G_(**{'up': up, **k})
+    for n, ops, want in [('sectional, free', [D('sectional')], None), ('sectional, a low ceiling', [D('sectional', head=100)], 'The ceiling'), ('sectional, a wall behind', [D('sectional'), {'t': 'addWall', 'id': 'q', 'x1': 0, 'y1': 25, 'x2': 40, 'y2': 25, 'thick': 6}], 'A wall'), ('sectional, a column', [D('sectional'), COL_AT(20, 20)], 'A column'), ('sectional, a fridge under it', [D('sectional'), fr(18, 20)], None), ('swing-up, a fridge in front', [D('swingup'), fr(18, 34.5)], 'Fridge'), ('roll-up, a wall behind', [D('rollup'), {'t': 'addWall', 'id': 'q', 'x1': 0, 'y1': 25, 'x2': 40, 'y2': 25, 'thick': 6}], None), ('side-sliding, a fridge at the wall', [D('slider'), fr(31, 25.5)], 'Fridge')]:
+        garage_room(a); a.ev(SCENE3); put_ops(a, *ops); w = a.ev(WAY, 'g'); good = [h[0] for h in w['hits']] == ([want] if want else []); ok = ok and good; got[n] = f'{good} {w}'
+    a.key('Escape'); a.key('v'); a.click(20, 31.4); f0 = a.st('furn'); marks = a.p.locator('.gdo-m i').count(); at = open_to(a, 60); say = a.p.inner_text('.gdo-s'); a.shot('SP99-plan'); a.key('Escape'); a.key('3'); a.w(1500); p = a.ev("(() => { const g = __rg.A.doors.find(d => d.up), t = g.track[4]; return __rg.v3d.toClient([t[0] * 6, t[1] * 6, 40]); })()"); a.p.mouse.click(*p); a.w(300); picked = a.ids(); red = a.ev(LEAF3)['red']; a.shot('SP99-3d')
+    card = marks > 0 and 'hits the fridge here' in say and picked == ['g'] and red == 1 and a.st('furn') == f0; ok = ok and card
+    garage_room(a); put_ops(a, D('sectional', s=20), G_('g2', 'e', 'sectional', s=10), G_('g3', 'w', 'sectional', s=10)); two = [a.ev(WAY, 'g')['hits']]; a.ev("(__rg.studio.api.openDoor('g2', 1), __rg.studio.api.openDoor('g3', 1), 0)"); two.append(a.ev(WAY, 'g')['hits']); pair = not two[0] and [h[0] for h in two[1]][:1] == ['Another garage door']; ok = ok and pair
+    a.reset([W('g', (0, 0), (30, 0))]); put_ops(a, G_('g1', 'g', 'slider', s=6)); a.click(12, 0.4); far = open_to(a, 100); end = a.p.inner_text('.gdo-s'); short = far.endswith('%') and 'Its wall ends at' in end; return ok and short and not a.errors, f'{got} | card {card} {at} {say!r} marks {marks} picked in 3D {picked} red {red} | two doors {pair} {two} | short wall {short} {far} {end!r} {a.errors}'
+
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

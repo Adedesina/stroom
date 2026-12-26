@@ -368,6 +368,10 @@ body.studio-on #view3d { background: var(--paper); } body.turned3d #view3d canva
 .studio .acts { gap: 2px; } .studio .now { padding: 0; }
 .studio .menu-p.m-level { left: 60px; width: 262px; } .studio .lvls { max-height: min(46vh, 380px); overflow-y: auto; scrollbar-width: none; } .studio .lv-r .lv-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; font-weight: 600; font-size: 12px; } .studio .gl .lv-r[aria-checked=true] .lv-n { background: var(--pill); color: var(--on) !important; text-shadow: none !important; }
 .studio .menu-p.m-job .mi { grid-template-columns: 24px 1fr auto; } .studio .menu-p.m-job .mi > span:first-child { display: block; } .studio .menu-p { width: 262px; } .studio .mi:disabled { opacity: .45; cursor: default; } .studio .mi > span:nth-child(2) { min-width: 0; } .studio .mi small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+/* a garage door on its way: the slider on its card, with the places marked where it touches something */
+.studio .ctx .gdo { display: grid; gap: 2px; } .studio .gdo-h { display: flex; align-items: center; gap: 8px; } .studio .gdo-h output { margin-left: auto; } .studio .ctx .gdo-h .tx { min-width: 62px; }
+.studio .gdo-r { position: relative; padding-bottom: 5px; } .studio .gdo-r .rg { width: 100%; display: block; } .studio .gdo-m { position: absolute; left: 8px; right: 8px; bottom: 0; height: 4px; } .studio .gdo-m i { position: absolute; top: 0; height: 4px; border-radius: 2px; background: var(--rd); }
+.studio .gdo-s { margin: 0; font-size: 13px; } .studio .gdo-s.bad { color: var(--rd); font-weight: 600; }
 /* trays */
 .studio .tac-opening .tls.four-r .tile { height: 30px; width: 112px; padding: 0 9px; } .studio .tac-opening .bg.one .b[hidden] { display: none; }
 .studio .tac-opening .tls.two .tile { width: 72px; height: 50px; } .studio .tac-opening .tls.two .tl-a { display: grid; place-items: center; height: 24px; } .studio .tac-opening .tls.two svg { height: 22px; width: auto; }

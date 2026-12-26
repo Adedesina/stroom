@@ -39,6 +39,7 @@ import { dress, dressShape, trims, okLook, FACES } from './finish.js';
 import { liftMesh } from './liftparts.js';
 import { escMesh } from './escalator.js';
 import { garagesOf, garageMesh } from './garage.js';
+import { leafMesh, openOf, mostOpen, touching } from './doormove.js';
 import { RULES } from './rules.js';
 export { shapesOf, wallPrisms };
 
@@ -257,6 +258,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     lineMats.push(m); return m;
   };
   // stroke widths are px at a 1600 px wide drawing, scaled by the real output width: the hierarchy survives any screen or export size
+  let moving3 = [];      // the garage doors that are shown, each able to make its leaf again
   const setWidths = () => { const v = new THREE.Vector2(); renderer.getDrawingBufferSize(v); const sc = (v.x / 1600) * L0.lw; for (const m of [...lineMats, ...toolMats]) { m.uniforms.uRes.value.copy(v); m.uniforms.uWidth.value = Math.max(0.7, m.userData.w * sc); } };
 
   function fitFrustum(a) {
@@ -483,8 +485,18 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const active3dSel = (id) => isSel(id);
     // a lift: its car standing at the lowest level; the shaft shows as the holes through the slabs and the walls around it
     const liftMats = { car: 0xe3e1db, door: 0xaeb3b6, steel: 0x7d8287, weight: 0x5f6468, machine: 0x4f5357, track: 0x8b9094, truss: 0xd9d7d0, plate: 0xaeb3b6, step: 0x8b9094, handrail: 0x26282a, spring: 0x5f6468 }, liftMt = {}, liftM3 = (k) => (liftMt[k] ||= mk(liftMats[k] ?? 0xc9c5bc));
-    const addGarages = (geo, y, up) => { for (const g of garagesOf(geo)) { const by = {}; for (const q of garageMesh(g, { top: up })) (by[q.part] ||= []).push(q);
-      for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, part === 'leaf' && g.look?.color ? paint(g.look.color, null, X_, active3dSel(g.id)) : active3dSel(g.id) ? selM : part === 'leaf' ? wallM : liftM3(part)); m.castShadow = m.receiveShadow = true; m.userData.garage = g.id; m.userData.part = part; gFloor.add(m); const ink = part === 'leaf' && g.slide ? meshOf(garageMesh(g, { top: up, lath: RULES.garageSlide.lath * 4 }).filter((q) => q.part === 'leaf'), y) : geom, eg = new THREE.EdgesGeometry(ink, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); if (ink !== geom) ink.dispose(); } } };      // of the many laths of a side-sliding door one line in four is inked
+    // a garage door: what stays where it is, and its leaf as far open as it is looked at (doormove.js). The leaf alone is made again while the door moves. mine: the level being edited, where what it touches is ringed in red
+    const hitM = mk(0xd24a3a), hitL = lineMat(0xd24a3a, 'silhouette'); hitL.depthTest = false; hitL.transparent = true; moving3 = [];
+    const addGarages = (geo, y, up, mine) => { for (const g of garagesOf(geo)) {
+      const matOf = (part) => (part === 'leaf' || part === 'roll') && g.look?.color ? paint(g.look.color, null, X_, active3dSel(g.id)) : active3dSel(g.id) ? selM : part === 'leaf' || part === 'roll' ? wallM : liftM3(part);
+      const solid = (list, part, to, mat) => { const m = new THREE.Mesh(meshOf(list, y), mat || matOf(part)); m.castShadow = m.receiveShadow = true; m.userData.garage = g.id; m.userData.part = part; to.add(m); return m.geometry; }, edges = (geom) => { const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; eg.dispose(); return p; };
+      const by = {}; for (const q of garageMesh(g, { top: up, still: true })) (by[q.part] ||= []).push(q); for (const [part, list] of Object.entries(by)) for (const p of edges(solid(list, part, gFloor))) slabSegs.push(p);
+      const box = new THREE.Group(); gFloor.add(box); const fill = () => {
+        clear(box); const t = g.valid ? Math.min(openOf(g.id), mostOpen(g)) : 0, hits = mine && t > 0 ? touching(s, A, g) : [], list = leafMesh(g, t, { top: up }); if (list.length) { const geom = solid(list, 'leaf', box, hits.length ? hitM : null), few = g.slide ? meshOf(leafMesh(g, t, { top: up, lath: RULES.garageSlide.lath * 4 }), y) : geom, l = fatLines([...edges(few)], LM.silhouette); if (l) box.add(l); if (few !== geom) few.dispose(); }      // of the many laths of a side-sliding door one line in four is inked
+        const segs = []; for (const h of hits) for (const r of h.rings || []) for (let i = 0; i < r.length; i++) { const a = r[i], b = r[(i + 1) % r.length], z1 = Math.min(h.z[1], up ?? 1e9, g.head + 24); for (const z of [h.z[0], z1]) segs.push(a[0] * FT, y + z / 12, a[1] * FT, b[0] * FT, y + z / 12, b[1] * FT); segs.push(a[0] * FT, y + h.z[0] / 12, a[1] * FT, a[0] * FT, y + z1 / 12, a[1] * FT); }
+        const ring = fatLines(segs, hitL); if (ring) { ring.userData.hit = g.id; ring.renderOrder = 15; box.add(ring); }
+      }; fill(); moving3.push({ id: g.id, fill, box });
+    } };
     // a lift with a drive: its real parts (liftparts.js); one from an older drawing: its car, as it always was. up: nothing higher than this
     const addLifts = (plans, y, up = null) => { for (const pl of (plans || []).filter((p) => p.drive)) { const by = {}; for (const q of liftMesh(pl, { top: up == null ? null : up - y * 12 })) (by[q.part] ||= []).push(q);
       for (const [part, list] of Object.entries(by)) { const geom = meshOf(list, y), m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : ['pit', 'head', 'room'].includes(part) ? floorM : liftM3(part)); if (up == null) topFt = Math.max(topFt, y + Math.max(...list.flatMap((q) => q.v.map((p) => p[2]))) / 12); m.castShadow = m.receiveShadow = true; m.userData.lift = pl.id; m.userData.part = part; gFloor.add(m); const eg = new THREE.EdgesGeometry(geom, 35), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose(); } }
@@ -492,14 +504,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const m = new THREE.Mesh(geom, active3dSel(pl.id) ? selM : floorM); m.castShadow = true; m.receiveShadow = true; gFloor.add(m);
       const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; for (let k = 0; k < p.length; k++) slabSegs.push(p[k]); eg.dispose();
     } };
-    if (!ST) { const lvl = { id: null, elev: 0 }; addWalls(A, 0, null, true, cut, s, lvl); addShapes(s, 0, true, cut, lvl); addGarages(A.geo, 0, cut ? CUT * 12 : null); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0, cut ? 100 : null); }
+    if (!ST) { const lvl = { id: null, elev: 0 }; addWalls(A, 0, null, true, cut, s, lvl); addShapes(s, 0, true, cut, lvl); addGarages(A.geo, 0, cut ? CUT * 12 : null, true); addStairs(A.stairs, 0); addLifts((A.stairs || []).filter((p) => p.lift), 0, cut ? 100 : null); }
     else {
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
         const y = l.elev / 12, LA = i === ST.cur ? A : l.A;
         addSlab(ST.slabs[i], y - l.slab / 12, y, l.st, 'slab', l);
         if (LA) { addWalls(LA, y, l.clear, i === ST.cur, cut && i === ST.cur, l.st, l);
-        addShapes(l.st, y, i === ST.cur, cut && i === ST.cur, l); addGarages(LA.geo, y, cut && i === ST.cur ? CUT * 12 : null); }
+        addShapes(l.st, y, i === ST.cur, cut && i === ST.cur, l); addGarages(LA.geo, y, cut && i === ST.cur ? CUT * 12 : null, i === ST.cur); }
         addStairs(i === ST.cur ? A.stairs : l.stairs, y); addLifts(l.lifts, y, ST.whole && !cut ? null : ST.levels[cut ? ST.cur : Math.max(ST.cur, ST.upto ?? 0)].elev + (cut ? 100 : ST.levels[Math.max(ST.cur, ST.upto ?? 0)].clear));
       });
       const top = ST.levels[ST.levels.length - 1];
@@ -748,6 +760,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     whole() { if (!extent || inside.on) return true; camera.updateMatrixWorld(); const { x0, x1, z0, z1, top } = extent; return [x0, x1].every((x) => [z0, z1].every((z) => [0, top].every((y) => { const v = new THREE.Vector3(x, y, z).project(camera); return Math.abs(v.x) < 1 && Math.abs(v.y) < 1; }))); },
     // more: points (inches) that have to be in the picture as well
     frame: (more) => { if (kept) return; if (inside.on) { inside.again(); return; } aim = null; const was = extent; if (extent && Array.isArray(more) && more.length) { const x = more.map((p) => p[0] / 12), z = more.map((p) => p[1] / 12), y = more.map((p) => p[2] / 12 + toolY), on = !extent.bare && !extent.lot; extent = { x0: Math.min(...x, ...(on ? [extent.x0] : [])), x1: Math.max(...x, ...(on ? [extent.x1] : [])), z0: Math.min(...z, ...(on ? [extent.z0] : [])), z1: Math.max(...z, ...(on ? [extent.z1] : [])), top: Math.max(...y, on ? extent.top : 0, 1), lot: false, low: true }; } frameUp(true); extent = was; bump(); },
+    // garage doors: move them all to where they are looked at now; and which one is under the pointer, when nothing drawn stands before it
+    doors() { for (const d of moving3) d.fill(); setWidths(); turn++; },
+    doorAt(x, y) { const r = rayAt(x, y), c = new THREE.Raycaster(new THREE.Vector3(r.o[0] / 12, r.o[2] / 12 + toolY, r.o[1] / 12), new THREE.Vector3(r.d[0], r.d[2], r.d[1])), h = c.intersectObjects(gFloor.children, true).find((q) => q.object.userData.garage), p = h && pick(x, y); return h && (!p || p.kind === 'ground' || (p.point[0] - r.o[0]) * r.d[0] + (p.point[1] - r.o[1]) * r.d[1] + (p.point[2] - r.o[2]) * r.d[2] > h.distance * 12 - 2) ? h.object.userData.garage : null; },
     show(s, A, cut, sel, G, ST) { turn++; if (shade.slow) bump(); resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
     hide() { running = false; },
     resize,

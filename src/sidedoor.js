@@ -63,10 +63,16 @@ export function slideShape(s, g, o, side) {
   const x = g.swingPoly.map((p) => p[0]), y = g.swingPoly.map((p) => p[1]); g.swingRect = { x: Math.min(...x), y: Math.min(...y), w: Math.max(...x) - Math.min(...x), h: Math.max(...y) - Math.min(...y) }; return g;
 }
 // its solid parts, closed: upright laths, each flat, and the track over them
-export function slideMesh(g, { top = null, lath = RULES.garageSlide.lath } = {}) {
-  const R = RULES.garageSlide, out = [], cap = top ?? Infinity, L = lens(g.leafPts), end = L.at(-1), n = Math.max(1, Math.round((end * CELL_IN) / lath)), H = Math.min(g.head, cap);
+// its laths when it has gone `from` cells along its way, and the ground they stand on, one convex piece after another
+const leafEnd = (g, from) => { const L = lens(g.track); return [L, Math.max(0, Math.min(g.slide.len, L.at(-1) - from))]; };
+export const slideLaths = (g, from, o = {}) => slideMesh(g, { ...o, from }).filter((q) => q.part === 'leaf');
+export function slideLeaf(g, from) { const [L, end] = leafEnd(g, from), P = piece(g.track, L, from, from + end), [a, b] = band(P, RULES.garageSlide.leaf / 2 / CELL_IN); return P.slice(1).map((_, i) => [a[i], a[i + 1], b[i + 1], b[i]]); }
+export const slideLine = (g, from) => { const [L, end] = leafEnd(g, from); return piece(g.track, L, from, from + end); };
+// track: only the track
+export function slideMesh(g, { top = null, lath = RULES.garageSlide.lath, from = 0, track = false } = {}) {
+  const R = RULES.garageSlide, out = [], cap = top ?? Infinity, P = g.track, [L, end] = leafEnd(g, from), n = Math.max(1, Math.round((end * CELL_IN) / lath)), H = Math.min(g.head, cap);
   const box = (a, b, half, z0, z1, part) => { const l = far(a, b) || 1, m = [(-(b[1] - a[1]) / l) * half, ((b[0] - a[0]) / l) * half], r = [add(a, m), add(b, m), add(b, m, -1), add(a, m, -1)]; if (z1 - z0 > 1e-6) out.push(solidOf({ v: [...r.map((p) => [...p, z0]), ...r.map((p) => [...p, z1])], t: BOX_T, part })); };
-  for (let i = 0; i < n; i++) box(spot(g.leafPts, L, (end * i) / n), spot(g.leafPts, L, (end * (i + 1)) / n), R.leaf / 2 / CELL_IN, 0, H, 'leaf');
+  for (let i = 0; !track && i < n; i++) box(spot(P, L, from + (end * i) / n), spot(P, L, from + (end * (i + 1)) / n), R.leaf / 2 / CELL_IN, 0, H, 'leaf');
   if (g.head + R.value <= cap) { const [a, b] = band(g.track, 1 / CELL_IN), k = a.length, v = [], t = []; for (const z of [g.head, g.head + R.value]) for (const S of [a, b]) for (const p of S) v.push([...p, z]); const id = (i, z, q) => z * 2 * k + q * k + i, quad = (p, q, r, u) => t.push([p, q, r], [p, r, u]);
     for (let i = 0; i < k - 1; i++) { quad(id(i, 0, 0), id(i, 0, 1), id(i + 1, 0, 1), id(i + 1, 0, 0)); quad(id(i, 1, 0), id(i + 1, 1, 0), id(i + 1, 1, 1), id(i, 1, 1)); quad(id(i, 0, 0), id(i + 1, 0, 0), id(i + 1, 1, 0), id(i, 1, 0)); quad(id(i, 0, 1), id(i, 1, 1), id(i + 1, 1, 1), id(i + 1, 0, 1)); } quad(id(0, 0, 0), id(0, 1, 0), id(0, 1, 1), id(0, 0, 1)); quad(id(k - 1, 0, 0), id(k - 1, 0, 1), id(k - 1, 1, 1), id(k - 1, 1, 0)); out.push(solidOf({ v, t, part: 'track' })); }
   return out;
