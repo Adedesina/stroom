@@ -10,6 +10,99 @@
 - **Fixed:** a window set deeper in its wall lost its frame and glass. It keeps them now.
 - In an IFC file (experimental) moldings go along with their window, and a street goes in with its asphalt, curbs, sidewalks and lines.
 
+## 25 Dec 2026 · column grids
+- In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
+- **Beams rest on your walls.** A new grid puts no column inside a wall that can carry, and no beam along the top of one. Columns stand only where there is no wall. Choose **Walls only** for no columns at all, or **Columns** for one at every crossing. With no columns, click a crossing to put one just there. Glass, curtain walls, guards and low walls carry nothing. Take a wall away and columns stand in its place. Grids in older drawings stay as they were until you choose.
+- Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
+- Change its shape by hand: pull the diamond to **bend** it, a corner to **fan** it out, the ring to **turn** it. **Slant** is a knob. The columns and beams follow, and Straighten makes it straight.
+- Pull one column out of line and its beams follow. Delete one and a beam runs on to the next, with those of the other line resting on it. Click the empty crossing and it is back.
+- They are ordinary columns and beams, named by their lines ("Column B2"), so sizes, loads, Simulate and IFC work as before. **All alike** gives every column, or every beam, of a grid the same size. **Let it go** leaves each part by itself.
+- **Patterns**: square, triangles, diagonal, honeycomb or round, changed with one press. A round grid has spokes and rings; pull it to twist it or make it an oval.
+- **Free forms**: pull a column and those near it come along.
+- **The levels above follow.** The same columns stand on every level above, and change with the grid below. A column can still be taken away on one level.
+- **It tells you what the shape costs**: its longest beam, and how full its fullest part is, in red when it is over its limit. **Size to carry** finds the least sizes that hold on this level. **Only inside the walls** takes away the columns outside.
+- **Walls can follow the grid.** Off until you ask: Structure, Grid, **Walls**, **Follow the grid**. Then the walls move, turn and curve with it, and corners stay shut. Click a wall to leave it out, or to let just that one follow. Doors and windows keep their place along their wall. Each level chooses for itself.
+- **Floors and roofs you draw can follow too**: on the same page, **Go along**, or the switch on the card of one. Their edges move and bend with the lines, and holes go to the same place. The floor and flat roof of a storey, and a roof on walls, already went with their walls.
+- **The wall under a beam is checked.** Click the wall or the beam: Stroom says how hard the wall works where the beam rests, for studs, brick, block and concrete, and what it took to be inside the wall. If it is too much, it offers a **thicker wall** or a **post inside the wall**, only when that would hold. Point to see it, tap to make it. A lintel is offered more wall under its ends. An engineer still has to check it.
+- **Studs under a beam.** Where a wall of studs is over its limit under a beam, Stroom offers the number of studs, side by side, that would hold it: "Put 3 studs under it at both walls". They show in the wall on the plan and go along with the beam. On the card of the beam you can type how many. They are not drawn in 3D yet.
+- Walls you draw snap to the grid's lines and crossings.
+- **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
+- A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked.
+- Fixed: where two beams met a third at almost the same place, less than a millionth of an inch apart, that beam could be worked out wrongly. It is right now, and so is Size to carry there.
+- The number or letter of a line can be clicked whatever you are drawing in Structure.
+- Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
+
+## Not released yet · how many people a bathroom is for
+- Tap a bathroom and its card asks two questions: how many people share it, and how many can use it at the same time. They are different. Ten people can share a bathroom that only one uses at a time, if they take turns. Stroom never works either number out from the sinks, toilets and showers you drew.
+- The clock connects the two. Type the minutes each person needs at the toilet, the basin, and the shower or bath, and how long the busy time lasts. The card adds them up: 10 people × 15 minutes = 150 minutes of use, in 120, so one at a time is not enough. One tap uses the answer, and one undo takes it back. The minutes it starts with are examples, not measurements.
+- It also says which piece runs out first. With 10 minutes each in the shower, 10 people need 100 of one shower's 120 minutes, which it can take. 14 people need 140, so the card says "Not enough: add 1 shower or bath". It never adds one itself.
+- Four rules answer for your numbers: basins for the people there at the same time (Stroom's own starting rule), and toilets, basins, and showers or baths for the people who share it (an Ohio rule for licensed shared homes, only a guide anywhere else). Each answer is "Met", "Not met" or "Could not check", and names its source. A number you have not given is "Could not check", never "Met".
+- This is advice. It never blocks or moves anything, and the list of problems shows it only with the code checks on.
+- A double vanity counts as two basins, and a toilet in a room of its own counts for the bathroom it opens into.
+- In the Studio, the card stands beside the bathroom instead of over it, and scrolls when it is taller than the window.
+- Drawings you have already made open as before.
+
+## Not released yet · a garage door that slides to the side
+
+- **Side-sliding** is a fourth way for a garage door to open. Upright laths run on a track along the inside of the wall, so nothing hangs under the ceiling.
+- It is the garage door for a **curved wall**: it follows the curve, whichever way the wall bends. Put it in on the plan or square on. The other three kinds stay on straight walls.
+- When it opens it runs on along the wall and round the corner. The plan shows where it stands then, dashed. It picks the side with room by itself, and one button sends it the other way.
+- Stroom says when the wall ends too soon for it to open all the way, when it would stand in front of a window or a door, and when a wall, a column, a stair or furniture is in its way. It does not go round an outside corner.
+- It is in 3D, the section, the wall seen square on and the IFC file, with its laths and its track. These doors are made to order: the room it needs comes from figures a dealer publishes, still to be checked with the maker.
+
+## Not released yet · no lawn goes missing
+- **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
+- **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
+- **Two student houses brought up to date**, blue and cream. Same walls, windows and boards; new are one joined roof each, real garage doors, lawns, paving, planted beds and real trees. All of the new parts were put in with the pointer and the keyboard.
+
+## Not released yet · smaller versions of the two student houses
+- Each student house near Ohio State now has a small version on the same lot: 1,716 sq ft for the blue one and 1,698 for the cream one, against 3,593 and 2,907. They still have three floors, four bedrooms, gable roofs, laundry, bikes and a shared kitchen floor. They gave up the carport, two baths (blue) or one (cream), and some space in every room.
+- They are drawn to 0.40 of the lot's area, a limit seen only in search results. The zoning code itself has not been read, so this is not a zoning check.
+- No clashes on any of the six new floors. The optional advice has one remark for each stair, about a limit that does not apply inside houses.
+- The floor areas of the large houses are now measured to the outside of the walls. They were measured to the middle of the walls before, which made them look about 4% smaller.
+
+## Not released yet · your own materials
+- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops, roofs and shapes. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
+- Open the drawing's menu and choose Materials, or type "materials" in the search. Oak, Walnut, Kitchen green, Stone and Slate are there to begin with. Each one says how much wears it.
+- To put it on things: pick them on the plan, one or many, and choose a place in the Materials panel, such as "3 closets and cabinets" or "2 worktops". Every paint menu lists your materials too, and "New material…" makes one from the colour that is there now.
+- Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
+- They belong to the building, so every level and every version of the drawing shares them.
+- Taking a material off the list does not strip anything: what wears it keeps its colour.
+- Paint shows in 3D, also on what is picked, so you see a colour as you choose it. In 3D, an open panel or menu no longer lies over the sun readings or the tray, and the settings of what is picked move out from under it. The card of a room or a picked thing keeps off closets and drawn shapes, as it does off furniture.
+- Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
+
+## Not released yet · cabinets are cut where the walls are
+- In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
+- A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.
+
+## Not released yet · garage doors and lifts, put in square on
+
+- Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
+- A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
+- Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.
+- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (For a curved wall there is the side-sliding door, above.)
+- When you bend a wall that already has a garage door, the door now closes its opening instead of hanging away from it. Stroom says it is wrong there, in red when the wall over it would stop it from opening.
+- The knobs in the trays no longer draw marks past their end.
+
+## Not released yet · lifts go on a wall
+
+- A lift is now placed **on a wall**, as a door is. Point at a wall: the opening and the whole lift show before you click. One click places it. The shaft goes on the side of the wall you point to.
+- Each kind keeps its own parts: shaft, car, rails, counterweight or jacks, machine room and pit.
+- The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
+- Drag a lift along its wall, or to another wall. **R**, or the button on its card, puts it on the other side.
+- Near a corner, or beside another lift, the shaft slides clear when there is room. Doors and windows keep off its opening.
+- The small drawings in the trays were stretched and cut off on high-resolution screens. They are whole again.
+- Away from any wall, two clicks still place a lift that stands free. Lifts in older drawings are as they were.
+
+## Not released yet · garage doors, lifts and escalators: the hard cases
+- Stroom now says more of what stands in the way. Nothing is stopped, moved or corrected.
+- **Garage doors:** a wall lower than the door, a column, a stair or tall furniture where the door goes when it is open, two doors that open into the same place, and a wall, a column or the lot line where the foot of a swing-up door comes out.
+- In a curved wall a garage door stays straight, hangs clear of the wall on the inside, and Stroom says how far the wall bends behind it.
+- **Lifts:** a pit that hangs into the level below, a shaft that runs on into the level above its top floor, a machine room with a wall through it or outside the building, a door wider than the car, a column in the shaft, and a lift that opens at one level or none.
+- **Escalators:** a column in the way, less than 7 ft clear over the steps of the escalator below, and a level that escalators reach one way only.
+- **Duplicate, copy and paste** now work for stairs, lifts and escalators. A duplicate lands beside the first, with room for both.
+- A garage door is as high as the roof over its wall lets it be. Mirror on a garage door says that it is the same either way round.
+
 ## Not released yet · one bay, and the whole front follows
 - **Draw one bay, repeat it across and up.** Draw the windows of one bay on a wall, type how wide a bay is and how many more floors, and press once. Pick a second wall too and the bay goes round the corner. After that a change to one window is a change to the same window in every bay, on both walls and on every linked floor. One that you make different stays different.
 - **The parts of a front.** Any window can have piers between it and the next, a dark panel from floor to floor, an iron balcony, a pediment over it, and a band along the wall. Each has its sizes to type. Frames and iron have a color of their own.
@@ -151,6 +244,7 @@ Tight stairs, spirals, and walls under a stair:
 - A spiral is held to the numbers for spiral stairs in its risers and widths too. Those numbers are still to be checked against the printed code.
 - The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
 - **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
+
 ## 25 Dec 2026 · Simulate: will it stand?
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
 - It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
@@ -270,6 +364,7 @@ Two more people then tried to break the roofs and drew six real houses with them
 - In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
 
 ## Not released yet · real doors in 3D, and neighbours you can trust
+- A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint. A garage door too.
 - Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
 - A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint.
 - Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
@@ -285,12 +380,12 @@ Two more people then tried to break the roofs and drew six real houses with them
 - The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
 - Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
 
-## Not released yet · pitched roofs, siding and paint (first version)
-- Gable, hip and single-slope roofs are real parts of the drawing. Open the levels menu and choose "Put a pitched roof on this level", or type "gable" in the search. Pitch, eave height, overhangs, thickness and the way the ridge runs can all be changed.
-- Walls with no height of their own rise to the roof, so gable ends and partitions need nothing drawn. Where two roofs cross they join in a valley, outside and inside.
-- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them.
-- A window or a piece of furniture that would go up through the roof is flagged. The plan shows eaves dashed, and ridges and valleys in light lines. Sections and elevations show the roof too, without its paint.
-- Not there yet: roofs in the IFC file (the export says so), dormers as one piece, gutters, and a flat ceiling under a pitched roof.
+## Not released yet · siding, shingles and paint
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them. Gables wear it up to the roof.
+- Roofs can wear shingles in any of those colours, and their edges another. Shapes can be painted too. Pick a roof or a shape and press the paint button on its card, or open its settings.
+- There is one Roof tool (key J). Drawings made with the first roofs, tried before this release, open as they were.
+- A piece of furniture or a tall cabinet that would go up through a roof is flagged.
+- Sections and elevations show the shapes without their paint for now.
 
 ## Not released yet · cars, a bicycle and the corner house
 - Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
@@ -298,6 +393,7 @@ Two more people then tried to break the roofs and drew six real houses with them
 - 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
 - A drawing without a real site shows its own name at the top left, in place of "New drawing".
 - A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
 ## Not released yet · escalators
 - **Escalator** is a new tile in Lifts. Click the middle of its lower end, then the way it climbs. It climbs to the next level, and its length follows from the height between the two floors.
 - Choose steps 24, 32 or 40 in wide, a slope of 30° or 27.3°, and whether it runs up or down. You can change each of them later.
