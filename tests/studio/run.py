@@ -2659,6 +2659,7 @@ def t(a):
 
 @test('SR52', 'The second flight of a U pulled out of line with the first, up to 18 in either way: the landing follows, nothing clashes; along every flight no wall top is more than 3 in under its height and no handrail lower than 34 in')
 def t(a):
+    a.reset()      # it may be the first one run
     r = a.ev("""async () => { const S = await import('/src/stairs.js'), L = await import('/src/stairline.js'), X = await import('/src/stairparts.js'), K = await import('/src/stairclash.js'), out = [], q = { prof: { k: 'round', w: 1.5, h: 1.5 }, up: 36, off: 1.5, end: 'wall', every: 36, mat: 'steel' }, w = { thick: 8, up: 38, mat: 'plaster', cap: 'soft', end: 'round', past: 14 };
         for (const hold of ['brackets', null, 'top']) for (const da of [-3, -1, -0.1, 0, 0.5, 2, 3]) { const st = { id: 'u', x: 0, y: 0, a: 0, width: 44, tread: 12, shape: 'runs', side: 1, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 14 + da, b: 12, d: Math.PI, n: 8 }], mat: 'concrete', build: { hold: 'slab', under: 'smooth', waist: 8, finish: { tread: 1.25, riser: 0.75, nose: 1, round: 0.375, mat: 'stone' }, side: { l: w, r: w }, rail: { l: hold && { ...q, hold }, r: hold && { ...q, hold } }, light: null } };
             const pl = S.stairPlan(st, 120, 12), lay = L.layoutOf(pl), P = X.partsOfStair(pl); if (P.say) { out.push([hold, da, P.say]); continue; } const c = K.clashesOf(P.parts, { floor: 0, slab: { z0: 108, z1: 120, rings: pl.wells } }); let wall = 99, rail = 99;
