@@ -39,6 +39,16 @@
 - The number or letter of a line can be clicked whatever you are drawing in Structure.
 - Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
+## Not released yet · walls of open blocks, one clean outside, round columns, round edges
+
+- **Blocks**, a new shape in Opening. Look at a wall square on, choose Blocks, and drag over the part that is to be open: holes 8 in square, one every 12 in, up and along. Turn **How many**, **Rows up**, **Width** and **Height** and every hole follows. "Only this one" still changes or closes a single hole. Any opening, or a row, can be repeated up the wall with **Rows up**.
+- **A wall can run past the floor above.** A drag that goes over a floor does it by itself, or tick "Wall runs past the floor above". The wall goes on up without a break and the floor stops at its inner face.
+- **No white bands outside.** Where a floor or a flat roof ends flush with a painted wall, its edge wears that wall's paint in 3D, and the line between them is gone. The top and the free end of a painted wall are painted too, and so are the sides of its open holes.
+- A garden wall no longer has a strip of floor floating over it.
+- **Round columns.** Structure, Size: Square or Round, for concrete, timber and glulam. **Floors past** takes a column up through the floors above, to the ceiling over the last. Its height follows the storeys, the floors are cut round it, and the levels it goes through show it in their plan.
+- **Edges**, a new page for a pulled shape: round its top edge, round its foot, or set its foot in so that the sides lean.
+- Known gaps: the paint over a floor's edge is in 3D only. In a section and in an IFC file the floor still reaches the outside, unless the wall runs past it. What rests on a column above the first floor it passes is not counted yet. Edges can be made round on shapes you draw, not yet on the floor that comes with a level.
+
 ## Not released yet · columns upstairs, and rounded low walls
 - **Fixed: a column on an upper floor could leave the plan blank.** It happened when the floor below had no columns or beams. The plan now stays, and a column over a wall below counts as standing on that wall.
 - **Fixed: rounding the corner of a low wall or a glass wall** made the round piece an ordinary full-height wall. It is now the same kind, and it keeps the paint.

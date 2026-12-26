@@ -16,11 +16,16 @@
 //   door   the door every opening of the row has: a row made by repeating an entrance (2026-12-21). Not set: a door belongs to the one it was put in (own)
 //   own    { index: { width, sill, head, shape, fill, glaze, ds, gone } }: what one opening has of its own. ds: cells off its place
 // The openings themselves are ordinary ones in state.wins, each with row and i. Nothing here knows Sediment, or arches.
+//   up     { id, k, m, z0, z1 }: it is one of m rows, one over the other, that share what up.id names: a pattern (2026-12-26), as in a wall of blocks. k: which one, from the lowest;
+//          z0, z1: the band they share out evenly, in inches. Each stays an ordinary row, so one hole can still be changed or closed by itself; the editor changes them together
 import { frame, bays, standing, openingGeom, doorIn } from './openings.js';
 import { arrange, options, ENDS } from './distribute.js';
 
 const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze', 'door', 'deep', 'outs', 'frame', 'side'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
 export const locksOf = (r) => r.lock || { n: true, width: true };
+// the rows of one pattern, lowest first, and where row k of it stands for holes h inches high
+export const patternOf = (s, id) => (id ? Object.values(s.rows || {}).filter((r) => r.up?.id === id).sort((a, b) => a.up.k - b.up.k) : []);
+export const tierAt = ({ k, m, z0, z1 }, h) => { const p = (z1 - z0) / m, sill = r6(z0 + p * k + (p - h) / 2); return { sill, head: r6(sill + h) }; };
 export const runOf = (r, L) => L - r.a - r.b;
 // a semicircle stays one when its width changes: the rise goes with it, the crown stays where it is
 export const fitShape = (shape, w0, w1) => (shape?.k === 'arch' && Math.abs(shape.rise - w0 * 3) < 0.05 ? { ...shape, rise: r6(w1 * 3) } : shape);

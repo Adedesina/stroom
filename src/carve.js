@@ -12,7 +12,7 @@ import { minus, trimmed, shadow, joined, common, READY } from './csg.js';
 import { clipMesh, volume } from './loft.js';
 import { raised, project, smoothOf, edgesOf } from './built.js';
 import { shapeFoot } from './shapes.js';
-import { union, intersect, thickenSq, ringArea, CELL_IN } from './walls.js';
+import { union, intersect, thickenSq, ringArea, CELL_IN, builtTo } from './walls.js';
 import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
 import { stairCuts } from './stairwalls.js';
@@ -134,7 +134,7 @@ const limited = new Map();
 // a beam that ends in a wall sits in a pocket of its own shape, cut in that wall alone (framing.js)
 export function cutLevel(state, geo, clearIn = null, { all = false } = {}) {
   const { pockets } = framingOf(state), own = [...shapesOf(state).cuts, ...stairCuts(state)], cuts = pockets.length ? [...own, ...pockets] : own, roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
-    const W = [...geo.walls.values()], height = (g) => (g.w?.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h), fit = fitOf(state, geo, height, all), top = (g) => fit?.top(g.id) ?? height(g), C = [], hit = new Map();
+    const W = [...geo.walls.values()], height = (g) => builtTo(g, clearIn), fit = fitOf(state, geo, height, all), top = (g) => fit?.top(g.id) ?? height(g), C = [], hit = new Map();
     for (const c of cuts) {
       const B = box(c.mesh), at = W.filter((g) => (!c.only || c.only.includes(g.id)) && B.lo[2] < top(g) && B.hi[2] > 0 && near(ringBox(whole(g)), B)); if (!at.length) continue; for (const g of at) hit.set(g.id, [...(hit.get(g.id) || []), c.id]);
       let mesh = c.mesh; if (c.only) { const other = W.filter((g) => !c.only.includes(g.id) && near(ringBox(whole(g)), B)).flatMap(whole); if (other.length) { const k = `${uid(c.mesh)}|${JSON.stringify(other)}`; mesh = limited.get(k); if (!mesh) { const no = raised(union(other), -2, Math.max(2, B.hi[2]) + 2).filter((q) => !q.say), r = no.length ? minus(c.mesh, no) : c.mesh; mesh = r.say ? c.mesh : r === c.mesh ? r : { v: r.v, t: r.t, faces: Object.fromEntries([...new Set(r.t.map((t) => t.s))].map((s) => [s, r.from?.[s]?.[0] === 0 ? { ...c.mesh.faces?.[r.from[s][1]] } : {}])) }; if (limited.size > 60) limited.delete(limited.keys().next().value); limited.set(k, mesh); } } }

@@ -55,6 +55,8 @@ export function shapeSay(sh) {
     if (!num(sh.h) || Math.abs(sh.h) < 0.01) return 'It has no height yet: pull it up or down';
     if (sh.taper != null && (!num(sh.taper) || sh.taper < 0)) return 'The far end cannot be smaller than a point';
     if (sh.twist != null && !num(sh.twist)) return 'The twist has to be a number';
+    // edge: { near, far: how round the edge at that end is, lean: how far in the near end stands; less than nothing, the far end }
+    if (sh.edge != null) { const { near, far, lean } = sh.edge; if ([near, far].some((x) => x != null && (!num(x) || x < 0)) || (lean != null && !num(lean))) return 'A round edge needs a radius'; if ((sh.taper ?? 1) !== 1 || sh.twist) return 'A shape with round edges or leaning sides cannot also taper or twist'; }
   }
   if (sh.make === 'loft') {
     if (!Array.isArray(sh.sections) || !sh.sections.length) return 'A loft needs two outlines or more';
@@ -153,7 +155,7 @@ function facesOf(sh) {
   const inn = (P) => { const L = P.pts.length > 1 ? flat(P) : []; return (a, b) => { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if ((L[i][1] > b) !== (L[j][1] > b) && a < ((L[j][0] - L[i][0]) * (b - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) c = !c; return c; }; }, lo_ = inn(sh.profile), hi_ = inn(P1), to = (q, d) => { const x = q.map((y, k) => y - F.o[k] - d[k]); return [dot(x, F.u), dot(x, F.v), dot(x, F.n)]; };
   D.forEach((d, i) => {
     const at = (a, b, z) => inSpace(F, a, b, z).map((x, k) => x + d[k]); out.set(`far${i}`, { n: F.n.map((x) => x * w), p: at(0, 0, hi), on: (q) => { const [a, b] = to(q, d); return hi_(a, b) || (sh.taper != null && lo_(a, b)); } }); out.set(`near${i}`, { n: F.n.map((x) => -x * w), p: at(0, 0, 0), on: (q) => { const [a, b] = to(q, d); return lo_(a, b); } });
-    if (sh.make !== 'extrude' || sh.profile.smooth || sh.wave || sh.twist || (sh.taper ?? 1) !== 1) return; const L = sh.profile.pts, sg = (() => { const f = flat(sh.profile); let s = 0; f.forEach((a, k) => { const b = f[(k + 1) % f.length]; s += a[0] * b[1] - b[0] * a[1]; }); return s > 0 ? 1 : -1; })();
+    if (sh.make !== 'extrude' || sh.profile.smooth || sh.wave || sh.twist || sh.edge?.lean || (sh.taper ?? 1) !== 1) return; const L = sh.profile.pts, sg = (() => { const f = flat(sh.profile); let s = 0; f.forEach((a, k) => { const b = f[(k + 1) % f.length]; s += a[0] * b[1] - b[0] * a[1]; }); return s > 0 ? 1 : -1; })();
     L.forEach((c, e) => { if (c.mid) return; const a = c.p, b = L[(e + 1) % L.length].p, l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], m = [t[1] * sg, -t[0] * sg]; out.set(`${e}/${L.length}:${i}`, { n: [0, 1, 2].map((k) => F.u[k] * m[0] + F.v[k] * m[1]), p: at(...a, 0), on: (q) => { const [x, y, z] = to(q, d), s = (x - a[0]) * t[0] + (y - a[1]) * t[1]; return s > -0.05 && s < l + 0.05 && z * w > -0.05 && z * w < Math.abs(hi) + 0.05; } }); });
   }); return out;
 }

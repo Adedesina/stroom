@@ -9,7 +9,7 @@
 // with y up, so y changes sign (a flip of the page, not a mirror of the building). Checked by tests/ifc/verify.py with another library.
 import { plantIn } from './plants.js';
 import { isGrown, treeOf, treeSolids } from './trees.js';
-import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
+import { wallT, wallHs, builtTo, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
 import { DOOR_H, doorTop, shapedCut, wallPrisms, shapesOf } from './prisms.js';
 import { plate, mapped } from './loft.js';
@@ -317,7 +317,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
 
   // ---- walls ----
   for (const { w: x, rings, as } of plan.walls) {
-    const F = frame(x), h = Math.min(wallHs({ clearH: clear }, x), clear) * IN, t = wallT(x) * MM, a = F.at(0), key = `${lv}/wall/${x.id}`, f = place(st, w(a.p), wd(a.t), elev); wallF[x.id] = f; wallH[x.id] = h; wallTop[x.id] = topOf(x.id, h); const roofed = fit?.taller(x.id) ? { HighestPoint: wallTop[x.id] } : {};
+    const F = frame(x), h = builtTo({ w: x, up: net.walls.get(x.id)?.up }, clear) * IN, t = wallT(x) * MM, a = F.at(0), key = `${lv}/wall/${x.id}`, f = place(st, w(a.p), wd(a.t), elev); wallF[x.id] = f; wallH[x.id] = h; wallTop[x.id] = topOf(x.id, h); const roofed = fit?.taller(x.id) ? { HighestPoint: wallTop[x.id] } : {};
     if (as === 'glass') { await glass(x, F, f, wallTop[x.id], t, key, roofed); await step(); continue; }
     const body = rings.map((r) => solid(profile(refit(r), f), 0, h)), q = { Length: F.L * MM, Width: t, Height: h };
     if (as === 'guard') { const hr = await std('IfcRailing', key, x.id, `Guard ${x.id}`, f, plan.ready.has(x.id) ? faceted(mesh(asBuilt(x), (p) => p, f, 0)) : shape(body), I.IfcRailingTypeEnum.GUARDRAIL); f.wall = hr; inStorey.push(hr); await facts(key, hr, x.id, 'Qto_RailingBaseQuantities', { Length: F.L * MM }, { Thickness: t, Height: h }); await step(); continue; }

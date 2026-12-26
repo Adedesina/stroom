@@ -5,9 +5,9 @@
 // Every drag has a field or a button that does the same.
 import { finger } from './finger.js';
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
-import { wallT, wallHs, centerline, dist, CELL_IN } from './walls.js';
+import { wallT, wallHs, pastBy, centerline, dist, CELL_IN } from './walls.js';
 import { outline, facets, shaped, riseOf, springOf, nameOf, radiusOf, widthIn } from './profile.js';
-import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, shrunk, refusal, NONE, slides, keepPlaces } from './rows.js';
+import { solveRow, rowOptions, locksOf, fitShape, rearranged, rowFrom, lostDoors, patternOf, tierAt, shrunk, refusal, NONE, slides, keepPlaces } from './rows.js';
 import { ENDS } from './distribute.js';
 import { bare } from './through.js';
 import { clearAlong } from './clear.js';
@@ -27,7 +27,7 @@ import { frameOf, holds } from './structure.js';
 
 const MIN = 6, DOOR_IN = 80, r6 = (v) => Math.round(v * 1e6) / 1e6, M = (inches) => (inches * 0.0254).toFixed(2) + ' m', both = (i) => `${fmtIn(i)} · ${M(i)}`;
 // as high as it is really built: a wall typed taller than its level stops under the slab above, in 3D and in IFC too
-const builtH = (s, w) => Math.min(wallHs(s, w), s.clearH ?? Infinity);
+const builtH = (s, w) => Math.min(wallHs(s, w), (s.clearH ?? Infinity) + pastBy(s, w));
 const short = (name) => { const t = name.replace(/\s*\(.*$/, '') || name; return t.length > 16 ? t.slice(0, 15) + '…' : t; };      // beside the drawing there is room for a short name
 const el = (h) => { const d = document.createElement('div'); d.innerHTML = h.trim(); return d.firstElementChild; };
 
@@ -67,6 +67,8 @@ export function openElevation(app, wallId, sel = null) {
   const show = (p) => { const op = onWall(p) ? app.put(put, wallId, p.s, TRY, from(), near()) : null, k = op && !op.say ? JSON.stringify(op) : ''; cv.style.cursor = 'copy'; if (k !== (trying ? JSON.stringify(trying) : '')) tryIt(k ? op : null); };
   function place(p) { if (!onWall(p)) return; const id = rid(put === 'lift' ? 's' : 'd'), op = app.put(put, wallId, p.s, id, from(), near()); if (op.say) { drop(); return app.toast(op.say); } app.select(id, true); if (keep(op)) put = null; else app.select(null, true); }
   const rowOf = (o) => (o?.row ? st().rows?.[o.row] : null);
+  // a pattern (rows.js, up): the rows one over the other that this opening is part of; none while only this one is changed
+  const patOf = (o) => patternOf(st(), rowOf(o)?.up?.id), wholePat = (o) => (only ? [] : patOf(o));
 
   // ---- which way we look: from outside, if one side of the wall is outside ----
   function outside() {
@@ -173,7 +175,7 @@ export function openElevation(app, wallId, sel = null) {
     // red only where it is not cut, or for what else is wrong: a wall it only touches does not stop the cut
     const see = seen(), quiet = (o) => !!see && o.id !== me && o.door !== true && (isSolid(o) || !!o.outs?.length) && !shut.has(o.id);
     for (const o of list) { const B = shut.get(o.id); if (isSolid(o)) { if (!see || !bodyOn(s, o)) { g.beginPath(); path(o); } g.fillStyle = 'rgba(120,112,96,.38)'; g.fill(); } if (o.door !== true) outs.under(o, o.outs && !isSolid(o) ? openingGeom(s, o, 'window')?.form : null, quiet(o)); if (o.fill !== 'none' && !isSolid(o) && o.door !== true) for (const b of B || [{ lo: -1e4, hi: 1e5, ok: true }]) if (b.ok) clipTo(b, () => { g.beginPath(); path(o); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); }); if (B) for (const b of B) if (!b.ok) clipTo(b, () => { g.beginPath(); path(o); g.save(); g.clip(); g.fillStyle = 'rgba(200,64,47,.08)'; g.fillRect(x0, Z(b.hi), x1 - x0, Z(b.lo) - Z(b.hi)); g.strokeStyle = 'rgba(200,64,47,.45)'; g.lineWidth = 1; for (let x = x0 - (Z(b.lo) - Z(b.hi)); x < x1; x += 7) line(x, Z(b.lo), x + (Z(b.lo) - Z(b.hi)), Z(b.hi)); g.restore(); });
-      g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && cur()?.row === o.row && !only; const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text(o.up ? 'Garage door' : 'door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
+      g.setLineDash(B && B.some((b) => !b.ok) ? [5, 3] : []); g.beginPath(); path(o); const mine = o.id === me, kin = !mine && o.row && !only && (cur()?.row === o.row || (!!s.rows?.[o.row]?.up && s.rows[o.row].up.id === s.rows[cur()?.row]?.up?.id)); const c = o.door !== true && inWay(o, list, T), bad = !!B?.some((b) => !b.ok) || c && inBad({ ...c, walls: 0 }); g.strokeStyle = bad ? '#c8402f' : mine ? BLUE : kin ? (full ? '#6b6c67' : '#7fabf0') : '#111211'; g.lineWidth = mine || bad ? 2 : 1.2; if (!quiet(o) || bad) g.stroke(); g.setLineDash([]); if (B?.some((b) => !b.ok)) text('not cut', X(o.s + o.width / 2), Z(Math.max(o.sill ?? 0, Math.min(...B.filter((b) => !b.ok).map((b) => Math.max(b.lo, o.sill ?? 0)))) + 14), { c: '#c8402f', size: 10 }); const din = !o.door || o.door === true ? null : doorIn(o); if (din) { g.strokeStyle = '#111211'; g.lineWidth = 1.2; const a = X(din.s), b = X(din.s + din.width); g.strokeRect(Math.min(a, b), Z(din.head), Math.abs(b - a), Z(0) - Z(din.head)); if (din.width * CELL_IN > 48) line((a + b) / 2, Z(din.head), (a + b) / 2, Z(0)); } if (o.door === true) text(o.up ? 'Garage door' : 'door', X(o.s + o.width / 2), Z(DOOR_IN / 2), { c: '#8a8b86' }); }
     if (see) for (const [heavy, wd, c] of [[false, 0.8, '#55564f'], [true, 1.2, '#111211']]) { g.strokeStyle = c; g.lineWidth = wd; g.beginPath(); for (const l of see) if ((l.cls !== 'sharp') === heavy) { g.moveTo(X(l.a[0] / CELL_IN), Z(l.a[1])); g.lineTo(X(l.b[0] / CELL_IN), Z(l.b[1])); } g.stroke(); }
     g.strokeStyle = '#111211'; g.lineWidth = 1.2;
     if (!tops.length && !lost.length) g.strokeRect(x0, Z(H), x1 - x0, Z(0) - Z(H)); else {      // under a roof: its top line only where the wall ends there, its sides as high as they are
@@ -201,7 +203,7 @@ export function openElevation(app, wallId, sel = null) {
     g.setLineDash([]);
     text(both((L + rc[0] + rc[1]) * CELL_IN), (x0 + x1) / 2, Z(0) + 38, { c: '#6b6c67' }); line(x0, Z(0) + 30, x1, Z(0) + 30); for (const x of [x0, x1]) line(x, Z(0) + 26, x, Z(0) + 34);
     if (!floors()) text(both(H), x0 - 8 > 70 ? x0 - 42 : 44, Z(H) - 12, { c: '#6b6c67' });
-    const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = BLUE; g.lineWidth = 2; g.stroke(); }
+    const o = drag?.make || list.find((q) => q.id === me && q.door !== true); if (drag?.make) { g.beginPath(); path(drag.make); g.strokeStyle = BLUE; g.lineWidth = 2; g.stroke(); if (shape === 'grid') { const v = drag.make, b = blocks(v), W = (v.width * CELL_IN) / b.n, H_ = (v.head - v.sill) / b.m; g.lineWidth = 1; g.beginPath(); for (let i = 0; i < b.n; i++) for (let k = 0; k < b.m; k++) { const x = X(v.s + (W * i + (W - b.w) / 2) / CELL_IN), y = X(v.s + (W * i + (W + b.w) / 2) / CELL_IN), z = v.sill + H_ * k + (H_ - b.h) / 2; g.rect(Math.min(x, y), Z(z + b.h), Math.abs(y - x), Z(z) - Z(z + b.h)); } g.stroke(); text(`${b.n} by ${b.m}`, X(v.s + v.width / 2), Z(v.head) - 34, { c: BLUE }); } }
     if (o && !rep) marks(o, list); outs.penMarks();
     // a door or a lift that is held, or seen before the click: its size, and the wall left on each side of it
     { const all = [...list, ...liftsOn(s)], q = !o && !rep && all.find((x) => x.id === me); cv.dataset.held = q ? JSON.stringify([q.s, q.width]) : ''; if (q) { text(fmtIn(widthIn(q)), X(q.s + q.width / 2), Z(0) - 14, { c: BLUE }); text(`head ${fmtIn(q.head)}`, X(q.s + q.width / 2), Z(q.head) - 14, { c: BLUE }); sides(q, all); } } if (rep?.plan) repMarks(H);
@@ -248,15 +250,47 @@ export function openElevation(app, wallId, sel = null) {
     const zj = Z((o.sill + sp) / 2); knob('j0', l, zj, 'ew-resize', true); knob('j1', r, zj, 'ew-resize', true); if (o.sill > 0 || rise < 0.01) knob('sill', m, Z(o.sill), 'ns-resize', true);
   }
 
+  // ---- a pattern: rows one over the other ----
+  const LEAST = RULES.blockWall.least, asBatch = (ops, label) => (ops.find((q) => q.say) || { t: 'batch', ops, label });
+  // the same change to every row of it. h: how high its holes are; up: another band or another number of rows
+  function repattern(P, { h = P[0].head - P[0].sill, up = {}, set = {} }, label) {
+    const U = { ...P[0].up, ...up }, p = (U.z1 - U.z0) / U.m; if (h > p - 0.25) return { say: `holes ${fmtIn(h)} high do not fit ${U.m} times in ${fmtIn(U.z1 - U.z0)}` }; if (h < LEAST - 1e-6) return { say: `less than ${fmtIn(LEAST)} high` };
+    const fitted = (s) => (s?.k === 'arch' && s.rise > h ? { ...s, rise: r6(h) } : s), one = (k) => ({ ...set, ...tierAt({ ...U, k }, h), up: { id: U.id, k, m: U.m, z0: r6(U.z0), z1: r6(U.z1) } }), ops = [];
+    for (let k = 0; k < U.m; k++) { const r = P[k], q = one(k); if (r) { const shape = q.shape === undefined ? fitted(r.shape) : fitted(q.shape); ops.push({ t: 'setRow', id: r.id, set: { ...q, ...(shape !== r.shape ? { shape: shape ?? null } : {}) } }); } else ops.push({ t: 'addRow', id: rid('r'), row: likeRow(P[0], q) }); }
+    for (const r of P.slice(U.m)) ops.push({ t: 'delRow', id: r.id }); return asBatch(ops, label);
+  }
+  // another row like r, with nothing in it that belongs to single openings
+  const likeRow = (r, set) => { const { id: _, own, names, nums, place, door, ...q } = structuredClone({ ...r, ...set }); for (const k in q) if (q[k] == null) delete q[k]; return q; };
+  // so many rows up. One row or one opening is repeated over the whole height of the wall, as a row is over its length; back to one, the row that is picked stays
+  function stacked(o, m) {
+    const P = patOf(o), r = rowOf(o), label = m > 1 ? `${m} rows, evenly spaced up the wall` : 'One row again'; if (m < 1) return null;
+    if (P.length) return m > 1 ? repattern(P, { up: { m } }, label) : asBatch([...P.filter((q) => q.id !== r.id).map((q) => ({ t: 'delRow', id: q.id })), { t: 'setRow', id: r.id, set: { up: null } }], label);
+    if (m === 1) return null; if (isSolid(o)) return { say: 'a solid is not repeated up the wall' }; if (o.door || r?.door) return { say: 'an entrance is not repeated up the wall. Take its door out first' };
+    const h = o.head - o.sill, z1 = o.head > builtH(st(), wall()) + 0.05 ? reachH() : builtH(st(), wall()), p = z1 / m; if (h > p - 0.25) return { say: `${m} rows this high do not fit` };
+    const id = (stacked.id ||= rid('p')), k0 = Math.max(0, Math.min(m - 1, Math.round((o.sill + h / 2) / p - 0.5))), up = (k) => ({ ...tierAt({ k, m, z0: 0, z1 }, h), up: { id, k, m, z0: 0, z1: r6(z1) } }), base = r || asRow(o, 1), first = r ? [{ t: 'setRow', id: r.id, set: up(k0) }] : [{ t: 'addRow', id: rid('r'), row: { ...rowFrom(st(), o, base).row, ...up(k0) } }];
+    return asBatch([...first, ...Array.from({ length: m }, (_, k) => k).filter((k) => k !== k0).map((k) => ({ t: 'addRow', id: rid('r'), row: likeRow(base, up(k)) }))], label);
+  }
+  // Drawn in one drag: the area is shared out in blocks as near to the usual size as goes in whole, with an open hole in the middle of each
+  const blocks = (v) => { const B = RULES.blockWall, W = v.width * CELL_IN, H = v.head - v.sill, n = Math.max(1, Math.round(W / B.value)), m = Math.max(1, Math.round(H / B.value)); return { n, m, w: Math.max(LEAST, W / n - Math.min(B.rib, W / n / 2)), h: Math.max(LEAST, H / m - Math.min(B.rib, H / m / 2)) }; };
+  function drewBlocks(v) {
+    const { n, m, w, h } = blocks(v), L = frame(wall()).L, id = rid('p'), ops = Array.from({ length: m }, (_, k) => { const up = { id, k, m, z0: v.sill, z1: v.head }; return { t: 'addRow', id: rid('r'), row: { wall: wallId, a: v.s, b: r6(L - v.s - v.width), n, width: r6(w / CELL_IN), ends: 'half', glaze: 'curved', ...(fill === 'none' ? { fill: 'none' } : {}), ...tierAt(up, h), up } }; });
+    const past = goesPast(v); if (past) ops.unshift(past); return { t: 'batch', ops, label: `Drew a block wall, ${n} by ${m}` };
+  }
+  // the wall itself has to go on past the floor for the pattern not to break there
+  const goesPast = (v) => (up.length && v.head > builtH(st(), wall()) + 0.05 && !wall().past && wall().height == null && !wall().kind ? { t: 'editWall', id: wallId, set: { past: true }, carry: false } : null);
+
   // ---- edits ----
   // the same change for the whole row, or for one opening
   function change(o, set, label) {
-    const r = rowOf(o);
+    const r = rowOf(o), P = wholePat(o);
+    if (P.length) { const { s: _, sill, head, ...q } = set, mid = (o.sill + o.head) / 2, h = sill != null && head != null ? head - sill : head != null ? 2 * (head - mid) : sill != null ? 2 * (mid - sill) : undefined; if (q.width != null && q.shape === undefined) q.shape = fitShape(o.shape, o.width, q.width); if (q.shape === undefined) delete q.shape; return repattern(P, { h, set: q }, label); }
     if (r && !only) { const q = { ...set }; delete q.s; if (q.width != null && q.shape === undefined) q.shape = fitShape(o.shape, o.width, q.width); return { t: 'setRow', id: r.id, set: q, label }; }
     if (set.width != null && set.shape === undefined && o.shape) set = { ...set, shape: fitShape(o.shape, o.width, set.width) };
     return { t: 'setWin', id: o.id, set, label };
   }
-  const tryIt = (op) => { if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
+  // an edit to one row of a pattern that says nothing of single openings is an edit to all of its rows
+  const wide = (op) => { const P = op?.t === 'setRow' && !op.set.own ? patternOf(st(), st().rows?.[op.id]?.up?.id) : []; return P.length > 1 ? { t: 'batch', ops: P.map((r) => ({ t: 'setRow', id: r.id, set: op.set })), label: op.label } : op; };
+  const tryIt = (op) => { op = wide(op); if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
   // Nothing is kept that would take an entrance away unasked: it says why, and neither the plan nor its history changes
   const why = (op) => op.say || unmade(op) || (op.t === 'setRow' && !op.set.own && lostDoors(st(), app.trial(op)).length ? refusal(NONE) : '');
   // an outline that crosses itself, or a shape between outlines that can't be made, is refused: the last good one stays
@@ -264,7 +298,7 @@ export function openElevation(app, wallId, sel = null) {
     const s = app.trial(op); if (!s.walls[wallId]) return ''; const bad = (z, o) => { const v = o.shape?.k === 'free' && !simple(facets(outline(o), 0.05)) ? 'the outline would cross itself' : openingGeom(z, o, 'window')?.form?.why || ''; return v; };
     for (const o of Object.values(s.wins)) if (o.wall === wallId && (o.outs || o.shape?.k === 'free')) { const v = bad(s, o), was = v && st().wins[o.id]; if (v && !(was && bad(st(), was))) return `Not changed: ${v}`; } return '';
   }
-  const keep = (op) => { const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; const was = st(); if (!app.commit(op)) return false; if (op.t === 'batch' || op.t === 'setRow') went = op.set?.own ? null : back(was); return true; };      // false: not kept, or the app asks first
+  const keep = (op) => { op = wide(op); const no = why(op); if (no) { drop(); app.toast(no); return false; } clearTimeout(timer); trial = null; trying = null; const was = st(); if (!app.commit(op)) return false; if (op.t === 'batch' || op.t === 'setRow') went = op.set?.own ? null : back(was); return true; };      // false: not kept, or the app asks first
   const back = (was) => { const w = slides(was, st()).filter((m) => m.o.wall === wallId), ops = w.length ? keepPlaces(was, st(), w) : null; return ops && { ops, n: w.length, by: [...new Set(w.map((m) => fmtIn(m.by * CELL_IN)))].join(' and '), row: JSON.stringify(st().rows) }; };
   const drop = () => { clearTimeout(timer); trial = null; trying = null; app.preview(null); };
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
@@ -314,6 +348,7 @@ export function openElevation(app, wallId, sel = null) {
   cv.addEventListener('pointerup', (e) => {
     const d = drag, p = at(e); if (put) { place(p); return refresh(); } drag = null; if (!d) return; if (d.ext) return replan(cur());
     if (d.op) { if (d.move) app.select(d.move.id); keep(d.op); }
+    else if (d.make && shape === 'grid') { const past = !!goesPast(d.make), op = drewBlocks(d.make); app.select(`${op.ops.find((q) => q.t === 'addRow').id}-0`, true); if (!keep(op)) app.select(null, true); else if (past) app.toast(`The wall runs on past the floor of ${up[0].name}, so the pattern does not break there`); }
     else if (d.make) { const id = rid('n'); app.select(id, true); keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...d.make, label: fill === 'solid' ? 'Drew a solid' : 'Drew an opening' }); }
     else if (!d.on && !d.h) { const u = under(p); only = only && u?.row === cur()?.row; app.select(u ? u.id : null); }
     refresh();
@@ -343,6 +378,12 @@ export function openElevation(app, wallId, sel = null) {
     const o = cur(), q = parseLength(t), v = q && q.inches; if (v == null || v < 0) return app.toast('Type a length, like 10\'6, 126" or 3.2m');
     const H = mostH(), sp = springOf(o), r = rowOf(o), c = o.s + o.width / 2;
     if (key === 'dw' || key === 'dh') { const d = { ...o.door, ...(key === 'dw' ? { width: r6(v / CELL_IN) } : { head: r6(v) }) }, g = v >= 12 && doorIn({ ...o, door: d }); if (!g || (key === 'dw' ? Math.abs(g.width - d.width) : Math.abs(g.head - d.head)) > 1e-6) return app.toast('A door that size does not fit in this opening'); return keep({ t: 'setWin', id: o.id, set: { door: d }, label: 'Typed a door size' }); }
+    const P = wholePat(o); if (P.length) {
+      const U = P[0].up, tell = (op) => (op.say ? app.toast(`Not changed: ${op.say}`) : keep(op)), pitch = (U.z1 - U.z0) / U.m;
+      if (key === 'tall') return tell(repattern(P, { h: v }, 'Typed how high the holes are'));
+      if (key === 'z0' || key === 'z1') { const z0 = key === 'z0' ? v : U.z0, z1 = key === 'z1' ? v : U.z1; if (z1 > H + 1e-6) return app.toast(`The wall is ${fmtIn(H)} high here${up.length ? ', with the walls above it' : ''}`); if (z1 - z0 < pitch * 0.5) return app.toast('Less than one row of it'); const past = goesPast({ head: z1 }), op = repattern(P, { up: { z0, z1, m: Math.max(1, Math.round((z1 - z0) / pitch)) } }, 'Typed how far up a pattern goes'); if (past && op.ops) op.ops.unshift(past); return tell(op); }
+      if (key === 'width') { if (v < LEAST) return app.toast(`At least ${fmtIn(LEAST)} wide`); return tell(change(o, { width: r6(v / CELL_IN) }, 'Typed a width')); }
+    }
     if (key === 'width') { if (v < MIN) return app.toast('At least 6 in wide'); const w = r6(v / CELL_IN), shape = fitShape(o.shape, o.width, w); return keep(change(o, { width: w, ...(shape ? { shape } : {}), ...(r && !only ? {} : { s: r6(c - w / 2) }) }, 'Typed a width')); }
     if (key === 'head') { if (v > H + 1e-6) return app.toast(`The wall is ${fmtIn(H)} high here${up.length ? ', with the walls above it' : ''}`); if (v - riseOf(o) < o.sill) return app.toast('Lower than its own spring line'); return keep(change(o, { head: r6(v) }, 'Typed a height')); }
     if (key === 'sill') { if (v > sp - (o.shape ? 0 : MIN)) return app.toast('Higher than its own head'); return keep(change(o, { sill: r6(v) }, 'Typed a sill')); }
@@ -359,7 +400,9 @@ export function openElevation(app, wallId, sel = null) {
   function many(o, n, more) { const r = rowOf(o), label = r ? `${n} in the row` : `${n} openings, evenly spaced`; if (!r) return made(o, { ...asRow(o, n), ...more }, label);
     const q = asRow(o, n); return another(r, { n, lock: null, gap: null, ...(r.at ? { at: null } : {}), ...(r.between ? { between: null, a: q.a, b: q.b } : {}) }, label); }
   // the same row by another rule, or a row made of one opening: every opening that stays keeps its id and what is its own (rows.js). { say }: it can't, and why
-  function another(r, set, label) { const c = rearranged(st(), r.id, set); return c.say ? c : { t: 'setRow', id: r.id, set: c.set, label }; }
+  function another(r, set, label) {
+    const P = only ? [] : patternOf(st(), r.up?.id); if (P.length > 1) return asBatch([r, ...P.filter((q) => q.id !== r.id)].map((q) => { const c = rearranged(st(), q.id, set); return c.say ? c : { t: 'setRow', id: q.id, set: c.set }; }), label);
+    const c = rearranged(st(), r.id, set); return c.say ? c : { t: 'setRow', id: r.id, set: c.set, label }; }
   function made(o, row, label) { const c = rowFrom(st(), o, row); if (c.say) return c; const id = many.id || (many.id = rid('r')); return { t: 'batch', label, ops: [{ t: 'addRow', id, row: c.row }] }; }
   // so many between the columns
   function spaced(o, k) { const r = rowOf(o), q = { between: k, n: solveRow({ ...asRow(o, 1), a: 0, between: k }, 0, bays(st(), wallId)).n, a: 0, b: 0 }, label = `${k === 1 ? 'One' : k} between each two columns`;
@@ -382,7 +425,7 @@ export function openElevation(app, wallId, sel = null) {
     const over = r && !r.between && !r.at && !sol?.clash && r.n > 1 ? sol.end - (sol.gap * ENDS[r.ends || 'half']) / 2 : 0, spare = Math.abs(over) * CELL_IN > 0.1 ? `Gap and width are kept, so the ends take what is left: ${fmtIn(sol.end * CELL_IN)} each.` : '';
     if (went && went.row !== JSON.stringify(st().rows)) went = null;      // something else was done since
     O.innerHTML = `${c1.past.length ? `<div class="ev-note" id="evPast">Goes up into ${c1.past.join(' and ')}, and cuts the walls there too. The floor up there stops at the glass.</div>` : ''}${hit1 ? `<div class="ev-clash"><b>${hit1}</b><span class="mut">Nothing is moved for you.</span></div>` : ''}${clash ? `<div class="ev-clash" role="alert"><b>${clash.say}</b>${clash.by.map((c, i) => `<button data-fix="${i}">${c.name}</button>`).join('')}</div>` : ''}
-      <div class="ev-h"><span>${r?.between ? `${now} in this row, ${r.between === 1 ? 'one' : r.between} in each space between the columns${sol?.empty ? `. ${sol.empty} space${sol.empty > 1 ? 's are' : ' is'} too narrow and left empty` : ''}` : r?.at ? `${r.n} in the places you chose. They stay there when the wall or a column changes` : r ? `${r.n} in this row, ${fmtIn((sol?.gap ?? 0) * CELL_IN)} clear between` : 'Repeat it along the wall'}</span>${r && !r.between && !r.at ? `<label>When the wall changes length, change the <select id="evFree"><option value="gap" ${free === 'gap' ? 'selected' : ''}>gap</option><option value="n" ${free === 'n' ? 'selected' : ''}>number</option><option value="width" ${free === 'width' ? 'selected' : ''}>width</option></select></label>` : ''}
+      <div class="ev-h"><span>${r?.between ? `${now} in this row, ${r.between === 1 ? 'one' : r.between} in each space between the columns${sol?.empty ? `. ${sol.empty} space${sol.empty > 1 ? 's are' : ' is'} too narrow and left empty` : ''}` : r?.at ? `${r.n} in the places you chose. They stay there when the wall or a column changes` : r ? `${r.n} in ${r.up ? `each of ${r.up.m} rows` : 'this row'}, ${fmtIn((sol?.gap ?? 0) * CELL_IN)} clear between` : 'Repeat it along the wall'}</span>${r && !r.between && !r.at ? `<label>When the wall changes length, change the <select id="evFree"><option value="gap" ${free === 'gap' ? 'selected' : ''}>gap</option><option value="n" ${free === 'n' ? 'selected' : ''}>number</option><option value="width" ${free === 'width' ? 'selected' : ''}>width</option></select></label>` : ''}
       ${r?.between || r?.at ? '' : `<label>Ends <select id="evEnds">${[['half', 'half a gap'], ['full', 'a whole gap'], ['none', 'no gap']].map(([v, t]) => `<option value="${v}" ${(r?.ends || 'half') === v ? 'selected' : ''}>${t}</option>`).join('')}</select></label>`}${spare ? `<span class="mut" id="evSpare">${spare}</span>` : ''}${went ? `<span class="ev-went" id="evWent">${went.n > 1 ? 'The entrances' : 'The entrance'} moved ${went.by}. <button id="evStay">Put ${went.n > 1 ? 'them' : 'it'} back where ${went.n > 1 ? 'they' : 'it'} stood</button></span>` : ''}</div>
       <div class="ev-list" role="listbox" aria-label="Arrangements"><button id="evRep" title="Choose how far, how many and where, with everything in the way shown first"><b>Choose places…</b><span>how far, how many</span></button>${betw.map((q) => `<button role="option" data-k="${q.k}" class="${r?.between === q.k ? 'on' : ''}" aria-selected="${r?.between === q.k}" title="${q.k} in each space between the columns: ${q.n} in all${q.empty ? `. ${q.empty} too narrow, left empty` : ''}${q.hits ? `. Runs into ${q.hits}` : ''}">${thumb(q, o, L, 0)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.k === 1 ? 'between columns' : `${q.k} in each space`}</span></button>`).join('')}${opt.map((q) => `<button role="option" data-n="${q.n}" class="${q.n === now && !r?.between && !r?.at ? 'on' : ''}${q.off ? ' off' : ''}" aria-selected="${q.n === now && !r?.between && !r?.at}" title="${q.n} with ${both(q.gap * CELL_IN)} between them${q.hits ? `. Runs into ${q.hits}` : ''}${q.off ? '. The end ones would run past the wall' : ''}">${thumb(q, o, L, a)}<span><b>${q.n}${q.hits ? '<i class="warn" aria-label="runs into something">!</i>' : ''}</b>${q.n > 1 ? fmtIn(q.gap * CELL_IN) : ''}</span></button>`).join('') || '<span class="mut">Too wide to fit here</span>'}</div>`;
     const cant = (b, op) => { if (!op.say) return; b.classList.add('no'); b.setAttribute('aria-disabled', 'true'); b.title += `. ${op.say}`; };
@@ -409,6 +452,7 @@ export function openElevation(app, wallId, sel = null) {
     const was = asRow(o, 1); if (same && !r?.at && Math.abs(rep.from - was.a) < 1e-6 && Math.abs(rep.to - L + was.b) < 1e-6) return many(o, q.n);      // as far as it went, by the rule: the row it always was
     const set = { n: q.n, ...ext, ...(same ? {} : { at: q.at.map((x) => r6(x + q.width / 2)) }), ...(q.k === 'narrow' ? { width: w, ...(o.shape ? { shape: fitShape((r || o).shape, r ? r.width : o.width, w) } : {}) } : {}) };
     if (!r) return made(o, { ...asRow(o, q.n), ...set }, label);
+    if (r.up) return another(r, { ...set, lock: null, gap: null, ...(r.between ? { between: null } : {}), ...(same && r.at ? { at: null } : {}) }, label);
     const own = Object.entries(r.own || {}), off = own.some(([, v]) => v.ds != null);      // one moved by hand stands where it is put now
     const c = another(r, { ...set, lock: null, gap: null, ...(r.between ? { between: null } : {}), ...(same && r.at ? { at: null } : {}) }, label); if (c.say || !off) return c;
     c.set.own = Object.fromEntries(own.map(([i, v]) => { const { ds, ...x } = v; return [i, x]; }).filter(([, v]) => Object.keys(v).length)); return c;
@@ -450,15 +494,17 @@ export function openElevation(app, wallId, sel = null) {
   }
 
   // ---- the fields ----
+  const pastBox = () => (up.length && !wall().kind && wall().height == null ? `<label class="ck" title="The wall goes on up beside the floor of ${up[0].name}, and that floor stops at its inner face"><input type="checkbox" id="evRunOn" ${wall().past ? 'checked' : ''}>Wall runs past the floor above</label>` : '');
+  const wirePast = () => { if ($('evRunOn')) $('evRunOn').onchange = (e) => { const v = e.target.checked; keep({ t: 'editWall', id: wallId, set: { past: v || null }, carry: false, label: v ? 'The wall runs past the floor' : 'The wall stops under the floor' }); refresh(); }; };
   function fields() {
-    const o = cur(), P = $('evP'); if (!o) { P.innerHTML = `<span class="mut">Drag on the wall to draw ${shape === 'arch' ? 'an arch' : 'a rectangle'}. Start at the floor for a doorway. Click one to change it. Alt: no rounding to the inch.</span>`; return; }
+    const o = cur(), P = $('evP'); if (!o) { P.innerHTML = `<span class="mut">${shape === 'grid' ? 'Drag over the part of the wall that is to be open blocks.' : `Drag on the wall to draw ${shape === 'arch' ? 'an arch' : 'a rectangle'}.`} Start at the floor for a doorway. Click one to change it. Alt: no rounding to the inch.</span>${pastBox()}`; wirePast(); return; }
     if (rep) { P.innerHTML = `<b>${nameOf(o)}, ${fmtIn(rep.plan.W * CELL_IN)} wide</b><span class="mut">Drag the two blue handles to say how far it repeats. Red: what stands in an opening. Green line: clear spaces.</span>`; return; }
-    const r = rowOf(o), R = radiusOf(o), f = (k, t, v) => `<label>${t}<input data-f="${k}" type="text" value="${fmtIn(v)}" title="${M(v)}"></label>`;
-    P.innerHTML = `<b>${nameOf(o)}</b>${f('width', 'Width', widthIn(o))}${f('sill', 'Sill', o.sill)}${f('head', shaped(o) ? 'Crown' : 'Head', o.head)}${o.shape?.k === 'free' ? '' : f('rise', 'Rise', riseOf(o))}${riseOf(o) > 0.01 ? `<span class="mut">spring ${fmtIn(springOf(o))}${R ? ` · radius ${fmtIn(R)}` : ''}</span>` : ''}
-      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}${o.sill <= 0.05 && o.fill !== 'none' && !isSolid(o) ? (o.door ? `${f('dw', 'Door', (doorIn(o) || o.door).width * CELL_IN)}${f('dh', 'high', (doorIn(o) || o.door).head)}<button id="evSwing" title="Which way it opens">Opens ${o.door.swing === outside() ? 'out' : 'in'}</button><button id="evNoDoor">Take the door out</button>` : '<button id="evDoor" title="Put a door in the middle of this one, with glass around it">Make it an entrance</button>') : ''}${deep || extra(o) ? '' : '<button id="evMore" title="Glass depth, outlines at other depths, corners, posts and rails">Depth, corners, frame…</button>'}<button id="evDel">${r && !only ? 'Delete the row' : 'Delete'}</button>`;
+    const pat = wholePat(o)[0]?.up, r = rowOf(o), R = radiusOf(o), f = (k, t, v) => `<label>${t}<input data-f="${k}" type="text" value="${fmtIn(v)}" title="${M(v)}"></label>`;
+    P.innerHTML = `<b>${nameOf(o)}</b>${f('width', 'Width', widthIn(o))}${pat ? `${f('tall', 'Height', o.head - o.sill)}${f('z0', 'Pattern from', pat.z0)}${f('z1', 'up to', pat.z1)}` : `${f('sill', 'Sill', o.sill)}${f('head', shaped(o) ? 'Crown' : 'Head', o.head)}`}${o.shape?.k === 'free' ? '' : f('rise', 'Rise', riseOf(o))}${riseOf(o) > 0.01 ? `<span class="mut">spring ${fmtIn(springOf(o))}${R ? ` · radius ${fmtIn(R)}` : ''}</span>` : ''}
+      <button id="evSemi" title="Make the rise half the width">Semicircle</button>${r ? `<label class="ck"><input type="checkbox" id="evOnly" ${only ? 'checked' : ''}>Only this one</label>${r.own?.[o.i] ? '<button id="evSame" title="Give up what this one has of its own">Like the others</button>' : ''}<button id="evFreeRow" title="Keep the openings, forget the rule">Let the row go</button>` : ''}${o.sill <= 0.05 && o.fill !== 'none' && !isSolid(o) ? (o.door ? `${f('dw', 'Door', (doorIn(o) || o.door).width * CELL_IN)}${f('dh', 'high', (doorIn(o) || o.door).head)}<button id="evSwing" title="Which way it opens">Opens ${o.door.swing === outside() ? 'out' : 'in'}</button><button id="evNoDoor">Take the door out</button>` : '<button id="evDoor" title="Put a door in the middle of this one, with glass around it">Make it an entrance</button>') : ''}${deep || extra(o) ? '' : '<button id="evMore" title="Glass depth, outlines at other depths, corners, posts and rails">Depth, corners, frame…</button>'}<button id="evDel">${pat ? 'Delete the pattern' : r && !only ? 'Delete the row' : 'Delete'}</button>${pastBox()}`; wirePast();
     P.querySelectorAll('[data-f]').forEach((i) => { i.onkeydown = (e) => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); if (e.key === 'Escape') { i.value = i.defaultValue; i.blur(); } }; i.onchange = () => { exact(i.dataset.f, i.value); refresh(); }; });
     $('evSemi').onclick = () => { const h = widthIn(o) / 2, H = mostH({ ...o, head: springOf(o) + h, shape: { k: 'arch', rise: h } }), sp = Math.max(o.sill, Math.min(springOf(o), H - h)); if (sp + h > H + 1e-6) return app.toast('The wall is too low for a semicircle this wide'); keep(change(o, { head: r6(sp + h), shape: { k: 'arch', rise: r6(h) } }, 'Made it a semicircle')); refresh(); };
-    if (r) { $('evOnly').onchange = (e) => { only = e.target.checked; refresh(); }; $('evFreeRow').onclick = () => { keep({ t: 'delRow', id: r.id, keep: true }); refresh(); };
+    if (r) { $('evOnly').onchange = (e) => { only = e.target.checked; refresh(); }; $('evFreeRow').onclick = () => { keep(r.up ? { t: 'batch', ops: patOf(o).map((q) => ({ t: 'delRow', id: q.id, keep: true })), label: 'Let a pattern go' } : { t: 'delRow', id: r.id, keep: true }); refresh(); };
       if ($('evSame')) $('evSame').onclick = () => { const own = { ...r.own }; delete own[o.i]; keep({ t: 'setRow', id: r.id, set: { own }, label: 'Made one like the others again' }); refresh(); }; }
     // a door goes in the one that is picked, not in the whole row
     const door = (d, label) => { keep({ t: 'setWin', id: o.id, set: { door: d }, label }); refresh(); };
@@ -466,14 +512,14 @@ export function openElevation(app, wallId, sel = null) {
     if ($('evSwing')) $('evSwing').onclick = () => door({ ...o.door, swing: -o.door.swing }, 'Turned a door');
     if ($('evNoDoor')) $('evNoDoor').onclick = () => door(null, 'Took a door out');
     if ($('evMore')) $('evMore').onclick = () => { deep = true; refresh(); };
-    $('evDel').onclick = () => { const op = r && !only ? { t: 'delRow', id: r.id } : { t: 'delWin', id: o.id }; app.select(null, true); keep(op); refresh(); };
+    $('evDel').onclick = () => { const op = pat ? { t: 'batch', ops: patOf(o).map((q) => ({ t: 'delRow', id: q.id })), label: 'Took a pattern out' } : r && !only ? { t: 'delRow', id: r.id } : { t: 'delWin', id: o.id }; app.select(null, true); keep(op); refresh(); };
   }
   const look = () => { const F = frame(wall()), m = F.at(F.L / 2); app.face(centerline(wall()), m.n.map((v) => (flip ? -v : v)), reachH() / 12); };
   let shown = null;
   function refresh() {
     if (!wall()) return close(); up = app.above(); const o = cur(); if (rep && !o) rep = null; const n = floors(); if (flip == null) flip = outside() < 0; if (n !== shown) { shown = n; look(); app.floorsChanged(); }
     const F = $('evUp'); F.parentElement.hidden = !up.length; F.innerHTML = Array.from({ length: up.length + 1 }, (_, i) => `<option value="${i}" ${i === n ? 'selected' : ''}>${i ? `up to ${up[i - 1].name}` : 'this level only'}</option>`).join('');
-    if (o && !outs.pen) { shape = o.shape ? (o.shape.k === 'free' ? 'free' : 'arch') : shape === 'free' ? 'rect' : shape; fill = o.fill || 'glass'; } else only = false;
+    if (o && !outs.pen) { shape = o.shape ? (o.shape.k === 'free' ? 'free' : 'arch') : ['free', 'grid'].includes(shape) ? (rowOf(o)?.up && shape === 'grid' ? 'grid' : 'rect') : shape; fill = o.fill || 'glass'; } else only = false;
     const own = wallHs(st(), wall()), H = builtH(st(), wall()); $('evT').textContent = `Elevation · ${fmtIn(frame(wall()).L * CELL_IN)} wall${own > H + 0.05 ? `, ${fmtIn(H)} high under the slab (typed ${fmtIn(own)})` : ''}`;
     box.querySelectorAll('[data-sh]').forEach((b) => b.classList.toggle('on', b.dataset.sh === shape)); box.querySelectorAll('[data-fi]').forEach((b) => b.classList.toggle('on', b.dataset.fi === fill));
     fields(); strip(); const q = $('evS'), h = rep || !(outs.pen || o && (deep || extra(o))) ? '' : outs.html(o); q.hidden = !h; q.innerHTML = h; outs.wire(q); paint(); full?.sync();
@@ -495,7 +541,8 @@ export function openElevation(app, wallId, sel = null) {
   // what a knob in the Studio's tray turns: the same edits as the handles and the fields, tried while it turns and kept when it is let go
   function edit(key, v) {
     const o = cur(), h = held(); if (h?.up) return key === 'head' && v > app.headMost(st().doors[h.id]) + 0.05 ? { say: 'is higher than its wall' } : app.openOp(h.id, key, v) || { say: 'does not fit on this wall' }; if (!o) return null; const r = rowOf(o), c = o.s + o.width / 2, H = mostH();
-    if (key === 'n') return many(o, v);
+    if (key === 'n') return many(o, v); if (key === 'm') return stacked(o, v); if (key === 'tall') { const P = wholePat(o); return P.length ? repattern(P, { h: v }, 'Turned how high the holes are') : null; }
+    if (key === 'width' && wholePat(o).length) return change(o, { width: r6(v / CELL_IN) }, 'Turned a width');
     if (key === 'width') { const w = r6(v / CELL_IN), sh = fitShape(o.shape, o.width, w); return change(o, { width: w, ...(sh ? { shape: sh } : {}), ...(r && !only ? {} : { s: r6(c - w / 2) }) }, 'Turned a width'); }
     if (key === 'head') return v > H + 1e-6 ? { say: 'higher than the wall' } : v - riseOf(o) < o.sill + (o.shape ? 0 : MIN) ? { say: 'lower than its sill' } : change(o, { head: r6(v) }, 'Turned a height');
     if (key === 'sill') return v > springOf(o) - (o.shape ? 0 : MIN) ? { say: 'higher than its head' } : change(o, { sill: r6(v) }, 'Turned a sill');
@@ -505,15 +552,15 @@ export function openElevation(app, wallId, sel = null) {
   const clash = (s, id) => { const l = opens(s), T = tees(s), o = s.wins[id], c = { opens: 0, walls: 0, top: 0 }; for (const q of l.filter((x) => x.id === id || (o?.row && !only && x.row === o.row))) { const k = inWay(q, l, T); c.opens += k.opens; c.walls += k.walls; c.top += k.top; c.slab ||= k.slab; c.gap ||= k.gap; } return c; };
   const knobs = {
     drop: () => { drop(); refresh(); },
-    get o() { return cur(); }, get n() { return cur() ? nOf(cur()) : 0; }, get max() { return mostH(); }, get row() { return !!(cur() && rowOf(cur())); }, get wide() { return frame(wall()).L * CELL_IN; }, get up() { return reachH(); }, get turned() { return !!flip; }, get only() { return only; }, set only(v) { only = v; refresh(); },
-    edit, try: (k, v) => tryIt(edit(k, v)), keep(k, v) { const op = edit(k, v); if (op && !op.say) k === 'n' ? take(cur(), op) : keep(op); else drop(); refresh(); },
+    get o() { return cur(); }, get n() { return cur() ? nOf(cur()) : 0; }, get m() { return rowOf(cur())?.up?.m || 1; }, get pattern() { return wholePat(cur()).length > 0; }, get least() { return LEAST; }, get pitch() { const U = rowOf(cur())?.up; return U ? (U.z1 - U.z0) / U.m - 0.25 : 96; }, get max() { return mostH(); }, get row() { return !!(cur() && rowOf(cur())); }, get wide() { return frame(wall()).L * CELL_IN; }, get up() { return reachH(); }, get turned() { return !!flip; }, get only() { return only; }, set only(v) { only = v; refresh(); },
+    edit, try: (k, v) => tryIt(edit(k, v)), keep(k, v) { const op = edit(k, v); if (op && !op.say) k === 'n' || k === 'm' ? (stacked.id = null, take(cur(), op)) : keep(op); else drop(); refresh(); },
     // what is wrong at this value that is not wrong now
     bad(k, v) { const op = edit(k, v); if (!op) return false; const no = op.say || why(op); if (no) return no; if (!cur()) return false; const a = clash(st(), cur().id), t = app.trial(op), id = t.wins[cur().id] ? cur().id : Object.values(t.wins).find((q) => q.row === (op.id || op.ops?.[0]?.id))?.id, b = id ? clash(t, id) : { opens: 1 }; return b.opens > a.opens || b.walls > a.walls || b.top > a.top || (b.slab && !a.slab) || (b.gap && !a.gap) ? `runs into ${told(b)}` : false; },
     now: () => (cur() ? told(clash(st(), cur().id)) : ''),
     // what is being put in, or the door or lift that is held
     get put() { return put; }, set put(k) { put = k; rep = null; outs.stop(); drop(); if (app.sel()) app.select(null); refresh(); }, get held() { return held(); },
-    kind(k) { put = null; if (k === 'free') return box.querySelector('[data-sh=free]').click(); outs.stop(); const o = cur(), h = o && widthIn(o) / 2; if (!o) { shape = k === 'rect' ? 'rect' : 'arch'; return refresh(); } const room = o.head - o.sill, rise = { rect: 0, seg: h / 3, semi: h, tall: h * 1.6 }[k]; if (rise > room) return app.toast('The opening is too low for that shape'); keep(change(o, { shape: rise ? { k: 'arch', rise: r6(rise) } : null }, 'Changed the shape')); refresh(); },
-    get shape() { return shape; }, get pen() { return outs.pen; }, get fill() { return fill; }, fillWith: (k) => box.querySelector(`[data-fi=${k}]`).click(), busy: () => !!(drag || trying || rep || scroll != null || put || cur() || held()),
+    kind(k) { put = null; if (k === 'free') return box.querySelector('[data-sh=free]').click(); outs.stop(); if (k === 'grid') { shape = 'grid'; fill = 'none'; if (cur()) app.select(null, true); return refresh(); } const o = cur(), h = o && widthIn(o) / 2; if (!o) { shape = k === 'rect' ? 'rect' : 'arch'; return refresh(); } const room = o.head - o.sill, rise = { rect: 0, seg: h / 3, semi: h, tall: h * 1.6 }[k]; if (rise > room) return app.toast('The opening is too low for that shape'); keep(change(o, { shape: rise ? { k: 'arch', rise: r6(rise) } : null }, 'Changed the shape')); refresh(); },
+    get shape() { return shape; }, get pen() { return outs.pen; }, get fill() { return fill; }, out: () => $('evDel').click(), fillWith: (k) => box.querySelector(`[data-fi=${k}]`).click(), busy: () => !!(drag || trying || rep || scroll != null || put || cur() || held()),
     box: () => { const o = cur(); if (!o) return null; const a = X(o.s), b = X(o.s + o.width); return { x: Math.min(a, b), y: Z(o.head), w: Math.abs(a - b), h: Z(o.sill) - Z(o.head) }; },
   };
   function close() { drop(); window.removeEventListener('keydown', keys, true); ro.disconnect(); clearTimeout(settle); box.remove(); app.closed(); }

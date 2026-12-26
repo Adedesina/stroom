@@ -124,7 +124,7 @@ export function draw(cv, view, s, A, ui) {
     RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
   }
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
-  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
+  for (const { st, dz, next } of ui.around || []) for (const b of [...bodiesOf(st), ...(dz > 0 ? framed(st).filter((q) => q.el.thru) : [])]) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
   if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) });
   for (const { b, p } of bodies) {

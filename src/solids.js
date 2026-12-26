@@ -144,8 +144,32 @@ function slope(sh, wave) {
   for (const t of m.t) { const q = t.map((i) => idx[i]); if (t.s >= 10 && t.s < 2e5) { const under = t.s >= 1e5, { e, step } = m.sides[(under ? t.s - 1e5 : t.s) - 10], [k, i] = at[e]; q.s = b.surf('side', k, R.loops[k].edge[i], under ? 1 : 0, R.loops[k].tag[i], E.step(k, i, step)); } else q.s = t.s ? b.surf('side', 0, null, 2, t.s) : b.surf('near'); b.t.push(q); }
   const M = b.done(); if (E.short) M.short = true; return M;      // short: its eaves had no room somewhere
 }
+// How far in the outside stands at each height of a pulled shape whose sides lean or whose edges are round: [[inches in, share of the height]...], from the near end to the far one.
+// edge: { near, far: the radius of the edge at that end, lean: how far in the near end stands (less than nothing: the far one) }
+function sideLine(h, { near = 0, far = 0, lean = 0 }) {
+  const H = Math.abs(h), a = [Math.max(0, lean), 0], b = [Math.max(0, -lean), H], l = Math.hypot(b[0] - a[0], H), u = [(b[0] - a[0]) / l, H / l];
+  // a corner between the side and the level face at an end: from where the round leaves the side to where it reaches the face
+  const round = (c, w, r) => { if (!(r > 0)) return { t: 0, L: [c] }; const g = Math.acos(clampOne(w[0])), t = r / Math.tan(g / 2), p = [c[0] + w[0] * t, c[1] + w[1] * t], q = [c[0] + t, c[1]], o = [q[0], c[1] + Math.sign(w[1]) * r], A = Math.atan2(p[1] - o[1], p[0] - o[0]), s = turnOf(Math.atan2(q[1] - o[1], q[0] - o[0]) - A), n = Math.max(2, Math.ceil(Math.abs(s) / (15 * RAD) - 1e-9)); return { t, L: Array.from({ length: n + 1 }, (_, i) => (i === 0 ? p : i === n ? q : [o[0] + r * Math.cos(A + (s * i) / n), o[1] + r * Math.sin(A + (s * i) / n)])) }; };
+  const N = round(a, u, near), F = round(b, [-u[0], -u[1]], far); if (N.t + F.t > l + 1e-6) no(`edges this round do not fit in a side ${Math.round(l * 10) / 10} in high`);
+  const out = []; for (const [d, z] of [...N.L.reverse(), ...F.L]) if (!out.length || Math.hypot(d - out.at(-1)[0], z / H - out.at(-1)[1]) > 1e-6) out.push([d, z / H]); return out;
+}
+const clampOne = (x) => Math.max(-1, Math.min(1, x));
+// an outline moved in by d all round, corner for corner, so that every ring has the same corners. It says so where a side would be gone
+function movedIn(L, d) {
+  if (Math.abs(d) < 1e-9) return L; const n = L.length, s = Math.sign(areaOf(L)) || 1, E = L.map((a, i) => { const b = L[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; });
+  const out = L.map((p, i) => { const e = E[(i + n - 1) % n], f = E[i], k = 1 + e[0] * f[0] + e[1] * f[1]; if (k < 0.05) no('a corner is too sharp for an edge like this'); return [p[0] + (s * d * -(e[1] + f[1])) / k, p[1] + (s * d * (e[0] + f[0])) / k]; });
+  if (out.some((p, i) => { const q = out[(i + 1) % n]; return (q[0] - p[0]) * E[i][0] + (q[1] - p[1]) * E[i][1] < 1e-6; })) no('the outline has a corner or a side too small for an edge this round'); return out;
+}
+function edged(sh, wave) {
+  const h = sh.h, P = planeOf(sh.at); if (!num(h) || Math.abs(h) < 0.02) no('it has no height'); const R = ready(sh.profile, sh.holes, wave), b = builder(), S = surfaces(b, R.loops, 0), Z = sideLine(h, sh.edge); let was = null;
+  Z.forEach(([d, t], r) => {
+    const loops = R.loops.map((l, i) => (i ? l.p : movedIn(l.p, d))); if (d > 1e-9 && clash(loops)) no('the edge would run into itself or into a hole. Make it less round'); const ring = loops.map((l) => l.map(([x, y]) => b.put(inPlane(P, x, y, h * t))));
+    if (was) ring.forEach((q, i) => b.skin(was[i], q, S[i])); if (!r) b.cap(lid(loops), ring.flat(), b.surf('near'), false); if (r === Z.length - 1) b.cap(lid(loops), ring.flat(), b.surf('far'), true); was = ring;
+  });
+  return b.done();
+}
 function extrude(sh, wave) {
-  if (sh.slope) return slope(sh, wave);
+  if (sh.slope) return slope(sh, wave); if (sh.edge) return edged(sh, wave);
   const h = sh.h, P = planeOf(sh.at), k1 = grown(sh.taper ?? 1), tw = sh.twist ?? 0; if (!num(h)) no('it has no height yet'); if (Math.abs(h) < 0.02) no('it has no height'); if (!num(tw) || Math.abs(tw) > 7200) no('the twist is not a number it can have');
   const R = ready(sh.profile, sh.holes, wave), c = R.c, size = Math.max(...R.loops[0].p.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), tip = k1 * size < 0.002, m = Math.max(1, Math.ceil(Math.abs(tw) / 5 - 1e-9));
   if (tw) divide(R, (Math.abs(tw) * RAD) / m, Math.max(1, k1));
@@ -308,7 +332,7 @@ export function copiesOf(sh) {
 // What has been made is kept, up to a number of triangles, the oldest let go first
 function store(most) { const M = new Map(); let sum = 0; return { get(k) { const x = M.get(k); if (x) { M.delete(k); M.set(k, x); } return x?.q; }, set(k, q, w) { if (M.has(k)) { sum -= M.get(k).w; M.delete(k); } M.set(k, { q, w }); sum += w; for (const [i, x] of M) { if (sum <= most || i === k) break; M.delete(i); sum -= x.w; } return q; } }; }
 const bases = store(3e6), whole = store(3e6), bodies = store(3e6), MAKE = { extrude, loft: lofted, sweep, revolve };
-const plain = (sh) => JSON.stringify([sh.make, sh.at, sh.profile, sh.holes, sh.h, sh.taper, sh.twist, sh.slope, sh.sections, sh.smooth, sh.path, sh.angle, sh.wave]), keyOf = (sh) => plain(sh) + JSON.stringify(sh.repeat ?? null);
+const plain = (sh) => JSON.stringify([sh.make, sh.at, sh.profile, sh.holes, sh.h, sh.taper, sh.twist, sh.slope, sh.sections, sh.smooth, sh.path, sh.angle, sh.wave, ...(sh.edge ? [sh.edge] : [])]), keyOf = (sh) => plain(sh) + JSON.stringify(sh.repeat ?? null);
 const guard = (fn) => { try { return fn(); } catch (e) { if (e instanceof Say) return { say: e.message }; console.error(e); return { say: 'this shape could not be made', error: String(e?.stack || e) }; } };
 function base(sh, key, amp, phase, size) {
   const w = waveOf(sh.wave ? { ...sh.wave, amp, phase } : null), k = `${key}|${w ? `${amp},${phase}` : ''}|${size}${COARSE ? '~' : ''}`, had = bases.get(k); if (had) return had; const make = Object.hasOwn(MAKE, sh.make) ? MAKE[sh.make] : no('there is no such way to make a shape'), m = make(sh, w, size); return bases.set(k, m, m.t.length);

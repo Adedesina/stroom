@@ -218,6 +218,8 @@ export function outersOf(rings) {
 // otherwise cancel where they overlap (the winding rule), and the slab would come back there: a lid over a stair that
 // rises inside an atrium.
 export const holesOf = (groups) => groups.flatMap((g) => (g && g.length ? union(g) : []));
+// a wall that runs past the floor (walls.js, pastBy) stands where the slab over it would be: that slab is cut to the wall's own outline, doors and windows filled in
+export const pastWells = (geo) => (geo ? [...geo.walls.values()].filter((g) => g.up > 0) : []).map((g) => [...g.rings, ...g.openings.flatMap((o) => o.rings || [])]);
 const slabKept = new WeakMap();      // by the outline that stands on it: the slab between two floors that did not change is the same slab
 export function slabsOf(fps, wells = [], covers = fps) {
   const slabs = fps.map((fp, i) => {
@@ -233,6 +235,11 @@ export function slabsOf(fps, wells = [], covers = fps) {
 // A wall lower than this has no roof on it: a planter, a parapet, a counter. One that is lower than its storey but taller than this still has.
 export const COVER_MIN = 72;
 export const openAbove = (s) => { const g = guardsOf(s); for (const w of Object.values(s.walls)) if (w.height != null && w.height < COVER_MIN) g.add(w.id); return g; };
+// Garden walls: lower than their storey, with open air on both sides all along. Nothing rests on them, so no floor or roof is carried over them
+export function aloneLow(s, geo, fp) {
+  if (s.clearH == null) return []; return [...geo.walls.values()].filter((g) => g.w && !g.w.kind && g.w.height != null && g.w.height < s.clearH - 1).filter((g) => {
+    const T = pathLength(g.P), n = Math.max(3, Math.ceil(T / 4)), k = g.t / 2 + 0.5; for (let i = 0; i < n; i++) { const q = pointAt(g.P, (i + 0.5) / n), j = closest(g.P, q).seg + 1, a = g.P[j - 1], b = g.P[j], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L]; for (const e of [k, -k]) if (insideAny([q[0] + u[0] * e, q[1] + u[1] * e], fp)) return false; } return true; }).map((g) => g.id);
+}
 export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
 export function insideAny([x, y], rings) {

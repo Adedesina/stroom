@@ -1,7 +1,7 @@
 // follow.js: a roof and the walls it rests on (2026-12-22). A roof that was put over walls says which: slope.on: [wall ids]. When those walls move, its outline and its height go with
 // them, in the same step. It lets go of them when its own outline is drawn otherwise, or when it is carried off without them. Its walls rise to its underside (carve.js, fitOf), so
 // that nothing stays open under a gable. What follows is written into the step itself: a saved drawing plays back without any of this.
-import { solveWalls, closest, wallHs, ringArea, union, difference, CELL_IN } from './walls.js';
+import { solveWalls, closest, wallHs, pastBy, ringArea, union, difference, CELL_IN } from './walls.js';
 import { footprint } from './levels.js';
 import { frameOf, flat, inSpace } from './shapes.js';
 import { outward, sideOf, withSide } from './slope.js';
@@ -23,7 +23,7 @@ export function evened(r, most = JOG, only = null, least = most) {
   return p;
 }
 // how high the walls stand, up to the slab over them. A roof sits on the highest
-export const topOf = (s, w) => Math.min(wallHs(s, w), s.clearH ?? Infinity);
+export const topOf = (s, w) => Math.min(wallHs(s, w), (s.clearH ?? Infinity) + pastBy(s, w));
 const seatOf = (s, ids) => Math.max(...ids.map((id) => topOf(s, s.walls[id])));
 // The outer outlines of walls that close round something, in inches, and which walls make each: [{ ring, ids, z }]
 const along = (g, R, least = 0.15) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || [])].some((q) => q.some((a, i) => { const b = q[(i + 1) % q.length]; return far(a, b) > least && [0.25, 0.75].every((t) => closest(R, [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]).d < 0.01); })), big = (r) => Math.abs(ringArea(r));

@@ -24,7 +24,12 @@ export const JOIN_MODES = ['auto', 'miter', 'butt', 'off'];
 export const wallT = (w) => (w.thick ?? DEF_T_IN) / CELL_IN;  // thickness in cells (w.thick is inches)
 export const wallH = (w) => w.height ?? DEF_H_IN;            // height in inches
 // a wall's height on its level: its own, else up to the slab above (s.clearH, set per level), else the old default
-export const wallHs = (s, w) => w.height ?? s?.clearH ?? DEF_H_IN;
+export const wallHs = (s, w) => w.height ?? (s?.clearH == null ? DEF_H_IN : s.clearH + pastBy(s, w));
+// A wall that runs past the floor (w.past, 2026-12-26) goes on up beside the slab over it, to the floor of the next level, and that slab stops at its inner face (levels.js, pastWells).
+// s.overH: how thick that slab is, 0 where no level stands on this one. A wall with a height of its own keeps it
+export const pastBy = (s, w) => (w?.past && w.height == null ? s?.overH || 0 : 0);
+// how high a solved wall is built under a ceiling at clear: g is one of solveWalls' (g.up is its pastBy)
+export const builtTo = (g, clear) => (g.w && g.w.height != null ? Math.min(g.w.height, clear ?? Infinity) : clear == null ? g.h : clear + (g.up || 0));
 export const joinMode = (w, end) => (w.join && w.join[end]) || 'auto';
 export const isAxis = (w) => !isCurved(w) && (w.x1 === w.x2 || w.y1 === w.y2) && [w.x1, w.y1, w.x2, w.y2].every(Number.isInteger);
 
@@ -185,7 +190,7 @@ const inBox = (p, b, k) => p[0] >= b[0] - k && p[0] <= b[2] + k && p[1] >= b[1] 
 export function solveWalls(s, doorGeoms = []) {
   const items = [...shellWalls(s.shell), ...Object.values(s.walls)].map((w, order) => {
     const P = centerline(w);
-    return { w, id: w.id, P, t: wallT(w), h: wallH(w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
+    return { w, id: w.id, P, t: wallT(w), h: wallH(w), up: pastBy(s, w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
   }).filter((it) => pathLength(it.P) > GEO_EPS);
   for (const it of items) it.box = boxOf(it.P);      // most walls are nowhere near each other: boxes say so cheaply
   const byId = new Map(items.map((it) => [it.id, it]));
@@ -384,7 +389,7 @@ export function solveWalls(s, doorGeoms = []) {
     const others = items.filter((x) => x !== it && nearBox(o.rings, x)).flatMap((x) => x.solid);
     if (others.length) o.rings = difference(o.rings, others);
   }
-  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
+  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, up: it.up, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);

@@ -4,7 +4,7 @@
 // A colour is '#rrggbb' or one of the plan's own materials (materials.js). wall.look.inside is the paint of its faces that look into rooms; a wall can have that and nothing outside.
 // It is worn on the side that faces outdoors only: a room inside keeps its plain walls. The white boards round the openings and at the corners are made from the openings and
 // the corners, so they move with them and are never drawn. No product and no maker is meant by any of it.
-import { CELL_IN, centerline, ringArea } from './walls.js';
+import { CELL_IN, centerline, ringArea, builtTo } from './walls.js';
 import { isCurved } from './curve.js';
 import { frame } from './openings.js';
 import { normals } from './loft.js';
@@ -25,11 +25,28 @@ const dressed = (geo, or = () => false) => [...geo.walls.values()].filter((g) =>
 function across(P, [x, y], e) { let best = null; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], s = (x - a[0]) * u[0] + (y - a[1]) * u[1], d = (x - a[0]) * -u[1] + (y - a[1]) * u[0]; if (s < (i === 1 ? -e : -1e-6) || s > L + (i === P.length - 1 ? e : 1e-6)) continue; if (!best || Math.abs(d) < Math.abs(best)) best = d; } return best; }
 
 const sub = (m, idx) => { const to = new Map(), v = [], t = idx.map((i) => { const T = m.t[i], q = T.map((k) => { if (!to.has(k)) to.set(k, v.push(m.v[k]) - 1); return to.get(k); }); q.s = T.s; return q; }); return { v, t }; };
+// The sides of an opening with nothing in it are the wall itself, seen from the hole: they wear what its outside wears, smooth. One with glass keeps its plain sides, which the glass divides.
+// on(corners of a face): does it lie in the thickness of the wall, at the edge of such a hole?
+function holesIn(W, fp) {
+  return W.filter(({ g }) => okLook(g.w.look)).flatMap(({ g, t }) => {
+    const L = g.openings.filter((o) => o.fill === 'none' && o.kind === 'window'); if (!L.length) return [];
+    const F = frame(g.w), m = F.at(F.L / 2), out = [1, -1].some((k) => !isIn([m.p[0] + m.n[0] * k * (t / 2 + 0.6), m.p[1] + m.n[1] * k * (t / 2 + 0.6)], fp)); if (!out) return [];
+    const S = L.map((o) => [o, (o.cut || o.rings?.flat() || []).map((p) => F.along(p))]).filter(([, u]) => u.length).map(([o, u]) => [Math.min(...u) - 0.02, Math.max(...u) + 0.02, (o.sill ?? 0) - 0.1, (o.head ?? 0) + 0.1]); if (!S.length) return []; const lo = Math.min(...S.map((q) => q[0])), hi = Math.max(...S.map((q) => q[1])), look = { face: 'plain', color: g.w.look.color, course: 0 };
+    return [{ look, on: (V) => { const P = V.map(([x, y]) => [x / CELL_IN, y / CELL_IN]); if (P.some((p) => F.off(p) > t / 2 + 0.03)) return false; const d = P.map((p) => { const c = F.at(F.along(p)); return (p[0] - c.p[0]) * c.n[0] + (p[1] - c.p[1]) * c.n[1]; }); if (d.every((x) => Math.abs(Math.abs(x) - t / 2) < 0.03) && Math.max(...d) - Math.min(...d) < 0.06) return false;
+      const s = P.map((p) => F.along(p)), a = Math.min(...s), b = Math.max(...s), z0 = Math.min(...V.map((v) => v[2])), z1 = Math.max(...V.map((v) => v[2])); return b >= lo && a <= hi && S.some((q) => a >= q[0] && b <= q[1] && z0 >= q[2] && z1 <= q[3]); } }];
+  });
+}
+// is a level face at c, z inches up, the sill or the head of an opening in this wall?
+const spans = new WeakMap(), spanOf = (g) => { if (!spans.has(g)) { const F = frame(g.w); spans.set(g, { F, L: g.openings.map((o) => [(o.cut || o.rings?.flat() || []).map((p) => F.along(p)), o]).filter(([u]) => u.length).map(([u, o]) => [Math.min(...u) - 0.02, Math.max(...u) + 0.02, (o.sill ?? 0) - 0.1, (o.head ?? 0) + 0.1]) }); } return spans.get(g); };
+const edgeOf = (g, c, z) => { const { F, L } = spanOf(g); if (!L.length) return false; const s = F.along(c); return L.some((q) => s >= q[0] && s <= q[1] && z >= q[2] && z <= q[3]); };
 // a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face
 export function dress(m, geo, fp) {
-  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map();
+  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map(), holes = holesIn(W, fp);
   m.t.forEach((T, i) => {
-    const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { g, P, t } of W) { const q = g.w.look; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } } }
+    const n = N[i]; let look = holes.length && n ? holes.find((h) => h.on(T.map((k) => m.v[k])))?.look || null : null; if (!look && n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { g, P, t } of W) { const q = g.w.look; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
+      if (!look && !room) { const e = W.find(({ g, P, t }) => okLook(g.w.look) && [[P[0], P[1]], [P.at(-1), P.at(-2)]].some(([p, q]) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, u = [(p[0] - q[0]) / l, (p[1] - q[1]) / l]; return n[0] * u[0] + n[1] * u[1] > 0.99 && Math.abs((c[0] - p[0]) * u[0] + (c[1] - p[1]) * u[1]) < 0.1 && Math.hypot(c[0] - p[0], c[1] - p[1]) < t / 2; })); if (e) look = e.g.w.look; } }
+    // its top and its foot (not the sill or the head of an opening) are the wall's own too: the top of a garden wall, and of one the next storey stands on
+    if (!look && n && Math.abs(n[2]) > 0.99) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const z = m.v[T[0]][2]; for (const { g, P, t } of W) if (okLook(g.w.look)) { const d = across(P, c, t); if (d != null && Math.abs(d) < t / 2 + 0.02 && !edgeOf(g, c, z)) { look = { face: 'plain', color: g.w.look.color, course: 0 }; break; } } }
     const k = look ? JSON.stringify(look) : ''; if (!by.has(k)) by.set(k, { look, idx: [] }); by.get(k).idx.push(i);
   });
   return [...by.values()].map(({ look, idx }) => ({ look, mesh: idx.length === m.t.length ? m : sub(m, idx) }));
@@ -49,7 +66,7 @@ const PROUD = 0.9;      // inches a board stands off the siding
 function bar(ring, z0, z1) { const v = [...ring.map((p) => [p[0], p[1], z0]), ...ring.map((p) => [p[0], p[1], z1])], turn = ringArea(ring) < 0, t = FACE.map((q, i) => { const T = turn ? [q[0], q[2], q[1]] : [...q]; T.s = i >> 1; return T; }); return { v, t }; }
 // [{ color, mesh }], in inches from the level's floor. K: what roofs and cuts do to the walls of the level (carve.js, cutLevel)
 export function trims(geo, fp, clear, K = null) {
-  const out = [], W = dressed(geo).filter(({ g }) => g.w.look.trim), byWall = new Map(W.map((q) => [q.g.id, q])); const add = (color, m, id) => { const q = K ? K.piece(m, id) : m; if (q.t.length) out.push({ color, mesh: q }); }, high = (g, p) => K?.fit?.at(g, p) ?? Math.min(g.w.height ?? Infinity, clear);
+  const out = [], W = dressed(geo).filter(({ g }) => g.w.look.trim), byWall = new Map(W.map((q) => [q.g.id, q])); const add = (color, m, id) => { const q = K ? K.piece(m, id) : m; if (q.t.length) out.push({ color, mesh: q }); }, high = (g, p) => K?.fit?.at(g, p) ?? builtTo(g, clear);
   for (const { g, t } of W) {
     if (isCurved(g.w)) continue; const F = frame(g.w), c = g.w.look.casing ?? 4, T = t * CELL_IN; if (!(c > 0)) continue;
     for (const o of g.openings) {

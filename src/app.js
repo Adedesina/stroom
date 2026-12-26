@@ -16,7 +16,7 @@ import { draw } from './render.js';
 import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import * as hist from './history.js';
-import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, union, ringArea, area as ringsArea } from './walls.js';
+import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pastBy, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, union, ringArea, area as ringsArea } from './walls.js';
 import { frame, placeOn, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf, reachIn, furnArt } from './render.js';
 import { FLOORS, everyFloor } from './floors.js';
@@ -241,11 +241,11 @@ const curOver = () => lv.activeLevel(project).over;
 // the stairwells cut in each slab: slab i is opened by the stairs climbing from level i - 1
 // and by the rooms on level i that are open to below
 // and by tall openings: the floor stops at their glass (through.js)
-const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []]), ...pitsAt(l, i)]) : [...gardenWells(l.id === project.activeLevel ? state : levelState(l.id)), ...lv.holesOf(pitsAt(l, i))]));
+const wellsOf = (levels) => levels.map((l, i) => (i > 0 ? lv.holesOf([...(levels[i - 1].stairPlans || []).map((pl) => pl.wells || [pl.outline]), ...(l.lifts || []).filter((x) => x.from < i).map((x) => [x.outline]), l.opens || [], atGlass(l.id === project.activeLevel ? state : levelState(l.id), l.through, [levels[i - 1].cover || [], l.fp || []]), ...lv.pastWells(levels[i - 1].geo), ...postWells(levels, i), ...pitsAt(l, i)]) : [...gardenWells(l.id === project.activeLevel ? state : levelState(l.id)), ...lv.holesOf(pitsAt(l, i))]));
 // a lift with a pit under it opens the slab it starts on too
 const pitsAt = (l, i) => (l.lifts || []).filter((x) => x.pit && x.from === i).map((x) => [x.outline]).concat((l.stairPlans || []).filter((x) => x.pits).map((x) => x.pits));
 // What of a level the slab above it has to cover: not its terraces, nor what a sloped roof of its own covers. The floor above still has its own walls' outline (slabsOf)
-const coverOf = (s, geo, fp) => { const g = lv.openAbove(s), all = g.size ? lv.footprint(geo, g) : fp, own = roofedOver(s); return own.length && all.length ? difference(all, own) : all; };
+const coverOf = (s, geo, fp) => { const g = lv.openAbove(s); for (const id of lv.aloneLow(s, geo, fp)) g.add(id); const all = g.size ? lv.footprint(geo, g) : fp, own = roofedOver(s); return own.length && all.length ? difference(all, own) : all; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
 // ---------- levels ----------
@@ -255,6 +255,10 @@ const lvCache = new Map();
 const lvKey = (id) => lv.sourceOf(project, id);      // linked levels share one solved floor
 // the column grids that go on up into a level from the one below it (colgrid.js)
 const gridsUnder = (id) => { const at = project.levelOrder ? project.levelOrder.indexOf(lvKey(id)) : -1; if (at < 1) return {}; const b = project.levelOrder[at - 1]; return comesUp(levelState(b), b); };
+// the ceilings of the levels above this one, in inches over its own floor: how high a column goes that runs on past so many floors (structure.js, thru)
+const upsOf = (at) => { const O = project.levelOrder || [], out = []; if (at < 0) return out; let z = 0; const H = (i) => project.compartments[O[i]]?.height || lv.levelHeightDefault(); for (let i = at + 1; i < O.length; i++) { z += H(i - 1); out.push(z + H(i) - ((project.compartments[O[i + 1]] || project.compartments[O[i]])?.slab || lv.slabDefault())); } return out; };
+// the floors a column runs past are cut to its outline
+const postWells = (levels, i) => levels.slice(0, i).flatMap((l, j) => { const s = l.id === project.activeLevel ? state : levelState(l.id); return Object.values(s.columns || {}).filter((c) => (c.thru || 0) >= i - j).map((c) => footOfMember(s, c.id)); });
 function levelState(id) {
   const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key), up = gridsUnder(id), rise = Object.keys(up).length ? JSON.stringify(up) : '';
   let s;
@@ -264,13 +268,14 @@ function levelState(id) {
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
-  return s;
+  s.overH = project.compartments[project.levelOrder?.[at + 1]] ? over.slab || lv.slabDefault() : 0;      // what a wall that runs past the floor goes on up by (walls.js, pastBy)
+  s.ups = upsOf(at); return s;
 }
 // the solved geometry of a level that is not being edited (cached with its state)
 function levelGeo(id, lifts = []) {
   // by the height its walls have and by the lifts that cut doors here: linked levels can differ in both
-  const clearH = levelState(id).clearH, c = lvCache.get(lvKey(id)), k = clearH + (lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : ''), m = (c.by ||= new Map());
-  if (!m.has(k)) { if (m.size > 7) m.delete(m.keys().next().value); m.set(k, { A: analyze({ ...c.s, clearH }, { lifts }), cut: new Map() }); } return m.get(k);
+  const { clearH, overH } = levelState(id), c = lvCache.get(lvKey(id)), k = `${clearH}+${overH}` + (lifts.length ? JSON.stringify(lifts.map((l) => [l.id, l.doorLine, l.stop])) : ''), m = (c.by ||= new Map());
+  if (!m.has(k)) { if (m.size > 7) m.delete(m.keys().next().value); m.set(k, { A: analyze({ ...c.s, clearH, overH }, { lifts }), cut: new Map() }); } return m.get(k);
 }
 // the same with what comes up from the levels below cut out of its walls (through.js). The last few are kept, so pointing to and fro is quick
 function levelCut(id, lifts, through) {
@@ -312,7 +317,7 @@ function finishStack() {
   ui.under = below ? { rings: [...below.geo.plan, ...below.geo.apart.flatMap((g) => g.rings)], fp: below.fp, name: below.name } : null;
   ui.slab = stack.cur > 0 ? stack.slabs[stack.cur] : null;
   // the shapes of the other levels that stand in this one, or that this one stands on: [{ st, dz: how much higher this floor is, name }]
-  ui.around = stack.levels.flatMap((l, i) => { if (i === stack.cur) return []; const s = levelState(l.id), dz = me.elev - l.elev; return bodiesOf(s).length ? [{ st: s, dz, name: l.name, next: i === stack.cur - 1 }] : []; });
+  ui.around = stack.levels.flatMap((l, i) => { if (i === stack.cur) return []; const s = levelState(l.id), dz = me.elev - l.elev; return bodiesOf(s).length || (i < stack.cur && Object.values(s.columns || {}).some((c) => c.thru)) ? [{ st: s, dz, name: l.name, next: i === stack.cur - 1 }] : []; });
   ui.floor = { rings: stack.slabs[stack.cur] || [], slab: me.slab };
 }
 // what the 3D view stacks: every level at its floor with its walls' clear height, and the slabs between them
@@ -910,7 +915,7 @@ function dimsFor(F, pl, width) {
 }
 // how high the head of an opening can be: the top of its wall, or where it would meet the roof over it. At the least what it is, for one that already stands out of it
 function headMost(o, s = state) {
-  const w = s.walls[o.wall], H = w ? Math.min(wallHs(s, w), s.clearH ?? 1e4) : 96; if (!w) return H; const K = cutLevel(s, A.geo, s.clearH ?? null, { all: true }), r = K?.fit ? roomOver(K, A.geo.walls.get(w.id), o) : null; return r == null ? H : Math.floor((o.head + r) * 8 + 1e-3) / 8;
+  const w = s.walls[o.wall], H = w ? Math.min(wallHs(s, w), (s.clearH ?? 1e4) + pastBy(s, w)) : 96; if (!w) return H; const K = cutLevel(s, A.geo, s.clearH ?? null, { all: true }), r = K?.fit ? roomOver(K, A.geo.walls.get(w.id), o) : null; return r == null ? H : Math.floor((o.head + r) * 8 + 1e-3) / 8;
 }
 // what the Opening tray holds, as the edit that puts it at sc along a wall. null: no room there
 const bentIn = (wallId, s, width) => { const w = state.walls[wallId]; return isCurved(w) && tooBent(bowAt(frame(w), s, width)); }, BENT = 'This garage door is straight and the wall curves. Pick Side-sliding, which follows the wall';
@@ -2095,6 +2100,7 @@ function showAll() { const ids = [...Object.values(state.furn), ...Object.values
 function delSelected() {
   const ids = selIds(); if (!ids.length) return;
   const L = ids.filter((id) => locked(state, id)); if (L.length) { toast('Locked items stay. Press L to unlock them first.'); return; }
+  if (elev?.knobs?.pattern && ids.length === 1) return elev.knobs.out();      // one hole of a block wall stands for all of them, unless Only this one is ticked
   ui.selSet.clear(); const come = hangsOn(state, ids);      // the holes in it and the pieces on it
   const ops = [...ids, ...come].map((id) => state.furn[id] ? { t: 'delFurn', id, type: state.furn[id].type } : state.walls[id] ? { t: 'delWall', id } : state.doors[id] ? { t: 'delDoor', id } : state.stairs?.[id] ? { t: 'delStair', id, lift: isLift(state.stairs[id]), ...(isEsc(state.stairs[id]) ? { esc: true } : {}) } : state.cases?.[id] ? { t: 'delCase', id, label: `Removed a ${caseName(state.cases[id]).toLowerCase()}` } : state.shapes?.[id] ? { t: 'delShape', id } : memberOf(state, id) ? { t: 'delMember', id } : { t: 'delWin', id });
   const n = come.filter((id) => state.shapes[id].cut).length, k = come.length - n, with_ = [n && `${n > 1 ? `${n} holes` : 'its hole'}`, k && `${k > 1 ? `${k} pieces` : 'the piece'} joined to it`].filter(Boolean).join(' and '), label = come.length ? `Deleted ${what(state, ids)} with ${with_}` : `Deleted ${ids.length} items`;

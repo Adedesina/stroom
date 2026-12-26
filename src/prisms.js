@@ -1,5 +1,5 @@
 // Pure geometry shared by the 3D view and the 2D section drawing (no three.js).
-import { arcStep, ringArea, wallOutline } from './walls.js';
+import { arcStep, ringArea, wallOutline, builtTo } from './walls.js';
 import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
@@ -88,7 +88,7 @@ export const allGlass = (o) => !!o.virtual && String(o.id).startsWith('gl:');
 export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
   const out = [];
   for (const g0 of geo.walls.values()) {
-    const plain = clearIn == null ? g0 : { ...g0, h: g0.w && g0.w.height != null ? Math.min(g0.w.height, clearIn) : clearIn }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
+    const plain = clearIn == null ? g0 : { ...g0, h: builtTo(g0, clearIn) }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {

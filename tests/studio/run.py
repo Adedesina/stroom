@@ -3774,4 +3774,72 @@ def _(a):
     o = {'forty kinds and more': r['n'] >= 40 or r['n'], 'inside its place, on the floor': r['wrong'] == [] or r['wrong'], 'light': r['most'] < 13000 or r['most']}
     put_ops(a, FURN('b', 'bed_queen', 4, 2), FURN('t', 'dining4', 6, 18)); a.key('3'); a.w(1500); a.shot('FN09'); o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+BRICKED = {'face': 'brick', 'color': '#b5654a', 'course': 2.67, 'trim': None, 'casing': 4}
+def two_up(a, look=BRICKED):
+    a.reset([{**o, 'thick': 8, **({'look': look} if look else {})} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.p.locator('.lvls .lv-r').last.click(); a.w(400); a.key('Escape'); a.ev('(__rg.studio.go("elev", "s"), 0)'); a.w(700)
+    if a.p.is_visible('#evUp'): a.p.select_option('#evUp', '1'); a.w(400)
+
+@test('BW01', 'A wall of open blocks in one drag, up and along: the holes go past the floor, the wall runs on beside it and the floor stops behind; one undo takes it all back')
+def _(a):
+    two_up(a); o = {}; a.tile('Blocks'); a.pull((60, 12), (156, 204)); a.w(700); W = list(a.st('wins').values()); R = list(a.st('rows').values()); a.shot('BW01')
+    o['8 by 16'] = (len(R), len(W)) == (16, 128) or (len(R), len(W)); o['holes 8 in, 12 in apart'] = {(round(q['width'] * 6, 1), round(q['head'] - q['sill'], 1)) for q in W} == {(8.0, 8.0)}; z = sorted({q['sill'] for q in W}); o['evenly up, over the floor too'] = all(abs(q - p - 12) < 1e-6 for p, q in zip(z, z[1:])) and z[-1] > 180 or z
+    o['open'] = all(q.get('fill') == 'none' for q in W); o['the wall runs past the floor'] = a.st('walls')['s'].get('past') is True
+    q = a.ev("""(() => { const S = __rg.stack, up = S.levels[1], A = up.A, slab = S.slabs[1], g = __rg.A.geo.walls.get('s'), area = (R) => Math.abs(R.reduce((n, r) => n + r.reduce((m, p, i) => { const q = r[(i + 1) % r.length]; return m + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0)); return { up: g.up, cut: [...A.geo.walls.values()].flatMap((w) => w.openings).filter((x) => x.id.startsWith('up:')).length, slab: area(slab), whole: area(S.levels[1].fp) }; })()"""); o['as high as the floor is thick'] = q['up'] == 12 or q; o['cut in the wall above'] = q['cut'] >= 48 or q; o['the floor stops at its inner face'] = q['slab'] < q['whole'] - 20 or q
+    a.key('Escape'); a.key('Meta+z' if a.ev("navigator.platform.includes('Mac')") else 'Control+z'); a.w(400); o['one undo'] = a.n('wins') == 0 and a.n('rows') == 0 and not a.st('walls')['s'].get('past') or [a.n('wins'), a.n('rows')]; return yes(o)
+
+@test('BW02', 'A wall of blocks is changed as one: how many, how many rows up, the size of the holes, how far up it goes; one hole can be changed or closed by itself')
+def _(a):
+    two_up(a); o = {}; a.tile('Blocks'); a.pull((60, 12), (156, 84)); a.w(500); size = lambda: (a.n('rows'), a.n('wins')); o['8 by 6'] = size() == (6, 48) or size(); o['it stays under the floor'] = not a.st('walls')['s'].get('past')
+    a.knob('Rows up', ['ArrowDown']); o['5 rows'] = size() == (5, 40) or size(); a.knob('How many', ['ArrowDown', 'ArrowDown']); o['6 along'] = size() == (5, 30) or size()
+    a.knob('Width', ['ArrowUp'] * 2); a.knob('Height', ['ArrowUp'] * 2); s = {(round(q['width'] * 6, 2), round(q['head'] - q['sill'], 2)) for q in a.st('wins').values()}; o['all alike'] = len(s) == 1 and s != {(8.0, 8.0)} or s
+    f = a.p.locator('[data-f=z1]'); f.fill("8'"); f.press('Enter'); a.w(400); t = max(q['head'] for q in a.st('wins').values()); o['up to 8 ft'] = 84 < t < 96 and size()[0] == 6 or [t, size()]
+    n = size()[1]; a.p.check('#evOnly'); a.w(200); a.p.click('#sDelOpen'); a.w(400); o['one closed'] = size()[1] == n - 1 or size(); w = list(a.st('wins').values())[7]; a.tap((w['s'] + w['width'] / 2) * 6, (w['sill'] + w['head']) / 2); a.w(300)
+    if a.p.is_checked('#evOnly'): a.p.uncheck('#evOnly'); a.w(200)
+    a.knob('Rows up', ['ArrowUp']); o['still closed after'] = size()[1] == 6 * 7 - 1 or size(); a.shot('BW02'); a.p.click('#sDelOpen'); a.w(400); o['all taken out'] = size() == (0, 0) or size(); return yes(o)
+
+@test('BW03', 'One opening, or a row, is repeated up the wall with one knob, and back; an entrance is not; played back from its steps it is the same')
+def _(a):
+    a.reset([{**o, 'thick': 8} for o in ROOM]); o = {}; a.ev('(__rg.studio.go("elev", "s"), 0)'); a.w(600); a.tile('Flat'); a.pull((60, 60), (84, 76)); a.w(300); one = list(a.st('wins'))[0]
+    a.knob('Rows up', ['ArrowUp'] * 3); o['4 up'] = (a.n('rows'), a.n('wins')) == (4, 4) or [a.n('rows'), a.n('wins')]; o['the first is still there'] = one in a.st('wins') or sorted(a.st('wins')); a.knob('How many', ['ArrowUp', 'ArrowUp']); o['3 along'] = a.n('wins') == 12 or a.n('wins'); a.shot('BW03')
+    was = a.st('wins'); again = a.ev("(async () => { const h = await import('/src/history.js'), p = JSON.parse(JSON.stringify(__rg.project)); return JSON.stringify(h.stateAt(p, p.head).wins) === JSON.stringify(__rg.state.wins); })()"); o['replayed the same'] = again is True or again
+    a.knob('Rows up', ['ArrowDown'] * 3); o['one row again'] = (a.n('rows'), a.n('wins')) == (1, 3) and one in a.st('wins') or [a.n('rows'), a.n('wins')]
+    [(a.tap((w['s'] + w['width'] / 2) * 6, (w['sill'] + w['head']) / 2), a.w(150), a.key('Delete'), a.w(300)) for w in list(a.st('wins').values())]; a.tile('Flat'); a.pull((60, 0), (110, 84)); a.w(300); a.p.click('#evDoor'); a.w(400); n = a.n('wins'); a.knob('Rows up', ['ArrowUp']); o['an entrance is not'] = a.n('wins') == n == 1 or a.n('wins'); return yes(o)
+
+@test('BW04', 'The paint of a wall goes on into its open holes, over its top and over the edge of the floors: from outside no floor shows')
+def _(a):
+    two_up(a); o = {}; a.tile('Blocks'); a.pull((60, 12), (108, 60)); a.w(500)
+    look = """(async () => { const F = await import('/src/finish.js'), B = await import('/src/built.js'), L = await import('/src/levels.js'), K = await import('/src/skin.js'), S = __rg.stack, A = __rg.A, c = __rg.state.clearH, b = B.builtLevel(A.geo, c, null).list[0].mesh, D = F.dress(b, A.geo, L.footprint(A.geo)), at = (T) => [0, 1, 2].map((k) => (b.v[T[0]][k] + b.v[T[1]][k] + b.v[T[2]][k]) / 3), n = (p) => D.filter((d) => !!d.look === p).reduce((m, d) => m + d.mesh.t.filter((T) => { const v = T.map((i) => d.mesh.v[i]), q = [0, 1, 2].map((k) => (v[0][k] + v[1][k] + v[2][k]) / 3), y = __rg.state.walls.s.y1 * 6; return q[0] > 130 && q[0] < 182 && q[2] > 10 && q[2] < 62 && Math.abs(q[1] - y) < 3.9; }).length, 0);
+      const E = K.edgesWorn(S.slabs[1], { geo: A.geo, clear: c }, { geo: S.levels[1].A.geo, clear: c }), R = K.edgesWorn(S.roof, { geo: S.levels[1].A.geo, clear: c }, null); return { painted: n(true), plain: n(false), floor: [E.length, E.filter((e) => e.worn && e.look && e.low && e.high).length], roof: [R.length, R.filter((e) => e.worn && !e.high).length] }; })()"""
+    q = a.ev(look); o['inside the holes'] = q['painted'] >= 128 and q['plain'] == 0 or q; o['every edge of the floor'] = q['floor'][0] == q['floor'][1] or q; o['and of the roof'] = q['roof'][0] == q['roof'][1] or q
+    a.p.locator('.tac').get_by_text('Glass', exact=True).click(); a.w(500); q = a.ev(look); o['with glass its sides stay plain'] = q['painted'] == 0 and q['plain'] > 0 or q; a.key('Escape'); a.key('Escape'); a.key('3'); a.w(1200); a.shot('BW04')
+    low = a.ev("""(async () => { const L = await import('/src/levels.js'), W = await import('/src/walls.js'), M = await import('/src/model.js'); let s = M.cloneState(__rg.state); s = M.applyOp(s, { t: 'addWall', id: 'g', x1: -20, y1: 60, x2: 60, y2: 60, height: 80, thick: 8 }); const g = W.solveWalls(s), fp = L.footprint(g); return L.aloneLow(s, g, fp); })()"""); o['nothing is carried over a garden wall'] = low == ['g'] or low; return yes(o)
+
+@test('BW05', 'A wall runs past the floor and back with one tick; a wall with a height of its own is not asked; nothing changes in a drawing that does not use it')
+def _(a):
+    two_up(a, None); o = {}; H = lambda: a.ev("(async () => { const B = await import('/src/built.js'); return Math.max(...B.builtLevel(__rg.A.geo, __rg.state.clearH, null).list[0].mesh.v.map((p) => p[2])); })()"); c = a.ev('__rg.state.clearH'); o['under the floor'] = abs(H() - c) < .01 or H()
+    a.p.click('#evRunOn'); a.w(500); o['past it'] = abs(H() - c - 12) < .01 or H(); a.p.click('#evRunOn'); a.w(500); o['and back'] = abs(H() - c) < .01 and 'past' not in a.st('walls')['s'] or [H(), a.st('walls')['s']]
+    a.ev("(__rg.commit({ t: 'editWall', id: 's', set: { height: 90 } }), 0)"); a.w(500); o['not asked of a lower wall'] = a.p.locator('#evRunOn').count() == 0; return yes(o)
+
+@test('BW06', 'A round concrete column that goes past the floor above: one press for round, one knob for the floors; its height follows the storeys, the floor is cut round it, and the level above shows it in its plan')
+def _(a):
+    two_up(a, None); o = {}; a.key('Escape'); a.key('1'); a.w(300); a.ev("(__rg.switchLevel(__rg.project.levelOrder[0]), 0)"); a.w(500); frame_(a, 'Column'); a.click(20, 16); a.w(300); c = list(a.st('columns'))[0]; away(a); a.click(20, 16); a.w(300); a.tool('frame'); o['picked'] = a.ids() == [c] or a.ids()
+    page_(a, 'Material'); page_(a, 'Concrete'); page_(a, 'Size'); page_(a, 'Round'); S = a.st('columns')[c]['sec']; o['round'] = S.get('round') is True and S['bars']['bot'][0] >= 6 and not S['bars'].get('top') or S; a.shot('BW06a')
+    top = "(async () => { const F = await import('/src/structure.js'), f = F.frameOf(__rg.state).cols[0], q = __rg.stack, r = (R) => Math.abs(R.reduce((n, p) => n + p.reduce((m, a, i) => { const b = p[(i + 1) % p.length]; return m + a[0] * b[1] - b[0] * a[1]; }, 0) / 2, 0)); return [f.top, __rg.state.clearH, r(q.slabs[1]) * 36]; })()"
+    a0 = a.ev(top); a.knob('Floors past', ['ArrowUp']); a1 = a.ev(top); a.w(300); o['up to the next ceiling'] = abs(a0[0] - a0[1]) < .01 and abs(a1[0] - a1[1] - 120) < .01 or [a0, a1]; d = S['d']; o['the floor is cut round it'] = abs((a0[2] - a1[2]) / (3.1416 * d * d / 4) - 1) < .03 or [a0, a1]
+    [a.key('Escape') for _ in range(3)]; a.key('3'); a.w(1200); a.p.locator('.tac').get_by_text('Cut open').click(); a.w(1500); a.shot('BW06b')
+    a.key('1'); a.w(400); a.ev("(__rg.switchLevel(__rg.project.levelOrder[1]), 0)"); a.w(700); a.shot('BW06c'); g = a.ev("(() => { const c = __rg.studio.api.cv, k = c.width / c.clientWidth, r = c.getBoundingClientRect(), p = __rg.toScreen(20, 16), d = c.getContext('2d').getImageData((p[0] - r.left) * k, (p[1] - r.top) * k, 1, 1).data; return d[0]; })()"); o['cut in the plan above'] = g < 200 or g
+    a.ev("(__rg.switchLevel(__rg.project.levelOrder[0]), 0)"); a.w(400); away(a); a.click(20, 16); a.w(300); a.tool('frame'); a.knob('Floors past', ['ArrowDown']); q = a.ev(top); o['and back'] = [round(x, 3) for x in q] == [round(x, 3) for x in a0] or [q, a0]; page_(a, 'Square'); o['square again'] = not a.st('columns')[c]['sec'].get('round'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('BW07', 'The edges of a solid made round, at the top and underneath, and its sides leaning in, with a knob each: the solid is closed and as large as it should be; what does not fit is said, and nothing changes')
+def _(a):
+    a.reset(); o = {}; sq = {'pts': [{'p': [0, 0]}, {'p': [240, 0]}, {'p': [240, 100], 'mid': [225.4, 135.4]}, {'p': [190, 150]}, {'p': [0, 150]}]}
+    a.ev("(q => { __rg.commit({ t: 'addShape', id: 'sh', shape: { make: 'extrude', as: 'roof', at: { o: [0, 0, 96], u: [1, 0, 0], v: [0, 1, 0] }, profile: q, h: 12 } }); return 0; })", sq); a.w(400); a.ev("(__rg.studio.api.select(['sh']), 0)"); a.w(300); a.tool('shape'); a.w(300)
+    V = lambda: a.ev("(async () => { const S = await import('/src/solids.js'), L = await import('/src/loft.js'), q = S.solidOf(__rg.state.shapes.sh); if (q.say) return q.say; const m = q.mesh || q, z = m.v.map((p) => p[2]); return { closed: L.closed(m), vol: Math.abs(L.volume(m)), lo: Math.min(...z), hi: Math.max(...z), x: [Math.min(...m.v.map((p) => p[0])), Math.max(...m.v.map((p) => p[0]))], foot: Math.min(...m.v.filter((p) => p[2] < 96.01).map((p) => p[0])) }; })()")
+    was = V(); page = lambda k: (a.p.locator('.tac').get_by_role('radio', name=k, exact=True).click(), a.w(250)); page('Edges'); kn(a, 'Round top', 4); q = V(); area, round_ = was['vol'] / 12, 2 * (240 + 150) - 100 + 78.6; cut = (1 - 3.14159 / 4) * 16 * round_
+    o['closed'] = q['closed'] is True; o['rounded off as much as it should'] = abs((was['vol'] - q['vol']) / cut - 1) < .06 or [was['vol'] - q['vol'], cut]; o['as large as before'] = q['x'] == was['x'] and q['hi'] == was['hi'] or q
+    kn(a, 'Round foot', 4); q2 = V(); o['underneath too'] = q2['closed'] and q2['vol'] < q['vol'] - cut * .9 or q2; kn(a, 'Foot set in', 6); q3 = V(); o['its sides lean'] = q3['closed'] and q3['foot'] > 6 and 0 < q3['x'][0] < 4 or q3; a.shot('BW07')
+    sh = a.st('shapes')['sh']; kn(a, 'Round top', 11); o['too round for its height'] = a.st('shapes')['sh'] == sh or a.st('shapes')['sh'].get('edge'); a.key('Escape'); a.key('3'); a.w(1200); a.shot('BW07b')
+    for _ in range(3): a.key('Control+z'); a.w(200)
+    o['and back'] = V()['vol'] == was['vol'] and 'edge' not in a.st('shapes')['sh'] or a.st('shapes')['sh'].get('edge'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 if __name__ == '__main__': main()

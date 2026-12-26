@@ -13,7 +13,7 @@ import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
 import { doorPieces } from './doors.js';
 import { partsOf as caseParts } from './casework.js';
-import { union, ringArea, intersect, CELL_IN, centerline } from './walls.js';
+import { union, ringArea, intersect, CELL_IN, centerline, builtTo } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, allGlass, doorTop, DOOR_H, CUT } from './prisms.js';
 import { inView, wellSmooth } from './stairdraw.js';
@@ -70,7 +70,7 @@ export function builtSoon(geo, clearIn, ready, fit = null) {
   waiting = true;
   due = setTimeout(() => { const L = asked; asked = []; const next = () => { if (turn !== mine) return; const q = L.shift(); if (!q) { waiting = false; ready(); return; } builtLevel(...q); setTimeout(next, 8); }; next(); }, 250); return null;
 }
-const keyOf = (geo, c, fit) => JSON.stringify([c, fit?.key, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
+const keyOf = (geo, c, fit) => JSON.stringify([c, fit?.key, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.up, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
 // Does a point lie nearer than r to a line of many short pieces? The pieces are sorted into squares first, so a point asks only the few beside it, not the whole curve
 function beside(P, r) {
@@ -89,7 +89,7 @@ export function smoothOf(walls) {
 }
 
 function make(geo, clearIn, fit) {
-  const G = [...geo.walls.values()].map((g) => ({ ...g, H: g.w && g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h })), wrong = [], list = [], solidsOf = new Map();
+  const G = [...geo.walls.values()].map((g) => ({ ...g, H: builtTo(g, clearIn) })), wrong = [], list = [], solidsOf = new Map();
   for (const b of geo.solids || []) if (b.body && b.form?.ok && geo.walls.get(b.wall)?.w) solidsOf.set(b.id, b);
   // walls that are kept apart (an end set to "off") are a joint somebody asked for: they stay solids of their own
   const apart = G.filter((g) => g.off?.[0] || g.off?.[1]), one = G.filter((g) => !apart.includes(g));
@@ -234,7 +234,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
 const JAMB = 2, lined = new WeakMap();
 export function fittings(geo, clearIn, K = null) {
   const key = `${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
-  const parts = { frame: [] }, whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
+  const parts = { frame: [] }, whole = footprintOf(geo); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const F = frame(g.w), H = builtTo(g, clearIn), T = g.t * CELL_IN;
     for (const o of g.openings) {
       const door = !!o.leaf && !o.leaf.lift && !o.leaf.bare, win = o.kind === 'window'; if (o.form || o.shape || o.door || o.virtual || o.fill || o.mullions || !(door || win) || !o.cut?.length) continue;
       const S = o.cut.map((p) => F.along(p) * CELL_IN), a = Math.min(...S), b = Math.max(...S), lo = door ? 0 : o.sill ?? 30, hi = Math.min(H, door ? DOOR_H * 12 : o.head ?? 84); if (!(b - a > 3 * JAMB) || hi - lo < 3 * JAMB) continue;
