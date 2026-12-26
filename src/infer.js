@@ -30,7 +30,7 @@ export const TOL = { point: 10, guide: 8, wall: 9 };
 // the ground, however far out the view is. Ends, walls, lot lines and square directions keep their full screen reach. (cells)
 const FAR_REACH = 4;
 const KIND = { end: 'Endpoint', mid: 'Midpoint', cross: 'Intersection', center: 'Centre', ref: 'Point', track: 'Aligned', on: 'On wall', perp: 'Perpendicular', parallel: 'Parallel', axis: '', angle: '', equal: 'Equal length', grid: '', free: 'Snapping off', locked: 'Locked',
-  corner: 'Lot corner', online: 'On lot line', lparallel: 'Parallel to lot line', lperp: 'Perpendicular to lot line', csaxis: 'Axis', ext: 'Lot line extended', loose: '' };
+  corner: 'Lot corner', online: 'On lot line', gcross: 'Grid crossing', ongrid: 'On grid line', lparallel: 'Parallel to lot line', lperp: 'Perpendicular to lot line', csaxis: 'Axis', ext: 'Lot line extended', loose: '' };
 const PLAN_CS = { a: 0, o: [0, 0], u: [1, 0], v: [0, 1], step: 15, snap: true, plan: true, name: 'Global' };
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -71,8 +71,8 @@ function linesOf(lines, walls) {
   let c = by.get(walls); if (c) return c;
   const pts = [], segs = [], seen = new Set();
   for (const ln of lines) {
-    segs.push({ id: ln.id, P: ln.P, line: true });
-    if (!ln.curve) for (const p of ln.P) { const k = `${p[0].toFixed(5)},${p[1].toFixed(5)}`; if (seen.has(k)) continue; seen.add(k); pts.push({ p, kind: 'corner', id: ln.id }); }
+    segs.push({ id: ln.id, P: ln.P, line: true, grid: ln.kind === 'grid' });
+    for (const p of ln.curve ? ln.P.filter((_, i) => ln.cross?.[i]) : ln.P) { const k = `${p[0].toFixed(5)},${p[1].toFixed(5)}`; if (seen.has(k)) continue; seen.add(k); pts.push({ p, kind: ln.kind === 'grid' ? 'gcross' : 'corner', id: ln.id }); }
   }
   for (const g of walls) for (const ln of lines) for (let m = 1; m < g.P.length; m++) { const x = segX(g.P[m - 1], g.P[m], ln.P[0], ln.P[1]); if (x) pts.push({ p: x, kind: 'cross', id: g.id }); }
   c = { pts, segs }; by.set(walls, c); return c;
@@ -111,7 +111,7 @@ export function infer(p, ctx) {
   const usable = (c) => c.id !== ctx.skip && !(ctx.skipPt && dist(c.p, ctx.skipPt) < 1e-6) && !(from && dist(c.p, from) < 1e-6);
   const refs = (ctx.refs || []).filter((r) => !(from && dist(r, from) < 1e-6) && !(ctx.skipPt && dist(r, ctx.skipPt) < 1e-6));
   const walls = list.filter((g) => g.id !== ctx.skip).concat(LN ? LN.segs : []);
-  const onKind = (g) => (g.line ? 'online' : 'on');
+  const onKind = (g) => (g.grid ? 'ongrid' : g.line ? 'online' : 'on');
 
   // a locked direction: every answer lies on the line from 'from' along it
   if (ctx.lock && from) {
@@ -230,7 +230,7 @@ export function infer(p, ctx) {
   const l = toLoc(cs, q);
   return out(fromLoc(cs, [gr(l[0]), gr(l[1])]), 'grid', null, [], {}, cs);
 }
-function rank(kind) { return { end: 0, cross: 1, corner: 1, mid: 2, center: 3, ref: 4, perp: 0, lperp: 0, parallel: 1, lparallel: 1, axis: 2, csaxis: 2, angle: 3 }[kind] ?? 9; }
+function rank(kind) { return { end: 0, cross: 1, corner: 1, gcross: 1, mid: 2, center: 3, ref: 4, perp: 0, lperp: 0, parallel: 1, lparallel: 1, axis: 2, csaxis: 2, angle: 3 }[kind] ?? 9; }
 function nearestOn(walls, q, tol) { let b = null, bg = null; for (const g of walls) { const c = closest(g.P, q); if (c.d < tol && (!b || c.d < b.d)) { b = c; bg = g; } } return b && { q: b.q, g: bg }; }
 // the angle fan of the axes: exact axis vectors at the quarter turns, cos/sin between
 function dirAt(cs, deg) {
@@ -258,7 +258,7 @@ function out(x, kind, from, guides, extra = {}, cs = PLAN_CS) {
   if (kind === 'track' && extra.ext) label = KIND.ext;
   if ((kind === 'dir' || kind === 'equal') && extra.dirKind && K(extra.dirKind)) label = kind === 'equal' ? `${K(extra.dirKind)} · equal length` : K(extra.dirKind);
   if (kind === 'track' && extra.dirKind && K(extra.dirKind)) label = `${K(extra.dirKind)} · ${extra.ext ? 'lot line extended' : 'aligned'}`;
-  if ((kind === 'on' || kind === 'online') && extra.dirKind && K(extra.dirKind)) label = `${K(extra.dirKind)} · ${kind === 'online' ? 'on lot line' : 'on wall'}`;
+  if ((kind === 'on' || kind === 'online' || kind === 'ongrid') && extra.dirKind && K(extra.dirKind)) label = `${K(extra.dirKind)} · ${kind === 'ongrid' ? 'on grid line' : kind === 'online' ? 'on lot line' : 'on wall'}`;
   if (extra.alt > 1) label = `${label} (Tab: ${extra.altI + 1} of ${extra.alt})`;
   if (from) {
     // the angle is read from the active axes' x (anticlockwise), so a wall along a lot line reads 0°, square to it 90°

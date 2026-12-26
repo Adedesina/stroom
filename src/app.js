@@ -1,3 +1,4 @@
+import { shapesUnder } from './gridwalls.js';
 import { landOf, within, offEdge, gardenWells } from './ground.js';
 import { gardenNotes } from './gardenadvice.js';
 import { GroundTool } from './groundtool.js';
@@ -58,7 +59,10 @@ import { withOffset } from './shapeoffset.js';
 import { PX, pngOf, give, isBlank, onSheet, printing } from './paper.js';
 import { finger, reach, slop, held, say as said } from './finger.js';
 import { RoofTool, isRoof } from './rooftool.js';
+import { comesUp, pathsOf } from './colgrid.js';
+import { fitGrid, fullest } from './gridfit.js';
 import { FrameTool, lintelFor, offerLintel } from './frametool.js';
+import { wallHelp, wallsOver, whoRests } from './underbeam.js';
 import { sideways } from './sideways.js';
 import { memberOf, isColumn, frameOf, workOut, workAll, firstOf, placeOf, nameOf as memberName, wordFor, CHECK, pct, needLintel, hasFrame } from './structure.js';
 import { footOfMember } from './framing.js';
@@ -247,11 +251,13 @@ const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((
 // (the site compartment places the building; Level 1 says which way it faces), and every level reads them from there.
 const lvCache = new Map();
 const lvKey = (id) => lv.sourceOf(project, id);      // linked levels share one solved floor
+// the column grids that go on up into a level from the one below it (colgrid.js)
+const gridsUnder = (id) => { const at = project.levelOrder ? project.levelOrder.indexOf(lvKey(id)) : -1; if (at < 1) return {}; const b = project.levelOrder[at - 1]; return comesUp(levelState(b), b); };
 function levelState(id) {
-  const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key);
+  const key = lvKey(id), st = lv.storeOf(project, id), b = hist.branch(st), last = b.ops[st.head - 1] || null, c = lvCache.get(key), up = gridsUnder(id), rise = Object.keys(up).length ? JSON.stringify(up) : '';
   let s;
-  if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last) s = c.s;
-  else { s = hist.stateAt(st); lvCache.set(key, { b: b.id, head: st.head, n: b.ops.length, last, s }); }
+  if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last && c.rise === rise) s = c.s;
+  else { s = hist.stateAt(st, st.head, up); lvCache.set(key, { rise, b: b.id, head: st.head, n: b.ops.length, last, s }); }
   if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
@@ -696,6 +702,7 @@ function commit(op, first = null) {
 }
 function put(op) {
   const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
+  if (state.grids) { const t = cloneState(state); applyOp(t, structuredClone(op)); const u = shapesUnder(t); if (u) op.under = u; }      // walls that follow a grid from the level below: which shape it has now
   for (const q of mt.matSteps(op)) mt.putMats(project, q.set, q.was);      // the building's materials change with the step that says so
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
@@ -984,7 +991,7 @@ const sub2 = (a, b) => [a[0] - b[0], a[1] - b[1]], unit = (v) => { const l = Mat
 const DRAWS = new Set(['wall', 'arc', 'curve']);
 // shapes under the hand (shapetool.js). The plan's pointer is offered to it first while its tray is open or a shape is picked
 // columns and beams under the hand (frametool.js): offered the pointer in the same way
-let frames = null; const framing = () => !!frames && !ui.in3d && (ui.tool === 'frame' || (ui.tool === 'select' && (frames.open || !!frames.id)) || hasFrame(state));      // an end with nothing under it is marked whatever tool is open
+let frames = null; const framing = () => !!frames && !ui.in3d && (ui.tool === 'frame' || (ui.tool === 'select' && (frames.open || !!frames.id)) || hasFrame(state) || !!state.grids);      // an end with nothing under it is marked whatever tool is open
 let ground = null, shapes = null, pull = null; const shaping = () => !!shapes && !ui.in3d && (shapes.open ? ui.tool === 'shape' || ui.tool === 'select' : ui.tool === 'select' && !!shapes.id);
 let drag = null, spaceDown = false, altDown = false, lockDir = null, chain = null;   // chain: click-click drawing { a, into, lastLen }
 let lastPointerType = 'mouse';
@@ -1002,7 +1009,7 @@ function cursorFor() {
 }
 // Neighbours' parcel lines pull on the pointer only when the view is close enough to tell them apart (the snap reach is
 // 2 ft or less on the ground). Zoomed out over a whole block they would drag every click onto someone else's corner.
-const snapLines = () => (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines);
+const snapLines = () => { const L = (TOL.point / view.scale <= 4 ? ui.ctxLines : ui.lotLines) || [], G = state.grids; if (!G) return L; if (ui.gridSnap?.L !== L || ui.gridSnap.G !== JSON.stringify(G)) ui.gridSnap = { L, G: JSON.stringify(G), all: [...L, ...Object.values(G).flatMap(pathsOf)] }; return ui.gridSnap.all; };
 // the grid is 6 in; zoomed in close enough to see them, 3 in and then 1 in steps
 const snapTo = (v, g) => Math.round(Math.round(v / g) * g * 1e6) / 1e6;
 const gridStep = (k = view.scale) => (ui.gridIn > 0 ? ui.gridIn / CELL_IN : k >= 40 ? 1 / 6 : k >= 20 ? 0.5 : 1);
@@ -2609,10 +2616,10 @@ function forkList() {
 const metricCache = new Map();
 function branchSummary(b) {
   if (b.id === L().current && L().head === b.ops.length && !preview) return A;      // the floor on screen is already worked out
-  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '');
+  const key = project.activeLevel + ':' + b.id + ':' + b.ops.length + (ui.lens.code ? ':code' : '') + JSON.stringify(gridsUnder(project.activeLevel));
   if (!metricCache.has(key)) {
     const p = { ...L(), current: b.id, head: b.ops.length };
-    metricCache.set(key, analyze(hist.stateAt(p), { code: ui.lens.code }));
+    metricCache.set(key, analyze(hist.stateAt(p, p.head, gridsUnder(project.activeLevel)), { code: ui.lens.code }));
   }
   return metricCache.get(key);
 }
@@ -2639,7 +2646,7 @@ function renderDiff() {
   const el = $('diff'); if (!el) return;
   const other = L().branches[compareWith];
   if (!other) { el.innerHTML = ''; return; }
-  el.innerHTML = hist.diffSentences(A, branchSummary(other), state, hist.stateAt({ ...L(), current: other.id, head: other.ops.length })).map((t) => `<li>${esc(t)}</li>`).join('');
+  el.innerHTML = hist.diffSentences(A, branchSummary(other), state, hist.stateAt({ ...L(), current: other.id, head: other.ops.length }, other.ops.length, gridsUnder(project.activeLevel))).map((t) => `<li>${esc(t)}</li>`).join('');
 }
 
 // ---------- timeline ----------
@@ -2877,8 +2884,8 @@ const api = {
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return null; const [x, y] = px(ui.roomPt); return { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   dragging: () => !!(drag && drag.moved && drag.mode !== 'pan') || !!placing || !!shapes.drag?.live,
   // for columns and beams (frametool.js)
-  sim: simApi, get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times, risesOf())[curLevel()], air_: () => placeOf(frameLevels(), risesOf()), pushed, place_: (set, label) => { if (project.levelOrder?.length && project.activeLevel !== lv.L1) { toast('Snow, wind and earthquake belong to the whole building: set them on Level 1'); return false; } const loads = { ...(state.site?.loads || {}), ...set }; for (const k of Object.keys(loads)) if (loads[k] == null) delete loads[k]; commit({ t: 'setSite', set: { loads }, label }); return true; }, offerLintel: (o) => offerLintel(state, o, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()) }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: () => aboveWork(true),
-  playSays: () => { const f = firstOut(), t = ui.play.times, L = frameLevels(), lvl = f && stack?.levels?.length > 1 && f.level !== curLevel() ? ` (${lv.levelList(project)[f.level]?.name})` : ''; if (!L.some(hasFrame)) return ['Nothing to load yet: draw a beam']; if (!f) return [`No part reaches its limit at up to 40 times the load Stroom counts. Sag is drawn ${SAG} times larger`]; const n = memberName(L[f.level], f.id) + lvl, how = CHECK[f.k].toLowerCase(), at = f.times === 0 ? 'under its own weight and the floor alone' : `at ${f.times.toFixed(2)} times the load of people and furniture`; return t >= f.times - 1e-9 ? [`${n} reaches its limit first: ${how}, ${at}. Sag is drawn ${SAG} times larger`, true] : [`${n} would be the first to reach its limit, ${at}. Sag is drawn ${SAG} times larger`]; },
+  sim: simApi, get frames() { return frames; }, rid2: (k) => rid(k), playing_: (p) => { ui.play = p; soon(); }, firstOut, work: (times = 1) => workAll(frameLevels(), times, risesOf())[curLevel()], air_: () => placeOf(frameLevels(), risesOf()), pushed, place_: (set, label) => { if (project.levelOrder?.length && project.activeLevel !== lv.L1) { toast('Snow, wind and earthquake belong to the whole building: set them on Level 1'); return false; } const loads = { ...(state.site?.loads || {}), ...set }; for (const k of Object.keys(loads)) if (loads[k] == null) delete loads[k]; commit({ t: 'setSite', set: { loads }, label }); return true; }, wallHelp: (q, all = false) => wallHelp(state, q, { all, above: aboveWork(true), air: placeOf(frameLevels(), risesOf()), id: () => rid('co'), apply: (s, op) => { const c = cloneState(s); c.clearH = s.clearH; applyOp(c, stamp(op)); return c; } }), offerLintel: (o) => offerLintel(state, o, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()) }), lintelFor: (o) => lintelFor(state, o), needs: (o) => (o ? needLintel(state).find((n) => n.o === o) || null : needLintel(state)), above_: () => aboveWork(true),
+  playSays: () => { const f = firstOut(), t = ui.play.times, L = frameLevels(), wall = wallsOver(workAll(L, t, risesOf())[curLevel()] || { under: new Map() })[0], more = wall ? `. The wall under ${whoRests(state, wall)} is at ${pct(wall.worst.use)} of its limit: walls are not in this count` : '', lvl = f && stack?.levels?.length > 1 && f.level !== curLevel() ? ` (${lv.levelList(project)[f.level]?.name})` : ''; if (!L.some(hasFrame)) return ['Nothing to load yet: draw a beam']; if (!f) return [`No part reaches its limit at up to 40 times the load Stroom counts. Sag is drawn ${SAG} times larger${more}`]; const n = memberName(L[f.level], f.id) + lvl, how = CHECK[f.k].toLowerCase(), at = f.times === 0 ? 'under its own weight and the floor alone' : `at ${f.times.toFixed(2)} times the load of people and furniture`; return t >= f.times - 1e-9 ? [`${n} reaches its limit first: ${how}, ${at}. Sag is drawn ${SAG} times larger${more}`, true] : [`${n} would be the first to reach its limit, ${at}. Sag is drawn ${SAG} times larger${more}`]; },
   // for the shape tool (shapetool.js)
   get shapes() { return shapes; }, get ground() { return ground; }, get space() { return spaceDown; }, rid: () => rid('sh'), moving: () => !!(drag && drag.moved && drag.mode !== 'shape'), snap: (p, from, scale) => snapPoint(p, from, { scale }), why: (op) => shapeTrouble(state, op, solidFor), under: (e) => pickAll(toCell(e)), wallPath: (id) => centerline(state.walls[id]),
   // an edit tried in the plan and in 3D at once, drawn once a frame. Only shapes change, so the rooms and the checks are left for when it is kept. Gives the reason if it cannot be
@@ -2888,7 +2895,7 @@ const api = {
   stairSet: (q, k, v) => { const pl = q.shape === 'runs' && (A.stairs || []).find((x) => x.id === q.id); return k === 'tread' && pl ? treadSet(q, pl, v) : k === 'width' && pl ? widthSet(q, v) : { [k]: v }; }, snapOn: (p, from, o) => snapPoint(p, from, o), paintNow: () => paint(), trayStair: () => studio?.tray?.say?.(), get pull() { return pull; },
   // where a roof goes: on top of the walls of this level. rings: what they stand round, or their own outline where they stand round nothing
   roofSeat: () => { const L = Object.values(state.walls).filter((w) => w.kind !== 'guard').map((w) => topOf(state, w)).filter(Number.isFinite); return { z: L.length ? Math.max(...L) : curHeight() }; }, roofRings: () => { const L = A?.geo ? wallOutlines(state, A.geo) : []; return L.length ? L : (A?.geo ? lv.footprint(A.geo) : []).filter((r) => r.length > 2).map((r) => ({ ring: straight(r).map(([x, y]) => [x * CELL_IN, y * CELL_IN]) })); }, wallsUnder: (P) => (A?.geo ? under(wallOutlines(state, A.geo), P) : null), onSlab: (P, F) => { const c = middleOf(P), x = (F.o[0] + F.u[0] * c[0] + F.v[0] * c[1]) / CELL_IN, y = (F.o[1] + F.u[1] * c[0] + F.v[1] * c[1]) / CELL_IN; return Math.abs(F.o[2]) < 1 && !!A?.geo && lv.footprint(A.geo).some((r) => pointIn(r, x, y)); },
-  heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(state.walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
+  heights: (skip) => { const L = [[state.clearH, 'the top of the walls'], [curHeight(), 'the top of this storey']].filter(([z]) => z > 0); for (const sh of Object.values(state.shapes || {})) if (sh.id !== skip && !sh.hide && !sh.cut) { const f = shapeFoot(sh), n = sh.name || wordOf(sh); L.push([f.z1, `the top of the ${n}`], [f.z0, `the foot of the ${n}`]); } for (const w of Object.values(state.walls)) if (w.height) L.push([w.height, 'the top of a wall']); return L; }, gridFit: (g) => fitGrid(state, g, { above: aboveWork(true), air: placeOf(frameLevels(), risesOf()), lowest: curLevel() === 0 }, inMat), gridFull: (g) => fullest(state, g, workAll(frameLevels(), 1, risesOf())[curLevel()]), floorRings: () => (A?.geo ? lv.footprint(A.geo) : []), levelName_: (id) => lv.levelList(project).find((l) => l.id === id)?.name || 'the level below', openFrame: () => studio?.use('frame', true), openShape: () => studio?.use(isRoof(shapes.sh) ? 'roof' : 'shape', true), stamp: () => `${ui.rev}|${ui.selSet.size}|${ui.roomPt}`,
   own: (b) => { const g = ui.grip && px(ui.grip.at); return [{ x: b.x - 5, y: b.y - 5, w: b.w + 10, h: b.h + 10 }, ...(g ? [{ x: g[0] - 12, y: g[1] - 12, w: 24, h: 24 }] : []), ...(ui.texts || []).filter((t) => t.kind === 'dim').map((t) => ({ x: t.box[0] + view.ox, y: t.box[1] + view.oy, w: t.box[2] - t.box[0], h: t.box[3] - t.box[1] }))]; },
   near: (b, w, h) => { const on = new Set(selIds()); return seatRound({ view, px, sel: null, pieces: A.furn.filter((f) => !on.has(f.f.id) && !f.f.hide).map((f) => ({ id: f.f.id, r: f.draw })).concat(drawnRound(on)), corners: (p) => p.P || rectOf(p.r), names: (ui.texts || []).filter((t) => t.kind === 'room' && !t.off).map(({ box: [x0, y0, x1, y1] }) => [x0 / view.scale, y0 / view.scale, x1 / view.scale, y1 / view.scale]), lined_: () => [...A.geo.walls.entries()].filter(([id]) => !on.has(id)).map(([, g]) => ({ P: g.P, t: g.t })) }, null, b, w, h); },
 };
