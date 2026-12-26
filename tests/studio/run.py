@@ -3520,4 +3520,73 @@ def main():
             b.close()
     finally: srv.terminate()
     print(f'\n{good}/{n} passed'); sys.exit(0 if good == n else 1)
+# ---------- walls are solid to furniture, thin furniture, floors ----------
+# how much of each piece's box lies in a wall, in square inches, measured with the walls' own outlines and not with the code that keeps them apart
+INW = """async () => { const W = await import('/src/walls.js'), C = await import('/src/catalog.js'), s = __rg.studio.api.now, rings = W.union([...__rg.A.geo.walls.values()].flatMap(x => x.rings)); let most = 0; for (const f of Object.values(s.furn)) { const R = C.place(f).draw, b = [[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]]; most = Math.max(most, Math.abs(W.area(W.intersect(b, rings))) * 36); } return most; }"""
+FURN = lambda i, t, x, y, r=0, **k: {'t': 'addFurn', 'id': i, 'type': t, 'x': x, 'y': y, 'rot': r, **k}
+def shove(a, p, *to, up=True):      # held at p and dragged through every place in `to`: the most that was in a wall at any moment
+    a.still(); m = 0; a.p.mouse.move(*a.at(*p), steps=3); a.p.mouse.down(); q = p
+    for t in to:
+        for i in range(1, 7): a.p.mouse.move(*a.at(q[0] + (t[0] - q[0]) * i / 6, q[1] + (t[1] - q[1]) * i / 6)); m = max(m, a.ev(INW))
+        q = t
+    if up: a.p.mouse.up(); a.w(220); m = max(m, a.ev(INW))
+    return round(m, 2)
+HALLS = [W('n', (0, 0), (40, 0)), W('e', (40, 0), (40, 32)), W('s', (40, 32), (0, 32)), W('w', (0, 32), (0, 0)), W('m', (24, 0), (24, 32)), W('d', (30, 32), (40, 22))]
+@test('FN01', 'A wall is solid to furniture: a sofa and a rug dragged with the pointer into every wall, a corner and through a wall between two rooms are never in one, at any moment; they end touching it')
+def _(a):
+    o = {}
+    for t, k in (('sofa', {}), ('block', {'w': 96, 'd': 66, 'h': 0, 'sym': 'rug', 'name': 'Rug'})):
+        a.reset(HALLS); put_ops(a, FURN('f', t, 4, 12, **k)); a.w(200); w, h = (14, 6) if t == 'sofa' else (16, 11); mid = lambda: (lambda f: (f['x'] + 2, f['y'] + h - 1))(a.st('furn')['f'])
+        for name, to, want in (('up', (6, -1), lambda f: abs(f['y'] - .5) < .01), ('left', (-1, 12), lambda f: abs(f['x'] - .5) < .01), ('down', (6, 33), lambda f: abs(f['y'] + h - 31.5) < .01), ('corner', (1, 1), lambda f: abs(f['x'] - .5) < .01 and abs(f['y'] - .5) < .01)):
+            m = shove(a, mid(), (8, 16), to); f = a.st('furn')['f']; o[f'{t} {name}: never in it'] = m < .5 or m; o[f'{t} {name}: touches'] = bool(want(f)) or f
+        o[f'{t}: nothing is said against it'] = a.ev("__rg.A.checks.filter(c => c.furn === 'f' && c.kind === 'geometry').map(c => c.msg)") == [] or a.ev("__rg.A.checks.filter(c => c.furn === 'f').map(c => c.msg)")
+    a.reset(HALLS); put_ops(a, FURN('f', 'sofa', 4, 12)); m = shove(a, (6, 14), (23, 14), (25.5, 14), (30, 10), (38, 30), (28, 10)); f = a.st('furn')['f']; o['through the middle and at the slanted wall'] = m < .5 or m; o['it can be carried to the next room'] = f['x'] > 24.3 or f
+    return yes(o)
+
+@test('FN02', 'A piece goes to the wall by itself when it comes near, with Alt it does not, and neither way does it go in; the arrow keys, a turn, a typed place and a new width stop at the wall too')
+def _(a):
+    o = {}; a.reset(HALLS); put_ops(a, FURN('f', 'sofa', 4, 12)); F = lambda: a.st('furn')['f']
+    shove(a, (10, 14), (10, 3.2)); o['near: it goes to it'] = abs(F()['y'] - .5) < .01 or F(); shove(a, (10, F()['y'] + 2), (10, 12)); o['away again'] = F()['y'] > 9 or F()
+    a.p.keyboard.down('Alt'); shove(a, (10, F()['y'] + 2), (10, 3.2)); a.p.keyboard.up('Alt'); o['Alt: it stays off'] = F()['y'] > .9 or F(); a.p.keyboard.down('Alt'); m = shove(a, (10, F()['y'] + 2), (10, -1)); a.p.keyboard.up('Alt'); o['Alt: still solid'] = m < .5 and abs(F()['y'] - .5) < .01 or [m, F()]
+    a.click(10, F()['y'] + 2); [a.key('ArrowUp') for _ in range(3)]; o['arrow into it'] = abs(F()['y'] - .5) < .01 or F()
+    [a.key('ArrowLeft') for _ in range(9)]; o['arrows to the left'] = abs(F()['x'] - .5) < .01 or F(); a.key('r'); o['a turn stays out'] = a.ev(INW) < .5 or a.ev(INW)
+    a.ev("(__rg.commit({ t: 'moveFurn', id: 'f', type: 'sofa', x: 20, y: 20, rot: 0 }), 0)"); a.w(150); o['a typed place'] = a.ev(INW) < .5 or F(); a.ev("(__rg.commit({ t: 'setFurn', id: 'f', type: 'sofa', set: { w: 200 } }), 0)"); a.w(150); o['a new width'] = a.ev(INW) < .5 or F()
+    s = F(); a.key('Meta+z'); a.w(150); o['one undo each'] = F() != s; return yes(o)
+
+@test('FN03', 'A new piece comes to the wall as it is placed and turns its back to it, on all four sides; R turns it as you like; a table keeps its chairs out of the wall')
+def _(a):
+    o = {}
+    for name, at, rot in (('up', (10, 2), 0), ('right', (22, 16), 1), ('down', (10, 30), 2), ('left', (2, 16), 3)):
+        a.reset(HALLS); a.ev("(__rg.studio.api.arm('bed_queen_made'), 0)"); a.p.mouse.move(*a.at(12, 15), steps=3); a.p.mouse.move(*a.at(*at), steps=6); a.w(150); a.click(*at); f = [*a.st('furn').values()]
+        o[name] = len(f) == 1 and f[0]['rot'] == rot and a.ev(INW) < .5 and a.ev("(async () => { const { touching, boxFor } = await import('/src/against.js'), f = Object.values(__rg.state.furn)[0]; return touching(__rg.state, boxFor(f), f.x, f.y).length > 0; })()") or f
+    a.reset(HALLS); a.ev("(__rg.studio.api.arm('bed_queen_made'), 0)"); a.p.mouse.move(*a.at(10, 8), steps=3); a.w(100); a.key('r'); a.key('r'); r = a.ev('__rg.placing.rot'); a.p.mouse.move(*a.at(10, 2), steps=4); a.w(120); o['R is kept'] = a.ev('__rg.placing.rot') == r or [r, a.ev('__rg.placing.rot')]; a.key('Escape')
+    a.reset(HALLS); a.ev("(__rg.studio.api.arm('dine_rect6'), 0)"); a.p.mouse.move(*a.at(10, 14), steps=3); a.click(10, 1); f = [*a.st('furn').values()][0]; o['chairs stay out'] = f['y'] > 2.2 or f; return yes(o)
+
+@test('FN04', 'Several pieces dragged together stop at the wall as one and keep their places to each other; dragging a room takes its furniture along as it stood')
+def _(a):
+    o = {}; a.reset(HALLS); put_ops(a, FURN('f', 'sofa', 4, 10), FURN('g', 'block', 6, 18, w=36, d=24, h=16, name='Low table')); d = lambda: (lambda s: (round(s['g']['x'] - s['f']['x'], 3), round(s['g']['y'] - s['f']['y'], 3)))(a.st('furn')); was = d()
+    a.ev("(__rg.studio.api.select(['f', 'g']), 0)"); a.w(150); m = shove(a, (10, 12), (10, 2), (10, -2)); s = a.st('furn'); o['never in it'] = m < .5 or m; o['the first one touches'] = abs(s['f']['y'] - .5) < .02 or s['f']; o['together'] = d() == was or [was, d()]
+    a.ev("(__rg.studio.api.select(['n','e','s','w','m','d','f','g']), 0)"); a.w(100); s0 = a.st('furn')['f']; a.key('ArrowRight'); s1 = a.st('furn')['f']; o['with its room'] = s1['x'] > s0['x'] and s1['y'] == s0['y'] or [s0, s1]; return yes(o)
+
+@test('FN05', 'Furniture is drawn thin: no line of a piece is heavier than a third of a wall or wider than a pixel and a half, chair backs are not black bars, and a rug lies under what stands on it')
+def _(a):
+    a.reset(HALLS); put_ops(a, FURN('t', 'dining4', 6, 12), FURN('s', 'sofa', 4, 22), FURN('r', 'block', 4, 20, w=96, d=66, h=0, sym='rug', name='Rug')); a.w(300)
+    r = a.ev("""async () => { const P = CanvasRenderingContext2D.prototype, S = P.stroke, F = P.fill, L = [], R = await import('/src/render.js'), C = await import('/src/catalog.js'); P.stroke = function () { L.push([this.lineWidth, this.strokeStyle]); return S.apply(this, arguments); };
+      const out = {}; for (const [n, px] of [['far', 6], ['near', 30]]) for (const t of ['dining4', 'sofa', 'bed_queen', 'desk', 'wardrobe', 'armchair', 'toilet']) { L.length = 0; const c = document.createElement('canvas'); R.drawThumb(c, { ...C.place({ type: t, x: 0, y: 0, rot: 0 }), f: { type: t } }, 600, 600, 1, px); const ink = L.filter(([, s]) => /^#111|17, 18, 17/.test(s)), slab = ink.filter(([w]) => w > 1.6); out[t + ' ' + n] = [Math.max(...ink.filter(([w]) => w <= 1.6).map(([w]) => w)), slab.every(([w], i) => L.some(([v, s]) => v < w && v > w - 3 && !/^#111/.test(s)))]; } P.stroke = S; return out; }""")
+    o = {k: v[0] <= 1.5 and v[1] or v for k, v in r.items()}; px = a.ev("(() => { const c = __rg.studio.api.cv, k = c.width / c.clientWidth, p = __rg.toScreen(10.3, 26.5), r = c.getBoundingClientRect(), d = c.getContext('2d').getImageData((p[0] - r.left) * k - 9, (p[1] - r.top) * k - 9, 18, 18).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 225) n++; return n; })()"); o['no rug shows through the sofa'] = px == 0 or px; a.shot('FN05'); return yes(o)
+
+@test('FN06', 'A floor is given to a room on its card: boards, herringbone, tiles, carpet, turned, in one step each; one tap floors every room and keeps what was chosen; it is saved, undone and stays when the walls move')
+def _(a):
+    o = {}; a.reset(HALLS); put_ops(a, FURN('w1', 'toilet', 34, 2), FURN('w2', 'shower', 26, 2)); a.click(12, 16); a.p.wait_for_selector('#rmF'); F = lambda: sorted((r.get('floor'), bool(r.get('turn'))) for r in a.st('rooms').values()); pic = lambda: a.ev("(() => { const c = __rg.studio.api.cv, k = c.width / c.clientWidth, p = __rg.toScreen(3, 20), r = c.getBoundingClientRect(), d = c.getContext('2d').getImageData((p[0] - r.left) * k, (p[1] - r.top) * k, 160, 160).data; let h = 0; for (let i = 0; i < d.length; i += 4) h = (Math.imul(h, 31) + d[i]) | 0; return h; })()"); seen = [pic()]
+    for k in ('boards', 'herring', 'tile', 'large', 'carpet', 'boards'): a.p.select_option('#rmF', k); a.w(250); o[k] = F() == [(k, False)] or F(); seen.append(pic()); a.shot(f'FN06-{k}')
+    o['each looks its own'] = len(set(seen)) == 6 or seen; a.p.click('#rmFt'); a.w(200); o['turned'] = F() == [('boards', True)] and pic() not in seen or F(); a.p.select_option('#rmF', 'herring'); a.w(150); a.p.click('#rmFa'); a.w(250); q = [r.get('floor') for r in a.st('rooms').values()]; o['every room, the chosen one kept'] = 'herring' in q and 'tile' in q and len(q) == a.ev('__rg.A.rooms.filter(r => !r.open).length') or [q, a.ev('__rg.A.rooms.map(r => [r.tag, r.said?.floor])')]
+    s = a.st('rooms'); a.key('Meta+z'); a.w(150); o['one undo'] = len(a.st('rooms')) < len(s); a.key('Meta+Shift+z'); a.w(150); o['redo'] = a.st('rooms') == s; a.ev("(__rg.commit({ t: 'editWall', id: 'm', set: { x1: 22, x2: 22 } }), 0)"); a.w(150); o['stays when a wall moves'] = [r.get('floor') for r in a.st('rooms').values()] == q; return yes(o)
+
+@test('FN07', 'A wall seen square on from inside shows the bed that stands against it, not the rug and not the table across the room, and only from its own side; the windows of the wall opposite are not drawn on it')
+def _(a):
+    a.reset(HALLS); put_ops(a, FURN('b', 'bed_queen', 6, .5), FURN('t', 'dining4', 6, 18), FURN('g', 'block', 4, 1, w=96, d=66, h=0, sym='rug', name='Rug'), {'t': 'addWin', 'id': 'far', 'wall': 's', 's': 28, 'width': 6, 'sill': 30, 'head': 80, 'glaze': 'curved'}, {'t': 'addWin', 'id': 'sol', 'wall': 'n', 's': 30, 'width': 5, 'sill': 0, 'head': 40, 'glaze': 'curved', 'fill': 'solid', 'side': 1, 'outs': [{'id': 'e', 'd': 10, 'l': 0, 'r': 0, 'b': 0, 't': 0}]})
+    a.w(300); a.ev("(__rg.studio.api.select(['n']), 0)"); a.key('i'); a.w(700); E = lambda k: a.ev(f"__rg.studio.api.elev.{k}()"); o = {}; two = [E('stands')]; a.ev("(document.querySelector('#evSide').click(), 0)"); a.w(400); two.append(E('stands')); o['the bed, on the inside only'] = sorted(two) == [[], ['b']] or two
+    if not E('stands'): a.ev("(document.querySelector('#evSide').click(), 0)"); a.w(400)
+    L = a.ev("(__rg.studio.api.elev.edges() || []).filter(l => [l.a, l.b].every(p => p[1] > 28 && p[1] < 82) && [l.a, l.b].some(p => p[1] > 45)).length"); o['no window from across the room'] = L == 0 or L; a.shot('FN07'); return yes(o)
+
 if __name__ == '__main__': main()

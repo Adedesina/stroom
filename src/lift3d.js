@@ -16,6 +16,14 @@ function framer(p) {
 }
 const centre = (P) => { let x = 0, y = 0; for (const q of P) { x += q[0]; y += q[1]; } return [x / P.length, y / P.length]; };
 
+/** The same body for a drawing: closed meshes in inches, x and y in plan, z up, for project() (built.js). */
+export function bodiesOf(p, art) {
+  const out = []; for (const { geometry: g } of liftPiece(p, art, 0, {}, 1).meshes) {
+    const P = g.attributes.position, I = g.index, v = [], at = new Map(), t = [], n = I ? I.count : P.count;
+    const id = (i) => { const q = [P.getX(i) * 6, P.getZ(i) * 6, P.getY(i) * 12], k = q.map((x) => Math.round(x * 500)).join(); if (!at.has(k)) { at.set(k, v.length); v.push(q); } return at.get(k); };
+    for (let i = 0; i < n; i += 3) { const f = [0, 1, 2].map((j) => id(I ? I.getX(i + j) : i + j)); if (new Set(f).size === 3) t.push(f); } g.dispose(); if (t.length) out.push({ v, t });
+  } return out;
+}
 /** The meshes and edge segments of one placed piece. FT: feet a cell; y: the floor it stands on (ft); M: { body, soft, bold, crown, and for cars paint, pane, tyre }. */
 export function liftPiece(p, art, y, M, FT) {
   const [fam, opt = {}] = art, at = framer(p), H = Math.max(0.05, (p.f?.h ?? p.def.h) / 12), meshes = [], segs = [], seed = p.f?.id ? seedOf(p.f.id) : 0;

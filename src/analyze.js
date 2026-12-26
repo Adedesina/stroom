@@ -21,6 +21,7 @@ import { sideSay } from './sideways.js';
 import { movingChecks } from './moving.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
 import { footOfMember } from './framing.js';
+import { boxFor, inWalls } from './against.js';
 import { shapeFoot } from './shapes.js';
 
 // ---------- doors ----------
@@ -287,6 +288,8 @@ export function analyze(s, opts = {}) {
   const wallInside = (R) => PV(R.x + 1, R.y, R.x + R.w, R.y + R.h) + PH(R.x, R.y + 1, R.x + R.w, R.y + R.h) > 0;
   const inBounds = (R) => R.x >= ox && R.y >= oy && R.x + R.w <= ox + W && R.y + R.h <= oy + H;
 
+  // the cells find it, the true shapes decide: a piece that only touches the face of a wall is not in it (against.js)
+  const trulyIn = (p) => { const b = !p.foot && boxFor(p.f); return !b || inWalls(s, [b], p.f.x, p.f.y); };
   furn.forEach((p, k) => {
     const R = p.foot || p.fp; let clash = null;
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) {
@@ -297,7 +300,7 @@ export function analyze(s, opts = {}) {
     const at = { x: p.cx, y: p.cy };
     if (p.f.grown && s.shell.open && !inBounds(R)) { const x = Math.max(R.x, ox), y = Math.max(R.y, oy), w = Math.min(R.x + R.w, ox + W) - x, h = Math.min(R.y + R.h, oy + H) - y; if (w > 0 && h > 0 && wallInside({ x, y, w, h })) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id }); }
     else if (!inBounds(R)) add({ key: `fp:${p.f.id}:out`, level: 'hard', rule: 'overlap', msg: `${p.def.name} sits outside the unit`, at, furn: p.f.id });
-    else if (wallInside(R)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id });
+    else if (wallInside(R) && trulyIn(p)) add({ key: `fp:${p.f.id}:wall`, level: 'hard', rule: 'overlap', msg: `${p.def.name} cuts through a wall`, at, furn: p.f.id });
     if (clash != null) add({ key: `fp:${p.f.id}:clash`, level: 'hard', rule: 'overlap', msg: `${p.def.name} overlaps ${furn[clash].def.name}`, at, furn: p.f.id });
   });
   // ---- stairs (stairs.js): this level's own (climbing up) and the ones arriving from the level below (their well) ----

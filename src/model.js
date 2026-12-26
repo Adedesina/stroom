@@ -194,6 +194,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     const fr = lin(FR[P.rot]); let r = 0, bd = -Infinity; FR.forEach((v, i) => { const dd = v[0] * fr[0] + v[1] * fr[1]; if (dd > bd) { bd = dd; r = i; } });
     fu.rot = r; if (det < 0) { if (fu.flip) delete fu.flip; else fu.flip = true; }
     const Q = place({ ...fu, x: 0, y: 0 });
+    if (op?.true) { const D = P.draw, [ux, uy] = T(D.x + D.w / 2, D.y + D.h / 2), n = (v) => Math.round(v * 1e6) / 1e6; fu.x = n(ux - Q.draw.w / 2); fu.y = n(uy - Q.draw.h / 2); continue; }      // its true middle goes where the move says (since 26 December 2026); steps made before that went to the nearest 6 in, and still do when they are replayed
     fu.x = Math.round(cx - Q.fp.x - Q.fp.w / 2); fu.y = Math.round(cy - Q.fp.y - Q.fp.h / 2);
   }
 }
@@ -288,7 +289,8 @@ function applyOnly(s, op) {
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
-      if (!t.name && !t.use && !t.open && !t.sky) delete s.rooms[op.id]; break;
+      if (!t.floor) delete t.turn;
+      if (!t.name && !t.use && !t.open && !t.sky && !t.floor) delete s.rooms[op.id]; break;
     }
     // a shape (shapes.js). One that cannot exist is not taken, so the last good one stays; commit says why before it comes to this
     case 'addShape': { const sh = once(op, op.id, null, op.shape, () => (op.shape ? made(op.id, op.shape) : null)); if (!shapeSay(sh)) (s.shapes ||= {})[op.id] = sh; break; }
