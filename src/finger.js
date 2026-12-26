@@ -23,6 +23,22 @@ addEventListener('pointerdown', (e) => { finger.on = e.pointerType === 'touch'; 
   addEventListener('dblclick', (e) => { if (!finger.on || !pair) return; if (said === pair) { e.stopImmediatePropagation(); e.preventDefault(); } said = pair; }, true);
 }
 
+// a card that opens under the finger does not take the tap that opened it. What was pressed was the drawing, so the click that follows is not for the card
+{
+  let on = null, t0 = 0; const stray = (e) => { if (e.isTrusted && e.detail && on && performance.now() - t0 < 1000 && e.target.closest?.('.panel, .fing')) { e.preventDefault(); e.stopImmediatePropagation(); } };
+  addEventListener('pointerdown', (e) => { on = e.pointerType === 'touch' && !e.target.closest?.('.panel, .fing, input, button') ? e.target : null; }, true); addEventListener('pointerup', () => { t0 = performance.now(); }, true);
+  for (const k of ['mousedown', 'mouseup', 'click']) addEventListener(k, stray, true);
+}
+
+// two fingers zoom the drawing, never the page: the tools would leave the screen (touch-action in studio.css; Safari has an event of its own for it)
+for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, (e) => e.preventDefault(), { passive: false });
+
+// a number in a panel that is pressed is typed over, not added to: 4 in a field that says 1 is 4, not 14
+{
+  let fresh = null; addEventListener('focusin', (e) => { fresh = e.target.matches?.('.sheet-b input:is([type=number], [type=text], :not([type]))') ? e.target : null; }, true);
+  addEventListener('click', (e) => { const i = fresh; fresh = null; if (i && i === e.target && /^[\d\s'"′″¼½¾.,-]+$/.test(i.value) && (i.type === 'number' || i.selectionStart === i.selectionEnd)) i.select(); }, true);
+}
+
 // a finger that stays where it is; whoever asked calls the answer off when it moves
 export function held(f) { const t = setTimeout(f, HOLD); return () => clearTimeout(t); }
 
