@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet · furniture that looks drawn by hand, floors, and walls you cannot push through
+## 26 Dec 2026 · Furniture that looks drawn by hand, floors, and walls you cannot push through
 
 - Plan furniture is drawn again: one thin, even line instead of thick black edges. Beds have pillows and a duvet with folds, sofas have cushions, chairs stand a little askew, desks have a lamp and a book on them. Two beds of the same kind are never quite the same, and each stays as it is.
 - A piece is now as bright as the floor it stands on. It used to be white and glowed.
@@ -14,9 +14,38 @@
 - Repaired: seen from inside, a wall could show the windows of the wall across the room as stray black boxes.
 - Known gaps: the floors are drawn in plan and not yet in 3D. Pieces already inside a wall in an older drawing stay there until you move them. A wall drawn through a piece is marked red, as before.
 
+## Not released yet · column grids, and the walls under beams
+- In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
+- **Beams rest on your walls.** A new grid puts no column inside a wall that can carry, and no beam along the top of one. Columns stand only where there is no wall. Choose **Walls only** for no columns at all, or **Columns** for one at every crossing. With no columns, click a crossing to put one just there. Glass, curtain walls, guards and low walls carry nothing. Take a wall away and columns stand in its place. Grids in older drawings stay as they were until you choose.
+- Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
+- Change its shape by hand: pull the diamond to **bend** it, a corner to **fan** it out, the ring to **turn** it. **Slant** is a knob. The columns and beams follow, and Straighten makes it straight.
+- Pull one column out of line and its beams follow. Delete one and a beam runs on to the next, with those of the other line resting on it. Click the empty crossing and it is back.
+- They are ordinary columns and beams, named by their lines ("Column B2"), so sizes, loads, Simulate and IFC work as before. **All alike** gives every column, or every beam, of a grid the same size. **Let it go** leaves each part by itself.
+- **Patterns**: square, triangles, diagonal, honeycomb or round, changed with one press. A round grid has spokes and rings; pull it to twist it or make it an oval.
+- **Free forms**: pull a column and those near it come along.
+- **The levels above follow.** The same columns stand on every level above, and change with the grid below. A column can still be taken away on one level.
+- **It tells you what the shape costs**: its longest beam, and how full its fullest part is, in red when it is over its limit. **Size to carry** finds the least sizes that hold on this level. **Only inside the walls** takes away the columns outside.
+- **Walls can follow the grid.** Off until you ask: Structure, Grid, **Walls**, **Follow the grid**. Then the walls move, turn and curve with it, and corners stay shut. Click a wall to leave it out, or to let just that one follow. Doors and windows keep their place along their wall. Each level chooses for itself.
+- **Floors and roofs you draw can follow too**: on the same page, **Go along**, or the switch on the card of one. Their edges move and bend with the lines, and holes go to the same place. The floor and flat roof of a storey, and a roof on walls, already went with their walls.
+- **The wall under a beam is checked.** Click the wall or the beam: Stroom says how hard the wall works where the beam rests, for studs, brick, block and concrete, and what it took to be inside the wall. If it is too much, it offers a **thicker wall** or a **post inside the wall**, only when that would hold. Point to see it, tap to make it. A lintel is offered more wall under its ends. An engineer still has to check it.
+- **Studs under a beam.** Where a wall of studs is over its limit under a beam, Stroom offers the number of studs, side by side, that would hold it: "Put 3 studs under it at both walls". They show in the wall on the plan and go along with the beam. On the card of the beam you can type how many. They are not drawn in 3D yet.
+- Walls you draw snap to the grid's lines and crossings.
+- **Curved beams.** On a bent or round grid, beams run straight from column to column or **Curved** along the line. A beam by itself has a **Curve** number. In 3D and in IFC they are true curves.
+- A curved beam twists as well as it bends, and that is counted. It has to be glued wood or a steel tube; for anything else it says it cannot be worked out. The joint that keeps its ends from rolling over is not checked.
+- Fixed: where two beams met a third at almost the same place, less than a millionth of an inch apart, that beam could be worked out wrongly. It is right now, and so is Size to carry there.
+- The number or letter of a line can be clicked whatever you are drawing in Structure.
+- Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
+
 ## 26 Dec 2026 · No lawn goes missing
 - **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
 - **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
+
+## Not released yet · open and shut a garage door
+
+- Pick a garage door, in plan or in 3D, and its card has a **slider that opens and shuts it**. Drag it, or press *Open it* and watch. All four kinds move their own way: up and back under the ceiling, rolled up, swung out and in, or along the wall and round the corner.
+- **It says what it hits**, and how far open it is then: furniture, a closet, a wall, a column, a beam, a stair, a lift, a low ceiling, or another garage door that stands open. The places are marked in red under the slider, and what it hits is outlined in red in plan and in 3D, also through a wall.
+- It is only a way of looking. Nothing is moved, stopped or stored, and undo has nothing to undo. The section, the IFC file and the checks still have every door shut.
+- A garage door can now be picked by a click in 3D.
 
 ## Not released yet · a garage door that slides to the side
 
@@ -48,6 +77,8 @@
 - **A quick flick turns the building in 3D.** It used to spring back to where it was, because only the part of the turn already seen was counted. Now the whole drag counts, and it settles on the next corner.
 - **The garden stays in sight while you plant.** Put a lawn, a bed or a plant down, and the panel comes back as a low bar under the drawing. Your last five plants wait on it: click one and it is in your hand again, as large as before. Click the search box and all the plants are back, as you left them.
 - **The panel of plants and furniture is glass**: the drawing shows through, by day and at night, and every name stays easy to read. It keeps one height while you type.
+- **Furniture does the same.** Put a piece down, and the panel becomes a low bar with your last five pieces. One click on a chair there and one on the plan gives the same chair again, as wide and turned as before.
+- The armchair, the desk, the fridge and a few more basic pieces are drawn on the panel as they are on the plan.
 - In the view with one small row only one plant was shown at a time. Now they stand side by side.
 - **The tools fit narrow windows.** On an upright tablet or in half a screen they get a little narrower, and then stand in two rows, as on a phone. None is cut off.
 

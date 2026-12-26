@@ -368,6 +368,10 @@ body.studio-on #view3d { background: var(--paper); } body.turned3d #view3d canva
 .studio .acts { gap: 2px; } .studio .now { padding: 0; }
 .studio .menu-p.m-level { left: 60px; width: 262px; } .studio .lvls { max-height: min(46vh, 380px); overflow-y: auto; scrollbar-width: none; } .studio .lv-r .lv-n { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 12px; font-weight: 600; font-size: 12px; } .studio .gl .lv-r[aria-checked=true] .lv-n { background: var(--pill); color: var(--on) !important; text-shadow: none !important; }
 .studio .menu-p.m-job .mi { grid-template-columns: 24px 1fr auto; } .studio .menu-p.m-job .mi > span:first-child { display: block; } .studio .menu-p { width: 262px; } .studio .mi:disabled { opacity: .45; cursor: default; } .studio .mi > span:nth-child(2) { min-width: 0; } .studio .mi small { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35; }
+/* a garage door on its way: the slider on its card, with the places marked where it touches something */
+.studio .ctx .gdo { display: grid; gap: 2px; } .studio .gdo-h { display: flex; align-items: center; gap: 8px; } .studio .gdo-h output { margin-left: auto; } .studio .ctx .gdo-h .tx { min-width: 62px; }
+.studio .gdo-r { position: relative; padding-bottom: 5px; } .studio .gdo-r .rg { width: 100%; display: block; } .studio .gdo-m { position: absolute; left: 8px; right: 8px; bottom: 0; height: 4px; } .studio .gdo-m i { position: absolute; top: 0; height: 4px; border-radius: 2px; background: var(--rd); }
+.studio .gdo-s { margin: 0; font-size: 13px; } .studio .gdo-s.bad { color: var(--rd); font-weight: 600; }
 /* trays */
 .studio .tac-opening .tls.four-r .tile { height: 30px; width: 112px; padding: 0 9px; } .studio .tac-opening .bg.one .b[hidden] { display: none; }
 .studio .tac-opening .tls.two .tile { width: 72px; height: 50px; } .studio .tac-opening .tls.two .tl-a { display: grid; place-items: center; height: 24px; } .studio .tac-opening .tls.two svg { height: 22px; width: auto; }
@@ -590,7 +594,11 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .ag canvas { display: block; width: 44px; height: 40px; }
 :where(.studio) .ag:hover, :where(.studio) .ag:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); outline: none; }
 :where(.studio) .ag:focus-visible { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 34%, transparent); }
-@media (max-width: 720px) { :where(.studio) .shelf.low { flex-wrap: wrap; gap: 2px 8px; } :where(.studio) .shelf.low .grounds { flex: 1 1 100%; justify-content: space-between; } :where(.studio) .again { padding-left: 0; border: 0; } :where(.studio) .again > :nth-child(n + 4) { display: none; } }
+/* furniture has nothing but its last pieces and the box on the bar, so the bar is as short */
+.studio .shelf-p:has(.shelf.low:not(.yard)) { width: min(540px, calc(100% - 28px)); }
+:where(.studio) .shelf.low:not(.yard) .again { padding-left: 0; border: 0; }
+:where(.studio) .ag[data-asset] canvas { zoom: .5; }      /* drawn twice as large: at a small size the drawing leaves its fine lines out */
+@media (max-width: 720px) { :where(.studio) .shelf.low.yard { flex-wrap: wrap; gap: 2px 8px; } :where(.studio) .shelf.low .grounds { flex: 1 1 100%; justify-content: space-between; } :where(.studio) .again { padding-left: 0; border: 0; } :where(.studio) .again > :nth-child(n + 4) { display: none; } }
 :where(.studio) .ins .know { margin: 5px 0 0; font-size: 12px; line-height: 1.4; max-width: 300px; }
 :where(.studio) .ins .know b { font-weight: 500; margin-right: 6px; }
 :where(.studio) .ins .know b::after { content: ''; }
@@ -618,6 +626,8 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio :is(.rd, .ctx).under { visibility: hidden; }
 .studio .menu-b { overflow-y: auto; scrollbar-width: none; border-radius: 12px; }
 .studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
+/* the patterns of a grid, in one row */ .studio .tls.pats { display: flex; gap: 2px; } .studio .tac-frame .tls.pats .tile { width: 74px; height: 62px; }
+/* structure: five things to draw, three to a row */ .studio .tls.quad.six { grid-template-columns: repeat(3, auto); }
 /* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
 .studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
 /* structure: the section beside the numbers, and what a part works at */

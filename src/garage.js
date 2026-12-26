@@ -33,25 +33,25 @@ export function garageShape(g, o, A, B, side, bow = 0) {
   return g;
 }
 // Its solid parts, closed: { v, t, part } with v in plan cells and inches above its floor. top: nothing above this height
-export function garageMesh(g, { top = null, lath } = {}) {
-  if (g.up === 'slider') return slideMesh(g, { top, lath });
+export function garageMesh(g, { top = null, lath, still = false } = {}) {      // still: only what does not move (doormove.js has the leaf on its way)
+  if (g.up === 'slider') return slideMesh(g, { top, lath, track: still });
   const out = [], N = g.need, W = g.W, H = g.head, k = g.off, cap = top ?? Infinity, D = RULES.garageDrawn, P = (a, d, z) => [...add(add(g.A0, g.u, a / CELL), g.inn, k + d / CELL), z];
   const hexa = (a0, a1, r, part) => { if (Math.max(...r.map((q) => q[1])) > cap + 1e-6) return; out.push(solidOf({ v: [...r.map(([d, z]) => P(a0, d, z)), ...r.map(([d, z]) => P(a1, d, z))], t: BOX_T, part })); };
   const box = (a0, a1, d0, d1, z0, z1, part) => { z1 = Math.min(z1, cap); if (a1 - a0 > 1e-6 && d1 - d0 > 1e-6 && z1 - z0 > 1e-6) hexa(a0, a1, [[d0, z0], [d1, z0], [d1, z1], [d0, z1]], part); };
   const bar = (a0, a1, d, z, r, part) => { if (z + r > cap) return; const n = 24, ring = (a) => Array.from({ length: n }, (_, i) => P(a, d + r * Math.cos((i / n) * 2 * Math.PI), z + r * Math.sin((i / n) * 2 * Math.PI))), t = []; for (let i = 0; i < n; i++) { const j = (i + 1) % n; t.push([i, j, j + n], [i, j + n, i + n]); if (i > 1) t.push([0, i, i - 1], [n, n + i - 1, n + i]); } out.push(solidOf({ v: [...ring(a0), ...ring(a1)], t, part })); };
   const both = (f) => { f(-3, -1); f(W + 1, W + 3); };
   if (g.up === 'sectional') {
-    const n = Math.max(3, Math.ceil(H / D.section)), h = H / n; for (let i = 0; i < n; i++) box(0, W, 0.5, 0.5 + D.leaf, i * h + (i ? 0.125 : 0), (i + 1) * h - 0.125, 'leaf');
+    const n = Math.max(3, Math.ceil(H / D.section)), h = H / n; for (let i = 0; !still && i < n; i++) box(0, W, 0.5, 0.5 + D.leaf, i * h + (i ? 0.125 : 0), (i + 1) * h - 0.125, 'leaf');
     // a track each side: up beside the door, round a 12 in bend, and back under the ceiling
     const R = RULES.garageSectional.radius, z = H - 2, d0 = 0.5, m = 6, at = (r, i) => { const q = ((i / m) * Math.PI) / 2; return [d0 + R - r * Math.cos(q), z + r * Math.sin(q)]; };
     both((a, b) => { box(a, b, d0, d0 + 2, 0, z, 'track'); for (let i = 0; i < m; i++) hexa(a, b, [at(R, i), at(R - 2, i), at(R - 2, i + 1), at(R, i + 1)], 'track'); box(a, b, d0 + R, N.back, z + R - 2, z + R, 'track'); });
     bar(0, W, 4, H + 8, 1.5, 'spring');
   } else if (g.up === 'rollup') {
-    const r = N.r, d = r + 1, z = H + 2 + r; both((a, b) => box(a, b, 0, 3, 0, H, 'track')); box(-2, W + 2, 1, 1 + D.curtain, 0, z, 'leaf'); bar(-2, W + 2, d, z, r, 'leaf');
+    const r = N.r, d = r + 1, z = H + 2 + r; both((a, b) => box(a, b, 0, 3, 0, H, 'track')); if (!still) box(-2, W + 2, 1, 1 + D.curtain, 0, z, 'leaf'); bar(-2, W + 2, d, z, r, still ? 'roll' : 'leaf');
     for (const [a, b] of [[-N.side + 1, -N.side + 2], [W + N.side - 2, W + N.side - 1]]) box(a, b, 0, 2 * r, z - r, z + r, 'track'); bar(-N.side + 2, -2, d, z, 1.5, 'track'); bar(W + 2, W + N.side - 2, d, z, 1.5, 'track');
   } else {
     // one leaf, a little wider than its opening, hung on an arm each side
-    const e = D.lap; box(-e, W + e, 0.25, 0.25 + D.leaf, 0, H, 'leaf'); for (const [a, b] of [[-N.side, -e - 0.1], [W + e + 0.1, W + N.side]]) { box(a, b, 0.25, 2.25, 0, H + 1, 'track'); box(a, b, 2.25, 3.5, H * 0.45, H + 1, 'track'); box(a, b, 0.25, N.back, H + 1, H + 3, 'track'); }
+    const e = D.lap; if (!still) box(-e, W + e, 0.25, 0.25 + D.leaf, 0, H, 'leaf'); for (const [a, b] of [[-N.side, -e - 0.1], [W + e + 0.1, W + N.side]]) { box(a, b, 0.25, 2.25, 0, H + 1, 'track'); box(a, b, 2.25, 3.5, H * 0.45, H + 1, 'track'); box(a, b, 0.25, N.back, H + 1, H + 3, 'track'); }
   }
   return out;
 }

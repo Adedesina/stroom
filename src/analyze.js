@@ -18,8 +18,9 @@ import { solve as solveCase, KINDS as CASES, before, nameOf as caseName } from '
 import { shapesOf } from './carve.js';
 import { metOf } from './solids.js';
 import { sideSay } from './sideways.js';
+import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, spot, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
+import { wallsOver, whoRests } from './underbeam.js';
 import { movingChecks } from './moving.js';
-import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
 import { footOfMember } from './framing.js';
 import { boxFor, inWalls } from './against.js';
 import { shapeFoot } from './shapes.js';
@@ -933,14 +934,17 @@ export function analyze(s, opts = {}) {
 function frameChecks(s, { add, doors, stairs, cellAt, roomOf, rooms, opts }) {
   for (const [i, w] of standing(s, opts.frameBelow || null).entries()) add({ key: `held:${w.id}:${w.code}:${i}`, level: w.hard ? 'hard' : 'soft', rule: w.code === 'clash' ? 'beamClash' : 'held', msg: w.say, at: w.at, member: w.id });
   for (const n of needLintel(s)) add({ key: `lintel:${n.o}`, level: 'soft', rule: 'lintel', msg: `${n.door ? 'A door' : 'A window'} stands in a wall that ${n.why}, with no lintel over it`, at: n.at, opening: n.o });
-  const f = membersOf(s), mid = (l) => { const x = (l.x0 + l.x1) / 12; return { x: l.A[0] + l.t[0] * x, y: l.A[1] + l.t[1] * x }; }, low = new Set();
+  const f = membersOf(s), mid = (l) => { const x = (l.x0 + l.x1) / 12; const p = spot(l, x * 6).p; return { x: p[0], y: p[1] }; }, low = new Set();
   for (const l of f.lines) { if (l.el.role === 'lintel') continue; const R = [footOfMember(s, l.id)[l.i]], once = (k, c) => { if (!low.has(l.id + k)) { low.add(l.id + k); add({ key: `beam:${l.id}:${k}`, member: l.id, ...c }); } }, N = nameOf(s, l.id), low_ = lowest(l);
     for (const g of doors) { const P = g.arc && g.hingeP ? [g.hingeP, ...g.arc] : g.swingPoly, head = g.head || RULES.doorTall.value; if (P?.length > 2 && low_ < head && l.top > 0 && overlapDepth(R, P) > RULES.doorGraze.value / CELL_IN) once(`door${g.id}`, { level: 'hard', rule: 'beamClash', msg: `${N} is in the way of a door: it hangs ${Math.round(low_)} in above the floor, and the door is ${Math.round(head)} in high`, at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] } }); }
     for (const pl of stairs) if (!pl.lift) { let least = Infinity, at = null; for (const q of [...pl.steps, ...pl.landings]) if (overlapDepth(R, q.poly) > 0.05 && l.top > q.top) { const h = low_ - q.top; if (h < least) { least = h; at = q.poly; } } if (least < RULES.stairHead.value) once(`stair${pl.id}`, { level: 'hard', rule: least <= 0 ? 'beamClash' : 'stairHead', msg: least <= 0 ? `${N} runs through the stair` : `${N} is too low over the stair: ${Math.floor(least)} in clear`, at: { x: at[0][0], y: at[0][1] } }); }
-    if (low_ < RULES.beamHead.value && l.top > 1) { const n = 12; for (let i = 0; i <= n; i++) { const x = (l.x0 + ((l.x1 - l.x0) * i) / n) / 6, p = [l.A[0] + l.t[0] * x, l.A[1] + l.t[1] * x], c = cellAt(p[0], p[1]), r = c >= 0 ? roomOf[c] : -1; if (r >= 0 && !rooms[r].out) { once('head', { level: 'hard', rule: 'beamHead', msg: `${N} is too low to walk under: ${Math.floor(low_)} in above the floor`, at: { x: p[0], y: p[1] } }); break; } } } }
+    if (low_ < RULES.beamHead.value && l.top > 1) { const n = 12; for (let i = 0; i <= n; i++) { const x = (l.x0 + ((l.x1 - l.x0) * i) / n) / 6, p = spot(l, x * 6).p, c = cellAt(p[0], p[1]), r = c >= 0 ? roomOf[c] : -1; if (r >= 0 && !rooms[r].out) { once('head', { level: 'hard', rule: 'beamHead', msg: `${N} is too low to walk under: ${Math.floor(low_)} in above the floor`, at: { x: p[0], y: p[1] } }); break; } } } }
   if (!opts.code) return; const W = workOut(s, { above: opts.frameAbove || null, air: opts.frameAir || null });
   // what stands on this level's ceiling with nothing found under it: said once for the heaviest, and only where the frame is drawn
   if (hasFrame(s) && W.lost.length) { const q = W.lost.reduce((a, b) => (b.lb > a.lb ? b : a)), lb = W.lost.reduce((a, b) => a + b.lb, 0); if (lb > 200) add({ key: 'loose', level: 'soft', rule: 'spanAll', msg: `${Math.round(lb / 10) * 10} lb from the level above (${q.name}) comes down where no beam, joist, column or wall was found under it, and is not counted`, at: { x: q.at[0], y: q.at[1] } }); }
+  // the walls the beams rest on: the hardest worked place of each, and what cannot be worked out (underbeam.js)
+  for (const q of wallsOver(W)) add({ key: `under:${q.wall}:${q.on[0]}:${Math.round(q.u)}`, level: 'hard', rule: 'wallUnder', msg: `The wall under ${whoRests(s, q)}: ${CHECK[q.worst.k].toLowerCase()} at ${pct(q.worst.use)} of its limit (${checkSay(s, q.worst)}). An engineer has to check it`, at: { x: q.at[0], y: q.at[1] }, wall: q.wall });
+  for (const { id, spots } of W.under.values()) { const q = spots.find((x) => x.say && !x.say.startsWith('what rests')); if (q) add({ key: `under:${id}:not`, level: 'soft', rule: 'wallUnder', msg: `The wall under ${whoRests(s, q)} was not worked out: ${q.say}`, at: { x: q.at[0], y: q.at[1] }, wall: id }); }
   for (const r of W.all) { const P = r.line ? mid(r.line) : r.at ? { x: r.at[0], y: r.at[1] } : null, N = nameOf(s, r.id); if (r.say) { if (!standing(s).some((w) => w.id === r.id)) add({ key: `span:${r.id}`, level: 'soft', rule: 'spanAll', msg: `${N} was not worked out: ${r.say}`, at: P, member: r.id }); continue; } for (const c of r.checks) if (c.use > 1) add({ key: `span:${r.id}:${c.k}`, level: 'hard', rule: 'spanAll', msg: c.k === 'lift' && !c.lim ? `${N}: ${checkSay(s, c)}. An engineer has to check it` : `${N}: ${CHECK[c.k].toLowerCase()} at ${pct(c.use)} of its limit (${checkSay(s, c)}). An engineer has to check it`, at: P, member: r.id }); }
 }
 function centre(rm, F) {
