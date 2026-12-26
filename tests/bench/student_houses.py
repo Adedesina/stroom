@@ -1,5 +1,5 @@
 """LABELLED MADE-UP DESIGNS on two real lots: two student houses near Ohio State University. The edits are written by a script (student_houses.js), not drawn by hand.
-Run: SHOTS=folder python tests/bench/student_houses.py blue|cream [quick] [plans] [advice] [whole]
+Run: SHOTS=folder python tests/bench/student_houses.py blue|cream|blue-small|cream-small [quick] [plans] [advice] [whole]
   quick: one 3D picture     plans: each floor with every check     whole: 3D pictures, the saved file, and the file opened again
 The lots are read from docs/houses/student-houses/lot-*.json, saved from the county map by sitekit."""
 import json, os, socket, subprocess, sys, time, urllib.request
