@@ -3472,6 +3472,28 @@ def t(a):
     a.p.locator('.shelf [aria-label^="Cards"]').click(); a.w(900); R = a.p.eval_on_selector_all('.pc.pl', 'L => L.slice(0, 5).map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.width]; })'); o['one row: they stand side by side'] = len(R) == 5 and all(w < 200 for _, w in R) and all(8 <= R[i + 1][0] - R[i][0] - R[i][1] < 30 for i in range(4)) or R
     h = a.ev("document.querySelector('.shelf-p').offsetHeight"); a.p.fill('#shQ', 'zzqxvv'); a.w(900); o['and the row keeps its height'] = a.ev("document.querySelector('.shelf-p').offsetHeight") == h or h; a.p.locator('.shelf [aria-label^="Cards"]').click(); return yes(o)
 
+@test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
+def t(a):
+    o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); names = lambda: a.p.locator('.ag').evaluate_all('L => L.map((e) => e.dataset.tip)')
+    def rested(want=True): a.p.wait_for_function(f"(w) => !{P}.classList.contains('aside') && !__rg.placing && !!{P}.querySelector('.shelf.low') === w && getComputedStyle({P}).opacity > .99", arg=want); a.still(); a.w(250)
+    def put(x, y): a.p.mouse.move(*a.at(x, y), steps=3); a.w(150); a.p.mouse.click(*a.at(x, y)); rested()
+    def find(q): a.p.fill('#shQ', q); a.p.wait_for_function("document.querySelector('.pc[data-asset]')?.offsetHeight > 30"); a.w(300)
+    a.reset(); a.tool('furniture'); a.w(300); up = H(); find('queen bed'); a.p.locator('.pc').first.click(); put(12, 8); o['a bed down: a low bar'] = up > 400 and H() < 70 or [up, H()]; o['and the room stands clear above it'] = a.at(20, 32)[1] < a.p.locator('.shelf-p').bounding_box()['y'] or a.at(20, 32); o['the bed waits on it'] = names() == ['Queen bed, made up'] or names()
+    find('armchair'); o['typing brings the cards'] = H() == up or H(); a.key('Enter'); put(24, 14); o['taken with Enter: the same'] = H() < 70 and names()[0] == 'Armchair' or names()
+    find('sofa'); b = a.p.locator('.pc').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 34, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(30, 22), steps=4); a.w(200); a.p.mouse.up(); rested(); o['dragged: the same'] = len(names()) == 3 and 'ofa' in names()[0] or names()
+    # what is drawn on it is the piece as the plan draws it, in the ink of the glass
+    o['each is drawn'] = a.p.locator('.ag canvas').evaluate_all("L => L.map((c) => { const D = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < D.length; i += 4) n += D[i] > 60; return n / (c.width * c.height); })"); o['each is drawn'] = min(o['each is drawn']) > .03 or o['each is drawn']; a.shot('SR136-bar')
+    # the same again: a chair made wider and turned
+    c = next(k for k, f in a.st('furn').items() if f['type'] == 'armchair'); a.ev('(id) => __rg.studio.api.select([id])', c); a.w(300); i = a.p.locator('.ctx .fi').first; i.fill("3'"); i.press('Enter'); a.w(400); n = a.n('furn'); a.p.locator('.ag', has=a.p.locator('canvas')).nth(1).click(); a.w(150); a.key('r'); put(8, 24); L = [f for f in a.st('furn').values() if f['type'] == 'armchair']; o['one click on it and one on the plan: the same again, as large'] = a.n('furn') == n + 1 and [f.get('w') for f in L] == [36, 36] or L
+    a.p.locator('.ag').first.click(); put(34, 8); L = [f for f in a.st('furn').values() if f['type'] == 'armchair']; o['and turned the same way'] = len(L) == 3 and L[1]['rot'] == L[2]['rot'] != L[0]['rot'] or L
+    for q, x, y in (('toilet', 34, 28), ('floor lantern', 20, 26), ('dining chair', 14, 24)): find(q); a.p.locator('.pc').first.click(); put(x, y)
+    o['the last five, the newest first'] = len(names()) == 5 and names()[0] == 'Dining chair' and 'Queen bed, made up' not in names() or names()
+    a.p.click('#shQ'); a.w(400); o['a click on the box brings the cards as they were'] = H() == up and a.p.input_value('#shQ') == 'dining chair' and a.p.locator('.pc').count() > 0 or H()
+    n = a.n('furn'); a.p.locator('.pc').first.click(); a.w(300); a.key('Escape'); rested(False); o['let go: nothing placed, the cards are still there'] = a.n('furn') == n and H() == up or H(); a.shot('SR136')
+    # the plants of the garden keep to their own bar
+    a.p.locator('.shelf [aria-label="Put away"]').click(); a.w(300); a.tool('garden'); a.w(300); drop_in(a, 'lavender', (20, 20)); rested(); o['the garden has its own'] = len(names()) == 1 and 'avender' in names()[0] or names()
+    a.tool('furniture'); a.w(400); find('armchair'); a.key('Enter'); put(20, 14); o['no plant of the garden among them'] = all('avender' not in q for q in names()) and names()[0] == 'Armchair' or names(); return yes(o)
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0
