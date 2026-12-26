@@ -7,7 +7,7 @@ import { footOfMember } from './framing.js';
 import { fmtIn } from './units.js';
 import { tooBent } from './garage.js';
 
-const KIND = { sectional: 'sectional', rollup: 'roll-up', swingup: 'swing-up' }, GRAZE = 0.02, mid = (r) => ({ x: r.reduce((a, q) => a + q[0], 0) / r.length, y: r.reduce((a, q) => a + q[1], 0) / r.length });
+const KIND = { sectional: 'sectional', rollup: 'roll-up', swingup: 'swing-up', slider: 'side-sliding' }, GRAZE = 0.02, mid = (r) => ({ x: r.reduce((a, q) => a + q[0], 0) / r.length, y: r.reduce((a, q) => a + q[1], 0) / r.length });
 const size = (i) => fmtIn(Math.round(i));
 export function movingChecks(s, { add, doors, furn, ownSt, inSt, lifts, rings, walls, inside, opts }) {
   const columns = Object.keys(s.columns || {}).map((id) => ({ id, ring: footOfMember(s, id)[0] })).filter((c) => c.ring?.length > 2), posts = (r) => columns.some((c) => overlapDepth([c.ring], r) > GRAZE);
@@ -19,16 +19,25 @@ export function movingChecks(s, { add, doors, furn, ownSt, inSt, lifts, rings, w
     const hangs = g.head + { sectional: 8, rollup: 2, swingup: 0 }[g.up], top = w ? wallHs(s, w) : null;
     if (top != null && g.head > top + 1e-6 && (free == null || free >= 0)) say('wall', `This garage door is ${size(g.head)} high and its wall only ${size(top)}`, 'hard');
     if (free != null && free < N.over - 1e-6) say('over', free < 0 ? `This garage door is ${size(-free)} higher than its room` : `A ${kind} garage door needs ${N.over} in over it: there is ${Math.round(free * 10) / 10} in`);
+    if (g.up === 'slider') {
+      const q = g.slide, R = RULES.garageSlide, what = [...new Set(g.covers.map((c) => c.what))];
+      if (q.short > 0.05) say('short', `A side-sliding garage door runs on along the wall by its own width: here the wall ends ${size(Math.round(q.short * CELL_IN))} too soon, so it cannot open all the way`);
+      else if (q.beside * CELL_IN < R.side - 0.05) say('side', `A side-sliding garage door needs about ${R.side} in of wall beside its opening, on the side it goes to: there is ${Math.max(0, Math.round(q.beside * CELL_IN * 10) / 10)} in`);
+      if (what.length) say('covers', `When it is open, this garage door stands in front of ${what.join(' and ')}`);
+      if (walls.some((x) => x.id !== g.wall && overlapDepth(x.rings, g.room) > GRAZE)) say('room', 'A wall stands where the side-sliding garage door runs', 'hard'); if (posts(g.swingPoly)) say('post', 'A column stands where the side-sliding garage door runs', 'hard');
+      for (const o of ups) if (o !== g && (o.up !== 'slider' || ups.indexOf(o) > i) && overlapDepth([o.open], g.open) > GRAZE) say(`two:${o.id}`, 'Two garage doors open into the same place');
+      for (const pl of ownSt) if ((pl.lift ? [pl.outline] : [...pl.steps, ...pl.landings].map((x) => x.poly)).some((r) => overlapDepth([r], g.swingPoly) > GRAZE)) say(`climb:${pl.id}`, `${pl.lift ? 'A lift' : pl.esc ? 'An escalator' : 'A stair'} stands where the garage door runs`, 'hard'); return;
+    }
     if (walls.some((x) => x.id !== g.wall && !(x.w?.height != null && x.w.height < g.head) && overlapDepth(x.rings, g.room) > GRAZE)) say('room', `A wall stands where the ${kind} garage door opens: it needs ${N.side} in each side and ${Math.round(N.back)} in behind it`);
     if (posts(g.room)) say('post', `A column stands where the ${kind} garage door opens`);
     for (const p of furn) if (p.def.h > hangs && overlapDepth([p.ring], g.open) > GRAZE && !hitsStrip(g, p.ring)) say(`tall:${p.f.id}`, `${p.def.name} is ${size(p.def.h)} high: it stands under the garage door when that is open`);
-    for (const o of ups.slice(i + 1)) if (overlapDepth([o.open], g.open) > GRAZE && Math.abs(o.head - g.head) < 24) say(`two:${o.id}`, 'Two garage doors open into the same place');
+    for (const o of ups.slice(i + 1)) if (o.up !== 'slider' && overlapDepth([o.open], g.open) > GRAZE && Math.abs(o.head - g.head) < 24) say(`two:${o.id}`, 'Two garage doors open into the same place');
     for (const pl of ownSt) if (pl.lift ? overlapDepth([pl.outline], g.room) > GRAZE : [...pl.steps, ...pl.landings].some((q) => q.top + (pl.esc ? RULES.escalatorDrawn.hand : 0) > g.head && overlapDepth([q.poly], g.open) > GRAZE)) say(`climb:${pl.id}`, `${pl.lift ? 'A lift' : pl.esc ? 'An escalator' : 'A stair'} stands where the garage door opens`);
     if (g.outward) {
       if (walls.some((x) => x.id !== g.wall && overlapDepth(x.rings, g.outward) > GRAZE) || posts(g.outward)) say('front', `The foot of this swing-up door comes out about ${Math.round(N.out)} in: a wall or a column stands in front of it`);
       const lot = opts.lot; if (lot?.length > 2 && g.A0 && inPoly(g.mid, lot) && g.outward.some((q) => !inPoly(q, lot))) say('lot', `The foot of this swing-up door comes out about ${Math.round(N.out)} in, over the lot line`);
     }
-    if (tooBent(g.bow)) say('bent', g.into ? `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in into its way: the wall over it stops it from opening. Move it to a straight wall` : `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in away from it. Move it to a straight wall`, g.into ? 'hard' : 'soft');
+    if (tooBent(g.bow)) say('bent', g.into ? `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in into its way: the wall over it stops it from opening. Make it side-sliding, or move it to a straight wall` : `A garage door is straight, and this wall curves ${Math.round(g.bow * CELL_IN)} in away from it. Make it side-sliding, or move it to a straight wall`, g.into ? 'hard' : 'soft');
     if (g.up === 'rollup' && g.head > RULES.garageRollup.steps.at(-1)[0]) say('most', `The room for a roll-up door is read for openings up to ${size(RULES.garageRollup.steps.at(-1)[0])}: ask the maker about one of ${size(g.head)}`);
   });
   // ---- lifts, on the level they start on ----

@@ -13,6 +13,7 @@ import { besideOf, leafIn } from './joinery.js';
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
 import { garageShape } from './garage.js';
+import { slideShape } from './sidedoor.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
 import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN, peers } from './walls.js';
@@ -379,7 +380,8 @@ export function openingGeom(s, o, kind) {
   if (kind !== 'solid') { let l = s0 - fc.near[0], r = F.L - fc.near[1] - s1, l0 = s0, r0 = F.L - s1, over = Infinity; const gap = [l, r]; const lo = kind === 'door' ? 0 : o.sill ?? DEF_SILL, hi = o.head ?? (kind === 'door' ? DOOR_CUT : DEF_HEAD); for (const [a, b] of fc.body) { if (b <= s0 + 1e-6) { l = Math.min(l, s0 - b); gap[0] = Math.min(gap[0], s0 - b); } if (a >= s1 - 1e-6) { r = Math.min(r, a - s1); gap[1] = Math.min(gap[1], a - s1); } } for (const q of [...Object.values(s.doors || {}), ...Object.values(s.wins || {})]) { if (q.wall !== o.wall || q.id === o.id || q.s == null || isSolid(q)) continue; const [z0, z1] = upTo(q), e = q.s + q.width; if (e > s0 && q.s < s1) { if (z0 >= hi - 0.01) over = Math.min(over, z0 - hi); continue; } if (z0 > hi + 8 || z1 < lo - 4) continue; if (e <= s0 + 1e-6) { gap[0] = Math.min(gap[0], s0 - e); l = Math.min(l, (s0 - e) / 2); l0 = Math.min(l0, (s0 - e) / 2); } else if (q.s >= s1 - 1e-6) { gap[1] = Math.min(gap[1], q.s - s1); r = Math.min(r, (q.s - s1) / 2); r0 = Math.min(r0, (q.s - s1) / 2); } } g.room = [Math.max(0, l * CELL_IN), Math.max(0, r * CELL_IN)]; g.free = [Math.max(0, l0 * CELL_IN), Math.max(0, r0 * CELL_IN)]; g.over = over; if (kind === 'door') g.gap = gap.map((v) => Math.max(0, v * CELL_IN)); if (o.make) g.make = o.make; if (kind === 'door' && o.head != null) g.head = o.head; if (o.from) g.from = o.from; if (o.lift) g.lift = o.lift; }
   if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; if (o.glass) g.glazed = true; if (o.look) g.look = o.look; if (o.hide) g.bare = true; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
-    if (o.up) {      // on a curved wall the way in is square to the door, not to the middle of the wall
+    if (o.up === 'slider') slideShape(s, g, o, side);
+    else if (o.up) {      // on a curved wall the way in is square to the door, not to the middle of the wall
       const u = norm(sub(B, A)), n = [-u[1], u[0]], sq = isCurved(w) ? (n[0] * side[0] + n[1] * side[1] >= 0 ? n : mul(n, -1)) : side; let bow = 0;
       if (isCurved(w)) for (const p of g.P) { const d = (p[0] - A[0]) * sq[0] + (p[1] - A[1]) * sq[1]; if (Math.abs(d) > Math.abs(bow)) bow = d; } garageShape(g, o, A, B, sq, bow);
     }

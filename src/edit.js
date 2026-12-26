@@ -103,7 +103,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const P = parts(s, ids);
   // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
   const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.roofs.length && !P.cases.length && !P.shapes.length && !P.members.length;
-  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up)) return { error: 'A garage door is the same either way round' };
+  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up && s.doors[id].up !== 'slider')) return { error: 'A garage door is the same either way round' };
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only && !P.roofs.length && !P.cases.length) return { error: 'A window is the same either way round' };
   const up = loneDormer(s, ids), q = up && frontOf(up); if (q) { const [a, c] = q.o, [x, y] = q.M.map((v) => v / CELL_IN), r = [2 * a * a - 1, 2 * a * c, 2 * a * c, 2 * c * c - 1]; return xformOp(s, ids, [...r, tidy(x - r[0] * x - r[2] * y), tidy(y - r[1] * x - r[3] * y)], 'Mirrored a dormer'); }      // left for right, as one stands before it
