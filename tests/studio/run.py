@@ -3438,6 +3438,37 @@ def t(a):
         o[f] = mb < 20 and r.stdout.strip() == 'True' or [round(mb, 1), r.stderr[-200:]]
     o['the built site is left out too'] = all('dist' in c.get('excludeFiles', '') for c in V.values()); return yes(o)
 
+@test('SR134', 'The garden stays in sight: after a lawn, a bed or a plant is put down the shelf comes back as a low bar and the plan makes room for it; the last plants wait on it for another; a click on the box brings the cards back as they were, in one height whatever is found')
+def t(a):
+    o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); low = lambda: a.ev(f"!!{P}.querySelector('.shelf.low') && getComputedStyle({P}).opacity > .9") is True; top = lambda: a.p.locator('.shelf-p').bounding_box()['y']
+    def rested(want=True): a.p.wait_for_function(f"(w) => !{P}.classList.contains('aside') && !__rg.placing && !!{P}.querySelector('.shelf.low') === w && getComputedStyle({P}).opacity > .99", arg=want); a.still(); a.w(250)
+    a.reset(); a.ev(YARD); a.w(300); s0 = a.ev('__rg.view.scale'); a.tool('garden'); up = H(); o['open it is high'] = up > 400 or up; lay(a, 'bed', (40, 117.2)); rested(); o['a bed down: a low bar'] = H() < 70 or H(); o['and the bed stands clear above it'] = a.at(40, 124)[1] < top() - 4 or [a.at(40, 124), top()]
+    drop_in(a, 'lavender', (35, 122)); rested(); n = a.p.locator('.ag'); o['the lavender waits on it'] = n.count() == 1 and 'lavender' in n.first.get_attribute('data-tip') or n.count(); a.shot('SR134-bar')
+    # the box: the cards again, as they were, and a new word takes the place of the old
+    a.p.click('#shQ'); a.w(300); o['a click on the box brings the cards'] = not low() and H() == up and a.p.locator('.pc.pl').count() > 0 and a.p.input_value('#shQ') == 'lavender' or [H(), up]; a.p.keyboard.type('japanese maple'); a.w(900); o['the new word replaces the old'] = a.p.input_value('#shQ') == 'japanese maple' or a.p.input_value('#shQ')
+    # one height, whatever is found and while it looks
+    a.ev(f"(() => {{ window.__h = {{}}; const s = () => {{ const p = {P}; if (!p || window.__h.stop) return; __h[p.offsetHeight] = 1; requestAnimationFrame(s); }}; s(); }})()")
+    for q in ('rose', 'blue rug juniper', 'zzqxvv', 'oak'): a.p.fill('#shQ', q); a.w(700)
+    a.p.fill('#shQ', 'japanese maple'); a.w(900); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-size'); a.w(400); a.key('Escape'); a.w(300); L = a.ev('(() => { const k = Object.keys(__h); __h.stop = 1; return k; })()'); o['one height throughout'] = L == [str(up)] or L
+    o['a letter more does not empty the list'] = a.ev("(() => { const i = document.querySelector('#shQ'); i.value = 'japanese maples'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('.pieces .pc').length; })()") > 0; a.p.fill('#shQ', 'japanese maple'); a.w(900)
+    # let go again without planting: nothing happened, the cards are still there
+    a.p.locator('.pc.pl').first.click(); a.p.locator('.fl-size[data-size=young]').click(); a.w(300); a.key('Escape'); rested(False); o['let go: the cards are still there'] = H() == up and a.p.locator('.pc.pl').count() > 0 or H()
+    a.p.locator('.pc.pl').first.click(); a.p.locator('.fl-size[data-size=young]').click(); a.w(300); a.p.mouse.move(*a.at(6, 70), steps=3); a.w(150); a.p.mouse.click(*a.at(6, 70)); rested(); o['the newest first'] = a.p.locator('.ag').count() == 2 and 'maple' in a.p.locator('.ag').first.get_attribute('data-tip') or a.p.locator('.ag').count()
+    a.p.locator('.ag').first.click(); a.w(200); a.p.mouse.move(*a.at(6, 100), steps=3); a.w(150); a.p.mouse.click(*a.at(6, 100)); rested(); F = [f for f in a.st('furn').values() if f.get('plant')]; o['one click on it and one on the plan: the same again, as large'] = len(F) == 2 and len({(f['plant'].split('|')[0], f['w'], f['tall']) for f in F}) == 1 or F
+    b = a.p.locator('.ag').last.bounding_box(); a.p.mouse.move(b['x'] + 20, b['y'] + 20); a.p.mouse.down(); a.p.mouse.move(b['x'] + 24, b['y'], steps=2); a.p.mouse.move(*a.at(8, 80), steps=4); a.w(200); a.p.mouse.up(); rested(); o['or dragged off it'] = sum(bool(f.get('plant')) for f in a.st('furn').values()) == 3 or a.st('furn'); a.shot('SR134')
+    s1 = a.ev('__rg.view.scale'); a.p.locator('.shelf [aria-label="Put away"]').click(); a.w(300); a.still(); o['put away, the plan has its room back'] = a.p.locator('.shelf-p').count() == 0 and a.ev('__rg.view.scale') > s1 or [s0, s1, a.ev('__rg.view.scale')]; return yes(o)
+
+
+@test('SR135', 'The shelf is glass: the drawing can be seen through it, by day and at night, and in one small row every plant found stands beside the next')
+def t(a):
+    import base64
+    o = {}; PX = """async ([b, R]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d'); g.drawImage(m, 0, 0); return R.map(([x, y, w, h]) => { const D = g.getImageData(x, y, w, h).data, s = [0, 0, 0]; for (let i = 0; i < D.length; i++) if (i % 4 < 3) s[i % 4] += D[i]; return s.map((v) => (v * 4) / D.length); }); }"""
+    for name, night in (('by day', False), ('at night', True)):
+        a.reset(dark=night); a.tool('garden'); a.p.fill('#shQ', 'hydrangea'); a.w(1300); a.p.mouse.move(6, 300); a.w(350); y = a.p.locator('.pc.pl').nth(6).bounding_box()['y'] - 8; X = [a.at(0, 16)[0], a.at(20, 16)[0]]; q = a.ev(PX, [base64.b64encode(a.p.screenshot()).decode(), [[round(x - 3), round(y), 6, 5] for x in X]]); d = max(abs(m - n) for m, n in zip(*q)); o[f'{name}: a wall is seen through it'] = d > 24 or q; a.shot('SR135-' + name.split()[-1])
+        o[f'{name}: the pictures of the ground are drawn in its ink'] = a.ev("getComputedStyle(document.querySelector('.gt canvas')).filter") == ('invert(1) hue-rotate(180deg)' if night else 'none')
+    a.p.locator('.shelf [aria-label^="Cards"]').click(); a.w(900); R = a.p.eval_on_selector_all('.pc.pl', 'L => L.slice(0, 5).map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.width]; })'); o['one row: they stand side by side'] = len(R) == 5 and all(w < 200 for _, w in R) and all(8 <= R[i + 1][0] - R[i][0] - R[i][1] < 30 for i in range(4)) or R
+    h = a.ev("document.querySelector('.shelf-p').offsetHeight"); a.p.fill('#shQ', 'zzqxvv'); a.w(900); o['and the row keeps its height'] = a.ev("document.querySelector('.shelf-p').offsetHeight") == h or h; a.p.locator('.shelf [aria-label^="Cards"]').click(); return yes(o)
+
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
     srv = subprocess.Popen(['python3', str(ROOT / 'tools/serve.py'), str(port)], cwd=ROOT, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); url = f'http://127.0.0.1:{port}/'; good = n = 0

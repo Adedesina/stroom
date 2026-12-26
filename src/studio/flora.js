@@ -30,7 +30,7 @@ export class Flora {
     const t = r.kinds ? `Nobody lists “${q}”. Say how it grows` : r.near ? `Nothing is called “${q}”${r.meant ? `. Did you mean ${r.meant}?` : '. The closest'}` : q ? `Plants${r.more != null ? ` · ${(r.list.length + r.more).toLocaleString('en')}` : ''}` : `Every plant there is · type any name · ${this.total.toLocaleString('en')}`; this.put(r.list, t, !q && g && !sh.sorts ? 'top' : 'end', r);
   }
   put(L, title, where = 'end', r = {}) {
-    const sh = this.sh, none = sh.list.querySelector('.none'), cells = L.map((p) => this.cell(p)), head = sh.tall ? [h('h3', { class: 'gh fl' }, title)] : []; none?.remove(); if (where === 'top') sh.list.prepend(...head, ...cells, ...(sh.tall ? [h('h3', { class: 'gh fl' }, 'Simple ones')] : [])); else sh.list.append(...head, ...cells);
+    const sh = this.sh; sh.fresh?.(); const none = sh.list.querySelector('.none'), cells = L.map((p) => this.cell(p)), head = sh.tall ? [h('h3', { class: 'gh fl' }, title)] : []; none?.remove(); if (where === 'top') sh.list.prepend(...head, ...cells, ...(sh.tall ? [h('h3', { class: 'gh fl' }, 'Simple ones')] : [])); else sh.list.append(...head, ...cells);
     // seen: draw it, and at the last one fetch the next. Far away again: let its picture go
     const n = this.n; this.last = cells[cells.length - 1]; this.next = r.next || null; this.by = where === 'top' && r.next ? h('button', { class: 'tx fl-more', onclick: () => this.further(n) }, 'More plants') : null; if (this.by) this.last.after(this.by);
     this.io = new IntersectionObserver((es) => { for (const e of es) { const c = e.target; if (e.isIntersecting) { if (!c._on) { c._on = true; this.queue.push(c); } if (c === this.last && !this.by) this.further(n); } else if (c._on && this.sh.list.childElementCount > 240) { c._on = false; const v = c.querySelector('canvas'); v.width = v.height = 0; } } this.work(); }, { root: sh.list, rootMargin: '260px' }); for (const c of cells) this.io.observe(c); const all = r.more != null ? L.length + r.more : r.next ? null : L.length; this.note = `${sh.found.length ? `${sh.found.length} simple ${sh.found.length === 1 ? 'piece' : 'pieces'} and ` : ''}${(all ?? 0).toLocaleString('en')} plant${all === 1 ? '' : 's'}. Click one to see its sizes, or drag it onto the plan`; if (all == null) this.note = 'Click one to see its sizes, or drag it onto the plan'; sh.tell(null); sh.s.stood?.(); sh.s.glass.touch();
@@ -51,6 +51,12 @@ export class Flora {
   }
   tell(p) { this.sh.foot.replaceChildren(h('b', {}, cap(callIt(p))), h('span', { class: 'quiet' }, `${p.common ? `${p.name}. ` : ''}${plainly(p)[0]} ${high(p.h)} high`)); }
   love(p) { const on = !kept.fav.some((x) => x.name === p.name); kept.fav = on ? [slim(p), ...kept.fav] : kept.fav.filter((x) => x.name !== p.name); keep(); return on; }
+  // the last ones planted, small, for the bar the shelf leaves behind: a click has it in the hand again, as large as it was then, a drag takes it straight to the plan
+  again(n) {
+    return kept.recent.slice(0, n).map((p) => { const S = sizes(p), z = S.find((s) => s.id === p.at) || this.usual(p), nm = cap(callIt(p)), v = h('canvas', { 'aria-hidden': 'true' }), b = h('button', { class: 'ag', 'data-tip': `${nm}, ${high(z.h)}`, 'aria-label': `Another ${nm}, ${high(z.h)} high`, onclick: () => this.take(p, z) }, v);
+      try { paintOn(v, quick({ ...p, h: z.h, w: z.w }), 44, 40, { dpr: Math.min(2, devicePixelRatio || 1), pad: 2, fill: true }); } catch (e) { /* its name is there */ }
+      b.addEventListener('pointerdown', (e) => { if (e.button) return; const x = e.clientX, y = e.clientY, id = e.pointerId, off = () => { removeEventListener('pointermove', mv, true); removeEventListener('pointerup', off, true); removeEventListener('pointercancel', off, true); }, mv = (m) => { if (m.pointerId === id && Math.hypot(m.clientX - x, m.clientY - y) > 6) { off(); this.take(p, z, e); } }; addEventListener('pointermove', mv, true); addEventListener('pointerup', off, true); addEventListener('pointercancel', off, true); }); return b; });
+  }
   usual(p) { const S = sizes(p); return S.find((s) => s.id === 'usual') || S[0]; }
   // one that stands in the drawing: its sheet, and a click on a size changes it where it stands
   placed(id) {
@@ -60,10 +66,10 @@ export class Flora {
   }
   say() { this.facts?.replaceChildren(...plainly(this.p).map((t) => h('p', {}, t))); }
   // pick it up
-  take(p, size, e) { this.shut(false); this.s.api.arm({ key: `plant:${p.name}`, name: cap(callIt(p)), piece: pieceOfPlant(p, size), put: () => { kept.recent = [slim(p), ...kept.recent.filter((x) => x.name !== p.name)].slice(0, 24); keep(); } }, e); this.sh.hold(); }
+  take(p, size, e) { this.shut(false); this.s.api.arm({ key: `plant:${p.name}`, name: cap(callIt(p)), piece: pieceOfPlant(p, size), put: () => { kept.recent = [{ ...slim(p), at: size.id }, ...kept.recent.filter((x) => x.name !== p.name)].slice(0, 24); keep(); } }, e); this.sh.hold(); }
   // ---------- one plant, open ----------
   open(p, { onPick = null, at = null } = {}) {
-    this.shut(false); const sh = this.sh, S = sizes(p), F = facts(p.line); this.p = p; this.pick = onPick; this.at = at || this.usual(p);
+    this.shut(false); const sh = this.sh, S = sizes(p), F = facts(p.line); sh.rise?.(); this.p = p; this.pick = onPick; this.at = at || this.usual(p);
     const chip = (t, on, f) => h('button', { class: 'tx', role: 'radio', 'aria-checked': `${on}`, onclick: f }, t), wild = h('p', { class: 'quiet', hidden: true });
     this.pic = h('div', { class: 'fl-pic' }); this.b3 = h('button', { class: 'tx fl-3', onclick: () => this.turn3() }, 'View in 3D');
     this.rows = h('div', { class: 'fl-sizes', role: 'group', 'aria-label': 'Its sizes' }, ...S.map((s) => h('button', { class: 'fl-size', 'data-size': s.id, onclick: () => (this.pick ? this.pick(s) : this.take(p, s)), onpointerenter: () => this.mark(s), onfocus: () => this.mark(s) }, h('b', {}, s.name), h('span', {}, `${high(s.h)} high, ${high(s.w)} wide`), s.years ? h('small', {}, s.years > 95 ? '100 years or more' : `about ${s.years < 10 ? s.years : Math.round(s.years / 5) * 5} year${s.years === 1 ? '' : 's'}`) : s.id === 'young' ? h('small', {}, 'as it is planted') : null)));
