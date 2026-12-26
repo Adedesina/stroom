@@ -44,10 +44,10 @@ export function putMats(p, to, from) {
 }
 
 // ---------- what wears it ----------
-const WHERE = { walls: ['color', 'trim', 'inside'], doors: ['color'], cases: ['color', 'top'], shapes: ['color', 'trim'], roofs: ['color', 'trim'] };      // roofs: those of the first kind, still in drawings made with it
+const WHERE = { walls: ['color', 'trim', 'inside'], doors: ['color'], cases: ['color', 'top'], shapes: ['color', 'trim'], roofs: ['color', 'trim'], wins: ['color'] };      // roofs: those of the first kind, still in drawings made with it
 /** The things of one floor that wear a material: { walls: [ids], doors, cases, shapes }. */
 export const wornBy = (s, id) => Object.fromEntries(Object.entries(WHERE).map(([k, F]) => [k, Object.values(s[k] || {}).filter((x) => F.some((f) => matOf(x.look?.[f]) === id)).map((x) => x.id)]));
-const WORD = { walls: ['wall', 'walls'], doors: ['door', 'doors'], cases: ['closet or cabinet', 'closets and cabinets'], shapes: ['roof or shape', 'roofs and shapes'], roofs: ['roof', 'roofs'] };
+const WORD = { walls: ['wall', 'walls'], doors: ['door', 'doors'], cases: ['closet or cabinet', 'closets and cabinets'], shapes: ['roof or shape', 'roofs and shapes'], roofs: ['roof', 'roofs'], wins: ['panel on a wall', 'panels on walls'] };
 export const countText = (n) => { const L = Object.entries(WORD).filter(([k]) => n[k]).map(([k, w]) => `${n[k]} ${w[n[k] > 1 ? 1 : 0]}`); return L.length ? L.join(', ') : 'nothing wears it yet'; };
 
 /** Where a material can go on what is picked: [{ k, t, n, ops(value) }], one for each place, so that it is said before it is done. outside: the walls with a face outdoors. */
@@ -63,5 +63,6 @@ export function places(s, ids, outside, plain, hasTop = () => true, roof = {}) {
   const F = ids.map((i) => s.roofs?.[i]).filter((r) => r && !r.lock); if (!R.length) add('roofs', F, n(F, 'the roof', 'roofs'), (r, v) => ({ t: 'setRoof', id: r.id, set: { look: { ...(r.look || {}), color: v } } }));
   add('edges', R, n(R, 'the edges of the roof', 'roofs, their edges'), (r, v) => ({ t: 'setShape', id: r.id, set: { look: { ...roof, ...(r.look || {}), trim: v } } }));
   add('shapes', P, n(P, 'the shape', 'shapes'), (r, v) => ({ t: 'setShape', id: r.id, set: { look: { ...(r.look || {}), color: v } } }));
+  add('panels', ids.map((i) => s.wins?.[i]).filter((o) => o?.fill === 'solid' && !o.lock), 'the panel on the wall', (o, v) => ({ t: 'setWin', id: o.id, set: { look: { ...(o.look || {}), color: v } } }));
   return out;
 }

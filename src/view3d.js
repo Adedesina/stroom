@@ -389,7 +389,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
       // siding, brick and paint: the same solid, each face in what it wears. While it is seen through (Simulate) it is plain
-      const worn = !thinM && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
+      const worn = !thinM && ([...LA.geo.walls.values()].some((g) => okLook(g.w?.look)) || (LA.geo.solids || []).some((b) => b.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
       const Fr = framingOf(st), hollow = [...Fr.pockets.filter((p) => p.inside), ...Fr.ends].map((p) => p.mesh);
       if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) { m.hollow = hollow; m.trim = Fr.ends.map((p) => p.deep); } wear(m); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
       else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}|${K?.fit?.key || ''}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => piecesOf(LA.geo, id, clearIn, K?.fit).map((m) => [K ? K.piece(m, id) : m, id]))) });
@@ -404,7 +404,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       if (one && worn && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look) && (g.w.look.trim || g.w.look.cornice) || hasPieces(g))) for (const { color, g, p } of keepMade(LA.geo, `trims${y},${!!cutHere},${clearIn}`, () => boards(trims(LA.geo, fpOf(LA), LA.geo.roofs || [], clearIn ?? 96, lvl?.elev > 0 ? lvl.slab || 12 : 0), y, cutHere))) { const mesh = new THREE.Mesh(g, paint(color)); mesh.castShadow = false; mesh.receiveShadow = true; gWall.add(mesh); for (let i = 0; i < p.length; i++) wallCls.opening.push(p[i]); }
       const drawn = (pr) => !open?.has(pr.id) && (!one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id) && !mine.includes(pr.id)));      // with one solid, a single piece is only drawn over it to show that it is selected
       for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
-        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? (worn && !cutHere ? glassO : glassM) : pr.fill === 'screen' ? screenM : pr.fill ? paint(pr.color) : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
+        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? (worn && !cutHere ? glassO : glassM) : pr.fill === 'screen' ? screenM : pr.fill ? paint(pr.color) : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? (pr.look ? paint(pr.look.color, pr.look.face && FACES[pr.look.face]?.way ? { way: FACES[pr.look.face].way, step: pr.look.course || 6 } : null, true) : selM) : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
       // the frames of windows, and a threshold where a door leads outside (built.js). The doors themselves come below
@@ -858,6 +858,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       };
     },
     canvas: renderer.domElement,
+    // the same from inside the room: stand before it and look straight at it, seen as one would see it
+    before(P, n, room, high = 0) {
+      const a = P[0], b = P[P.length - 1], w = el.clientWidth || 1, h = el.clientHeight || 1, [x0, y0, x1, y1] = room; if (kept) this.face(null); this.stand(true); if (!inside.on) return;
+      inside.before([(a[0] + b[0]) / 2 * FT, (a[1] + b[1]) / 2 * FT], n, Math.hypot(b[0] - a[0], b[1] - a[1]) * FT, Math.max(4, high), [0.5 - (x0 + x1) / 2 / w, 0.5 - (y0 + y1) / 2 / h]); bump();
+    },
     style: () => S,
     look: () => L0,
     setStyle(next) { turn++; S = next; L0 = buildLook(S); saveStyle(S); if (last) update(...last); return L0; },

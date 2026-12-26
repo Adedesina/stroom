@@ -10,6 +10,16 @@
 - **Fixed:** a window set deeper in its wall lost its frame and glass. It keeps them now.
 - In an IFC file (experimental) moldings go along with their window, and a street goes in with its asphalt, curbs, sidewalks and lines.
 
+## 26 Dec 2026 · one wall to work on
+
+- **Work on one wall with the room beside it.** Look at a wall square on, then press Plan beside or 3D beside at the top. The wall takes one half of the window. In the other half you stand in the room and look at that same wall, and every change shows in both.
+- **Room by room.** A long wall runs past several rooms. The arrows at the top go to each room's piece of it, and a double click on the bare wall does the same.
+- **Go nearer.** The wheel or two fingers zoom in on the wall, up to sixty times. The right button moves it.
+- With the plan beside it, click another wall there to face that one. A red line shows which face you are looking at.
+- **Panels on a wall.** Solid now starts as a panel 2 inches deep when you are in a room, with a Depth knob of its own. Give it a colour or one of your materials, and upright or level lines at any spacing. That is a headboard, wainscot or a slatted wall.
+- On a phone held upright, the room is above and the wall below.
+- Known gaps: shelves and niches cannot be drawn on a wall yet. The lines on a panel are drawn, not cut into it. Furniture does not move out of the way of a panel.
+
 ## 26 Dec 2026 · repeat a floor
 - **Repeat this floor**: click the number, type 4 and you get 4. It used to put the 4 behind the 1, so you got 14 floors.
 
