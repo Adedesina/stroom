@@ -1,5 +1,9 @@
 # Changelog
 
+## 26 Dec 2026 · No lawn goes missing
+- **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
+- **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
+
 ## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
 - **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season. The drawing is as high and as wide as the plant says, from a 6-inch carpet to a 115 ft oak.
