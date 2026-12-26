@@ -619,6 +619,8 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .mi.nm { cursor: text; } .studio .mi.nm input { width: 100%; border: 0; border-bottom: 1px solid color-mix(in srgb, var(--ink) 35%, transparent); background: none; color: inherit; font: inherit; padding: 3px 0; outline: none; } .studio .mi.nm input:focus { border-bottom: 2px solid var(--ink); }
 /* what a size that is being typed is read as (reading.js) */
 .reads { position: fixed; z-index: 95; pointer-events: none; background: #111211; color: #fff; padding: 3px 8px; border-radius: 7px; font: 500 12px "Helvetica Neue", Helvetica, Arial, sans-serif; white-space: nowrap; } .reads[hidden] { display: none; }
+/* the patterns of a grid, in one row */ .studio .tls.pats { display: flex; gap: 2px; } .studio .tac-frame .tls.pats .tile { width: 74px; height: 62px; }
+/* structure: five things to draw, three to a row */ .studio .tls.quad.six { grid-template-columns: repeat(3, auto); }
 /* structure: what is said may take two lines */ .studio .tac-frame .tr-f { white-space: normal; max-width: 560px; }
 .studio .tac-frame .fr-way { margin: 0; max-width: 264px; font-size: 12px; line-height: 16px; }
 /* structure: the section beside the numbers, and what a part works at */
