@@ -3858,4 +3858,26 @@ def _(a):
     two_up(a); o = {}; a.key('Escape'); a.key('3'); a.w(1200); E = lambda: a.ev('__rg.v3d.eyes()'); a.p.locator('.tac [data-k=inside]').click(); a.w(700); e0 = E(); a.p.click('#sOutside'); a.w(500); e1 = E(); o['out of the house'] = e1['x'] > 240 and e1['y'] > 192 and abs(e1['z']) < .01 or [e0, e1]; o['looks at it'] = -90 < e1['yaw'] < 0 or e1['yaw']; a.shot('BW09')
     a.p.mouse.move(700, 300); a.p.mouse.wheel(0, -80); a.w(900); e2 = E(); d = ((e1['x'] - e2['x']) ** 2 + (e1['y'] - e2['y']) ** 2) ** .5; o['walks on the ground'] = 8 < d < 16 and abs(e2['z']) < .01 or [d, e2]; a.p.click('#sOutside'); a.w(500); e3 = E(); o['round the corner'] = e3['x'] < 0 or e3; [a.p.click('#sOutside') for _ in range(3)]; a.w(500); e4 = E(); o['and round'] = abs(e4['x'] - e1['x']) < 1 and abs(e4['y'] - e1['y']) < 1 or [e1, e4]; o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+@test('BW10', 'A shape can be laid in tiles, bricks or boards: they show on what stands up, what lies flat is plain, and a sloped one is as it was; a floor that stands out over the storey below wears the paint of its walls underneath')
+def _(a):
+    two_up(a); o = {}; a.key('Escape'); a.key('1'); a.w(400)
+    a.ev("""(__rg.commit({ t: 'addShape', id: 'bx', shape: { make: 'extrude', at: { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[240, 0], [360, 0], [360, 120], [240, 120]].map((p) => ({ p })) }, h: 60, look: { color: '#b5654a' } } }), 0)"""); a.w(500)
+    F = "(async () => { const S = await import('/src/solids.js'), F = await import('/src/finish.js'), b = S.shapesOn(__rg.state).bodies.find((q) => q.id === 'bx'); return F.dressShape(b.mesh, __rg.state.shapes, 'bx').map((d) => [d.face || null, d.color, d.mesh.t.length]).sort(); })()"
+    o['smooth at first'] = [q[0] for q in a.ev(F)] == [None] or a.ev(F); a.click(50, 0); a.w(400); a.ids() == ['bx'] or o.update(picked=a.ids())
+    if not a.p.locator('.ctx label', has_text='Surface').count(): a.p.locator('.ctx [data-act=more], #sMoreSet').first.click(); a.w(400)
+    s = a.p.locator('.ctx label', has_text='Surface').locator('select').first; s.select_option('tile'); a.w(400); q = a.ev(F); o['only what stands up'] = sorted((str(x[0]), x[1], x[2]) for x in q) == [('None', '#b5654a', 4), ('tile', '#b5654a', 8)] or q; o['kept'] = a.st('shapes')['bx']['look'] == {'color': '#b5654a', 'face': 'tile', 'course': 10} or a.st('shapes')['bx']['look']
+    a.key('Control+z'); a.w(300); o['and back'] = a.st('shapes')['bx']['look'] == {'color': '#b5654a'} or a.st('shapes')['bx']['look']
+    u = a.ev("""(async () => { const K = await import('/src/skin.js'), out = [[0, 0], [40, 0], [40, 40], [0, 40]], sq = [[[0, 0], [40, 0], [40, 30], [0, 30]]], e = (a, b, more) => ({ a, b, out: 1, worn: true, low: false, high: true, look: { color: '#b5654a' }, ...more }), r = (E) => K.soffit([out], sq, E), n = (q) => q && [q.look.color, Math.round(Math.abs(q.rings.reduce((s, R) => s + R.reduce((m, p, i) => { const b = R[(i + 1) % R.length]; return m + p[0] * b[1] - b[0] * p[1]; }, 0) / 2, 0)))];
+      return [n(r([e([0, 40], [40, 40]), e([0, 0], [40, 0], { low: true, look: { color: '#111111' } })])), n(r([e([0, 40], [40, 40], { look: { frame: null } })])), n(r([e([0, 40], [40, 40], { high: false })])), n(K.soffit([out], [out], [e([0, 40], [40, 40])]))]; })()"""); o['underneath'] = u == [['#b5654a', 400], None, None, None] or u; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('BW11', 'Seen from the street, the floor of a storey that stands out over the one below is painted underneath, and white again when its walls have no paint')
+def _(a):
+    two_up(a); o = {}; a.key('Escape'); a.ev("""(() => { __rg.switchLevel(__rg.project.levelOrder[1]); const ops = Object.values(__rg.state.walls).map((w) => ({ t: 'editWall', id: w.id, carry: false, set: { ...(w.y1 === 32 ? { y1: 56 } : {}), ...(w.y2 === 32 ? { y2: 56 } : {}) } })).filter((q) => Object.keys(q.set).length); __rg.commit({ t: 'batch', ops, label: 'x' }); return ops.length; })()"""); a.w(600); a.key('3'); a.w(1200)
+    a.p.locator('.tac [data-k=inside]').click(); a.w(700); a.p.click('#sOutside'); a.w(900)
+    def seen():      # its colour in the picture, a foot in from each of three places
+        import base64; at = a.ev('[[180, 300, -12], [200, 310, -12], [215, 290, -12]].map((p) => __rg.v3d.toClient(p))'); s = base64.b64encode(a.p.screenshot(timeout=20000)).decode()
+        return a.ev("""async ([s, P]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext('2d'); c.drawImage(m, 0, 0); return P.map(([x, y]) => [...c.getImageData(x, y, 1, 1).data].slice(0, 3)); }""", [s, at])
+    q = seen(); a.shot('BW11'); o['painted'] = all(r > b + 35 for r, _, b in q) or q
+    a.ev("(__rg.commit({ t: 'batch', ops: Object.keys(__rg.state.walls).map((id) => ({ t: 'editWall', id, set: { look: null }, carry: false })), label: 'x' }), 0)"); a.w(1200); q = seen(); o['plain without paint'] = all(abs(r - b) < 30 for r, _, b in q) or q; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 if __name__ == '__main__': main()

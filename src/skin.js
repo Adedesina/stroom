@@ -3,7 +3,7 @@
 // file are what they were. Behind a wall of glass it is the dark band between two storeys of it, in the paint of its frames. A wall that really runs past the floor is another matter: walls.js, pastBy.
 import { frame } from './openings.js';
 import { glazed, frameLook } from './finish.js';
-import { builtTo, ringArea } from './walls.js';
+import { builtTo, ringArea, difference, area } from './walls.js';
 
 const NEAR = 0.06;      // cells: a third of an inch, for the flat pieces a curve is made of
 const own = new WeakMap(); let made = 0; export const uid = (o) => { if (!o) return 0; let n = own.get(o); if (!n) own.set(o, (n = ++made)); return n; };
@@ -30,6 +30,13 @@ export function edgesWorn(rings, low, high) {
   const A = low ? tall(low.geo, low.clear) : [], B = high ? walls(high.geo) : [], all = [...A, ...B], out = [], k = (w) => JSON.stringify(w?.look || 0);
   for (const r of rings) { const turn = Math.sign(ringArea(r)); r.forEach((a, i) => { const P = split(all, a, r[(i + 1) % r.length]); for (let j = 1; j < P.length; j++) { const p = faceOf(A, P[j - 1], P[j]), q = faceOf(B, P[j - 1], P[j]); out.push({ out: turn, a: P[j - 1], b: P[j], look: (p || q)?.look || null, worn: !!(p || q), low: !!p, high: !!q && (!p || k(p) === k(q)) }); } }); }
   return out;
+}
+// The underside of a floor where it stands out over the storey below: { rings, look }, or null. It wears the paint of the walls that stand out with it, the longest of them when they differ;
+// a floor that goes on past its walls, or stands out under glass, keeps its own. E: its edgesWorn, foot: the outline of the storey below
+export function soffit(rings, foot, E) {
+  const by = new Map(); for (const e of E) if (e.high && !e.low && e.look?.color) { const k = JSON.stringify(e.look), l = Math.hypot(e.b[0] - e.a[0], e.b[1] - e.a[1]); by.set(k, { look: e.look, l: (by.get(k)?.l || 0) + l }); }
+  const most = [...by.values()].sort((a, b) => b.l - a.l)[0]; if (!most || !foot?.length) return null;
+  const out = difference(rings, foot); return area(out) > 1 ? { rings: out, look: most.look } : null;
 }
 // does a line of a wall lie along such an edge, all of it, where side ('low' or 'high') is covered?
 export function along(E, side, a, b) {

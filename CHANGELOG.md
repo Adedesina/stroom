@@ -48,6 +48,8 @@
 - **Round columns.** Structure, Size: Square or Round, for concrete, timber and glulam. **Floors past** takes a column up through the floors above, to the ceiling over the last. Its height follows the storeys, the floors are cut round it, and the levels it goes through show it in their plan.
 - **Edges**, a new page for a pulled shape: round its top edge, round its foot, or set its foot in so that the sides lean.
 - **Paint on steel, and on what holds the glass.** A column or a beam has Paint on its card. A wall of glass has **Frames**, under More: its bars, the post where two of them meet, and the edge of the floor behind it, which is now a dark band and no longer a white one. Pick many and put one material on them all.
+- **Upright tiles, and shapes with a surface.** A new facing for walls: narrow tiles standing on end. A shape has Surface next to Paint, so a roof edge or a balcony can be laid in the same tiles, bricks or boards as the walls. They show on what stands up; what lies flat stays plain.
+- A floor that stands out over the storey below wears the paint of its walls underneath too, so no white floor shows from the street.
 - The sides of a hole cut in a painted roof or shape wear its paint.
 - **Go outside.** In 3D, Stand inside has a button that puts you on the ground before a corner of the building. Press again to go round it, then walk and look as you do indoors.
 - Known gaps: the paint over a floor's edge is in 3D only. In a section and in an IFC file the floor still reaches the outside, unless the wall runs past it. What rests on a column above the first floor it passes is not counted yet. Edges can be made round on shapes you draw, not yet on the floor that comes with a level.

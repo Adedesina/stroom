@@ -8,7 +8,7 @@ import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea, closest, wallT } from './walls.js';
 import { frame } from './openings.js';
 import { inLine } from './through.js';
-import { edgesWorn, along, uid } from './skin.js';
+import { edgesWorn, along, soffit, uid } from './skin.js';
 import { buildLook, loadStyle, saveStyle, hexStr, LINE_PX, labMix } from './style.js';
 
 const FT = 0.5;                    // cell -> ft
@@ -17,6 +17,7 @@ const LINES = `
           float joint = 0.0; { vec3 nw = abs(vWay); float up = vAt.y / uStep, al = (nw.x > nw.z ? vAt.z : vAt.x);
             if (uWay < 1.5) { float a = fwidth(up), f = fract(up); joint = ((1.0 - smoothstep(0.0, a * 1.3 + 0.03, f)) * 0.34 + smoothstep(0.55, 1.0, f) * 0.05) * (1.0 - smoothstep(0.25, 0.7, a)); }
             else if (uWay < 2.5) { float q = al / uStep, a = fwidth(q), f = abs(fract(q) - 0.5); joint = (1.0 - smoothstep(0.04, 0.04 + a * 1.4, f)) * 0.3 * (1.0 - smoothstep(0.2, 0.6, a)); }
+            else if (uWay > 3.5) { float a = fwidth(up), f = fract(up), q = al / 0.2222, b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.03, 0.03 + a * 1.2, f)) * (1.0 - smoothstep(0.25, 0.8, a)), (1.0 - smoothstep(0.06, 0.06 + b * 1.2, e)) * (1.0 - smoothstep(0.3, 0.9, b))) * 0.3; }
             else { float a = fwidth(up), f = fract(up), q = al / 0.6667 + 0.5 * mod(floor(up), 2.0), b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.08, 0.08 + a * 1.2, f)), (1.0 - smoothstep(0.03, 0.03 + b * 1.2, e))) * -0.22 * (1.0 - smoothstep(0.25, 0.8, a)); } }`;
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
 import { doorPieces } from './doors.js';
@@ -445,7 +446,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         reached.x0 = Math.min(reached.x0, B.lo[0] / 12); reached.x1 = Math.max(reached.x1, B.hi[0] / 12); reached.z0 = Math.min(reached.z0, B.lo[1] / 12); reached.z1 = Math.max(reached.z1, B.hi[1] / 12); topFt = Math.max(topFt, y + B.hi[2] / 12); if (!m.t.length) continue;
         const put = (g, mt) => { const mesh = new THREE.Mesh(g, mt); mesh.castShadow = mt !== glassM; mesh.receiveShadow = true; mesh.userData.shape = b.id; gWall.add(mesh); };
         const looks = on && !all ? [] : b.ids.flatMap((id) => (okLook(st.shapes[id]?.look) ? [[id, st.shapes[id].look]] : []));
-        if (looks.length) for (const q of keepMade(m, `worn${y}|${JSON.stringify(looks)}`, () => dressShape(m, st.shapes, b.id).map((q) => ({ color: q.color, rise: q.rise, g: lifted([builtGeometry(q.mesh)], y)[0] })))) put(q.g, q.color ? paint(q.color, q.rise > 0.3 ? { way: 1, step: q.rise } : null, X_, all) : all ? selM : mat);
+        if (looks.length) for (const q of keepMade(m, `worn${y}|${JSON.stringify(looks)}`, () => dressShape(m, st.shapes, b.id).map((q) => ({ color: q.color, rise: q.rise, face: q.face, course: q.course, g: lifted([builtGeometry(q.mesh)], y)[0] })))) put(q.g, q.color ? paint(q.color, q.rise > 0.3 ? { way: 1, step: q.rise } : FACES[q.face]?.way ? { way: FACES[q.face].way, step: q.course || FACES[q.face].course } : null, X_, all) : all ? selM : mat);
         else if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on && !b.ground ? selM : mat);
         else { const ids = b.ids.filter(isSel), mine = (s) => ids.includes(m.faces?.[s]?.id); for (const [is, mt] of [[mine, selM], [(s) => !mine(s), mat]]) put(keepMade(m, `part${y}|${ids}|${mt === selM}`, () => lifted([builtGeometry(m, is)], y))[0], mt); }
         turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y); targets.push({ kind: 'shape', y, lvl, mesh: m, body: b });
@@ -463,7 +464,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // a slab: the derived outline, extruded, with its outline drawn as silhouette
     const slabSegs = [], cornerSegs = [], apartSegs = [];      // apartSegs: the lines of a slab that a wall runs over, seen only while the layers are pulled apart
     const addSlab = (rings, y0, y1, st, what, lvl) => {
-      if (!rings || !rings.length || y1 <= y0) return; const floorM_ = slabM && (what === 'roof' || lvl.elev > 0) ? slabM : floorM; const z = what === 'slab' ? [(y0 - y1) * 12, 0] : [(y0 - lvl.elev / 12) * 12, (y1 - lvl.elev / 12) * 12], base = lvl.elev / 12, less = st && slabParts(st, rings, ...z, what), E = what === 'roof' ? lvl.seams?.top : lvl.seams?.foot; if (E) wearEdge(rings, y0, y1, E);
+      if (!rings || !rings.length || y1 <= y0) return; const floorM_ = slabM && (what === 'roof' || lvl.elev > 0) ? slabM : floorM; const z = what === 'slab' ? [(y0 - y1) * 12, 0] : [(y0 - lvl.elev / 12) * 12, (y1 - lvl.elev / 12) * 12], base = lvl.elev / 12, less = st && slabParts(st, rings, ...z, what), E = what === 'roof' ? lvl.seams?.top : lvl.seams?.foot; if (E) wearEdge(rings, y0, y1, E); if (E && what === 'slab') wearUnder(rings, y0, E);
       topFt = Math.max(topFt, y1); if (less) { for (const m of less) { if (E) m.seam = { key: E.key, on: (a, b) => Math.abs(a[2] - b[2]) < 1e-3 && [[z[0], 'low'], [z[1], 'high']].some(([h, side]) => Math.abs(a[2] - h) < 1e-3 && along(E.list, side, [a[0] / 6, a[1] / 6], [b[0] / 6, b[1] / 6])) }; const mesh = new THREE.Mesh(keepMade(m, `solid${base}`, () => lifted([builtGeometry(m)], base))[0], floorM_), bare = E ? keepMade(m, `bare${base}|${E.key}`, () => bareOf(mesh.geometry, E)) : null; if (bare) { const w = new THREE.Mesh(mesh.geometry, floorM_); w.userData.apart = true; gFloor.add(w); mesh.geometry = bare; mesh.material = backM; mesh.userData.shut = true; } mesh.castShadow = mesh.receiveShadow = true; gFloor.add(mesh); turned.push({ y: base, m, cls: 'slab' }); targets.push({ kind: 'slab', id: what, y: base, lvl, mesh: m }); } return; }
       targets.push({ kind: 'slab', id: what, y: base, lvl, of: rings, key: `pick${z}`, make: () => gathered(slabMesh(rings, ...z).map((m) => [m, null])) });
       for (const { geom, p } of keepMade(rings, `slab${y0},${y1}`, () => prismGeometry({ rings, y0, y1 }).map((geom) => { const eg = new THREE.EdgesGeometry(geom, 20), p = eg.attributes.position.array; eg.dispose(); return { geom, p }; }))) {
@@ -482,6 +483,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         return [...by.values()].map(({ look, pos }) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return { look: okLook(look) || (look && 'frame' in look) ? look : null, g }; });
       })) { const f = look && FACES[look.face], m = new THREE.Mesh(g, look && 'frame' in look ? barM(look.frame) : look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); m.receiveShadow = true; m.userData.shut = true; gFloor.add(m); }
     }
+    // its underside where it stands out over the storey below, a hair under the slab
+    function wearUnder(rings, y0, E) { const u = keepMade(rings, `under${y0}|${E.key}|${uid(E.foot)}`, () => soffit(rings, E.foot, E.list)); if (u && okLook(u.look)) for (const g of keepMade(u, `flat${y0}`, () => prismGeometry({ rings: u.rings, y0: y0 - 0.02, y1: y0 - 0.005 }))) { const m = new THREE.Mesh(g, paint(u.look.color)); m.receiveShadow = true; m.userData.shut = true; gFloor.add(m); } }
     // stairs (stairs.js): every tread and landing a solid block 10 in deep under its top, at its real height
     // a stair drawn run by run shows what it is made of, and its railings: a top rail and posts
     const stairMats = {}, stairM = (k) => (stairMats[k] ||= k === 'glass' ? mk(0xcfe3e6, { transparent: true, opacity: 0.32, depthWrite: false }) : mk({ concrete: 0xc9c5bc, wood: 0xb98a57, steel: 0x7d8287, stone: 0xe9e6e0, 'rail-steel': 0x4f5357, 'rail-wood': 0x8f6237 }[k] ?? 0xc9c5bc));
@@ -539,7 +542,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     else {
       ST.levels.forEach((l, i) => { const A_ = i === ST.cur ? A : l.A, o = ST.levels[i + 1], B = i + 1 === ST.cur ? A : o?.A, shown = (k) => k <= ST.cur || (!cut && (ST.whole || k <= (ST.upto ?? 0))); const L = A_ && B && shown(i + 1) && !(cut && i === ST.cur) ? runsOn({ A: A_ }, o) : []; (l.seams ||= { up: [], down: [] }).up = L; if (o) (o.seams ||= { up: [], down: [] }).down = L;
         // the edges of the floor under this level and of the roof over the last one, where a wall's face runs on over them (skin.js)
-        if (F_?.any) return; const under = ST.levels[i - 1], below = under && { geo: (i - 1 === ST.cur ? A : under.A)?.geo, clear: under.clear }, last = i === ST.levels.length - 1 && ST.whole && !cut, worn = (rings, lo, hi) => { if (!rings?.length) return null; lo = lo?.geo ? lo : null; hi = hi?.geo ? hi : null; const key = `${uid(lo?.geo)},${lo?.clear},${uid(hi?.geo)}`; return { key, list: keepMade(rings, `worn${key}`, () => edgesWorn(rings, lo, hi)) }; };
+        if (F_?.any) return; const under = ST.levels[i - 1], below = under && { geo: (i - 1 === ST.cur ? A : under.A)?.geo, clear: under.clear }, last = i === ST.levels.length - 1 && ST.whole && !cut, worn = (rings, lo, hi) => { if (!rings?.length) return null; lo = lo?.geo ? lo : null; hi = hi?.geo ? hi : null; const key = `${uid(lo?.geo)},${lo?.clear},${uid(hi?.geo)}`; return { key, foot: under?.fp, list: keepMade(rings, `worn${key}`, () => edgesWorn(rings, lo, hi)) }; };
         if (shown(i)) { l.seams.foot = worn(ST.slabs[i], below, A_ && { geo: A_.geo, clear: l.clear }); if (under) under.seams.top = l.seams.foot; } if (last) l.seams.top = worn(ST.roof, A_ && { geo: A_.geo, clear: l.clear }, null); });
       ST.levels.forEach((l, i) => {
         if (i > ST.cur && (cut || !ST.whole && i > (ST.upto ?? 0))) return;
