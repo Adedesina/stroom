@@ -87,7 +87,7 @@ const NEAR = 24, TOUCH = 0.5;      // inches: how far past its end a support is 
 export function topOf(s, el) { if (el.role === 'lintel') { const o = openingOf(s, el.of); return o ? openSize(s, o).head + depthOf(el.sec) : 0; } return el.top ?? clearOf(s) - (el.drop || 0); }
 const memo = new Map();
 const keyOf = (s) => JSON.stringify([s.columns, s.beams, clearOf(s), s.walls, s.doors, s.wins, s.shell && [s.shell.open, s.shell.w, s.shell.h]]);
-export function frameOf(s, bare_ = false) { if (!hasFrame(s) && !bare_) return { cols: [], lines: [], of: () => [], col: () => undefined, clear: clearOf(s), names: {} }; const k = keyOf(s); let f = memo.get(k); if (!f) { f = read(s); if (memo.size > 40) memo.delete(memo.keys().next().value); memo.set(k, f); } return f; }
+export function frameOf(s, bare_ = false) { if (!hasFrame(s) && !bare_) return { cols: [], lines: [], walls: [], of: () => [], col: () => undefined, clear: clearOf(s), names: {} }; const k = keyOf(s); let f = memo.get(k); if (!f) { f = read(s); if (memo.size > 40) memo.delete(memo.keys().next().value); memo.set(k, f); } return f; }
 export const linesOf = (el) => {      // the middle of each beam of it, in the plan
   const d = sub(el.b.at, el.a.at), L = len(d) || 1, n = [-d[1] / L, d[0] / L], w = el.row ? Math.abs(el.row.w) * CELL_IN : 0, sg = Math.sign(el.row?.w || 1), at = [0]; if (el.row) { for (let x = el.row.s; x < w - 1.5; x += el.row.s) at.push(x); if (w > 1.5) at.push(w); } return at.map((k) => ({ off: k, A: along(el.a.at, n, (sg * k) / CELL_IN), B: along(el.b.at, n, (sg * k) / CELL_IN) }));
 };

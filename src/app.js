@@ -229,7 +229,7 @@ function aopts(sx = state) {
     stairs: [...plansOf(sx, curHeight(), curOver(), up ? levelState(up.id) : null), ...lifts().filter((l) => l.from === cur)], stairsIn: [...(cur > 0 ? Ls[cur - 1].stairPlans || [] : []), ...lifts().filter((l) => l.from < cur)], lifts: lifts(), through: Ls[cur]?.through, tall: Ls.length, above: !!up, aboveName: up?.name,
     aboveRings: up?.geo ? [...up.geo.walls.values()].flatMap((g) => g.rings) : [], aboveFp: up?.fp || [], belowCover: cur > 0 ? Ls[cur - 1].cover || [] : [],
     // the columns of the level above stand on this one, and those of this one on what holds below (structure.js)
-    frameAbove: aboveWork(), frameAir: hasFrame(sx) ? placeOf(frameLevels(), risesOf()) : null, pushed: ui.lens.code && frameLevels()[0]?.site?.loads ? pushed() : null, frameBelow: cur > 0 ? frameOf(levelState(Ls[cur - 1].id)) : null };
+    frameAbove: aboveWork(), frameAir: hasFrame(sx) ? placeOf(frameLevels(), risesOf()) : null, pushed: ui.lens.code && frameLevels()[0]?.site?.loads ? pushed() : null, frameBelow: cur > 0 ? frameOf(levelState(Ls[cur - 1].id), true) : null };
 }
 // stairs (stairs.js): each level's stairs re-planned from its own floor-to-floor height
 const curHeight = () => project.compartments[project.activeLevel]?.height || lv.levelHeightDefault();

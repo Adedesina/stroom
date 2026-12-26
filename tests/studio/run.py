@@ -2130,6 +2130,20 @@ def _(a):
     a.key('Control+z'); a.w(300); back = a.whole() == s0
     o = {'offered': '3 studs under it at both walls' in said and o0 == 2, 'one tap': s1 == {'a': 3, 'b': 3} and o1 == 0, 'its number': v == '3', 'too many refused': s2 == s1, 'typed': s3 == {'a': 2, 'b': 3} and o3 == 1, 'one step back': back, 'no errors': not a.errors}; return all(o.values()), f'{o}; {said} {s1} {s2} {s3} {o3} {a.errors}'
 
+@test('FR40', 'A column on an upper level of a house with no columns below: the plan stays drawn and every edit goes on; over a wall below it stands on that wall, away from one it is said that nothing is under it')
+def _(a):
+    house_(a); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(700); a.key('Escape'); under = lambda: [m for m in a.ev('__rg.A.checks.map(c => c.msg)') if 'under it on the level below' in m]
+    frame_(a, 'Column'); a.click(40, 30); away(a, 3); free = under(); drawn = ink(a, 40 * 6, 0, 3); frame_(a, 'Column'); a.click(20, 0); away(a, 3); n = a.n('columns'); both = under(); a.tool('shape'); rect(a, (50, 20), (60, 30)); typed(a, "1'"); made = a.n('shapes'); a.shot('FR40')
+    o = {'in the plan': drawn > 0, 'both stand': n == 2, 'said of the one with nothing under it': len(free) == 1, 'not of the one over a wall': both == free, 'and the next edit works': made == 1, 'no error': not a.errors}; return all(o.values()), f'{o}; {both}; {a.errors[:1]}'
+
+@test('SP100', 'Round the corner of a low wall, of glass and of a painted wall by pulling its grip: the round piece is the same kind and wears the same paint')
+def _(a):
+    o = {}; look = {'face': 'brick', 'color': '#b5654a', 'course': 2.67, 'trim': None, 'casing': 4}
+    for k, more in (('guard', {'kind': 'guard', 'height': 42}), ('glass', {'kind': 'glass'}), ('painted', {'look': look})):
+        a.reset([W('p', (0, 0), (40, 0), **more), W('q', (40, 0), (40, 30), **more)]); a.click(20, 0); a.w(300); r = a.ev('(__rg.ui.rounds || []).map(r => [r.at, r.corner, r.d])'); at, c, d = r[0]; a.drag(at, (c[0] + d[0] * 3, c[1] + d[1] * 3)); a.w(200); L = [w for i, w in a.st('walls').items() if i not in 'pq']; a.shot(f'SP100-{k}')
+        o[k] = len(L) == 1 and bool(L[0].get('bulge')) and all(L[0].get(q) == v for q, v in more.items()) and (k != 'painted' or 'kind' not in L[0])
+    return all(o.values()), f'{o}'
+
 @test('FR37', 'Drawn floors and roofs follow the grid: a floor drawn beside the house stays until Go along; then its edge on a line goes with it and bends with it; a click leaves it out; the switch on its card')
 def _(a):
     house_(a); a.key('x'); a.w(450); box(a, '1', (0, -4), (80, 0)); pickt(a, 'is'); pickt(a, 'floor'); f = one(a)['id']; away(a, 3); grid_(a, (0, 0), (80, 60), None); XS = "id => { const p = __rg.state.shapes[id].profile.pts; return [Math.max(...p.map(c => c.p[0])) / 6, p.filter(c => c.mid).length] }"; last = str(len(one_(a)['u'])); x0 = a.ev(XS, f); tug_(a, last, 6, 0); s0 = a.ev(XS, f); a.key('Control+z'); a.w(200)

@@ -22,6 +22,10 @@
 - The number or letter of a line can be clicked whatever you are drawing in Structure.
 - Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
+## Not released yet · columns upstairs, and rounded low walls
+- **Fixed: a column on an upper floor could leave the plan blank.** It happened when the floor below had no columns or beams. The plan now stays, and a column over a wall below counts as standing on that wall.
+- **Fixed: rounding the corner of a low wall or a glass wall** made the round piece an ordinary full-height wall. It is now the same kind, and it keeps the paint.
+
 ## 26 Dec 2026 · No lawn goes missing
 - **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
 - **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.

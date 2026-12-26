@@ -453,7 +453,7 @@ export function filletOps(s, aId, ea, bId, eb, T, id) {
   return { R, ta, tb, op: { t: 'batch', label: `Rounded a corner, radius ${Math.round(R * CELL_IN)} in`, ops: [
     { t: 'editWall', id: aId, set: set(ea, ta), carry: false },
     { t: 'editWall', id: bId, set: set(eb, tb), carry: false },
-    { t: 'addWall', id, x1: r6(ta[0]), y1: r6(ta[1]), x2: r6(tb[0]), y2: r6(tb[1]), bulge, ...(A.thick != null ? { thick: A.thick } : {}), ...(A.height != null ? { height: A.height } : {}), ...(A.made ? { made: A.made } : {}) },
+    { t: 'addWall', id, x1: r6(ta[0]), y1: r6(ta[1]), x2: r6(tb[0]), y2: r6(tb[1]), bulge, ...(A.thick != null ? { thick: A.thick } : {}), ...(A.height != null ? { height: A.height } : {}), ...(A.made ? { made: A.made } : {}), ...(A.kind && A.kind === B.kind ? { kind: A.kind } : {}), ...(A.look ? { look: A.look } : {}) },
   ] } };
 }
 
