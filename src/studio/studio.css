@@ -463,6 +463,7 @@ body.mist #studio .gl, body.mist #studio .gl * { text-shadow: none !important; }
 body.look-white #studio .gl { --ink: #ffffff !important; --quiet: rgba(255, 255, 255, .86) !important; color: #ffffff; }
 body.look-panels #studio .gl, body.look-ink #studio .gl { background: rgba(255, 255, 255, .24) !important; --ink: #151a1c !important; --quiet: rgba(21, 26, 28, .62) !important; color: #151a1c; }
 /* the picker: four swatches, each the look in small */
+:where(.studio) .lws { display: grid; gap: 10px; padding: 6px 12px 6px 0; } .studio .lws .lw { display: grid; grid-template-columns: 72px 1fr 40px; align-items: center; gap: 10px; font-size: 13px; } .studio .lws output { text-align: right; font-variant-numeric: tabular-nums; } .studio .lws p { margin: 2px 0; font-size: 12px; } .studio .lws .b { justify-self: start; }
 :where(.studio) .looks { display: grid; grid-template-columns: 1fr; gap: 6px; padding: 4px 12px 6px 0; }
 .studio .sheet-p .looks .lk { all: unset; box-sizing: border-box; cursor: pointer; width: 100%; }
 .studio .sheet-p .looks .lk { display: grid; grid-template-columns: 46px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left; padding: 8px; border-radius: 14px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent); }
