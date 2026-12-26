@@ -296,7 +296,7 @@ function applyOnly(s, op) {
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
-      if (!t.name && !t.use && !t.open && !t.sky) delete s.rooms[op.id]; break;
+      if (Object.keys(t).every((k) => k === 'id' || k === 'x' || k === 'y')) delete s.rooms[op.id]; break;      // nothing left of what was said
     }
     // a shape (shapes.js). One that cannot exist is not taken, so the last good one stays; commit says why before it comes to this
     case 'addShape': { const sh = once(op, op.id, null, op.shape, () => (op.shape ? made(op.id, op.shape) : null)); if (!shapeSay(sh)) (s.shapes ||= {})[op.id] = sh; break; }
