@@ -16,6 +16,7 @@ import { CELL_IN, difference, intersect, ringArea, union, shutRings } from './wa
 import { RULES } from './rules.js';
 import { outline, facets, riseOf, springOf, widthIn } from './profile.js';
 import { inset, boxIn, mapped, plate, split, areaOf } from './loft.js';
+import { moldParts } from './molding.js';
 import { endOutline, glassAt, inWall, bends, kept, isSolid } from './form.js';
 
 export const OPENS = { fixed: 'Fixed', casement: 'Casement', pair: 'Pair', hung: 'Double hung', slide: 'Sliding', awning: 'Awning' };
@@ -34,7 +35,8 @@ export function outOf(geo, F, t, s) { const m = F.at(s), R = footprintOf(geo), [
 export function sortOf(g, o) {
   if (!g?.w || g.w.kind || o.virtual || o.mullions || o.from || isSolid(o) || o.form?.o?.lift || o.up || o.bare || o.lift || !o.valid) return null;
   if (o.kind === 'door') return 'door'; if (o.kind !== 'window') return null;
-  if (o.fill === 'none') return o.make ? 'hole' : null; if (o.form && !o.form.ok) return null; if (o.form?.o?.outs?.length) return null; return o.form?.o?.frame || o.door ? 'own' : 'window';
+  if (o.fill === 'none') return o.make ? 'hole' : null; if (o.form?.why) return null;      // it could not be made. One that is only set deeper is well
+  if (o.form?.o?.outs?.length) return null; return o.form?.o?.frame || o.door ? 'own' : 'window';
 }
 
 // ---------- the parts ----------
@@ -63,7 +65,7 @@ export function partsOf(q, T, c) {
     // what stands on the faces: never past the next opening, the next wall, or the top of its own wall
     const [r0, r1] = c.room || [99, 99], side = Math.min(...(c.free || [99, 99])), up = Math.max(0, (c.top ?? 1e4) - hi), ring = (w, below = 0) => endOutline({ ...q, sill: lo }, { l: w, r: w, b: below, t: w }), rim = (w, z0) => { const o = facets(ring(w), 0.05), R = difference([areaOf(o) < 0 ? [...o].reverse() : o], [P]); return intersect(R, [strip(-BIG, BIG, z0, BIG)]); };
     const flat = P.filter((p) => p[1] < lo + 0.05).reduce((b, p) => [Math.min(b[0], p[0]), Math.max(b[1], p[0])], [Infinity, -Infinity]), level = flat[0] < 0.05 && flat[1] > W - 0.05;
-    const sill = !door && c.out && lo > 1 && level && (c.sort !== 'hole' || M.sill) && !(c.bare && !M.sill) ? good(M.sill, D.sill) : null, lintel = c.out && !free && !(c.bare && !M.lintel) && (c.sort !== 'hole' || M.lintel) ? good(M.lintel, D.lintel) : null, trim = !free && (c.sort !== 'hole' || M.trim) && c.sort !== 'own' ? good(M.trim, D.trim) : null;
+    const sill = !door && c.out && lo > 1 && level && (c.sort !== 'hole' || M.sill) && !(c.bare && !M.sill) ? good(M.sill, D.sill) : null, lintel = c.out && !free && !(M.mold && !M.lintel) && !(c.bare && !M.lintel) && (c.sort !== 'hole' || M.lintel) ? good(M.lintel, D.lintel) : null, trim = !free && (c.sort !== 'hole' || M.trim) && c.sort !== 'own' ? good(M.trim, D.trim) : null;
     if (sill) { const h0 = Math.min(sill.h, lo), a = -Math.min(sill.past, side), b = W - a, back = way > 0 ? mid - dep : T - mid - dep; put('sill', 'sill', [strip(a, b, lo - h0, lo + 0.5)], x(-sill.out, 0)); if (back > 0.3) put('sill-in', 'sill', [strip(0.02, W - 0.02, lo, lo + 0.5)], x(0, back)); }
     // an iron balcony before a window, and a pediment over it (rules.js, bay): only where they are asked for
     const V = RULES.bay.value;
@@ -77,6 +79,7 @@ export function partsOf(q, T, c) {
       put('cap-base', 'lintel', [strip(a + 1, b - 1, foot, base)], x(-k.out * 0.8, 0)); for (const [i, u] of [[0, a + 1], [1, b - 5]]) if (p > 4) put(`cap-foot${i}`, 'lintel', [strip(u, u + 4, foot - h * 0.7, foot)], x(-k.out * 0.6, 0));
       if (k.k === 'flat') put('cap', 'lintel', [strip(a, b, base, hi + h * 0.55)], x(-k.out, 0)); else { const T0 = [[a, base], [b, base], [m, hi + h]], t = lip * Math.hypot(1, (hi + h - base) / (m - a)), T1 = [[a, base - 1], [b, base - 1], [m, hi + h - t]].map(([u, v]) => [u, v]); put('cap', 'lintel', difference([T0], [T1]), x(-k.out, 0)); put('cap-in', 'lintel', intersect([T0], [T1]), x(-k.out * 0.35, 0)); } }
     if (lintel && up > 1) { const h0 = Math.min(lintel.h, up), a = Math.min(lintel.past, side), arch = riseOf(q) > 0.01; put('lintel', 'lintel', arch ? rim(Math.min(h0, side), springOf(q)) : [strip(-a, W + a, hi, hi + h0)], x(-D.proud, 0)); }
+    if (M.mold && c.out && !free) { const at = (u) => { if (u < 0.01) return P; const o = facets(ring(u), 0.05); return areaOf(o) < 0 ? [...o].reverse() : o; }, arch = riseOf(q) > 0.01; for (const m of moldParts(M.mold, { W, lo, hi, z0: arch ? springOf(q) : hi }, { side, up: up - 0.2 }, { ringAt: at, cut: difference, keep: intersect, join: union })) put(m.id, 'mold', m.rings, x(-m.d, 0)); }
     if (trim) { const w = Math.min(trim.w, r0, r1, up || 0); if (w > 0.6) for (const [n, on] of [[1, c.out !== 1], [-1, c.out !== -1]]) if (on) { const d = n > 0 ? [-D.board, 0] : [T, T + D.board], stool = !door && lo > 1 && level; put(`trim${n > 0 ? 'A' : 'B'}`, 'trim', stool ? rim(w, lo) : rim(w, lo > 1 ? -BIG : lo), d); if (stool) { put(`stool${n > 0 ? 'A' : 'B'}`, 'trim', [strip(-w - 0.5 * (w < r0 - 0.5), W + w + 0.5 * (w < r1 - 0.5), lo - 1, lo)], n > 0 ? [-1.75, 0] : [T, T + 1.75]); } } }
     return list;
   });
@@ -102,7 +105,7 @@ export function planOf(J, F) {
   const { q, T } = J, W = widthIn(q), to = inWall(F, J.place, T), more = bends(F, J.place, -24, W + 24), run = (a, b, d) => [a, ...more.filter((u) => u > a && u < b), b].map((u) => to([u, d, 0]).slice(0, 2)), ring = (a, b, c, d) => [...run(a, b, c), ...run(a, b, d).reverse()], lo = q.sill ?? 0;
   const in_ = Math.min(6, (q.head - lo) / 3); let z = Math.max(lo + in_, Math.min(48, q.head - in_)); const rail = J.list.find((p) => p.id === 'upper'); if (rail && z > boxIn(rail.outer)[1] - 1) z = Math.max(lo + 4, boxIn(rail.outer)[1] - 3);      // a cut through the meeting rail would hide the glass
   const out = { cut: [], glass: [], below: [], over: [] };
-  for (const p of J.list) { if (p.kind === 'iron') { if (p.id === 'rail-floor') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'lintel') { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); continue; } const I = across([p.outer, ...p.holes], z); if (p.kind === 'sill') { if (p.id === 'sill') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } } else if (p.kind === 'glass') for (const [a, b] of I) out.glass.push(run(a, b, (p.d[0] + p.d[1]) / 2)); else if (p.kind !== 'bar' || I.length < 4) for (const [a, b] of I) out.cut.push({ kind: p.kind, ring: ring(a, b, ...p.d) }); }
+  for (const p of J.list) { if (p.kind === 'iron') { if (p.id === 'rail-floor') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'mold') { if (/^mold\d*$|^mold-stones$/.test(p.id) && p.d) { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'lintel') { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); continue; } const I = across([p.outer, ...p.holes], z); if (p.kind === 'sill') { if (p.id === 'sill') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } } else if (p.kind === 'glass') for (const [a, b] of I) out.glass.push(run(a, b, (p.d[0] + p.d[1]) / 2)); else if (p.kind !== 'bar' || I.length < 4) for (const [a, b] of I) out.cut.push({ kind: p.kind, ring: ring(a, b, ...p.d) }); }
   if (J.sort === 'door') for (const [a, b] of (([l, r]) => [[l, l + LINING], [W - r - LINING, W - r]])(besideOf(q))) out.cut.push({ kind: 'frame', ring: ring(a, b, 0, T) });
   out.faces = [run(0, W, 0), run(0, W, T)]; return out;
 }

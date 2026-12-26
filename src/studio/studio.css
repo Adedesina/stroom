@@ -564,8 +564,8 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .shelf.grid .pieces { align-items: stretch; }
 @media (max-width: 720px) { :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }
 /* ---------- the garden: what the ground is laid with, and what a piece of it knows (garden.js) ---------- */
-:where(.studio) .grounds { display: flex; gap: 4px; padding: 2px 0 8px; }
-:where(.studio) .gt { flex: 1 1 0; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
+:where(.studio) .grounds { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 8px; }
+:where(.studio) .gt { flex: 1 1 62px; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
 :where(.studio) .gt canvas { display: block; border-radius: 3px; }
 :where(.studio) .gt:hover { background: rgba(127, 127, 127, .14); }
 :where(.studio) .gt[aria-pressed="true"] { background: var(--ink); color: var(--paper, #fff); }

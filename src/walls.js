@@ -10,7 +10,7 @@
 // Units: plan cells (1 cell = 6 in). Clipper2 (vendor/clipper2.js) does every boolean and offset in integers,
 // SCALE units per cell.
 import { isSpline, isCurved, splinePath } from './curve.js';
-import { Clipper, Path64, Paths64, Point64, FillRule, JoinType, EndType } from '../vendor/clipper2.js';
+import { Clipper, Path64, Paths64, Point64, FillRule } from '../vendor/clipper2.js';
 
 export const CELL_IN = 6;
 export const SNAP_PX = 10;          // the cursor's snapping tolerance, in screen pixels (the app turns it into cells)

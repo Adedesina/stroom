@@ -3984,6 +3984,56 @@ def _(a):
     a.ev("(__rg.switchLevel(__rg.project.levelOrder[1]), 0)"); a.w(300); o['iron of solids'] = a.ev("(async () => { const J = await import('/src/joinery.js'), O = await import('/src/openings.js'), g = [...__rg.A.geo.walls.values()].find((x) => x.w?.id.endsWith('_S')), F = O.frame(g.w), j = J.joineryOf(__rg.A.geo, g, g.openings[0].of, F, 192), L = J.solidsOf(j, F, 192); return L.filter((p) => p.kind === 'iron').length >= 6 && L.every((p) => p.mesh.t.length > 0); })()")
     a.shot('BY02'); return all(v is True for v in o.values()), json.dumps(o)
 
+OPEN_EDGES = "const open = (m) => { const e = new Map(); for (const t of m.t) for (let i = 0; i < 3; i++) { const k = `${t[i]},${t[(i + 1) % 3]}`, r = `${t[(i + 1) % 3]},${t[i]}`; if (e.get(r)) e.set(r, e.get(r) - 1); else e.set(k, (e.get(k) || 0) + 1); } return [...e.values()].some((n) => n > 0); };"
+def closed_box(a, more, size=(1400, 900)):
+    T = lambda i, p, q: {**W(i, p, q), 'thick': 12}; a.reset([T('S',(0,60),(60,60)),T('E',(60,60),(60,0)),T('N',(60,0),(0,0)),T('W',(0,0),(0,60)), *more], size=size)
+@test('MO01', 'A molding round an opening: one press, a profile, an ornament that runs along it, a keystone, ears, down the sides, painted by hand, back again; every part a closed solid, on an arch and on a flat head, within the wall it has')
+def _(a):
+    closed_box(a, [{'t':'addWin','id':'w1','wall':'S','s':8,'width':14,'sill':18,'head':80,'deep':8,'shape':{'k':'arch','rise':40}},{'t':'addWin','id':'w2','wall':'S','s':38,'width':10,'sill':18,'head':76}]); o = {}
+    mold = lambda i='w1': a.ev("(i) => __rg.state.wins[i].make?.mold || null", i); parts = "(async (i) => { const J = await import('/src/joinery.js'), O = await import('/src/openings.js'), g = __rg.A.geo.walls.get('S'), w = g.openings.find((q) => q.id === i), F = O.frame(g.w), j = J.joineryOf(__rg.A.geo, g, w.of || w, F, 96); " + OPEN_EDGES + " return J.solidsOf(j, F, 96).filter((p) => p.kind === 'mold').map((p) => [p.id, p.mesh.say || open(p.mesh), Math.max(...p.mesh.v.map((v) => v[2])), Math.max(...p.mesh.v.map((v) => v[1]))]); })"
+    a.ev("(__rg.studio.api.select(['w1', 'w2']), __rg.studio.use('opening', true), 0)"); a.w(500); a.p.click('[data-front=mold]'); a.w(400); o['one press, both'] = mold()['k'] == 'classic' and mold('w2')['k'] == 'classic'
+    bad = []
+    for k in ('flat', 'steps', 'classic', 'rich', 'round'):
+        a.p.select_option('#sMoldK', k); a.w(120)
+        for r in ('none', 'dentil', 'bead', 'egg', 'leaf', 'stones'):
+            a.p.select_option('#sMoldRun', r); a.w(120)
+            for i in ('w1', 'w2'):
+                L = a.ev(parts, i); fine = len(L) >= 1 and not any(q[1] for q in L) and max(q[2] for q in L) <= 96.01 and max(q[3] for q in L) > 366
+                if not fine: bad.append([k, r, i, [q for q in L if q[1]][:2], len(L)])
+    o['every one of closed solids'] = not bad or bad[:4]
+    a.p.select_option('#sMoldRun', 'egg'); a.w(150); a.p.select_option('#sMoldK', 'rich'); a.w(150); a.p.select_option('#sMoldKey', 'scroll'); a.w(150); a.p.click('#sMoldEars'); a.w(150); L = a.ev(parts, 'w1'); ids = ' '.join(q[0] for q in L); o['keystone and ears'] = 'mold-key-top' in ids and 'mold-ear1' in ids and not any(q[1] for q in L); lo = "(async () => { const J = await import('/src/joinery.js'), O = await import('/src/openings.js'), g = __rg.A.geo.walls.get('S'), w = g.openings.find((q) => q.id === 'w2'), F = O.frame(g.w); return Math.min(...J.solidsOf(J.joineryOf(__rg.A.geo, g, w.of || w, F, 96), F, 96).filter((p) => /^mold\\d/.test(p.id)).flatMap((p) => p.mesh.v.map((v) => v[2]))); })()"; hi = a.ev(lo); a.p.click('#sMoldSides'); a.w(200); o['down the sides'] = hi > 70 and abs(a.ev(lo) - 18) < 0.1 or [hi, a.ev(lo)]; a.shot('MO01')
+    b = a.p.locator('#sMoldDraw').bounding_box(); a.p.mouse.move(b['x'] + 6, b['y'] + 40); a.p.mouse.down(); a.p.mouse.move(b['x'] + b['width'] - 6, b['y'] + 8, steps=8); a.p.mouse.up(); a.w(300); m = mold(); o['painted by hand'] = m['k'] == 'own' and len(m['own']) > 6 and m['own'][0][1] < m['own'][-1][1] or m; L = a.ev(parts, 'w1'); o['and solid'] = len(L) > 6 and not any(q[1] for q in L)
+    a.key('Meta+z'); a.w(200); o['one step back'] = mold()['k'] == 'rich' or mold(); a.p.click('[data-front=mold]'); a.w(200); o['off again'] = mold() is None; return all(v is True for v in o.values()) and not a.errors, json.dumps([o, a.errors])
+@test('MO02', 'A window set deeper in its wall keeps its frame, its sash and its glass')
+def _(a):
+    closed_box(a, [{'t':'addWin','id':'w1','wall':'S','s':8,'width':10,'sill':24,'head':84}]); q = "(async () => { const J = await import('/src/joinery.js'), O = await import('/src/openings.js'), g = __rg.A.geo.walls.get('S'), w = g.openings[0]; return [...new Set((J.joineryOf(__rg.A.geo, g, w.of || w, O.frame(g.w), 96)?.list || []).map((p) => p.kind))].sort().join(); })()"
+    was = a.ev(q); a.ev("(__rg.commit({ t: 'setWin', id: 'w1', set: { deep: 9 }, label: 'x' }), 0)"); a.w(200); now = a.ev(q); return was == now and 'glass' in now and 'sash' in now, f'{was} / {now}'
+@test('RD01', 'A street by hand: one click on a wall lays it along the house; the next is drawn point by point and meets it; the corner is round, a sidewalk that goes over a road is a crosswalk; its card changes its width; each is one step back')
+def _(a):
+    closed_box(a, [], size=(1500, 1000)); a.ev("(() => { const v = __rg.view; v.scale = 5; v.ox = 450; v.oy = 130; __rg.studio.furnish('', 'garden'); })()"); a.w(600); o = {}; S = "Object.values(__rg.state.shapes || {}).filter((s) => s.ground?.is === 'street')"
+    a.p.click('[data-ground=street]'); a.w(300); a.p.click('[data-street=main]'); a.w(400); x, y = a.at(30, 62); a.p.mouse.move(x, y); a.w(300); a.p.mouse.click(x, y); a.w(500); o['along the wall'] = a.ev(f"{S}.length") == 1 and a.ev(f"{S}[0].ground.walk[0]") == 120
+    o['its sidewalk begins at the wall'] = a.ev("(async () => { const G = await import('/src/ground.js'), q = G.landOf(__rg.state).pieces[0]; return Math.abs(Math.min(...q.parts.find((p) => p.k === 'walk').rings.flat().map((p) => p[1])) - 61) < 0.02; })()")
+    a.ev("(__rg.studio.libP && __rg.studio.furnish('', 'garden'), __rg.studio.api.ground.take('street'), 0)"); a.w(200)
+    for q in ((130, -10), (130, 100)): p = a.at(*q); a.p.mouse.move(*p, steps=3); a.p.mouse.click(*p); a.w(150)
+    a.key('Enter'); a.w(500); o['drawn from point to point'] = a.ev(f"{S}.length") == 2; a.shot('RD01')
+    M = "(async () => { const G = await import('/src/ground.js'), W = await import('/src/walls.js'), L = G.landOf(__rg.state).pieces, of = (k) => L.flatMap((q) => q.parts.filter((p) => p.k === k).flatMap((p) => p.rings)); return { twice: W.area(W.intersect(L[0].rings, L[1].rings)), road: W.union(of('road')).length, bend: Math.max(...of('curb').map((r) => r.length)), bars: L.flatMap((q) => q.marks.filter((m) => m.mat === 'linewhite').flatMap((m) => m.rings)).filter((r) => Math.abs(W.ringArea(r)) > 40).length }; })()"
+    m = a.ev(M); o['one road, nothing twice, a round corner, crosswalks'] = abs(m['twice']) < 0.01 and m['road'] == 1 and m['bend'] > 12 and m['bars'] >= 8 or m
+    a.p.mouse.click(*a.at(130, 20)); a.w(500); f = a.p.locator('.ins input'); n = [i for i in range(f.count()) if f.nth(i).input_value() == '2']; o['its card'] = len(n) == 1 or n; f.nth(n[0]).fill('4'); f.nth(n[0]).press('Enter'); a.w(400); o['four lanes'] = a.ev(f"{S}[1].ground.lanes") == 4
+    for k in (2, 1, 0): a.key('Meta+z'); a.w(250); got = a.ev(f"{S}.length"); o[f'back {k}'] = got == k or got
+    return all(v is True for v in o.values()) and not a.errors, json.dumps([o, a.errors])
+@test('RD02', 'A street knows its middle: a corner pulled bends it, a mirror keeps its two sides, other numbers leave it where it is, a skew one is no street; all of it closed solids, the road a curb lower; all of it in the IFC file; trees may stand in the planting strip and not on the road')
+def _(a):
+    closed_box(a, []); r = a.ev("""(async () => { const T = await import('/src/groundtool.js'), S = await import('/src/street.js'), G = await import('/src/ground.js'), H = await import('/src/shapes.js'), C = await import('/src/carve.js'), B = await import('/src/brush.js'), I = await import('/src/ifc.js'); """ + OPEN_EDGES + """
+      const st = () => __rg.state, C1 = (op) => __rg.commit({ label: 'x', ...op }), mid = () => S.middleOf(st().shapes.a).map((p) => p.map((v) => Math.round(v * 100) / 100)), eq = (x, y) => JSON.stringify(x) === JSON.stringify(y) || [x, y], pts = () => st().shapes.a.profile.pts.map((c) => ({ p: [...c.p] })), o = {}, road = { ...S.STREETS.quiet, walk: [60, 120], park: [96, 0] };
+      const sides = () => { const L = mid(), q = G.landOf(st()).by.get('a'), d = [L[1][0] - L[0][0], L[1][1] - L[0][1]], l = Math.hypot(...d), n = [-d[1] / l, d[0] / l], m = [0, 1].map((k) => (L[0][k] + L[1][k]) / 2), w = q.parts.find((p) => p.k === 'walk').rings, f = (s) => { let t = 0; for (let u = 0.1; u < 90; u += 0.2) if (G.within(w, [m[0] + n[0] * u * s, m[1] + n[1] * u * s])) t += 0.2; return Math.round(t); }; return [f(1), f(-1)]; };
+      C1(T.streetOp('a', [[0, 160], [200, 160]], road, 1)); o.sides = eq(sides(), [10, 20]); let p = pts(); p[1].p[1] += 120; C1({ t: 'setShape', id: 'a', set: { profile: { pts: p } } }); o.bent = eq(mid(), [[0, 160], [200, 180]]); o['still 10 and 20'] = eq(sides(), [10, 20]);
+      const m = H.moveShape(st().shapes.a, [-1, 0, 0, 1, 200, 0]); C1({ t: 'setShape', id: 'a', set: { profile: m.profile, at: m.at, ground: m.ground } }); o.mirrored = eq(mid(), [[0, 180], [200, 160]]); o['its sides too'] = eq(sides(), [10, 20]);
+      C1(T.streetSet({ ...st().shapes.a, id: 'a' }, { lanes: 4 }, 'x')); o['wider in place'] = eq(mid(), [[0, 180], [200, 160]]); p = pts(); p.push({ p: [0, 0] }, { p: [9, 9] }); const was = JSON.stringify(st().shapes.a.profile); C1({ t: 'setShape', id: 'a', set: { profile: { pts: p } } }); o['nonsense is left'] = JSON.stringify(st().shapes.a.profile) === was;
+      const L = C.shapesOf(st()).bodies.filter((b) => b.id === 'a'), top = (k) => Math.max(...L.filter((b) => b.mat === k).flatMap((b) => b.mesh.v.map((v) => v[2]))); o.closed = L.length > 6 && !L.some((b) => open(b.mesh)); o['a curb lower'] = Math.abs(top('walk') - top('asphalt') - 6) < 1e-6 || [top('walk'), top('asphalt'), top('grass'), top('curb')];
+      const q = G.landOf(st()).by.get('a'), hard = new B.Stroke(st(), { r: 8 }).hard, on = (k) => { const c = q.parts.find((x) => x.k === k).rings[0], a = [(c[0][0] + c[2][0]) / 2, (c[0][1] + c[2][1]) / 2]; return hard.some((R) => G.within(R, a)); }; o['trees in the strip'] = !on('strip') && on('road');
+      const x = await I.writeIFC(I.ifcPlan({ state: st(), A: __rg.A, level: { id: 'L1', name: 'Level 1', elev: 0, slab: 12, height: 120, over: 12 }, slabRings: [], uid: 't', others: 0 }), { name: 'street' }); o['in the file'] = ['Asphalt', 'Curb', 'Sidewalk', 'Planting strip', 'White lines', 'Yellow lines'].filter((k) => !x.includes(`: ${k}'`) && !(k === 'Planting strip' && x.includes('Topsoil'))).join() || true; return o; })()""")
+    return all(v is True for v in r.values()) and not a.errors, json.dumps([r, a.errors])
+
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

@@ -40,7 +40,7 @@ export function bayOps(s, ids, wide, side = () => 1, key = Date.now().toString(3
 
 // ---------- what goes with the openings of a bay and stands on the wall: piers, panels, a band ----------
 // opening.make.pier = { w, out }: an upright in every gap between the openings, and from the last one to the corner; its middle is the middle of the gap. make.panel: a plate under and over the opening, as wide as it is.
-// make.belt = { h, out, at: 'foot' }: a band along the whole wall, at its top or its foot. Worked out from where the openings are, so they go along with them.
+// make.belt = { h, out, at: 'foot', run: 'dentil' }: a band along the whole wall, at its top or its foot. Worked out from where the openings are, so they go along with them.
 // O: the wall's openings, [{ s0, s1 (cells), sill, head, shape, make }]; U: from where to where the face runs, inches; z: [lowest, top]. Gives boxes in inches: [{ kind, u: [a, b], z: [a, b], d: how far out, color }]
 export function piecesOf(O, U, [lo, top], look = {}) {
   const V = RULES.bay.value, out = [], stone = look.color, pale = look.trim || look.color, on = O.filter((o) => o.make && o.s0 != null), S = on.map((o) => [o.s0 * CELL_IN, o.s1 * CELL_IN, o]).sort((p, q) => p[0] - q[0]), P = S.find(([, , o]) => o.make.pier)?.[2].make.pier, B = S.map(([, , o]) => o.make.belt).filter(Boolean);
@@ -52,7 +52,7 @@ export function piecesOf(O, U, [lo, top], look = {}) {
     else if (spans.length) { put(U[0], spans[0][0] - e); put(spans[spans.length - 1][1] + e, U[1]); }
   }
   for (const [a, b, o] of S) if (o.make.panel) { const c = o.make.color || IRON; if ((o.sill ?? 0) - lo > 1) out.push({ kind: 'panel', u: [a, b], z: [lo, o.sill ?? 0], d: V.panel, color: c }); if (top - o.head > 1) out.push({ kind: 'panel', u: [a, b], z: [o.head, top], d: V.panel, color: c }); }
-  for (const at of ['top', 'foot']) { const b = B.find((q) => (q.at || 'top') === at); if (!b) continue; const h = b.h || V.belt.h, d = b.out ?? V.belt.out, z = at === 'foot' ? lo : top - h, R = (z0, z1, k) => out.push({ kind: 'band', u: [U[0] - (U[0] < 0 ? k : 0), U[1] + (U[1] > 0 ? k : 0)], z: [z + h * z0, z + h * z1], d: k, color: pale }); R(0, 0.3, d * 0.45); R(0.3, 0.72, d * 0.7); R(0.72, 1, d); }
+  for (const at of ['top', 'foot']) { const b = B.find((q) => (q.at || 'top') === at); if (!b) continue; const h = b.h || V.belt.h, d = b.out ?? V.belt.out, z = at === 'foot' ? lo : top - h, R = (z0, z1, k) => out.push({ kind: 'band', u: [U[0] - (U[0] < 0 ? k : 0), U[1] + (U[1] > 0 ? k : 0)], z: [z + h * z0, z + h * z1], d: k, color: pale }); R(0, 0.3, d * 0.45); R(0.3, 0.72, d * (b.run ? 0.5 : 0.7)); R(0.72, 1, d); if (b.run === 'dentil') { const p = h * 0.72, L = U[1] - U[0], n = Math.max(1, Math.round(L / p)); for (let i = 0; i < n; i++) { const m = U[0] + (L * (i + 0.5)) / n; out.push({ kind: 'band', u: [m - (L / n) * 0.29, m + (L / n) * 0.29], z: [z + h * 0.32, z + h * 0.72], d: d * 0.86, color: pale }); } } }
   return out;
 }
 export const hasPieces = (g) => g.openings.some((o) => { const m = o.make || o.of?.make; return m && (m.pier || m.panel || m.belt); });

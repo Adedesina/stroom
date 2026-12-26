@@ -20,7 +20,7 @@ export class Stroke {
   // pieces: what a plant is as a placed piece (plants.js), or none with is: a kind of ground. r: half the brush, cells
   constructor(state, { pieces = [], is = null, r, near = 'touch', seed = 1 }) {
     this.s = state; this.is = is; this.r = r; this.seed = seed; this.path = []; this.rings = []; this.trees = []; this.seen = new Set(); this.kinds = pieces.filter(isTree).map((p) => ({ p, w: grownWide({ plant: p.plant, w: p.w / 12 }) * REACH[near] })); this.low = pieces.filter((p) => !isTree(p));
-    const land = landOf(state); this.house = houseOf(state); this.hard = (land?.pieces || []).filter((q) => q.is === 'paving' || q.is === 'gravel').flatMap((q) => q.rings.length ? [q.rings] : []); this.stood = Object.values(state.furn || {}).filter((f) => f.grown && !f.hide && f.plant && isTree(f)).map((f) => ({ x: f.x + f.w / CELL_IN / 2, y: f.y + (f.d || f.w) / CELL_IN / 2, w: grownWide({ plant: f.plant, w: f.w / 12 }) * REACH[near] }));
+    const land = landOf(state); this.house = houseOf(state); this.hard = (land?.pieces || []).filter((q) => !['lawn', 'bed'].includes(q.is)).flatMap((q) => (q.parts ? q.parts.filter((p) => p.k !== 'strip').map((p) => p.rings) : q.rings.length ? [q.rings] : [])); this.stood = Object.values(state.furn || {}).filter((f) => f.grown && !f.hide && f.plant && isTree(f)).map((f) => ({ x: f.x + f.w / CELL_IN / 2, y: f.y + (f.d || f.w) / CELL_IN / 2, w: grownWide({ plant: f.plant, w: f.w / 12 }) * REACH[near] }));
     this.step = this.kinds.length ? Math.max(1, Math.min(...this.kinds.map((k) => k.w)) * 0.34) : 1;
   }
   free(x, y, w) {

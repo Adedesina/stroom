@@ -1427,7 +1427,7 @@ cv.addEventListener('pointerdown', (e) => {
   const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
   if (e.button === 2 && chain) { endChain(); return; }
   if (e.button === 1 || e.button === 2 || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
-  if (ui.brush?.on && !e.button && (placing?.piece.plant && !placing.start || ground.is && ground.is !== 'site')) { const B = ui.brush; drag = { mode: 'brush', start, B: new Stroke(state, { pieces: ground.is ? [] : B.mix.length ? B.mix.map((m) => m.piece) : [placing.piece], is: ground.is || null, r: B.ft, near: B.near, seed: hist.branch(L()).ops.length + 1 }) }; preview = null; brushTo(p); return; }
+  if (ui.brush?.on && !e.button && (placing?.piece.plant && !placing.start || ground.is && !['site', 'street'].includes(ground.is))) { const B = ui.brush; drag = { mode: 'brush', start, B: new Stroke(state, { pieces: ground.is ? [] : B.mix.length ? B.mix.map((m) => m.piece) : [placing.piece], is: ground.is || null, r: B.ft, near: B.near, seed: hist.branch(L()).ops.length + 1 }) }; preview = null; brushTo(p); return; }
   if (placing?.piece.plant && !placing.start && e.pointerType !== 'touch') { drag = { mode: 'row', start, a: [Math.round(p.x), Math.round(p.y)], id: rid('g') }; placing.at = p; ghost(); return; }
   if (placing) { const see = (p) => { if (placing) { placing.at = p; ghost(); } }; put((p) => { see(p); putDown(e.shiftKey); }, see); return; }
   if (ground.is) { drag = { mode: 'ground', start }; ground.down(p, e); return; }
@@ -1825,7 +1825,7 @@ function cancelDrag() {
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
-  if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; } if (shaping() && shapes.dbl()) return;
+  if (ground.is === 'street' || Date.now() - ground.ended < 600) return; if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; } if (shaping() && shapes.dbl()) return;
   if (ui.tool !== 'select' || pull.dbl(toCell(e))) return;
   const p = toCell(e), hd = hitHandle(p);
   if (hd?.kind === 'via') {      // a point of a curve: a double-click takes it out
@@ -2057,6 +2057,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
+  if (ground.is === 'street' && ground.L.length && (e.key === 'Enter' || e.key === 'Backspace')) { e.preventDefault(); if (e.key === 'Enter') ground.end(); else ground.less(); return; }
   if (e.key === 'Escape' && ground.is) { e.preventDefault(); if (drag?.mode === 'ground') cancelDrag(); else ground.drop(); return; }
   if (ui.brush?.on && (placing?.piece.plant || ground.is)) { if (e.key === '[' || e.key === ']') { e.preventDefault(); return brushSize(ui.brush.ft * (e.key === ']' ? 1.25 : 0.8)); } if (mod && k === 'z') { e.preventDefault(); if (drag?.mode === 'brush') { drag = null; paint(); } else (e.shiftKey ? doRedo : backOne)(); return; } if (e.key === 'Enter') { e.preventDefault(); return; } }
   if (placing) {
@@ -2915,9 +2916,9 @@ const blankNow = () => project.levelOrder.length === 1 && !hist.branch(L()).ops.
 // an empty drawing. The one that was open is put aside first and offered again, as when a file is opened
 // A house of a known kind (house.js) in an empty drawing: its floors, each an own level, from real parts. A drawing that has something in it is put aside first and offered again
 async function layHouse(o) {
-  const M = await import('./house.js'); let H = M.house(o); if (project.levelOrder.length > 1 || Object.keys(state.walls).length || Object.keys(state.shapes || {}).length || Object.keys(state.furn).length) { const p = hist.newProject(OPEN_SITE, []); lv.ensureLevels(p); hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not started: no room to keep the drawing you have'); return null; } openProject(p); }
-  const plot = ui.siteGeo?.lot?.P; if (plot?.length > 2) { const c = [0, 1].map((k) => (Math.min(...plot.map((p) => p[k])) + Math.max(...plot.map((p) => p[k]))) / 2); H = { ...M.houseAt(o, c), onLot: true }; }      // on a real lot: in the middle of it, square with the plan. Where it goes is the designer's to say
-  const first = project.levelOrder[0]; project.activeLevel = first; if (!project.name) project.name = H.name; lv.setLevelHeight(project, first, H.levels[0].height); lv.renameLevel(project, first, H.levels[0].name); recompute(); commit({ t: 'batch', ops: H.levels[0].ops, label: `Laid out a house: ${H.name}` }, null, { free: true });
+  const M = await import('./house.js'), { streetOp } = await import('./groundtool.js'); let H = M.house(o); if (project.levelOrder.length > 1 || Object.keys(state.walls).length || Object.keys(state.shapes || {}).length || Object.keys(state.furn).length) { const p = hist.newProject(OPEN_SITE, []); lv.ensureLevels(p); hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not started: no room to keep the drawing you have'); return null; } openProject(p); }
+  const plot = ui.siteGeo?.lot?.P; if (plot?.length > 2) { const c = [0, 1].map((k) => (Math.min(...plot.map((p) => p[k])) + Math.max(...plot.map((p) => p[k]))) / 2); H = { ...M.houseAt(o, c), onLot: true, streets: null }; }      // on a real lot: in the middle of it, square with the plan. Where it goes is the designer's to say
+  const first = project.levelOrder[0]; project.activeLevel = first; if (!project.name) project.name = H.name; lv.setLevelHeight(project, first, H.levels[0].height); lv.renameLevel(project, first, H.levels[0].name); recompute(); commit({ t: 'batch', ops: [...H.levels[0].ops, ...(H.streets || []).map((q, i) => streetOp(rid('g'), q.L, q.road, i + 1))], label: `Laid out a house: ${H.name}` }, null, { free: true });
   const ids = H.levels.slice(1).flatMap((l) => { const id = lv.addLevel(project, l.ops, `${H.name}: ${l.name}`); lv.setLevelHeight(project, id, l.height); lv.renameLevel(project, id, l.name); return [id, ...(l.times > 1 ? lv.repeatLevel(project, id, l.times - 1, true) : [])]; }); if (ids.length) { project.activeLevel = first; onLevel(first, lv.addedStep(project, ids, first, false, `Added the ${ids.length} floor${ids.length > 1 ? 's' : ''} over it`)); }
   lvCache.clear(); ui.selSet.clear(); ui.sel = null; recompute(); fit(); renderLevels(); renderAll(); return H;
 }

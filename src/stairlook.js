@@ -17,9 +17,9 @@ const NOISE = `
   float fbm(vec3 p){ return 0.5 * n3(p) + 0.27 * n3(p * 2.1 + 7.3) + 0.15 * n3(p * 4.3 + 3.1) + 0.08 * n3(p * 8.7); }`;
 function materialOf(B, tint) {
   const k = B.look, col = new THREE.Color(k.color); if (tint) col.lerp(new THREE.Color(tint), 0.22); if (k.glow) return new THREE.MeshBasicMaterial({ color: warmth(B.warm).lerp(new THREE.Color(0xffffff), 0.45), side: THREE.DoubleSide });
-  const m = new THREE.MeshStandardMaterial({ color: col, roughness: k.rough, metalness: (k.metal || 0) * 0.35, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), n = B.lit?.length || 0, kind = k.vein ? 1 : k.grain ? 2 : k.metal ? 3 : k.grit ? 4 : k.turf ? 5 : k.slabs ? 6 : 0;
+  const m = new THREE.MeshStandardMaterial({ color: col, roughness: k.rough, metalness: (k.metal || 0) * 0.35, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 }), n = B.lit?.length || 0, kind = k.vein ? 1 : k.grain ? 2 : k.metal ? 3 : k.grit ? 4 : k.turf ? 5 : k.slabs ? 6 : k.scored ? 7 : 0;
   m.onBeforeCompile = (sh) => {
-    sh.uniforms.uWarm = { value: warmth(B.warm) }; sh.uniforms.uAmt = { value: k.vein || k.grain || k.metal || k.grit || k.turf || k.slabs || 0 }; sh.uniforms.uFine = { value: k.fine || 1 };
+    sh.uniforms.uWarm = { value: warmth(B.warm) }; sh.uniforms.uAmt = { value: k.vein || k.grain || k.metal || k.grit || k.turf || k.slabs || k.scored || 0 }; sh.uniforms.uFine = { value: k.fine || 1 };
     if (n) sh.uniforms.uLit = { value: B.lit.flat().map((q) => new THREE.Vector3(...q)) }; sh.vertexShader = `varying vec3 vP; varying vec3 vO;\n` + sh.vertexShader.replace('#include <begin_vertex>', `#include <begin_vertex>\n vP = position; vO = normal;`);
     sh.fragmentShader = `uniform vec3 uWarm; uniform float uAmt; uniform float uFine; varying vec3 vP; varying vec3 vO; ${n ? `uniform vec3 uLit[${n * 2}];` : ''}\n${NOISE}\n` + sh.fragmentShader.replace('#include <color_fragment>', `#include <color_fragment>
       ${kind === 1 ? `{ // thin slanted streaks, as in a sawn slab: noise drawn out along the bed of the stone, and its ridges; some broad and soft, most fine
@@ -33,6 +33,8 @@ function materialOf(B, tint) {
       ${kind === 6 ? `{ // pavers two feet by one and a third, half over: a dark joint, and no two quite the same tone
         vec2 s = vec2(2.0, 1.3333), q = vP.xz / s; float row = floor(q.y); q.x += 0.5 * mod(row, 2.0); vec2 f = fract(q), w = fwidth(vP.xz / s) + 0.012, e = min(f, 1.0 - f); float j = 1.0 - smoothstep(0.0, 1.0, min(e.x / (w.x * 1.2), e.y / (w.y * 1.2))), far = clamp(1.0 - 2.4 * max(w.x, w.y), 0.0, 1.0);
         float one = n3(vec3(floor(q.x) * 7.31, 1.7, row * 5.17)) - 0.5; diffuseColor.rgb *= 1.0 + uAmt * (0.2 * one + 0.1 * (fbm(vP * 2.2) - 0.5)); if (vO.y > 0.5) diffuseColor.rgb *= 1.0 - uAmt * 0.42 * j * far; }` : ''}
+      ${kind === 7 ? `{ // a sidewalk: poured in one, scored every five feet
+        vec2 q = vP.xz / 5.0, f = fract(q), w = fwidth(q) + 0.004, e = min(f, 1.0 - f); float j = 1.0 - smoothstep(0.0, 1.0, min(e.x / (w.x * 1.2), e.y / (w.y * 1.2))), far = clamp(1.0 - 2.4 * max(w.x, w.y), 0.0, 1.0); diffuseColor.rgb *= 1.0 + 0.09 * (fbm(vP * 1.3) - 0.5); if (vO.y > 0.5) diffuseColor.rgb *= 1.0 - uAmt * 0.4 * j * far; }` : ''}
       ${kind === 4 ? `{ vec3 q = vP * uFine; float g1 = n3(q), g2 = n3(q * 2.7 + 5.0), g3 = n3(vP * 0.7 + 2.0); diffuseColor.rgb *= 1.0 + uAmt * (0.75 * (g1 - 0.5) + 0.55 * (g2 - 0.5) + 0.3 * (g3 - 0.5)); }` : ''}
       ${kind === 2 ? `{ float g1 = fbm(vec3(vP.x * 1.1, vP.y * 9.0, vP.z * 9.0)); float g2 = n3(vec3(vP.x * 2.0, vP.y * 42.0, vP.z * 42.0)); diffuseColor.rgb *= 1.0 - uAmt * (0.42 * (g1 - 0.5) + 0.16 * g2); }` : ''}`)
       .replace('#include <opaque_fragment>', `${kind === 3 ? `{ vec3 N = normalize(normal); float r = pow(1.0 - abs(N.z), 2.0); float b = smoothstep(-0.2, 0.9, N.y) * 0.5 + 0.5 * smoothstep(0.25, 0.95, abs(N.x)); outgoingLight *= mix(1.0, 0.62 + 0.62 * b + 0.25 * r, uAmt); }` : ''}

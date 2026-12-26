@@ -248,7 +248,7 @@ export function fittings(geo, clearIn, K = null) {
   const parts = [], face = [], tints = new Map(), given = new Map(), own = (color) => (given.has(color) || given.set(color, []), given.get(color)); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const n0 = [parts.length, face.length]; const F = frame(g.w), H = g.w.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h, T = g.t * CELL_IN;
     for (const { of: o } of g.openings) {
       const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const c = K ? K.piece(mesh, g.id) : mesh; if (c.t.length) to.push(c); };
-      for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim'].includes(p.kind) ? face : p.kind === 'iron' || o.make?.color ? own(o.make?.color || IRON) : parts);
+      for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim', 'mold'].includes(p.kind) ? face : p.kind === 'iron' || o.make?.color ? own(o.make?.color || IRON) : parts);
       const V = /^#[0-9a-f]{6}$/i.test(g.w.look?.color || '') && revealOf(J); if (V) for (const p of solidsOf(V, F, H)) add(p.mesh, own(g.w.look.color));
       // a threshold where a door leads outside
       if (J.sort === 'door' && J.out) for (const m of solidsOf({ ...J, list: [{ id: 'threshold', kind: 'sill', outer: [[0, 0], [widthIn(J.q), 0], [widthIn(J.q), 0.75], [0, 0.75]], holes: [], d: [-0.25, T + 0.25] }] }, F, H)) add(m.mesh);

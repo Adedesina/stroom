@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · carved windows, and your own streets
+- **Moldings round windows and doors.** Pick a window, press Molding, and choose a profile: a flat band, three steps, classical, rich or round. Or drag over the small drawing and shape your own. Type how wide it is and how far it stands out.
+- **Ornament that runs along it**: teeth, beads, eggs, leaves or cut stones, spaced evenly round an arch or along a flat head. Add a plain or carved keystone, ears where the arch begins, or run it down both sides.
+- **Draw your own streets.** In Garden, press Street and click a wall: the street lies along the house with its sidewalk up to the wall. Or click from point to point. Choose a quiet street, a main street, an avenue or an alley, then type lanes, lane width, parking, planting strip and sidewalks.
+- **Streets that meet join by themselves**: one road, round curbs at the corners, and a crosswalk where a sidewalk goes over. Pull a corner and the street bends. Widths and thicknesses are typical ones, to verify with your city.
+- **Asphalt and concrete** for driveways, parking and paths, next to lawn, bed, paving and gravel.
+- **The downtown corner building stands on its corner**, with both streets, and its arches have their moldings and keystones. Sizes are still judged by eye. On a real address the map's own streets are used.
+- **Fixed:** a window set deeper in its wall lost its frame and glass. It keeps them now.
+- In an IFC file (experimental) moldings go along with their window, and a street goes in with its asphalt, curbs, sidewalks and lines.
+
 ## Not released yet · one bay, and the whole front follows
 - **Draw one bay, repeat it across and up.** Draw the windows of one bay on a wall, type how wide a bay is and how many more floors, and press once. Pick a second wall too and the bay goes round the corner. After that a change to one window is a change to the same window in every bay, on both walls and on every linked floor. One that you make different stays different.
 - **The parts of a front.** Any window can have piers between it and the next, a dark panel from floor to floor, an iron balcony, a pediment over it, and a band along the wall. Each has its sizes to type. Frames and iron have a color of their own.

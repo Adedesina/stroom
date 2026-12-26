@@ -9,6 +9,7 @@ import { isSpline, isCurved, isLoop, pieceOf, mapCurve } from './curve.js';
 import { place } from './catalog.js';
 import { settleRows, ownChange, dropRow, shareSet } from './rows.js';
 import { beds, settleBeds } from './groundfollow.js';
+import { pulled } from './street.js';
 import { settleHoods } from './hood.js';
 import { settleFrame, memberSay, madeMember, changedMember, moveMember, holderAt } from './structure.js';
 import { made, changed, once, shapeSay, moveShape, wordOf, shapeFoot } from './shapes.js';
@@ -296,7 +297,7 @@ function applyOnly(s, op) {
     }
     // a shape (shapes.js). One that cannot exist is not taken, so the last good one stays; commit says why before it comes to this
     case 'addShape': { const sh = once(op, op.id, null, op.shape, () => (op.shape ? made(op.id, op.shape) : null)); if (!shapeSay(sh)) (s.shapes ||= {})[op.id] = sh; break; }
-    case 'setShape': { const was = s.shapes?.[op.id]; if (!was) break; const sh = once(op, op.id, was, op.set, () => changed(was, op.set || {})); if (!shapeSay(sh)) s.shapes[op.id] = sh; break; }
+    case 'setShape': { const was = s.shapes?.[op.id]; if (!was) break; const sh = once(op, op.id, was, op.set, () => { const q = changed(was, op.set || {}); return was.ground?.is === 'street' && op.set?.profile && !op.set.ground ? pulled(was, q) : q; }); if (!shapeSay(sh)) s.shapes[op.id] = sh; break; }
     case 'delShape': if (s.shapes?.[op.id]) { delete s.shapes[op.id]; for (const x of Object.values(s.shapes)) if (x.join === op.id) { const { join, ...rest } = x; s.shapes[x.id] = rest; } } break;
     // columns and beams (structure.js): never changed in place. One that cannot exist is not taken
     case 'addMember': { const el = madeMember(op.id, op.el); if (!memberSay(op.kind, el)) (s[op.kind === 'column' ? 'columns' : 'beams'] ||= {})[op.id] = el; break; }

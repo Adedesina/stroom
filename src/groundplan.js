@@ -3,7 +3,14 @@
 import { within, offEdge } from './ground.js';
 import { boxOf } from './walls.js';
 
-const TONE = { lawn: ['rgba(126,152,88,0.20)', 'rgba(86,112,52,0.55)'], bed: ['rgba(139,104,74,0.20)', 'rgba(104,72,46,0.55)'], paving: ['rgba(255,255,255,0.75)', 'rgba(60,60,58,0.34)'], gravel: ['rgba(190,184,172,0.26)', 'rgba(94,88,78,0.55)'] }, INKED = { lawn: ['#ffffff', 'rgba(17,18,17,0.42)'], bed: ['#ffffff', 'rgba(17,18,17,0.5)'], paving: ['#ffffff', 'rgba(17,18,17,0.4)'], gravel: ['#ffffff', 'rgba(17,18,17,0.5)'] };
+const TONE = { lawn: ['rgba(126,152,88,0.20)', 'rgba(86,112,52,0.55)'], bed: ['rgba(139,104,74,0.20)', 'rgba(104,72,46,0.55)'], paving: ['rgba(255,255,255,0.75)', 'rgba(60,60,58,0.34)'], gravel: ['rgba(190,184,172,0.26)', 'rgba(94,88,78,0.55)'], asphalt: ['rgba(70,72,78,0.24)', 'rgba(40,42,46,0.3)'], concrete: ['rgba(150,148,140,0.16)', 'rgba(60,60,58,0.26)'] }, INKED = { lawn: ['#ffffff', 'rgba(17,18,17,0.42)'], bed: ['#ffffff', 'rgba(17,18,17,0.5)'], paving: ['#ffffff', 'rgba(17,18,17,0.4)'], gravel: ['#ffffff', 'rgba(17,18,17,0.5)'], asphalt: ['#ececec', 'rgba(17,18,17,0.3)'], concrete: ['#ffffff', 'rgba(17,18,17,0.3)'] };
+// a street: its road, its planting strip and its sidewalk each in its own hand, the curb as two lines, and what is painted on it
+const PARTS = { road: 'asphalt', strip: 'lawn', walk: 'concrete' };
+function drawStreet(g, q, o) {
+  for (const p of q.parts) if (PARTS[p.k]) drawGround(g, { is: PARTS[p.k], rings: p.rings }, { ...o, on: false, thin: true, bare: p.k === 'road' && q.parts.some((x) => x.k === 'curb') }); const { X, Y } = o; g.save(); for (const p of q.parts) if (p.k === 'curb') { pathOf(g, p.rings, X, Y); g.fillStyle = '#ffffff'; g.fill('evenodd'); g.strokeStyle = 'rgba(17,18,17,0.8)'; g.lineWidth = 0.7; g.stroke(); }
+  for (const m of q.marks) { pathOf(g, m.rings, X, Y); g.fillStyle = m.mat === 'linewhite' ? '#ffffff' : o.paper ? '#ffffff' : '#c99a1c'; g.fill('evenodd'); if (o.paper) { g.strokeStyle = 'rgba(17,18,17,0.5)'; g.lineWidth = 0.4; g.stroke(); } }
+  if (o.on) { pathOf(g, q.rings, X, Y); g.strokeStyle = '#111211'; g.lineWidth = 1.8; g.stroke(); } g.restore();
+}
 const tiles = new Map(), dice = (n) => { let s = n; return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 // one tile of a pattern, drawn sharp for this screen. size: its side in screen pixels
 function tile(is, size, ink, k) {
@@ -12,6 +19,8 @@ function tile(is, size, ink, k) {
   if (is === 'lawn') { g.lineWidth = 0.75; for (let i = 0; i < 20; i++) { const x = r() * size, y = r() * size, a = (r() - 0.5) * 0.9, l = 2.2 + r() * 1.8; all(x, y, (p, q) => { g.beginPath(); g.moveTo(p, q); g.lineTo(p + Math.sin(a) * l, q - Math.cos(a) * l); g.stroke(); }); } }
   else if (is === 'bed') { g.lineWidth = 1; for (let i = 0; i < 30; i++) { const x = r() * size, y = r() * size, a = r() * Math.PI, l = 1.2 + r() * 2.4; all(x, y, (p, q) => { g.beginPath(); g.moveTo(p, q); g.lineTo(p + Math.cos(a) * l, q + Math.sin(a) * l); g.stroke(); }); } }
   else if (is === 'gravel') { g.lineWidth = 0.6; for (let i = 0; i < 26; i++) { const x = r() * size, y = r() * size, q0 = 0.7 + r() * 1.1; all(x, y, (p, q) => { g.beginPath(); g.ellipse(p, q, q0 * 1.25, q0, r() * 3, 0, 6.3); g.stroke(); }); } }
+  else if (is === 'asphalt') { for (let i = 0; i < 26; i++) { const x = r() * size, y = r() * size; g.fillRect(x, y, 0.9, 0.9); } }
+  else if (is === 'concrete') { g.lineWidth = 0.7; g.beginPath(); g.moveTo(0, 0.35); g.lineTo(size, 0.35); g.moveTo(0.35, 0); g.lineTo(0.35, size); g.stroke(); }
   else { g.lineWidth = 0.7; const h = size / 2; g.beginPath(); g.moveTo(0, 0.35); g.lineTo(size, 0.35); g.moveTo(0, h + 0.35); g.lineTo(size, h + 0.35); g.moveTo(0.35, 0); g.lineTo(0.35, h); g.moveTo(h + 0.35, h); g.lineTo(h + 0.35, size); g.stroke(); }
   if (tiles.size > 40) tiles.delete(tiles.keys().next().value); tiles.set(key, c); return c;
 }
@@ -19,10 +28,10 @@ const pathOf = (g, R, X, Y) => { g.beginPath(); for (const r of R) { r.forEach((
 // the way paving is laid: along the longest straight edge it has
 const layOf = (R) => { let a = 0, m = 0; for (const r of R) for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l > m + 1e-6) { m = l; a = Math.atan2(q[1] - p[1], q[0] - p[0]); } } a = ((a % (Math.PI / 2)) + Math.PI / 2) % (Math.PI / 2); return a > Math.PI / 4 ? a - Math.PI / 2 : a; };
 // S: pixels to a cell. paper: a printed sheet, in ink alone
-export function drawGround(g, q, { X, Y, S, paper = false, ghost = false, on = false }) {
-  if (!q.rings.length) return; const [tone, ink] = (paper ? INKED : TONE)[q.is], T = g.getTransform(), k = Math.max(1, Math.min(3, Math.hypot(T.a, T.b))); g.save(); pathOf(g, q.rings, X, Y); if (!paper) { g.fillStyle = '#ffffff'; if (!ghost) g.fill('evenodd'); } g.fillStyle = tone; g.fill('evenodd');
-  let size = 44, turn = 0, at = [X(0), Y(0)]; if (q.is === 'paving') { let ft = 4; while (ft * 2 * S < 13) ft *= 2; size = ft * 2 * S; turn = layOf(q.rings); const p = q.rings[0][0]; at = [X(p[0]), Y(p[1])]; }
-  const c = tile(q.is, size, ink, k), P = g.createPattern(c, 'repeat'); P.setTransform(new DOMMatrix().translate(at[0], at[1]).rotate((turn * 180) / Math.PI).scale(size / c.width)); g.fillStyle = P; g.fill('evenodd'); g.strokeStyle = on ? '#111211' : paper ? 'rgba(17,18,17,0.9)' : 'rgba(40,42,38,0.62)'; g.lineWidth = on ? 1.8 : 0.9; g.lineJoin = 'round'; g.stroke(); g.restore();
+export function drawGround(g, q, { X, Y, S, paper = false, ghost = false, on = false, thin = false, bare = false }) {
+  if (!q.rings.length) return; if (q.parts) return drawStreet(g, q, { X, Y, S, paper, ghost, on }); const [tone, ink] = (paper ? INKED : TONE)[q.is], T = g.getTransform(), k = Math.max(1, Math.min(3, Math.hypot(T.a, T.b))); g.save(); pathOf(g, q.rings, X, Y); if (!paper) { g.fillStyle = '#ffffff'; if (!ghost) g.fill('evenodd'); } g.fillStyle = tone; g.fill('evenodd');
+  let size = 44, turn = 0, at = [X(0), Y(0)]; if (q.is === 'paving') { let ft = 4; while (ft * 2 * S < 13) ft *= 2; size = ft * 2 * S; turn = layOf(q.rings); const p = q.rings[0][0]; at = [X(p[0]), Y(p[1])]; } if (q.is === 'concrete') { let ft = 5; while (ft * 2 * S < 9) ft *= 2; size = ft * 2 * S; turn = layOf(q.rings); const p = q.rings[0][0]; at = [X(p[0]), Y(p[1])]; }
+  const c = tile(q.is, size, ink, k), P = g.createPattern(c, 'repeat'); P.setTransform(new DOMMatrix().translate(at[0], at[1]).rotate((turn * 180) / Math.PI).scale(size / c.width)); g.fillStyle = P; g.fill('evenodd'); g.strokeStyle = on ? '#111211' : paper ? 'rgba(17,18,17,0.9)' : 'rgba(40,42,38,0.62)'; g.lineWidth = on ? 1.8 : thin ? 0.6 : 0.9; g.lineJoin = 'round'; if (!bare) g.stroke(); g.restore();
 }
 // the roomiest point of a piece, for its name: [x, y, how far to its edge]
 const spots = new WeakMap();
@@ -46,7 +55,7 @@ export function tagBeds(g, P, nameOf, { X, Y, S, paper = false, boxes = [], font
   } g.restore();
 }
 // the ground where a section goes through it: each layer in its own tone, earth with its short strokes, stone with its grains
-const CUT = { grass: 0.3, soil: 0.13, mulch: 0.46, paver: 0.02, sand: 0.05, base: 0.09, gravel: 0.12 };
+const CUT = { grass: 0.3, soil: 0.13, mulch: 0.46, paver: 0.02, sand: 0.05, base: 0.09, gravel: 0.12, asphalt: 0.5, curb: 0.06, walk: 0.06 };
 export function cutGround(g, c, PX, PY, k, tone, ink, path) {
   const m = c.mat.slice(7); g.save(); g.fillStyle = tone(CUT[m] ?? 0.1); path(); g.fill('evenodd'); const P = c.rings.flat(), x0 = Math.min(...P.map((p) => p[0])), x1 = Math.max(...P.map((p) => p[0])), z0 = Math.min(...P.map((p) => p[1])), z1 = Math.max(...P.map((p) => p[1]));
   if ((m === 'soil' || m === 'base' || m === 'gravel') && (z1 - z0) * k > 5) { path(); g.clip('evenodd'); g.strokeStyle = g.fillStyle = tone(0.55); g.lineWidth = 0.6; const s = Math.max(6 / k, m === 'soil' ? 9 : 3), r = (i, j) => { const v = Math.sin(i * 12.9898 + j * 78.233) * 43758.5453; return v - Math.floor(v); }; g.beginPath(); for (let i = Math.floor(x0 / s); i * s < x1; i++) for (let j = Math.floor(z0 / s); j * s < z1; j++) { const x = PX((i + r(i, j)) * s), y = PY((j + r(j, i)) * s); if (m === 'soil') { for (const d of [0, 2, 4]) { g.moveTo(x + d, y); g.lineTo(x + d + 3, y - 3); } } else { g.moveTo(x + 1, y); g.arc(x, y, 1 + r(i, j + 9), 0, 7); } } g.stroke(); g.restore(); g.save(); }
