@@ -28,7 +28,7 @@ import { isSolid } from './form.js';
 import { frame, placeOn, upTo, stretches as stretchesOf, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit, cornerOf, cornerRadiusOp, STEP } from './openings.js';
 import { midOf, reachIn, furnArt } from './render.js';
 import { FLOORS, everyFloor } from './floors.js';
-import { against, boxFor, hasBack, inWalls, touching, turnTo } from './against.js';
+import { against, boxFor, hasBack, inWalls, touching, turnTo, sideOf } from './against.js';
 import { setSun } from './glass.js';
 import * as siteC from './site.js';
 import { doubted } from './heights.js';
@@ -784,7 +784,7 @@ window.addEventListener('keydown', (e) => { if (asking && e.key === 'Escape') { 
 // A drag of furniture: the pointer, the spot it took hold of, and where each piece stands now, so that it stops at a wall until the pointer has gone through
 const dragAt = (h) => { if (drag.at && !h.error) for (const id of Object.keys(drag.at)) drag.at[id] = { x: h.s.furn[id].x, y: h.s.furn[id].y }; };
 const dragHow = (p) => { const at = (drag.at ||= Object.fromEntries((drag.ids || [drag.id]).filter((id) => state.furn[id]).map((id) => [id, { x: state.furn[id].x, y: state.furn[id].y }]))), id = Object.keys(at)[0], f = state.furn[id]; if (!f) return null;
-  const from = drag.p0 ? [drag.p0.x, drag.p0.y] : [f.x + drag.dx, f.y + drag.dy]; return { drag: { p: [p.x, p.y], grab: [from[0] + at[id].x - f.x, from[1] + at[id].y - f.y], last: at } }; };
+  const from = drag.p0 ? [drag.p0.x, drag.p0.y] : [f.x + drag.dx, f.y + drag.dy]; return { drag: { p: sideNow(p), grab: [from[0] + at[id].x - f.x, from[1] + at[id].y - f.y], last: at } }; };
 // Returns what would be kept: { op, ... } or { error }, with the plan drawn as it is when there is no place for the piece
 function previewOp(op, how = null) {
   op = whole(op); if (whole.no) return toast(whole.no); const h = gated(stamp(op), how); preview = h.error ? { s: state, A } : { s: h.s, A: analyze(h.s, aopts(h.s)) };
@@ -1683,7 +1683,7 @@ cv.addEventListener('pointermove', (e) => {
     ui.spacing = null;
     if (!altDown) { const sp = spacingSnap(state, A, state.furn[drag.id], x, y, view.scale); x = sp.x; y = sp.y; ui.spacing = sp.marks.length ? sp.marks : null; }
     ui.deleting = !state.shell.open && (p.x < -3 || p.y < -3 || p.x > W + 3 || p.y > H + 3);
-    const at = ui.deleting ? { x, y } : byWalls(state.furn[drag.id], x, y, [p.x, p.y]); if (at.moved) { x = at.x; y = at.y; const sp = altDown ? null : spacingSnap(state, A, state.furn[drag.id], x, y, view.scale); ui.spacing = sp?.marks.length && sp.x === x && sp.y === y ? sp.marks : null; }
+    const at = ui.deleting ? { x, y } : byWalls(state.furn[drag.id], x, y, [p.x, p.y], sideNow(p)); if (at.moved) { x = at.x; y = at.y; const sp = altDown ? null : spacingSnap(state, A, state.furn[drag.id], x, y, view.scale); ui.spacing = sp?.marks.length && sp.x === x && sp.y === y ? sp.marks : null; }
     drag.dv = [x - state.furn[drag.id].x, y - state.furn[drag.id].y];
     const op = { t: 'moveFurn', id: drag.id, type: drag.type, x, y, rot: drag.rot };
     if (ui.deleting) { drag.op = op; const s = cloneState(state); applyOp(s, op); preview = { s, A: analyze(s, aopts(s)) }; paint(); renderTop(); return; }      // taken off the plan: nothing is in its way
@@ -1945,7 +1945,11 @@ function dropAt(x, y, b) { const g = gridStep(), R = g < 1 ? b.draw : b.fp; retu
 // Near a wall a piece in hand goes to it, and into a corner (against.js; Alt: it does not). That it never ends up in one is the work of field.js. ui.touch: the sides that touch, for the plan
 const WALL_PULL = () => (altDown ? 0 : Math.max(0.5, Math.min(2.5, (lastPointerType === 'touch' ? 22 : 15) / view.scale)));
 const near2 = (boxes, x, y, hold) => { const pull = WALL_PULL(); return !pull || inWalls(state, boxes, x, y) ? { x, y, moved: false } : against(state, boxes, x, y, { pull, hold }); };
-function byWalls(f, x, y, hold) { const b = boxFor(f, reachIn); return b ? near2([b], x, y, hold) : { x, y, moved: false }; }
+// a table with chairs drawn round it: they are no part of what stands on the floor, so field.js does not know them. from: a spot on the side of the walls it belongs on
+function byChairs(f, x, y, hold, from = null) { const b = boxFor(f, reachIn); return b && boxFor(f).some((v, i) => Math.abs(v - b[i]) > 1e-3) && inWalls(state, [b], x, y) ? against(state, [b], x, y, { hold, from }) : null; }
+function byWalls(f, x, y, hold, from = null) { const b = boxFor(f, reachIn); return b ? byChairs(f, x, y, hold, from) || near2([b], x, y, hold) : { x, y, moved: false }; }
+// The side of the walls the pointer holds a piece on: it is the other one only when the pointer is well clear of the wall between, not when it goes a little too far
+const sideNow = (p) => (drag.side = sideOf(state, drag.side || (drag.p0 ? [drag.p0.x, drag.p0.y] : [drag.dx + state.furn[drag.id].x, drag.dy + state.furn[drag.id].y]), [p.x, p.y]));
 const sidesOn = (s, ids) => { const L = ids.flatMap((i) => { const f = s.furn[i], b = f && !f.host && !(f.z > 0) && boxFor(f, reachIn); return b ? touching(s, b, f.x, f.y) : []; }); return L.length ? L : null; };
 // A picked piece follows the pointer, drawn and checked as if it stood there, and is placed only by a click (or by letting go, when it was
 // dragged from the panel). R turns it, Esc puts it back, Shift+click places it and keeps going, Enter without a spot finds a free one.
@@ -2204,7 +2208,7 @@ window.addEventListener('keydown', (e) => {
       if (pl && Math.abs(pl.s - od.s) > 1e-6) commit({ t: kind === 'door' ? 'setDoor' : 'setWin', id: od.id, set: { s: Math.round(pl.s * 1e6) / 1e6 }, label: `Moved a ${kind}` });
       return;
     }
-    if (f) commit({ t: 'moveFurn', id: f.id, type: f.type, x: f.x + dx, y: f.y + dy, rot: f.rot }, null, { stay: true });
+    if (f) { const c = place(f), was = [c.cx, c.cy], to = byChairs(f, f.x + dx, f.y + dy, was, was) || { x: f.x + dx, y: f.y + dy }; if (Math.hypot(to.x - f.x, to.y - f.y) < 1e-3) { toast('It stands against the wall'); return; } commit({ t: 'moveFurn', id: f.id, type: f.type, x: to.x, y: to.y, rot: f.rot }, null, { stay: true }); }
     if (state.shapes?.[ui.sel] || state.stairs?.[ui.sel] || (memberOf(state, ui.sel) && state.beams?.[ui.sel]?.role !== 'lintel')) run(moveOp(state, [ui.sel], dx, dy), false);
     if (w && isAxis(w)) { const R = slideRange(state, w.id), to = R.cur + (R.v ? dx : dy); if (to !== R.cur && to >= R.lo && to <= R.hi) commit({ t: 'moveWall', id: w.id, to }); }
     else if (w) run(moveOp(state, [w.id], dx, dy), false);
