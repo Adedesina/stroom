@@ -21,7 +21,7 @@ import { numbersOf, waveNumbers, repeatNumbers, UNITS } from '../shapetool.js';
 import { wordOf } from '../shapes.js';
 import { outsideLength } from '../face.js';
 import { isRoof, roofNumbers } from '../rooftool.js';
-import { memberOf, hasFrame, nameOf as partName, frameOf, tellOf, checkSay, howFull, larger, CHECK, enough, feetIn, secName, clearOf } from '../structure.js';
+import { memberOf, hasFrame, endWord, nameOf as partName, frameOf, tellOf, checkSay, howFull, larger, CHECK, enough, feetIn, secName, clearOf } from '../structure.js';
 import { depthOf } from '../sections.js';
 import { placesOf, whoRests } from '../underbeam.js';
 import { atDepth } from '../frametool.js';
@@ -55,7 +55,9 @@ export class Card {
     if (r?.say) use.push(h('p', {}, `Not worked out: ${r.say}`)); for (const q of r?.checks || []) use.push(h('span', { 'data-check': q.k }, CHECK[q.k]), h('b', { class: q.use > 1 ? 'over' : '', 'data-use': q.use.toFixed(4) }, howFull(q)), ...(this.wide || q.use > 1 ? [h('p', {}, checkSay(st, q))] : []));
     for (const t of [...tellOf(st, id), ...(this.wide || !(r?.checks || []).length ? r?.tells || [] : [])]) use.push(h('p', {}, t)); if (r?.checks?.length) use.push(h('p', {}, 'Of its limit, by the loads Stroom can count. An engineer has to check it'));
     let sug = null; if (larger(r)) { const key = `${S.ui.rev}|${id}`; if (this.enKey !== key) { this.enKey = key; this.en = enough(st, id, { above: S.above_(), air: S.air_() }); } if (this.en) sug = { t: `Make it ${secName(this.en)}`, op: { t: 'setMember', id, set: { sec: this.en }, label: `Made it ${secName(this.en)}` } }; }
-    const low = el.at ? null : placesOf(S.work(), id)[0]; if (low?.worst && (low.worst.use > 1 || this.wide)) { use.push(h('p', { class: 'under' }, 'The wall under it'), ...this.under(low, !r?.checks?.length)); sug = [sug, ...(this.help(low) || [])].filter(Boolean); }
+    const low = el.at ? null : placesOf(S.work(), id)[0]; if (low?.worst && (low.worst.use > 1 || this.wide)) { use.push(h('p', { class: 'under' }, 'The wall under it'), ...this.under(low, !r?.checks?.length)); sug = [sug, ...(this.help(low, true) || [])].filter(Boolean); }
+    // how many studs stand side by side under it, at each wall of studs it rests on
+    if (el.role === 'beam') { const P = placesOf(S.work(), id).filter((q) => q.can > 1); P.sort((x, y) => x.p.x - y.p.x).forEach((q, i) => { if (!(this.wide || el.studs?.[q.end])) return; const at = q.end === 'a' ? `${endWord(q.line, 0)} end` : q.end === 'b' ? `${endWord(q.line, 1)} end` : `wall ${i + 1}`; F.push(a.F(`Studs, ${at}`, String(q.put || 1), (t) => { const n = Math.round(+t); if (!(n >= 1 && n <= q.can)) return S.toast(`1 to ${q.can} studs stand under a beam this wide`); const { [q.end]: _, ...rest } = el.studs || {}, studs = n > 1 ? { ...rest, [q.end]: n } : rest; set({ studs: Object.keys(studs).length ? studs : null }, 'Changed the studs under a beam'); }, { tip: 'How many stand side by side in the wall, right under the beam' })); }); }
     return { key: id, t: partName(st, id), sub: `${secName(el.sec)}${el.sec.wet ? ' · gets wet' : ''}${el.bears === false ? ' · only for show' : ''}`, fields: F, own: true, bad, sug, use, acts: [...(el.role === 'lintel' ? [] : [...(el.at ? [a.turn] : []), a.copy, a.mir]), a.hide, a.lock, a.del] };
   }
   // what rests on a wall, how hard the hardest worked place of it works, and what would help there
@@ -63,7 +65,7 @@ export class Card {
     const S = this.s.api, q = hasFrame(S.state) && S.work()?.under.get(id)?.spots[0]; if (!q) return {}; const use = [h('p', {}, `Under ${whoRests(S.state, q)}${q.lb ? `, which with the wall itself puts ${Math.round(q.lb).toLocaleString('en-US')} lb on it` : ''}`), ...this.under(q)]; return { use, sug: this.help(q) };
   }
   under(q, last = true) { const st = this.s.api.state; return [...(q.say ? [h('p', {}, `Not worked out: ${q.say}`)] : []), ...q.checks.filter((c) => c.use > 1 || c === q.worst || this.wide).flatMap((c) => [h('span', { 'data-under': c.k }, CHECK[c.k]), h('b', { class: c.use > 1 ? 'over' : '', 'data-use': c.use.toFixed(4) }, howFull(c)), ...(this.wide || c.use > 1 ? [h('p', {}, checkSay(st, c))] : [])]), ...(q.checks.length ? [...(this.wide || q.worst.use > 1 ? q.tells.map((t) => h('p', {}, t)) : []), ...(q.worst.use > 1 && !this.help(q)?.some((x) => x.k === 'thick') ? [h('p', {}, 'No usual thickness of this kind of wall would hold it by itself')] : []), ...(last ? [h('p', {}, 'Of its limit, by the loads Stroom can count. An engineer has to check it')] : [])] : [])]; }
-  help(q) { if (!(q?.worst?.use > 1)) return null; const S = this.s.api, key = `${S.ui.rev}|${q.wall}|${q.on[0]}|${Math.round(q.u)}`; if (this.heKey !== key) { this.heKey = key; this.he = S.wallHelp(q); } return this.he; }
+  help(q, all = false) { if (!(q?.worst?.use > 1)) return null; const S = this.s.api, key = `${all}|${S.ui.rev}|${q.wall}|${q.on[0]}|${Math.round(q.u)}`; if (this.heKey !== key) { this.heKey = key; this.he = S.wallHelp(q, all); } return this.he; }
   // the lintel that is offered for an opening in a wall that holds weight: shown as a ghost, put in by a tap
   lintel(id) { const S = this.s.api, key = `${S.ui.rev}|${id}`; if (this.liKey === key) return this.li; this.liKey = key; const q = S.offerLintel(id); return (this.li = q ? { t: `Put a lintel over it: ${secName(q.el.sec)}`, op: { t: 'addMember', kind: 'beam', id: S.rid2('be'), el: q.el, label: 'Put in a lintel' } } : null); }
   // a shape: the numbers that matter here, all of them behind Every setting. Each can be typed, or its name dragged left and right
