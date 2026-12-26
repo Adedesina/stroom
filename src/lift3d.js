@@ -3,9 +3,13 @@
 // posts and trunks; a tree's crown floats, frosted, over its trunk. Hairlines stay on the plan. Heights come from the piece's own height.
 import * as THREE from '../vendor/three.module.js';
 import { CARS, carHalf, markOf, seedOf } from './marks.js';
+import { planArt } from './planart.js';
+import { bodyOf } from './furn3d.js';
 
 const BACKS = new Set(['bed', 'bunk', 'crib', 'sofa', 'armchair', 'lounge', 'seat', 'daybed', 'booth']);
 const TOPS = new Set(['table', 'meeting', 'coffee', 'side', 'desk', 'deskL', 'deskPair', 'drafting', 'reception']);
+// what the pieces that are still lifted from their plan are made of
+const LIKE = { bunk: 'wood', crib: 'wood', daybed: 'cloth', luggage: 'wood', booth: 'leather', deskL: 'wood', deskPair: 'wood', drafting: 'wood', reception: 'wood', bidet: 'ceramic', seat: 'cloth', lantern: 'lamp' };
 const LOW = new Set(['shrub', 'hedge', 'grass', 'agave']);
 const rnd = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
 
@@ -16,8 +20,16 @@ function framer(p) {
 }
 const centre = (P) => { let x = 0, y = 0; for (const q of P) { x += q[0]; y += q[1]; } return [x / P.length, y / P.length]; };
 
+/** The same body for a drawing: closed meshes in inches, x and y in plan, z up, for project() (built.js). */
+export function bodiesOf(p, art) {
+  const out = []; for (const { geometry: g } of liftPiece(p, art, 0, {}, 1, true).meshes) {
+    const P = g.attributes.position, I = g.index, v = [], at = new Map(), t = [], n = I ? I.count : P.count;
+    const id = (i) => { const q = [P.getX(i) * 6, P.getZ(i) * 6, P.getY(i) * 12], k = q.map((x) => Math.round(x * 500)).join(); if (!at.has(k)) { at.set(k, v.length); v.push(q); } return at.get(k); };
+    for (let i = 0; i < n; i += 3) { const f = [0, 1, 2].map((j) => id(I ? I.getX(i + j) : i + j)); if (new Set(f).size === 3) t.push(f); } g.dispose(); if (t.length) out.push({ v, t });
+  } return out;
+}
 /** The meshes and edge segments of one placed piece. FT: feet a cell; y: the floor it stands on (ft); M: { body, soft, bold, crown, and for cars paint, pane, tyre }. */
-export function liftPiece(p, art, y, M, FT) {
+export function liftPiece(p, art, y, M, FT, plain = false) {
   const [fam, opt = {}] = art, at = framer(p), H = Math.max(0.05, (p.f?.h ?? p.def.h) / 12), meshes = [], segs = [], seed = p.f?.id ? seedOf(p.f.id) : 0;
   const marks = markOf(art, p.win, p.din, seed), W = (u, v) => { const [x, z] = at(u, v); return [x * FT, z * FT]; };
   const edge = (g) => { const e = new THREE.EdgesGeometry(g, 28).attributes.position.array; for (let i = 0; i < e.length; i++) segs.push(e[i]); };
@@ -31,6 +43,17 @@ export function liftPiece(p, art, y, M, FT) {
   const fence = (pts, y0, y1, t = 0.11) => { for (let i = 0; i < pts.length - 1; i++) { const [ax, az] = W(...pts[i]), [bx, bz] = W(...pts[i + 1]), l = Math.hypot(bx - ax, bz - az); if (l < 0.01) continue; const g = new THREE.BoxGeometry(l + t * 0.6, y1 - y0, t); g.rotateY(-Math.atan2(bz - az, bx - ax)); g.translate((ax + bx) / 2, y + (y0 + y1) / 2, (az + bz) / 2); const m = new THREE.Mesh(g, M.bold); m.castShadow = true; meshes.push(m); } };
   const post = ([u, v], r, y0, y1, mat = M.bold) => { const [x, z] = W(u, v), g = new THREE.CylinderGeometry(r, r, y1 - y0, 18); g.translate(x, y + (y0 + y1) / 2, z); const m = new THREE.Mesh(g, mat); m.castShadow = true; m.receiveShadow = true; meshes.push(m); return g; };
 
+  // made the way it is made (furn3d.js): one mesh for each material. plain: the simple body, for the drawings that work out every hidden line
+  const made = plain ? null : bodyOf(art, p.win, p.din, H * 12, seed, planArt(art, p.win, p.din, seed) || marks);
+  if (made) {
+    const at3 = ([u, v, z]) => { const [x, q] = W(u, v); return [x, y + z / 12, q]; }, o = W(0, 0), a = W(1, 0), b = W(0, 1), turn = (b[0] - o[0]) * (a[1] - o[1]) - (a[0] - o[0]) * (b[1] - o[1]) < 0;
+    for (const { m, smooth, V, F } of Object.values(made.by)) {
+      const g = new THREE.BufferGeometry(), T = turn ? F.map(([i, j, k]) => [i, k, j]) : F, Q = V.map(at3); if (smooth) { g.setAttribute('position', new THREE.Float32BufferAttribute(Q.flat(), 3)); g.setIndex(T.flat()); } else g.setAttribute('position', new THREE.Float32BufferAttribute(T.flatMap((t) => t.flatMap((i) => Q[i])), 3)); g.computeVertexNormals();
+      const e = new THREE.Mesh(g, M[m] || M.body); e.castShadow = m !== 'glass' && m !== 'rug'; e.receiveShadow = true; meshes.push(e);
+    }
+    for (const q of made.lines) segs.push(...at3(q)); return { meshes, segs };
+  }
+  if (LIKE[fam] && M[LIKE[fam]]) M = { ...M, body: M[LIKE[fam]] };
   if (fam === 'car') return car(p, opt, W, y, H, M, meshes, segs);
   if (fam === 'bike') return bike(p, W, y, H, M, meshes, segs);
   if (fam === 'tree') return tree(p, opt, marks, W, y, M, post, fence, meshes, segs, seed);

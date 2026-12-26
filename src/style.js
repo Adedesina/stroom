@@ -47,6 +47,8 @@ export const DETAILS = {
 export const DETAIL_ORDER = ['working', 'editorial', 'illustration'];
 
 // semantic line weights in px at a 1600 px wide drawing; scaled by output width, so exports keep the same hierarchy
+/** The strength the person gave the furniture's lines (render.js, WEIGHTS), 0 to 100, taken to the 3D view as well. */
+export const furnitureLine = (f) => { LINE_PX.furniture = 0.55 * (0.5 + f / 80); };
 export const LINE_PX = { section: 3.2, silhouette: 1.8, crease: 1.1, opening: 0.75, furniture: 0.55, context: 0.4, texture: 0.3 };
 
 const KEY = 'stroom.style';
