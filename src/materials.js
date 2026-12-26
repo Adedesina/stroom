@@ -44,15 +44,15 @@ export function putMats(p, to, from) {
 }
 
 // ---------- what wears it ----------
-const WHERE = { walls: ['color', 'trim', 'inside'], doors: ['color'], cases: ['color', 'top'], shapes: ['color', 'trim'] };
-/** The things of one floor that wear a material: { walls: [ids], doors, cases, shapes }. */
-export const wornBy = (s, id) => Object.fromEntries(Object.entries(WHERE).map(([k, F]) => [k, Object.values(s[k] || {}).filter((x) => F.some((f) => matOf(x.look?.[f]) === id)).map((x) => x.id)]));
-const WORD = { walls: ['wall', 'walls'], doors: ['door', 'doors'], cases: ['closet or cabinet', 'closets and cabinets'], shapes: ['roof or shape', 'roofs and shapes'] };
+const WHERE = { walls: ['color', 'trim', 'inside'], doors: ['color'], cases: ['color', 'top'], shapes: ['color', 'trim'], columns: ['color'], beams: ['color'] };
+/** The things of one floor that wear a material: { walls: [ids], doors, cases, shapes, columns, beams }. */
+export const wornBy = (s, id) => Object.fromEntries(Object.entries(WHERE).map(([k, F]) => [k, Object.values(s[k] || {}).filter((x) => F.some((f) => matOf(x.look?.[f]) === id) || matOf(x.glass?.paint) === id).map((x) => x.id)]));
+const WORD = { walls: ['wall', 'walls'], doors: ['door', 'doors'], cases: ['closet or cabinet', 'closets and cabinets'], shapes: ['roof or shape', 'roofs and shapes'], columns: ['column', 'columns'], beams: ['beam', 'beams'] };
 export const countText = (n) => { const L = Object.entries(WORD).filter(([k]) => n[k]).map(([k, w]) => `${n[k]} ${w[n[k] > 1 ? 1 : 0]}`); return L.length ? L.join(', ') : 'nothing wears it yet'; };
 
 /** Where a material can go on what is picked: [{ k, t, n, ops(value) }], one for each place, so that it is said before it is done. outside: the walls with a face outdoors. */
 export function places(s, ids, outside, plain, hasTop = () => true, roof = {}) {
-  const W = ids.map((i) => s.walls[i]).filter((w) => w && ['wall', undefined].includes(w.kind) && !w.lock), D = ids.map((i) => s.doors[i]).filter((d) => d && !d.lock), C = ids.map((i) => s.cases?.[i]).filter((c) => c && !c.lock), H = ids.map((i) => s.shapes?.[i]).filter((r) => r && !r.lock && !r.cut && r.mat !== 'glass'), R = H.filter((r) => r.slope), P = H.filter((r) => !r.slope), O = W.filter((w) => outside.includes(w.id)), T = C.filter(hasTop), n = (L, one, many) => (L.length > 1 ? `${L.length} ${many}` : one), out = [];
+  const W = ids.map((i) => s.walls[i]).filter((w) => w && ['wall', undefined].includes(w.kind) && !w.lock), D = ids.map((i) => s.doors[i]).filter((d) => d && !d.lock), C = ids.map((i) => s.cases?.[i]).filter((c) => c && !c.lock), H = ids.map((i) => s.shapes?.[i]).filter((r) => r && !r.lock && !r.cut && r.mat !== 'glass'), R = H.filter((r) => r.slope), P = H.filter((r) => !r.slope), O = W.filter((w) => outside.includes(w.id)), T = C.filter(hasTop), G = ids.map((i) => s.walls[i]).filter((w) => w && ['glass', 'curtain'].includes(w.kind) && !w.lock), F = ids.map((i) => s.columns?.[i] || s.beams?.[i]).filter((m) => m && !m.lock), n = (L, one, many) => (L.length > 1 ? `${L.length} ${many}` : one), out = [];
   const add = (k, L, t, f) => L.length && out.push({ k, n: L.length, t, ops: (v) => L.map((x) => f(x, v)) });
   add('inside', W, O.length ? n(W, 'the inside of the wall', 'walls, inside') : n(W, 'the wall, both sides', 'walls, both sides'), (w, v) => ({ t: 'editWall', id: w.id, set: { look: { ...(w.look || {}), inside: v } }, carry: false }));
   add('outside', O, n(O, 'the outside of the wall', 'walls, outside'), (w, v) => ({ t: 'editWall', id: w.id, set: { look: { ...(isHue(w.look?.color) ? {} : { ...plain, face: 'plain', course: 0 }), ...(w.look || {}), color: v } }, carry: false }));
@@ -62,5 +62,7 @@ export function places(s, ids, outside, plain, hasTop = () => true, roof = {}) {
   add('roofs', R, n(R, 'the roof', 'roofs'), (r, v) => ({ t: 'setShape', id: r.id, set: { look: { ...(r.look || {}), color: v } } }));
   add('edges', R, n(R, 'the edges of the roof', 'roofs, their edges'), (r, v) => ({ t: 'setShape', id: r.id, set: { look: { ...roof, ...(r.look || {}), trim: v } } }));
   add('shapes', P, n(P, 'the shape', 'shapes'), (r, v) => ({ t: 'setShape', id: r.id, set: { look: { ...(r.look || {}), color: v } } }));
+  add('glass', G, n(G, 'the frames of the glass', 'walls of glass, their frames'), (w, v) => ({ t: 'editWall', id: w.id, set: { glass: { ...(w.glass || {}), paint: v } }, carry: false }));
+  add('frame', F, n(F, `the ${F[0]?.at ? 'column' : 'beam'}`, 'columns and beams'), (m, v) => ({ t: 'setMember', id: m.id, set: { look: { color: v } } }));
   return out;
 }

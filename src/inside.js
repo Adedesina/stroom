@@ -13,7 +13,8 @@ const RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), typ
 // busy(): a tool has the pointer. moved(): the eye is somewhere else. out(): asked to be let out
 export function createInside({ canvas, groups, ground, stairs, extent, busy, moved, out }) {
   const cam = new THREE.PerspectiveCamera(50, 1, NEAR, 4000), ray = new THREE.Raycaster(), V = (x, y, z) => new THREE.Vector3(x, y, z), down = V(0, -1, 0), up = V(0, 1, 0);
-  let on = false, been = false, wide = WIDE, tall = EYE, yaw = 0, tilt = 0, aspect = 1, feet = V(0, 0, 0), eye = V(0, 0, 0), go = null, held = new Set(), grab = null, hold = false, then = 0, why = '';
+  let on = false, been = false, corner = -1, wide = WIDE, tall = EYE, yaw = 0, tilt = 0, aspect = 1, feet = V(0, 0, 0), eye = V(0, 0, 0), go = null, held = new Set(), grab = null, hold = false, then = 0, why = '';
+  const earth = () => ground() < 0.01 || (on && feet.y < 0.5);      // the ground is there to walk on: from a floor higher up it is not, until one stands on it
   const height = () => tall / 12, way = (a = yaw) => V(Math.sin(a), 0, -Math.cos(a)), gaze = () => V(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), -Math.cos(yaw) * Math.cos(tilt));
   const solid = () => groups().flatMap((g) => { const L = []; g.updateMatrixWorld(); g.traverseVisible((m) => { if (m.isMesh && !m.geometry.isInstancedBufferGeometry && m.geometry.attributes.position?.count && !m.material.isShadowMaterial) L.push(m); }); return L; });
   let body = null; const things = () => (body ||= solid());      // until the building is drawn again
@@ -32,7 +33,7 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
     const l = Math.hypot(d.x, d.z) * far, n = Math.ceil(l) + 1; for (let i = 0; i <= n; i++) { const k = Math.floor((o.x + d.x * far * i / n) / SQ) * 65536 + Math.floor((o.z + d.z * far * i / n) / SQ); if (seen.has(k)) continue; seen.add(k); for (const t of G.get(k) || []) test(t); } for (const t of G.big || []) test(t); return hit ? best : Infinity;
   }
   // the floor under a place, from no higher than somebody's hips: its height, or null
-  const floorAt = (x, z, y, from = 2.4) => { const h = near(V(x, y + from, z), down, from + 40); return h < Infinity ? y + from - h : ground() < 0.01 ? (y + from > 0 ? 0 : null) : null; };
+  const floorAt = (x, z, y, from = 2.4) => { const h = near(V(x, y + from, z), down, from + 40); return h < Infinity ? y + from - h : earth() ? (y + from > 0 ? 0 : null) : null; };
   const headroom = (x, z, y) => near(V(x, y + 4.1, z), up, Math.max(0.1, height() + HEAD - 4.1)) === Infinity;      // what is lower than the chest is in the way of the body, not of the head: a handrail beside you
   function place() {
     cam.fov = 2 * Math.atan(Math.tan(wide * RAD / 2) / Math.max(aspect, 0.4)) / RAD; cam.aspect = aspect; cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(eye.clone().add(gaze())); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
@@ -51,7 +52,7 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
     const r = canvas.getBoundingClientRect(); ray.setFromCamera(new THREE.Vector2(((x - r.left) / r.width) * 2 - 1, 1 - ((y - r.top) / r.height) * 2), cam); ray.near = 0; ray.far = 2000; const hit = ray.intersectObjects(things(), false)[0], d = ray.ray.direction; let p = null; why = '';
     const flat = d.y < -1e-3 ? -cam.position.y / d.y : Infinity;
     if (hit && hit.distance < flat + 0.5) { const n = hit.face.normal.clone().transformDirection(hit.object.matrixWorld); if (Math.abs(n.y) > 0.7 && d.y < 0) p = hit.point.clone(); else { const w = way(Math.atan2(d.x, -d.z)), k = Math.max(0, Math.hypot(hit.point.x - eye.x, hit.point.z - eye.z) - 3); const q = V(eye.x + w.x * k, 0, eye.z + w.z * k), f = floorAt(q.x, q.z, feet.y); if (f != null && Math.abs(f - feet.y) <= STEP) p = V(q.x, f, q.z); } }
-    else if (flat < 400 && ground() < 0.01) p = V(cam.position.x + d.x * flat, 0, cam.position.z + d.z * flat); if (!p) return; if (!headroom(p.x, p.z, p.y)) { why = 'Too low to stand there'; moved(why); return; } goTo(p); moved();
+    else if (flat < 400 && earth()) p = V(cam.position.x + d.x * flat, 0, cam.position.z + d.z * flat); if (!p) return; if (!headroom(p.x, p.z, p.y)) { why = 'Too low to stand there'; moved(why); return; } goTo(p); moved();
   }
   // where one is put first: a few paces before the foot of the stair, facing it, else across the longest view of the floor
   function choose() {
@@ -64,6 +65,11 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
     feet.set(best.x, floorAt(best.x, best.z, y) ?? y, best.z); face(T);
   }
   const face = (T) => { const d = T.clone().sub(V(feet.x, feet.y + height(), feet.z)); yaw = Math.atan2(d.x, -d.z); tilt = clamp(Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.35, 0.35); };
+  // out in the open, looking at the building from off one of its corners, as far away as the lens needs to take it in: the front one first, then on round it
+  function outside() {
+    const E = extent(), n = (corner = (corner + 1) % 4), sx = n === 0 || n === 3 ? 1 : -1, sz = n < 2 ? 1 : -1, cx = (E.x0 + E.x1) / 2, cz = (E.z0 + E.z1) / 2, R = Math.hypot(E.x1 - E.x0, E.z1 - E.z0) / 2, half = wide * RAD / 2, up_ = Math.atan(Math.tan(half) / Math.max(aspect, 0.4)), d = Math.max(R + 6, (R * 1.05) / Math.sin(half)), k = d / Math.hypot(1, 1);
+    feet.set(cx + sx * k, 0, cz + sz * k); yaw = Math.atan2(cx - feet.x, feet.z - cz); tilt = clamp(Math.atan2(E.top - height(), d) - up_ * 0.75, 0, 0.6);
+  }
   const settle = () => { go = null; eye.set(feet.x, feet.y + height(), feet.z); place(); moved(); };
   const mine = (e) => on && !hold && !busy() && e.target === canvas;
   canvas.addEventListener('pointerdown', (e) => { if (!mine(e) || e.button) return; grab = { id: e.pointerId, x: e.clientX, y: e.clientY, far: 0 }; canvas.setPointerCapture(e.pointerId); });
@@ -78,6 +84,7 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
     enter() { on = true; if (!been) choose(); been = true; settle(); },
     leave() { on = false; held.clear(); grab = go = null; },
     again() { choose(); settle(); },      // back to where one was put first
+    outside() { if (!extent()) return; been = true; why = ''; outside(); settle(); },
     lens(v) { wide = clamp(v, 25, 110); place(); moved(); }, eyes(v) { tall = clamp(v, 24, 120); settle(); },
     hold(v) { hold = v; if (v) grab = null; }, stale() { body = grid = null; }, size(a) { aspect = a; if (on) place(); },
     // before every picture: true while something still moves

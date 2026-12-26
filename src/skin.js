@@ -1,12 +1,13 @@
 // skin.js: the edge of a floor, seen from outside (2026-12-26). Where a floor or a roof ends at the outer face of a wall, that wall is what one sees: the edge is drawn as part of the wall,
 // in its paint, with no line above or below it. A floor that goes on past the wall (a balcony, an eave) keeps an edge of its own. Only a way of drawing: the slab, its size and the IFC
-// file are what they were. A wall that really runs past the floor is another matter: walls.js, pastBy.
+// file are what they were. Behind a wall of glass it is the dark band between two storeys of it, in the paint of its frames. A wall that really runs past the floor is another matter: walls.js, pastBy.
 import { frame } from './openings.js';
+import { glazed, frameLook } from './finish.js';
 import { builtTo, ringArea } from './walls.js';
 
 const NEAR = 0.06;      // cells: a third of an inch, for the flat pieces a curve is made of
 const own = new WeakMap(); let made = 0; export const uid = (o) => { if (!o) return 0; let n = own.get(o); if (!n) own.set(o, (n = ++made)); return n; };
-const framed = new WeakMap(), walls = (geo) => { let L = framed.get(geo); if (!L) framed.set(geo, (L = [...geo.walls.values()].filter((g) => g.w && !g.w.kind).map((g) => ({ g, F: frame(g.w), t: g.t, look: g.w.look || null })))); return L; };
+const framed = new WeakMap(), walls = (geo) => { let L = framed.get(geo); if (!L) framed.set(geo, (L = [...geo.walls.values()].filter((g) => g.w && (!g.w.kind || glazed(g.w))).map((g) => ({ g, F: frame(g.w), t: g.t, look: glazed(g.w) ? frameLook(g.w) : g.w.look || null })))); return L; };
 const tall = (geo, clear) => walls(geo).filter(({ g }) => builtTo(g, clear) > clear - 0.1);
 // the wall of L that a stretch from a to b is the face of, or null. Beyond its end, as round a corner, only a wall that runs the same way
 function faceOf(L, a, b) {

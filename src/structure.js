@@ -3,6 +3,7 @@
 //
 // state.columns[id]: { id, at: [x, y], turn, sec, h?, foot?, bears?: false, out? }            h: a typed height, or nothing: up to what it carries. foot: how far above the floor it starts
 // state.beams[id]:   { id, role: 'beam' | 'joist' | 'lintel', a: { at, on? }, b: { at, on? }, over: [a, b], sec, top?, drop?, row?: { w, s }, of?, seat?, use?, wide?, more?, brace?, bears?: false, out? }
+//   look: { color }: its paint, or nothing: the colour of what it is made of
 //   thru: it runs on past so many floors, to the ceiling over the last (state.ups, app.js)
 //   on: the column, wall or beam that end follows. over: inches it runs on past that. top: a typed height of its top, drop: inches under the ceiling. row: w cells to its left, a joist every s inches
 //   of: the opening a lintel stands over. use: what the floor on it is for. wide: feet of floor it carries, typed. more: { dead, live } lb a foot besides. brace: 'ends' where nothing holds its top still
@@ -20,6 +21,7 @@ import { propsOf, bentProps, bends, secSay, widthOf, depthOf, secName, gradeOf, 
 import * as M from './beammath.js';
 import { land, roofDown, wallLb, highOf, lowWall, chords, placeOf, airOf, driftsOf, zoneOf } from './loads.js';
 import { wallsUnder } from './underbeam.js';
+import { isHue } from './materials.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0], len = (a) => Math.hypot(a[0], a[1]), along = (p, t, k) => [p[0] + t[0] * k, p[1] + t[1] * k];
 const tidy = (v) => (Math.abs(v - Math.round(v)) < 1e-6 ? Math.round(v) : Math.round(v * 1e6) / 1e6), pt = (p) => [tidy(p[0]), tidy(p[1])];
@@ -34,7 +36,7 @@ export function nameOf(s, id) { const on = gridName(s, s.columns?.[id] || s.beam
 export function memberSay(kind, el) {
   const sec = secSay(el.sec); if (sec) return sec; const num_ = (v, lo, hi) => v == null || (Number.isFinite(v) && v >= lo && v <= hi), P = (p) => Array.isArray(p) && p.length === 2 && p.every(Number.isFinite);
   if (el.out && !(el.out.k === 'wrap' ? el.out.t >= 0.25 && el.out.t <= 24 : el.out.k === 'drawn' && el.out.pts?.length > 2)) return 'its outside is not known'; if (el.out?.k === 'drawn' && !coreIn(el)) return 'the part that carries does not fit inside the drawn outline';
-  if (kind === 'column') return !P(el.at) ? 'it has no place' : !num_(el.h, 6, 2400) ? 'a column has to be 6 in to 200 ft high' : !num_(el.thru, 1, 200) || (el.thru && el.thru !== Math.round(el.thru)) ? 'it can run past whole floors only' : !num_(el.foot, -240, 600) ? 'its foot is too far from the floor' : null;
+  if (el.look != null && !isHue(el.look.color)) return 'its paint is not a colour'; if (kind === 'column') return !P(el.at) ? 'it has no place' : !num_(el.h, 6, 2400) ? 'a column has to be 6 in to 200 ft high' : !num_(el.thru, 1, 200) || (el.thru && el.thru !== Math.round(el.thru)) ? 'it can run past whole floors only' : !num_(el.foot, -240, 600) ? 'its foot is too far from the floor' : null;
   if (el.sec.round) return 'a beam cannot be round here yet'; if (el.role === 'lintel') return el.of ? (num_(el.seat, 0.5, 48) ? null : 'a lintel has to rest half an inch to 4 ft at each side') : 'it has no opening';
   if (!P(el.a?.at) || !P(el.b?.at)) return 'it has no place'; if (len(sub(el.b.at, el.a.at)) * CELL_IN < 6) return 'a beam has to be at least 6 in long'; if (el.bow && !(Number.isFinite(el.bow) && el.role === 'beam' && Math.abs(el.bow) <= 0.451 * len(sub(el.b.at, el.a.at)))) return 'it can curve to a little less than half a circle'; if (el.row && !(el.row.s >= 4 && el.row.s <= 240)) return 'joists have to be 4 in to 20 ft apart'; if (el.row && Math.abs(el.row.w) * CELL_IN / el.row.s > 400) return 'that is more than 400 joists';
   return (el.over || []).every((x) => num_(x, 0, 1200)) && num_(el.top, 0, 2400) && num_(el.drop, -60, 600) && num_(el.wide, 0, 200) && num_(el.tie, 0, 1e6) && Object.values(el.studs || {}).every((n) => Number.isInteger(n) && n >= 1 && n <= 20) && num_(el.more?.dead, 0, 1e5) && num_(el.more?.live, 0, 1e5) && num_(el.floor, 0, 400) && (!el.hang || (el.hang.k === 'rated' ? num_(el.hang.lb, 0, 1e6) : el.hang.k === 'bolts' && num_(el.hang.n, 1, 8) && num_(el.hang.d, 0.5, 1))) ? null : 'a size is out of range';
