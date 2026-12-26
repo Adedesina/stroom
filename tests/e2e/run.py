@@ -2000,6 +2000,7 @@ def ck02(app):
         free = lambda x, y: x >= 0 and y >= 0 and x + 14 <= 20 and y + 6 <= H and not hit(x, y)
         want = next((cen[0] + dx - 7, cen[1] + dy - 3) for r in range(30) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if max(abs(dx), abs(dy)) == r and free(cen[0] + dx - 7, cen[1] + dy - 3))
         want = onface(*want)
+        want = (min(max(want[0], .375), 20 - .375 - 14), min(max(want[1], .375), H - .375 - 6))      # and off the walls, which are 4.5 in thick: it touches their faces
         if got != [want, want]: return False, f'{name}: placed at {got}, the nearest free spot is {want}', app.shot('CK02_placed')
     ok = all(g == 0 for *_, g in out) and all(c == 0 for _, m, _, c, _ in out if m == 'off') and any(c > 0 for _, m, _, c, _ in out if m == 'on')
     return ok, 'room, code checks, placed at, code notes, geometry issues: ' + '; '.join(map(str, out)), app.shot('CK02_placed')

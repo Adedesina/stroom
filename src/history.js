@@ -19,10 +19,10 @@ export function newProject(shell, ops = []) {
 export const branch = (p) => p.branches[p.current];
 
 // up: the grids that come up from the level below (colgrid.js), there before this level's own first step
-// A step says which shape those grids had when it was made (grids), if walls follow them: each step is done on the grid as it was, and at the end all goes on to the grid as it is
+// A step says which shape those grids had when it was made (grids; under, in drawings of 25 and 26 December 2026), if walls follow them: each step is done on the grid as it was, and at the end all goes on to the grid as it is
 export function stateAt(p, n = p.head, up = null) {
   const take = (q) => { shift(s, q); settleGrids(s); settleFrame(s); if (settled(s)) settleLifts(s); }, s = baseState(p.shell), ops = branch(p).ops; if (up && Object.keys(up).length) { s.grids = structuredClone(up); settleGrids(s); }
-  for (let i = 0; i < Math.min(n, ops.length); i++) { if (up && ops[i].grids) take(ops[i].grids); applyOp(s, ops[i]); }
+  for (let i = 0; i < Math.min(n, ops.length); i++) { const g = ops[i].grids || (typeof ops[i].under === 'object' && ops[i].under); if (up && g) take(g); applyOp(s, ops[i]); }
   if (up) take(Object.fromEntries(Object.entries(up).map(([id, g]) => [id, shapeOf(g)])));
   return s;
 }

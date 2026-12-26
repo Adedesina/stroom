@@ -53,8 +53,8 @@ export class Flora {
   tell(p) { this.sh.foot.replaceChildren(h('b', {}, cap(callIt(p))), h('span', { class: 'quiet' }, `${p.common ? `${p.name}. ` : ''}${plainly(p)[0]} ${high(p.h)} high`)); }
   love(p) { const on = !kept.fav.some((x) => x.name === p.name); kept.fav = on ? [slim(p), ...kept.fav] : kept.fav.filter((x) => x.name !== p.name); keep(); return on; }
   // the last ones planted, small, for the bar the shelf leaves behind: a click has it in the hand again, as large as it was then, a drag takes it straight to the plan
-  again(n) {
-    return kept.recent.slice(0, n).map((p) => { const S = sizes(p), z = S.find((s) => s.id === p.at) || this.usual(p), nm = cap(callIt(p)), v = h('canvas', { 'aria-hidden': 'true' }), b = h('button', { class: 'ag', 'data-tip': `${nm}, ${high(z.h)}`, 'aria-label': `Another ${nm}, ${high(z.h)} high`, onclick: () => this.take(p, z) }, v);
+  again(n, name) {
+    return kept.recent.filter((p) => !name || p.name === name).slice(0, n).map((p) => { const S = sizes(p), z = S.find((s) => s.id === p.at) || this.usual(p), nm = cap(callIt(p)), v = h('canvas', { 'aria-hidden': 'true' }), b = h('button', { class: 'ag', 'data-tip': `${nm}, ${high(z.h)}`, 'aria-label': `Another ${nm}, ${high(z.h)} high`, onclick: () => this.take(p, z) }, v);
       try { paintOn(v, quick({ ...p, h: z.h, w: z.w }), 44, 40, { dpr: Math.min(2, devicePixelRatio || 1), pad: 2, fill: true }); } catch (e) { /* its name is there */ }
       b.addEventListener('pointerdown', (e) => { if (e.button) return; const x = e.clientX, y = e.clientY, id = e.pointerId, off = () => { removeEventListener('pointermove', mv, true); removeEventListener('pointerup', off, true); removeEventListener('pointercancel', off, true); }, mv = (m) => { if (m.pointerId === id && Math.hypot(m.clientX - x, m.clientY - y) > 6) { off(); this.take(p, z, e); } }; addEventListener('pointermove', mv, true); addEventListener('pointerup', off, true); addEventListener('pointercancel', off, true); }); return b; });
   }

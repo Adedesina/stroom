@@ -201,6 +201,7 @@ function xform(s, { walls = [], furn = [], stairs = [], rooms = [], shapes = [],
     const fr = lin(FR[P.rot]); let r = 0, bd = -Infinity; FR.forEach((v, i) => { const dd = v[0] * fr[0] + v[1] * fr[1]; if (dd > bd) { bd = dd; r = i; } });
     fu.rot = r; if (det < 0) { if (fu.flip) delete fu.flip; else fu.flip = true; }
     const Q = place({ ...fu, x: 0, y: 0 });
+    if (op?.true) { const D = P.draw, [ux, uy] = T(D.x + D.w / 2, D.y + D.h / 2), n = (v) => Math.round(v * 1e6) / 1e6; fu.x = n(ux - Q.draw.w / 2); fu.y = n(uy - Q.draw.h / 2); continue; }      // its true middle goes where the move says (since 26 December 2026); steps made before that went to the nearest 6 in, and still do when they are replayed
     fu.x = Math.round(cx - Q.fp.x - Q.fp.w / 2); fu.y = Math.round(cy - Q.fp.y - Q.fp.h / 2);
   }
 }
@@ -259,7 +260,7 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': case 'addLevels': case 'ownLevel': case 'setName': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look', 'follow']) if (op[k] != null) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look', 'follow']) if (op[k] != null && !(k === 'under' && typeof op[k] === 'object')) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
@@ -299,6 +300,7 @@ function applyOnly(s, op) {
     case 'setRoom': {
       const t = ((s.rooms ||= {})[op.id] ||= { id: op.id, x: op.x, y: op.y });
       for (const [k, v] of Object.entries(op.set || {})) { if (v == null || v === '' || v === false) delete t[k]; else t[k] = v; }
+      if (!t.floor) delete t.turn;
       if (Object.keys(t).every((k) => k === 'id' || k === 'x' || k === 'y')) delete s.rooms[op.id]; break;      // nothing left of what was said
     }
     // a shape (shapes.js). One that cannot exist is not taken, so the last good one stays; commit says why before it comes to this
