@@ -2525,7 +2525,7 @@ const btn = (id, t, title = '') => `<button id="${id}"${title ? ` title="${esc(t
 function roomUnder(p) { const i = Math.floor(p.x) - A.ox, j = Math.floor(p.y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H ? A.rooms[A.roomOf[j * A.W + i]] || null : null; }
 const cardRoom = () => (ui.roomPt ? roomUnder({ x: ui.roomPt[0], y: ui.roomPt[1] }) : null);
 // a bathroom asks for two numbers, answers each rule for them, and shows what the clock says (bath.js)
-const asked = (v) => (v == null ? '' : v), whole = (el, max, lo) => { const v = el.value.trim(), n = +v; if (!v && !el.validity?.badInput) return null; if (v && Number.isInteger(n) && n >= lo && n <= max) return n; toast(`A whole number from ${lo} to ${max}, or empty`); return undefined; };
+const asked = (v) => (v == null ? '' : v), wholeIn = (el, max, lo) => { const v = el.value.trim(), n = +v; if (!v && !el.validity?.badInput) return null; if (v && Number.isInteger(n) && n >= lo && n <= max) return n; toast(`A whole number from ${lo} to ${max}, or empty`); return undefined; };
 const ONCE_MAX = 20;      // the most that can be typed for the same time
 const mins = (id, name, lo, hi, v, hint) => `<label>${name}<input id="${id}" type="number" min="${lo}" max="${hi}" inputmode="numeric" value="${asked(v)}" placeholder="${hint}"></label>`, both = (L) => L.join(' and ');
 // which piece runs out first: its minutes against what as many as are drawn can give. Words only, and no tick: the minutes may still be examples
@@ -2569,7 +2569,7 @@ function wireRoomCard(el) {
   const set = (patch, label) => { const id = r.said?.id || rid('rm'); commit({ t: 'setRoom', id, x: r.label.x, y: r.label.y, set: patch, label }); };
   num2($('rmN'), (v) => set({ name: v.trim().slice(0, 40) }, v.trim() ? `Named a room ${v.trim().slice(0, 40)}` : 'Cleared a room name'));
   $('rmU').onchange = (e) => set({ use: e.target.value }, e.target.value ? `${r.name}: use set to ${e.target.value}` : `${r.name}: use cleared`);
-  const count = (id, key, max, label, lo = 1) => { const el = $(id); if (el) num2(el, () => { const n = whole(el, max, lo), was = r.said?.[key] ?? null; if (n === undefined || n === was) { el.value = asked(was); return; }
+  const count = (id, key, max, label, lo = 1) => { const el = $(id); if (el) num2(el, () => { const n = wholeIn(el, max, lo), was = r.said?.[key] ?? null; if (n === undefined || n === was) { el.value = asked(was); return; }
     setTimeout(() => { const to = document.activeElement?.id; set({ [key]: n, ...(r.said?.mins != null && /Mins$/.test(key) ? { mins: null } : {}) }, n == null ? `${r.name}: ${label} cleared` : `${r.name}: ${label} ${n}`); if (/^rm/.test(to)) $(to)?.focus(); }, 0); }); };      // the card is written again: the field the person went on to keeps its place
   count('rmShare', 'share', 99, 'people who share it'); count('rmOnce', 'once', ONCE_MAX, 'people at the same time'); for (const [of, key, name] of PARTS) count(`rm_${of}`, key, 240, `minutes each at the ${name.toLowerCase()}`, 0); count('rmBusy', 'busy', 1440, 'minutes of busy time');
   if ($('rmUse')) $('rmUse').onclick = () => { const n = rush(r.said, r.tag).need; set({ once: n }, `${r.name}: people at the same time ${n}`); };
