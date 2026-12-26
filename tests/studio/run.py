@@ -2659,6 +2659,7 @@ def t(a):
 
 @test('SR52', 'The second flight of a U pulled out of line with the first, up to 18 in either way: the landing follows, nothing clashes; along every flight no wall top is more than 3 in under its height and no handrail lower than 34 in')
 def t(a):
+    a.reset()      # it may be the first one run
     r = a.ev("""async () => { const S = await import('/src/stairs.js'), L = await import('/src/stairline.js'), X = await import('/src/stairparts.js'), K = await import('/src/stairclash.js'), out = [], q = { prof: { k: 'round', w: 1.5, h: 1.5 }, up: 36, off: 1.5, end: 'wall', every: 36, mat: 'steel' }, w = { thick: 8, up: 38, mat: 'plaster', cap: 'soft', end: 'round', past: 14 };
         for (const hold of ['brackets', null, 'top']) for (const da of [-3, -1, -0.1, 0, 0.5, 2, 3]) { const st = { id: 'u', x: 0, y: 0, a: 0, width: 44, tread: 12, shape: 'runs', side: 1, runs: [{ a: 0, b: 0, d: 0, n: 8 }, { a: 14 + da, b: 12, d: Math.PI, n: 8 }], mat: 'concrete', build: { hold: 'slab', under: 'smooth', waist: 8, finish: { tread: 1.25, riser: 0.75, nose: 1, round: 0.375, mat: 'stone' }, side: { l: w, r: w }, rail: { l: hold && { ...q, hold }, r: hold && { ...q, hold } }, light: null } };
             const pl = S.stairPlan(st, 120, 12), lay = L.layoutOf(pl), P = X.partsOfStair(pl); if (P.say) { out.push([hold, da, P.say]); continue; } const c = K.clashesOf(P.parts, { floor: 0, slab: { z0: 108, z1: 120, rings: pl.wells } }); let wall = 99, rail = 99;
@@ -3186,7 +3187,7 @@ def lay(a, k, *P):
     a.p.mouse.up(); a.w(300)
 def garden(a): yard(a); lay(a, 'site', (0, 0), (120, 240)); lay(a, 'lawn', (10, 20)); lay(a, 'paving', (60, 117.2)); lay(a, 'bed', (40, 117.2))
 def drop_in(a, name, at):
-    a.p.fill('#shQ', name); a.w(900); b = a.p.locator('.pc.pl').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 30, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(*at), steps=4); a.w(300); a.p.mouse.up(); a.w(400)
+    a.p.fill('#shQ', name); a.w(900); a.p.wait_for_function("() => { const L = __rg.studio.lib, e = document.querySelector('.pc.pl'); return L && !L.stale && e && e.offsetHeight > 40; }"); b = a.p.locator('.pc.pl').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 30, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(*at), steps=4); a.w(300); a.p.mouse.up(); a.w(400)
 
 
 @test('SR111', 'After edits in 3D every wall, floor and tree is still drawn: nothing the graphics card is asked to draw has lost its points')
@@ -3466,6 +3467,39 @@ def _(a):
     out = {}; bent = [{**o, 'thick': 12, **({'bulge': 5} if o['id'] == 's' else {})} for o in ROOM]; a.face(bent); a.tile('Garage door'); a.tile('Side-sliding'); a.tap(120, 40); a.w(300); d = list(a.st('doors').values()); out['placed'] = len(d) == 1 and d[0]['up'] == 'slider'; i = a.ids()[0]; a.shot('SP97'); a.p.click('#sWay'); a.w(250); out['other way'] = a.st('doors')[i]['hinge'] == 1 - d[0]['hinge']; a.pull((120, 40), (140, 40)); out['slides'] = a.st('doors')[i]['s'] > d[0]['s'] + 1; a.tile('Sectional'); a.w(200); out['another kind is said to be wrong'] = any('Make it side-sliding' in m for m in said_by(a, 'garageRoom')); a.tile('Side-sliding'); a.w(200); out['and right again'] = not said_by(a, 'garageRoom'); a.key('1'); a.w(500)
     m0 = a.ev(SLIDE, i); h0 = a.ev(HUGS); put_ops(a, {'t': 'xform', 'walls': ['n', 'e', 's', 'w'], 'furn': [], 'stairs': [], 'm': [-1, 0, 0, 1, 40, 0]}); m1 = a.ev(SLIDE, i); h1 = a.ev(HUGS); out['mirrored with its room'] = m0['runs'] == m1['runs'] and m1['short'] == 0 and h0 == h1; return all(out.values()) and not a.errors, f'{out} {m0} {m1} {h0} {h1} {a.errors}'
 
+
+@test('SR134', 'The garden stays in sight: after a lawn, a bed or a plant is put down the shelf comes back as a low bar and the plan makes room for it; the last plants wait on it for another; a click on the box brings the cards back as they were, in one height whatever is found')
+def t(a):
+    o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); low = lambda: a.ev(f"!!{P}.querySelector('.shelf.low') && getComputedStyle({P}).opacity > .9") is True; top = lambda: a.p.locator('.shelf-p').bounding_box()['y']
+    def rested(want=True): a.p.wait_for_function(f"(w) => !{P}.classList.contains('aside') && !__rg.placing && !!{P}.querySelector('.shelf.low') === w && getComputedStyle({P}).opacity > .99", arg=want); a.still(); a.w(250)
+    a.reset(); a.ev(YARD); a.w(300); s0 = a.ev('__rg.view.scale'); a.tool('garden'); up = H(); o['open it is high'] = up > 400 or up; lay(a, 'bed', (40, 117.2)); rested(); o['a bed down: a low bar'] = H() < 70 or H(); o['and the bed stands clear above it'] = a.at(40, 124)[1] < top() - 4 or [a.at(40, 124), top()]
+    drop_in(a, 'lavender', (35, 122)); rested(); n = a.p.locator('.ag'); o['the lavender waits on it'] = n.count() == 1 and 'lavender' in n.first.get_attribute('data-tip') or n.count(); a.shot('SR134-bar')
+    # the box: the cards again, as they were, and a new word takes the place of the old
+    a.p.click('#shQ'); a.w(300); o['a click on the box brings the cards'] = not low() and H() == up and a.p.locator('.pc.pl').count() > 0 and a.p.input_value('#shQ') == 'lavender' or [H(), up]; a.p.keyboard.type('japanese maple'); a.w(900); o['the new word replaces the old'] = a.p.input_value('#shQ') == 'japanese maple' or a.p.input_value('#shQ')
+    # one height, whatever is found and while it looks
+    a.ev(f"(() => {{ window.__h = {{}}; const s = () => {{ const p = {P}; if (!p || window.__h.stop) return; __h[p.offsetHeight] = 1; requestAnimationFrame(s); }}; s(); }})()")
+    for q in ('rose', 'blue rug juniper', 'zzqxvv', 'oak'): a.p.fill('#shQ', q); a.w(700)
+    a.p.fill('#shQ', 'japanese maple'); a.w(900); a.p.locator('.pc.pl').first.click(); a.p.wait_for_selector('.fl-size'); a.w(400); a.key('Escape'); a.w(300); L = a.ev('(() => { const k = Object.keys(__h); __h.stop = 1; return k; })()'); o['one height throughout'] = L == [str(up)] or L
+    o['a letter more does not empty the list'] = a.ev("(() => { const i = document.querySelector('#shQ'); i.value = 'japanese maples'; i.dispatchEvent(new Event('input', { bubbles: true })); return document.querySelectorAll('.pieces .pc').length; })()") > 0; a.p.fill('#shQ', 'japanese maple'); a.w(900)
+    # let go again without planting: nothing happened, the cards are still there
+    a.p.locator('.pc.pl').first.click(); a.p.locator('.fl-size[data-size=young]').click(); a.w(300); a.key('Escape'); rested(False); o['let go: the cards are still there'] = H() == up and a.p.locator('.pc.pl').count() > 0 or H()
+    a.p.locator('.pc.pl').first.click(); a.p.locator('.fl-size[data-size=young]').click(); a.w(300); a.p.mouse.move(*a.at(6, 70), steps=3); a.w(150); a.p.mouse.click(*a.at(6, 70)); rested(); o['the newest first'] = a.p.locator('.ag').count() == 2 and 'maple' in a.p.locator('.ag').first.get_attribute('data-tip') or a.p.locator('.ag').count()
+    a.p.locator('.ag').first.click(); a.w(200); a.p.mouse.move(*a.at(6, 100), steps=3); a.w(150); a.p.mouse.click(*a.at(6, 100)); rested(); F = [f for f in a.st('furn').values() if f.get('plant')]; o['one click on it and one on the plan: the same again, as large'] = len(F) == 2 and len({(f['plant'].split('|')[0], f['w'], f['tall']) for f in F}) == 1 or F
+    b = a.p.locator('.ag').last.bounding_box(); a.p.mouse.move(b['x'] + 20, b['y'] + 20); a.p.mouse.down(); a.p.mouse.move(b['x'] + 24, b['y'], steps=2); a.p.mouse.move(*a.at(8, 80), steps=4); a.w(200); a.p.mouse.up(); rested(); o['or dragged off it'] = sum(bool(f.get('plant')) for f in a.st('furn').values()) == 3 or a.st('furn'); a.shot('SR134')
+    s1 = a.ev('__rg.view.scale'); a.p.locator('.shelf [aria-label="Put away"]').click(); a.w(300); a.still(); o['put away, the plan has its room back'] = a.p.locator('.shelf-p').count() == 0 and a.ev('__rg.view.scale') > s1 or [s0, s1, a.ev('__rg.view.scale')]; return yes(o)
+
+
+@test('SR135', 'The shelf is glass: the drawing can be seen through it, by day and at night, and in one small row every plant found stands beside the next')
+def t(a):
+    import base64
+    o = {}; PX = """async ([b, R]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + b)).blob()), c = document.createElement('canvas'); c.width = m.width; c.height = m.height; const g = c.getContext('2d'); g.drawImage(m, 0, 0); return R.map(([x, y, w, h]) => { const D = g.getImageData(x, y, w, h).data, s = [0, 0, 0]; for (let i = 0; i < D.length; i++) if (i % 4 < 3) s[i % 4] += D[i]; return s.map((v) => (v * 4) / D.length); }); }"""
+    for name, night in (('by day', False), ('at night', True)):
+        a.reset(dark=night); a.tool('garden'); a.p.fill('#shQ', 'hydrangea'); a.w(1300); a.p.mouse.move(6, 300); a.w(350); y = a.p.locator('.pc.pl').nth(6).bounding_box()['y'] - 8; X = [a.at(0, 16)[0], a.at(20, 16)[0]]; q = a.ev(PX, [base64.b64encode(a.p.screenshot()).decode(), [[round(x - 3), round(y), 6, 5] for x in X]]); d = max(abs(m - n) for m, n in zip(*q)); o[f'{name}: a wall is seen through it'] = d > 24 or q; a.shot('SR135-' + name.split()[-1])
+        o[f'{name}: the pictures of the ground are drawn in its ink'] = a.ev("getComputedStyle(document.querySelector('.gt canvas')).filter") == ('invert(1) hue-rotate(180deg)' if night else 'none')
+    # offline from the start: it says so, and goes on saying it; online again, the next word finds
+    a.reset(); a.p.route(re.compile(r'/plants/'), lambda r: r.abort()); a.tool('garden'); a.p.fill('#shQ', 'oak'); a.w(1500); T = a.p.locator('.pieces').inner_text(); o['offline, it says so'] = 'online' in T and 'Looking' not in T or T[:80]; a.p.unroute(re.compile(r'/plants/')); a.p.fill('#shQ', 'hydrangea'); a.p.wait_for_function("document.querySelectorAll('.pc.pl').length > 11"); o['online again, it finds'] = 'Hydrangea macrophylla' in a.p.locator('.pieces').inner_text() or a.p.locator('.pieces').inner_text()[:80]
+    a.p.locator('.shelf [aria-label^="Cards"]').click(); a.w(900); R = a.p.eval_on_selector_all('.pc.pl', 'L => L.slice(0, 5).map((e) => { const b = e.getBoundingClientRect(); return [b.x, b.width]; })'); o['one row: they stand side by side'] = len(R) == 5 and all(w < 200 for _, w in R) and all(8 <= R[i + 1][0] - R[i][0] - R[i][1] < 30 for i in range(4)) or R
+    h = a.ev("document.querySelector('.shelf-p').offsetHeight"); a.p.fill('#shQ', 'zzqxvv'); a.w(900); o['and the row keeps its height'] = a.ev("document.querySelector('.shelf-p').offsetHeight") == h or h; a.p.locator('.shelf [aria-label^="Cards"]').click(); return yes(o)
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()

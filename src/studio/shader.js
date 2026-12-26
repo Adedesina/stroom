@@ -70,8 +70,8 @@ void main(){
     float T = min(1., L1 / max(la * 1.04, 1e-3)); even = c * T; float y = dot(even, Y) / L1, k = y > .8 ? .8 + .2 * (1. - exp((.8 - y) * 5.)) : y; even = L1 > .99 ? c : even * k / max(y, 1e-4);      // at no tint the body is the drawing itself
     float top = max(max(even.r, even.g), even.b); even = mix(even, vec3(dot(even, Y)), clamp((top - 1.) * 4., 0., 1.)) ;
   } else even = mix(c, vec3(1.), page.a > 0. ? 0. : L0);
-  // a panel in the colour of the page (the shelf): what is drawn behind it goes faint, bare paper stays the paper it is. Still never darker than the ink can stand
-  if (page.a > 0.) { even = mix(even, page.rgb, page.a); if (night < .5) { float y0 = dot(even, Y); even = mix(even, vec3(1.), clamp((L0 - y0) / max(1. - y0, 1e-3), 0., 1.)); } }
+  // a panel in the colour of the page (the shelf): what is drawn behind it goes fainter, bare paper stays the paper it is. Never darker than black ink can stand, and with white ink never brighter: small names must read over a white wall
+  if (page.a > 0.) { even = mix(even, page.rgb, page.a); if (night < .5) { float y0 = dot(even, Y); even = mix(even, vec3(1.), clamp((L0 - y0) / max(1. - y0, 1e-3), 0., 1.)); } else even *= min(1., max(.085, dot(page.rgb, Y)) / max(dot(even, Y), 1e-3)); }
   c = mix(c, even, mix(night > .5 ? .86 : .1, 1., ink));
   // light. A window to the upper left, its fainter echo where the light leaves the glass, and whatever the pointer lights up
   float key = dot(n, sun), lobe = pow(max(key, 0.), 2.6) + .62 * pow(max(-key, 0.), 4.) + .2, w1 = 1.05 * dpr, rim = smoothstep(w1, w1 * .25, abs(d - .75 * dpr)), in2 = smoothstep(E * .3, 0., abs(d - E * .6)) * pow(max(-key, 0.), 2.) * refl;

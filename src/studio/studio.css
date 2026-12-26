@@ -162,7 +162,7 @@ body.studio-on > .say.on { opacity: 1; transform: translate(-50%, 0); }
 :where(.studio) .note { font-size: 12px; line-height: 1.4; color: var(--quiet); }
 :where(.studio) .ln { text-decoration: underline; text-underline-offset: 2px; color: var(--ink); font-weight: 500; }
 :where(.studio) .shelf-p { left: 50%; bottom: 88px; top: auto; translate: -50% 0; width: min(860px, calc(100% - 28px)); }
-:where(.studio) .shelf { display: grid; grid-template-rows: auto auto auto minmax(0, 1fr) auto; padding: 9px 14px 8px; }
+:where(.studio) .shelf { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto auto minmax(0, 1fr) auto; padding: 9px 14px 8px; }
 /* the pieces (2026-12-25): each stands straight on the panel, no card and no line round it, its name and size under the drawing. Resting on one tints its place; the one in the hand has a ring */
 :where(.studio) .shelf .picks { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; padding: 2px 0 4px; }
 :where(.studio) .shelf .picks::-webkit-scrollbar { display: none; }
@@ -187,7 +187,8 @@ body.studio-on > .say.on { opacity: 1; transform: translate(-50%, 0); }
 :where(.studio) .shelf .pieces { padding: 6px 4px; gap: 16px; }
 :where(.studio) .shelf .pc:hover canvas { transform: scale(1.06); }
 :where(.studio) .shelf .now { font-size: 12px; min-height: 17px; line-height: 17px; gap: 8px; }
-:where(.studio) .shelf.grid { max-height: min(62vh, 560px); }
+/* one height, whatever is found, while it looks, and with one plant open */
+:where(.studio) .shelf.grid { height: min(62vh, 560px); } :where(.studio) .shelf.row .pieces { min-height: calc(var(--pc) + 12px); }
 .studio .shelf-p { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease); }
 .studio .shelf-p.aside { opacity: 0; pointer-events: none; translate: -50% 18px; }
 :where(.studio) .shelf > .pieces { grid-row: 4; }
@@ -538,7 +539,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .pc.pl canvas { width: auto; }
 :where(.studio) .nm .bot { font-style: italic; }
 :where(.studio) .shelf.opened > :not(.fl-open) { display: none; }
-:where(.studio) .fl-open { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 290px; gap: 6px 14px; padding: 4px 4px 8px; min-height: 0; height: min(520px, 62vh); }
+:where(.studio) .fl-open { display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 1fr) 290px; gap: 6px 14px; padding: 4px 4px 8px; min-height: 0; height: 100%; }
 :where(.studio) .shelf.opened { display: block; }
 :where(.studio) .fl-head { grid-column: 1 / -1; display: flex; align-items: center; gap: 10px; }
 :where(.studio) .fl-head > div { flex: 1; min-width: 0; }
@@ -566,13 +567,30 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .shelf .fl-when { flex-wrap: wrap; overflow: visible; flex: none; padding: 0; }
 :where(.studio) .shelf .search:focus-within, :where(.studio) .shelf .search:has(.find:not(:placeholder-shown)) { width: 230px; }
 :where(.studio) .shelf.grid .pieces { align-items: stretch; }
-@media (max-width: 720px) { :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }
+@media (max-width: 720px) { :where(.studio) .shelf.opened { height: auto; } :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }
 /* ---------- the garden: what the ground is laid with, and what a piece of it knows (garden.js) ---------- */
 :where(.studio) .grounds { display: flex; gap: 4px; padding: 2px 0 8px; }
 :where(.studio) .gt { flex: 1 1 0; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
 :where(.studio) .gt canvas { display: block; border-radius: 3px; }
+/* at night they are turned as the plan is */ .studio.dark .gt canvas { filter: invert(1) hue-rotate(180deg); }
 :where(.studio) .gt:hover { background: rgba(127, 127, 127, .14); }
 :where(.studio) .gt[aria-pressed="true"] { background: var(--ink); color: var(--paper, #fff); }
+@media (max-width: 620px) { :where(.studio) .gt { padding-inline: 0; } }
+/* the garden's shelf as a low bar, after something was put down */
+:where(.studio) .shelf.low { display: flex; align-items: center; gap: 12px; height: auto; padding: 4px 14px; }
+:where(.studio) .shelf.low > :not(.grounds, .again, .shelf-top) { display: none; }
+:where(.studio) .shelf.low .grounds { flex: none; gap: 0; padding: 0; }
+:where(.studio) .shelf.low .gt { flex: none; min-width: 58px; gap: 4px; padding: 5px 5px 4px; font-size: 11px; }
+:where(.studio) .shelf.low .gt canvas { zoom: .72; }
+:where(.studio) .shelf.low .shelf-top { flex: 1; }
+:where(.studio) .shelf.low .shelf-top .search { flex: 1; width: auto; }
+:where(.studio) .shelf.low .sp { display: none; }
+:where(.studio) .again { display: flex; gap: 2px; padding-left: 10px; border-left: 1px solid color-mix(in srgb, var(--ink) 14%, transparent); }
+:where(.studio) .ag { display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; border-radius: 12px; background: none; cursor: grab; touch-action: none; }
+:where(.studio) .ag canvas { display: block; width: 44px; height: 40px; }
+:where(.studio) .ag:hover, :where(.studio) .ag:focus-visible { background: color-mix(in srgb, var(--ink) 7%, transparent); outline: none; }
+:where(.studio) .ag:focus-visible { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 34%, transparent); }
+@media (max-width: 720px) { :where(.studio) .shelf.low { flex-wrap: wrap; gap: 2px 8px; } :where(.studio) .shelf.low .grounds { flex: 1 1 100%; justify-content: space-between; } :where(.studio) .again { padding-left: 0; border: 0; } :where(.studio) .again > :nth-child(n + 4) { display: none; } }
 :where(.studio) .ins .know { margin: 5px 0 0; font-size: 12px; line-height: 1.4; max-width: 300px; }
 :where(.studio) .ins .know b { font-weight: 500; margin-right: 6px; }
 :where(.studio) .ins .know b::after { content: ''; }
@@ -589,7 +607,7 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 :where(.studio) .bk .bn.bad small { color: var(--bad, var(--red)); }
 :where(.studio) .bk .un { font: inherit; border: 0; background: none; color: inherit; padding: 0 0 0 8px; text-decoration: underline dotted; text-underline-offset: 2px; cursor: pointer; }
 :where(.studio) .bk .un[aria-pressed="true"] { color: var(--ink); font-weight: 600; text-decoration: none; }
-:where(.studio) .pl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.3; margin: 2px 0 12px; }
+:where(.studio) table.pl { width: 100%; border-collapse: collapse; font-size: 12.5px; line-height: 1.3; margin: 2px 0 12px; }
 :where(.studio) .pl th { font-weight: 500; font-size: 11px; text-align: left; color: var(--quiet); padding: 3px 8px 5px 0; }
 :where(.studio) .pl td { vertical-align: top; padding: 6px 8px 6px 0; border-top: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); white-space: nowrap; }
 :where(.studio) .pl td:nth-child(2), :where(.studio) .pl.gr td { white-space: normal; }

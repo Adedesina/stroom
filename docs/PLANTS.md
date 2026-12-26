@@ -43,7 +43,7 @@ Add its row to a file in `tools/plants/rows`, then:
 | `src/plantgrow.js`, `plantleaf.js` | grow it: limbs, leaves, flowers |
 | `src/plantpic.js` | draws it, beside a person 5 ft 8 in tall, on the same ground and in the same feet |
 | `src/plants.js`, `plantplan.js` | a plant in a drawing: its piece, and its sign in the plan |
-| `src/studio/flora.js`, `plant3d.js` | the shelf, the sheet of one plant, and View in 3D |
+| `src/studio/flora.js`, `plant3d.js` | the shelf (`garden.js` makes it the low bar while planting), the sheet of one plant, and View in 3D |
 
 The search also takes what a plant is for or like: `hedge`, `lawn`, `roof`, `shade tree`, `evergreen climber`, `white flowers`. A row that names a use first in its last field is shown before one that names it later.
 

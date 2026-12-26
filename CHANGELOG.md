@@ -20,7 +20,7 @@
 - **Garden advice**: off until you ask. Trees too near the house, plants that grow over a window, soil at the siding. Each number says where it comes from, and nothing is changed without a tap.
 - Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
 - In the sun line of the 3D view the time the sun sets is no longer cut off on long days.
-- **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
+- **Plants and furniture stand straight on the panel**, without white cards behind them. Where nothing is drawn behind it, the panel has the colour of the page.
 - The style *Blueprint*, white on pure blue, is gone. Six styles are left.
 - On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
 - Garden has a key of its own, **Q**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
@@ -28,6 +28,9 @@
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
 - Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
 - **A quick flick turns the building in 3D.** It used to spring back to where it was, because only the part of the turn already seen was counted. Now the whole drag counts, and it settles on the next corner.
+- **The garden stays in sight while you plant.** Put a lawn, a bed or a plant down, and the panel comes back as a low bar under the drawing. Your last five plants wait on it: click one and it is in your hand again, as large as before. Click the search box and all the plants are back, as you left them.
+- **The panel of plants and furniture is glass**: the drawing shows through, by day and at night, and every name stays easy to read. It keeps one height while you type.
+- In the view with one small row only one plant was shown at a time. Now they stand side by side.
 - **The tools fit narrow windows.** On an upright tablet or in half a screen they get a little narrower, and then stand in two rows, as on a phone. None is cut off.
 
 ## Not released yet · stairs: drawn along any line, built from real parts
