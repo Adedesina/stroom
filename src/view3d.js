@@ -365,7 +365,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
       // the solid of the walls, each face in its paint (finish.js)
-      const looks = [...LA.geo.walls.values()].flatMap((g) => (g.w?.look ? [[g.id, g.w.look]] : [])), kk = `${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`;
+      const looks = [...LA.geo.walls.values()].flatMap((g) => (g.w?.look ? [[g.id, g.w.look]] : [])).concat((LA.geo.solids || []).flatMap((b) => (b.look ? [[b.id, b.look]] : []))), kk = `${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`;
       const wear = (m) => { if (!looks.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}|${JSON.stringify(looks)}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
       const Fr = framingOf(st), hollow = [...Fr.pockets.filter((p) => p.inside), ...Fr.ends].map((p) => p.mesh);
       if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) { m.hollow = hollow; m.trim = Fr.ends.map((p) => p.deep); } wear(m); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
@@ -381,7 +381,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       if (open?.size) { for (const id of open) if (!one || (active && isSel(id) && !mine.includes(id))) for (const m of piecesOf(LA.geo, id, clearIn, K.fit).map((q) => K.piece(q, id))) solid(cut4(m).m, active && isSel(id) ? selM : wallM); for (const p of fillOf(LA.geo, clearIn, K.fit)) if (open.has(p.id)) solid(cut4(K.piece(p.mesh, p.id)).m, p.mat === 'glass' ? glassM : mullM, p.mat === 'glass' ? null : 'opening'); }
       const drawn = (pr) => !open?.has(pr.id) && (!one || pr.part === 'glass' || pr.part === 'mull' || (active && isSel(pr.id) && !mine.includes(pr.id)));      // with one solid, a single piece is only drawn over it to show that it is selected
       for (const pr of prisms) if (drawn(pr)) for (const g of keepMade(pr, `piece${y}`, () => lifted(prismGeometry(pr), y))) {
-        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? selM : wallM);
+        const mesh = new THREE.Mesh(g, pr.part === 'glass' ? glassM : pr.part === 'mull' ? mullM : active && isSel(pr.id) ? (pr.look ? paint(pr.look.color, pr.look.face && FACES[pr.look.face]?.way ? { way: FACES[pr.look.face].way, step: pr.look.course || 6 } : null, X_, true) : selM) : wallM);
         mesh.castShadow = pr.part !== 'glass'; mesh.receiveShadow = true; gWall.add(mesh);
       }
       // the frames of windows and the thresholds of doors (built.js)
@@ -776,6 +776,11 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
       camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
+    },
+    // the same from inside the room: stand before it and look straight at it, seen as one would see it
+    before(P, n, room, high = 0) {
+      const a = P[0], b = P[P.length - 1], w = el.clientWidth || 1, h = el.clientHeight || 1, [x0, y0, x1, y1] = room; if (kept) this.face(null); this.stand(true); if (!inside.on) return;
+      inside.before([(a[0] + b[0]) / 2 * FT, (a[1] + b[1]) / 2 * FT], n, Math.hypot(b[0] - a[0], b[1] - a[1]) * FT, Math.max(4, high), [0.5 - (x0 + x1) / 2 / w, 0.5 - (y0 + y1) / 2 / h]); bump();
     },
     style: () => S,
     look: () => L0,

@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet · One wall to work on
+
+- **Work on one wall with the room beside it.** Look at a wall square on, then press Plan beside or 3D beside at the top. The wall takes one half of the window. In the other half you stand in the room and look at that same wall, and every change shows in both.
+- **Room by room.** A long wall runs past several rooms. The arrows at the top go to each room's piece of it, and a double click on the bare wall does the same.
+- **Go nearer.** The wheel or two fingers zoom in on the wall, up to sixty times. The right button moves it.
+- With the plan beside it, click another wall there to face that one. A red line shows which face you are looking at.
+- **Panels on a wall.** Solid now starts as a panel 2 inches deep when you are in a room, with a Depth knob of its own. Give it a colour or one of your materials, and upright or level lines at any spacing. That is a headboard, wainscot or a slatted wall.
+- On a phone held upright, the room is above and the wall below.
+- Known gaps: shelves and niches cannot be drawn on a wall yet. The lines on a panel are drawn, not cut into it. Furniture does not move out of the way of a panel.
+
 ## 26 Dec 2026 · Furniture that looks drawn by hand, floors, and walls you cannot push through
 
 - **Furniture has real bodies in 3D.** It used to be grey blocks. Beds have a headboard, pillows and a folded duvet, sofas have cushions on legs, desks have a screen and a lamp, tables stand on legs with a vase on top, shelves hold books, and basins have taps. They are light: a house with 47 pieces comes to about 85,000 triangles.

@@ -600,7 +600,7 @@ function paint() {
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
   ui.lift = finger.on ? 26 : 0; if (finger.on) { for (const q of [ui.stairTip, ui.hover]) if (q?.text) q.text = said(q.text); if (ui.snap?.label) ui.snap.label = said(ui.snap.label); }      // in the words of a finger, and clear of it
   if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (studio) studio.painted(); else tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (elev && ui.beside === 'plan') drawSight(); if (studio) studio.painted(); else tintBars(c.A); }
 // where an entrance stands now, and where the edit that is asked about would take it; a cross on an opening it would take away
 const overPlan = (f) => { const g = cv.getContext('2d'), d = cv.width / cv.clientWidth; g.save(); g.setTransform(d, 0, 0, d, 0, 0); f(g, (x) => view.ox + x * view.scale, (y) => view.oy + y * view.scale); g.restore(); }, drawShapes = () => overPlan((...q) => shapes.paint(...q));
 const drawFrames = () => { const g = cv.getContext('2d'), d = cv.width / cv.clientWidth; g.save(); g.setTransform(d, 0, 0, d, 0, 0); frames.paint(g, (x) => view.ox + x * view.scale, (y) => view.oy + y * view.scale); g.restore(); };
@@ -748,19 +748,36 @@ function showElevation(id = ui.sel) {
   if (studio && ui.in3d) toggle3D();
   const top = 70, room = innerHeight * 0.46 - top - 24, x0 = 14, x1 = innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R')) - 28, P = centerline(w), bw = Math.max(...P.map((p) => p[0])) - Math.min(...P.map((p) => p[0])), bh = Math.max(...P.map((p) => p[1])) - Math.min(...P.map((p) => p[1]));
   if (!studio) { view.scale = Math.min(view.scale, (x1 - x0 - 330) / Math.max(bw, 1), (room - 30) / Math.max(bh, 1)); view.ox = (x0 + x1) / 2 - m[0] * view.scale; view.oy = top + room * (bh > bw ? 0.5 : 0.62) - m[1] * view.scale; v3d?.resize(); }
-  const show3d = () => { if (ui.in3d && v3d) show3(); };
+  let late = 0; const show3d = () => { if (!ui.in3d || !v3d) return; if (!studio) return show3(); clearTimeout(late); late = setTimeout(() => { if (elev && ui.in3d && v3d) show3(); }, 60); };      // beside the wall 3D follows a moment later, so a pull stays light
   elev = openElevation({ studio: studio?.facade, house: (LA) => ui.model(LA), lift: (p) => { const art = furnArt(p); return art && ui.pieceBodies ? ui.pieceBodies(p, art) : null; }, state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
     preview: (op) => { if (op) { previewOp(op); show3d(); return preview.s; } if (preview) { preview = null; paint(); renderTop(); show3d(); } return null; },
-    put: putIn, slide: slideIn, openOp: (id, k, v) => studio?.api.openOp(id, k, v), headMost: (o) => headMost(o),
+    paints: (now, f) => paintMenu(now, 'None', f), put: putIn, slide: slideIn, openOp: (id, k, v) => studio?.api.openOp(id, k, v), headMost: (o) => headMost(o),
     above: () => (stack ? storeys(withStates(stack.levels), stack.cur, state.walls[w.id] || w) : []), floorsChanged: show3d,
     trial: (op) => { const s = cloneState(state); applyOp(s, stamp(op)); return s; },
-    face: (P, n, high) => { elevFace = P && [P, n, [14, 124, x1, innerHeight * 0.46 - 14], high]; if (ui.in3d && v3d) v3d.face(...elevFace); },
-    closed: () => { elev = null; elevFace = null; v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] || state.doors[id]?.up ? id : null);
+    face: (P, n, high, within) => { elevFace = P && [P, n, studio ? null : [14, 124, x1, innerHeight * 0.46 - 14], high, within]; if (studio) return aimBeside(); if (ui.in3d && v3d) v3d.face(...elevFace.slice(0, 4)); },
+    closed: () => { elev = null; elevFace = null; clearTimeout(late); if (studio && ui.in3d) { standIn(false); v3d?.face(null); toggle3D(); } document.body.classList.remove('beside', 'by-plan', 'by-3d'); v3d?.face(null); document.body.classList.remove('elev-on'); studio?.opened(null); syncInsp(); Object.assign(view, was); v3d?.resize(); renderAll(); } }, w.id, state.wins[id] || state.doors[id]?.up ? id : null);
+  if (studio) setBeside(ui.beside);
   show3d();      // now that it is open, the levels it reaches stand in the 3D view
   studio?.opened(elev);
 }
+
+// what stands beside that wall, in the other half of the window: nothing (''), the plan, or 3D (the room as one sees it, or the building from outside). Each edit shows in both at once
+const besideRect = () => { const t = innerWidth < innerHeight, low = studio.inset(true, true).b - 30; return t ? [0, 96, innerWidth, innerHeight * 0.36] : [innerWidth / 2, 92, innerWidth, innerHeight - low]; };
+function setBeside(k) {
+  ui.beside = k = ['plan', '3d'].includes(k) ? k : ''; if (!elev || !studio) return; const c = document.body.classList; c.toggle('beside', !!k); c.toggle('by-plan', k === 'plan'); c.toggle('by-3d', k === '3d');
+  if ((k === '3d') !== !!ui.in3d) { if (ui.in3d) standIn(false); toggle3D(); if (ui.in3d && v3d) v3d.onframe = (q) => studio.frame(q); } if (k === '3d') v3d?.resize(); aimBeside(); elev.paint(); studio.sync(); if (!ui.in3d) paint();
+}
+function aimBeside() {
+  if (!elev || !elevFace || !ui.beside) return; const [P, n, , high, within] = elevFace, [x0, y0, x1, y1] = besideRect();
+  if (ui.beside === '3d') { if (!ui.in3d || !v3d) return; const r = $('view3d').getBoundingClientRect(), R = [x0 - r.left, y0 - r.top, x1 - r.left, y1 - r.top]; if (within) { const T = wallT(state.walls[elev.wallId]) / 2, Q = P.map((p) => [p[0] + n[0] * T, p[1] + n[1] * T]); if (!v3d.standing()) standIn(true); v3d.before(Q, n, R, high); } else { standIn(false); if (ui.whole || ui.cut) { ui.whole = ui.cut = false; renderAll(); } v3d.face(P, n, R, high); } return; }
+  // the plan: this piece of the wall and what lies before it
+  const a = P[0], b = P[P.length - 1], L = Math.max(8, Math.hypot(b[0] - a[0], b[1] - a[1])), deep = Math.min(28, Math.max(12, L * 0.8)), c = [(a[0] + b[0]) / 2 + n[0] * deep / 2, (a[1] + b[1]) / 2 + n[1] * deep / 2], w = Math.abs(b[0] - a[0]) + Math.abs(n[0]) * deep + 5, h = Math.abs(b[1] - a[1]) + Math.abs(n[1]) * deep + 5;
+  view.scale = Math.min(60, (x1 - x0 - 24) / w, (y1 - y0 - 12) / h); view.ox = (x0 + x1) / 2 - c[0] * view.scale; view.oy = (y0 + y1) / 2 - c[1] * view.scale; paint();
+}
+// on the plan beside it: which face of which wall one looks at
+const drawSight = () => { const q = elev.sight(); overPlan((g, X, Y) => { const at = (p, k = 0) => [X(p.p[0] + p.n[0] * k), Y(p.p[1] + p.n[1] * k)], [a, m, b] = q; g.lineCap = 'butt'; g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 3; g.beginPath(); g.moveTo(...at(a, 0.12)); g.lineTo(...at(m, 0.12)); g.lineTo(...at(b, 0.12)); g.stroke(); const t = at(m, 0.5), e = at(m, 2.6), u = [(e[0] - t[0]) / 2.1, (e[1] - t[1]) / 2.1]; g.lineWidth = 1.4; g.beginPath(); g.moveTo(...e); g.lineTo(...t); g.stroke(); g.beginPath(); g.moveTo(...at(m, 0.25)); g.lineTo(t[0] + u[0] * 0.35 - u[1] * 0.28, t[1] + u[1] * 0.35 + u[0] * 0.28); g.lineTo(t[0] + u[0] * 0.35 + u[1] * 0.28, t[1] + u[1] * 0.35 - u[0] * 0.28); g.fill(); }); };
 
 function scheduleForks() {
   clearTimeout(forksTimer); if (cancelForks) cancelForks();
@@ -2735,7 +2752,7 @@ function toggle3D() {
   $('view3d').hidden = !ui.in3d; $('b3d').classList.toggle('on', ui.in3d); $('bCut').hidden = !ui.in3d; $('bWhole').hidden = !ui.in3d; $('bExp').hidden = !ui.in3d; showInk();
   if (STUDIO) A = analyze(state, aopts());      // the model stands in one light, that of the sun, whatever tool is in the hand
   shapes.number(''); if (ui.in3d) { v3d ||= create3DLazy(); if (!v3d) { ui.in3d = false; $('view3d').hidden = true; $('b3d').classList.remove('on'); $('bCut').hidden = true; $('bWhole').hidden = true; $('bExp').hidden = true; showInk(); toast(soon3D ? '3D is loading. It opens by itself' : '3D could not be loaded. Open this page again'); if (soon3D) soon3D = 'wanted'; return; } } else { v3d?.clear(); v3d?.hide(); } if (ui.in3d) { frames.mount($('view3d')); shapes.mount($('view3d')); pull.mount($('view3d')); }
-  renderAll(); if (ui.in3d && elevFace) v3d.face(...elevFace); showInk();
+  renderAll(); if (ui.in3d && elevFace && !studio) v3d.face(...elevFace.slice(0, 4)); showInk();
 }
 // standing inside (inside.js): the building whole and not cut open while one is in it, and as it was when one comes out
 let wasSeen = null;
@@ -2871,6 +2888,7 @@ const api = {
   whole: (inset, v = view) => { const B = planBox(); if (!B) return false; const x0 = v.ox + B[0] * v.scale, x1 = v.ox + B[2] * v.scale, y0 = v.oy + B[1] * v.scale, y1 = v.oy + B[3] * v.scale, k = v.scale / api.fitted(inset).scale; return x0 > -2 && y0 > -2 && x1 < cv.clientWidth + 2 && y1 < cv.clientHeight + 2 && k > 0.55 && k < 1.6; },
   clear: ({ L, R, top, bot }) => { const B = planBox(); return !B || (view.ox + B[0] * view.scale > L - 2 && view.oy + B[1] * view.scale > top - 2 && view.ox + B[2] * view.scale < cv.clientWidth - R + 2 && view.oy + B[3] * view.scale < cv.clientHeight - bot + 2); },      // nothing of it lies under what stands at the edges
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
+  setBeside, get beside() { return ui.beside || ''; },
   facing: () => { const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(state.walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
   floorsAll, caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials, paintMenu, paintName, shapeLook,
   ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.cases || {}), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
@@ -2939,7 +2957,7 @@ window.addEventListener('resize', () => { placeLenses(); fit(); renderAll(); v3d
 placeLenses(); new ResizeObserver(placeLenses).observe(document.querySelector('.tr'));
 
 import('./lift3d.js').then((m) => { ui.pieceBodies = m.bodiesOf; }, () => {});      // the flat view of a wall shows what stands against it
-import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'), SS); const wanted = soon3D === 'wanted'; soon3D = null; if (wanted && !ui.in3d && !elev) { if (studio) studio.go('axon'); else toggle3D(); } }).catch(() => { create3DLazy = () => null; soon3D = null; });
+import('./view3d.js').then((m) => { create3DLazy = () => m.create3D($('view3d'), SS); const wanted = soon3D === 'wanted'; soon3D = null; if (wanted && !ui.in3d && !elev) { if (studio) studio.go('axon'); else toggle3D(); } else if (elev && ui.beside === '3d') setBeside('3d'); }).catch(() => { create3DLazy = () => null; soon3D = null; });
 
 catalog = catalogPanel(arm);
 try { ui.project = localStorage.getItem('stroom-project') === 'open'; } catch (e) { /* closed */ }

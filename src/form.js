@@ -10,6 +10,7 @@
 //   round    a solid only: what goes past the end of the wall goes on round the corner, on the wall that joins there
 //   smooth   the surface runs through its outlines in one bend (curvature continuous) instead of straight from each to the next. An outline with
 //            sharp: true breaks it: an edge stays there
+//   look   a solid only: what it wears, { color, face: 'plain', 'board' (upright lines) or 'lap' (level lines), course: inches between them } (finish.js)
 //   fill   'glass', 'none' (a hole) or 'solid': a body that stands on a face of the wall, side 1 or -1. Then d is how far out from that face
 // The first face is the one on the left, walking along the wall from its start.
 import { outline, facets, riseOf, shaped, widthIn, asShape } from './profile.js';
@@ -19,7 +20,7 @@ import { CELL_IN, arcStep, difference, intersect, ringArea } from './walls.js';
 
 export const JOINS = READY;      // solids can be joined and cut (csg.js)
 export const isSolid = (o) => o?.fill === 'solid';
-export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round', 'smooth'];      // what an opening may have besides size, shape and fill
+export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round', 'smooth', 'look'];      // what an opening may have besides size, shape and fill
 export const glassAt = (o, T) => Math.max(0, Math.min(T, o.deep ?? T / 2));
 export const formed = (o) => isSolid(o) || !!o.outs?.length;
 const memo = new Map();

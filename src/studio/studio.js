@@ -55,12 +55,12 @@ export const nice = (t) => String(t || '').split(',')[0].toLowerCase().replace(/
 
 export class Studio {
   constructor(api) {
-    this.api = api; this.dark = read('dark', false); this.look = LOOKS.some(([k]) => k === read('look', 'clear')) ? read('look', 'clear') : 'clear'; wear(this.look); const lw = read('lines', null); if (lw && typeof lw === 'object') { api.ui.weights = Object.fromEntries(Object.keys(WEIGHTS).map((k) => [k, clamp(Number.isFinite(+lw[k]) ? +lw[k] : WEIGHTS[k], 0, 100)])); furnitureLine(api.ui.weights.furniture); } const sig = { signal: (this.ac = new AbortController()).signal };
+    this.api = api; this.dark = read('dark', false); this.look = LOOKS.some(([k]) => k === read('look', 'clear')) ? read('look', 'clear') : 'clear'; wear(this.look); const lw = read('lines', null); if (lw && typeof lw === 'object') { api.ui.weights = Object.fromEntries(Object.keys(WEIGHTS).map((k) => [k, clamp(Number.isFinite(+lw[k]) ? +lw[k] : WEIGHTS[k], 0, 100)])); furnitureLine(api.ui.weights.furniture); } api.ui.beside = ['plan', '3d'].includes(read('beside', '')) ? read('beside', '') : ''; const sig = { signal: (this.ac = new AbortController()).signal };
     this.stage = h('div', { id: 'studio', class: `stage shell studio tactile${this.dark ? ' dark' : ''}` }); this.note = h('div', { id: 'say', class: 'say', role: 'status' }); document.body.append(this.stage, this.note); document.body.classList.toggle('night', this.dark);
     setFine(true); api.ui.names = new Names(); api.ui.lens.sight = false; this.plan = api.cv; this.plan.getContext('2d').strokeText = () => {};      // the room names have no outline
     this.seen = document.createElement('canvas'); this.was = document.createElement('canvas');      // the last frame of the 3D view, which cannot be read back once it is shown
     this.glass = new Optic(this.stage, () => this.source(), { params: { ...current, mode: this.dark ? 'light' : 'dark' }, impl: lookOf(this.look).mist ? 'css' : 'optic', paper: () => this.page() }); this.stage.prepend(this.glass.cv); this.glass.onadapt = () => { this.gaps?.fresh(); this.rested(); };
-    this.tip = studioTips(this.stage, sig.signal, () => this.standing(true)); this.facade = { inset: () => this.inset(), painted: (cv) => this.painted(cv), sync: () => this.tray?.sync(), take: (box) => this.take(box) };
+    this.tip = studioTips(this.stage, sig.signal, () => this.standing(true)); this.facade = { inset: () => this.inset(), painted: (cv) => this.painted(cv), sync: () => { this.tray?.sync(); this.near(); }, zoomed: () => this.near(), take: (box) => this.take(box) };
     // the panels the planner fills (its site, levels, rooms, checks, suggestions and versions) are shown in the Studio's own glass
     this.store = h('div', { hidden: true }); this.all = h('div', { id: 'projAll', class: 'old' }); this.store.append(this.all); document.body.append(this.store); this.bodies = { ideas: document.getElementById('forks'), versions: document.getElementById('branches'), more: document.getElementById('sel') };
     this.sunday = new SunDay(api); this.build(sig); this.reads = new Readings(this); this.gaps = new Gaps(this.stage, () => this.source(), () => [...this.glass.panels.keys()]); document.documentElement.classList.toggle('calm', !!(force.calm = read('force-calm', false))); force.solid = read('force-solid', false);
@@ -69,7 +69,12 @@ export class Studio {
   }
   // ---- what lies under the glass ----
   get mode() { return this.api.elev ? 'elev' : this.api.ui.in3d ? 'axon' : 'plan'; }
-  source() { return this.api.elev && this.face ? this.face : this.api.ui.in3d && this.seen.width > 1 ? this.seen : this.plan; }
+  // a wall with the plan or 3D beside it: what lies under the glass is both, put together
+  both() {
+    const f = this.face, c = (this.pair ||= document.createElement('canvas')), k = f.width / (f.clientWidth || 1), W = Math.round(innerWidth * k), H = Math.round(innerHeight * k), g = c.getContext('2d'); if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+    const lay = (q, el) => { const r = el.getBoundingClientRect(); if (r.width) g.drawImage(q, r.left * k, r.top * k, r.width * k, r.height * k); }; if (this.api.beside === 'plan') lay(this.plan, this.plan); else if (this.seen.width > 1) lay(this.seen, document.getElementById('view3d')); lay(f, f); return c;
+  }
+  source() { if (this.api.elev && this.face && this.api.beside) return this.both(); return this.api.elev && this.face ? this.face : this.api.ui.in3d && this.seen.width > 1 ? this.seen : this.plan; }
   // white ink: at night, except on a sheet, which is paper; and in 3D when its own style is a dark one
   get white() { const { ui } = this.api; if (lookOf(this.look).mist) return lookOf(this.look).whiteInk; return ui.in3d && !this.api.elev ? this.dark || !!ui.look?.dark : ui.sheet && !this.api.elev ? !!ui.look?.dark : this.dark; }
   get turned() { const { ui } = this.api; if (lookOf(this.look).mist) return false; return this.dark && !(ui.in3d && !this.api.elev && ui.look?.dark) && !(ui.sheet && !this.api.elev); }
@@ -85,9 +90,9 @@ export class Studio {
     const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 1; if (own) { g.fillStyle = own; g.fillRect(0, 0, 1, 1); } this.dress(c); this.pageK = key; return (this.pageC = [...g.getImageData(0, 0, 1, 1).data.slice(0, 3)]);
   }
   places() { const { ui, cv } = this.api, W = cv.clientWidth, H = cv.clientHeight; const sh = ui.sheet, d = this.dock ? this.rect(this.dock).w : 560; ui.attrAt = sh ? [W - 40, 110] : [W - 18, H - 26, W / 2 - d / 2 - 34]; ui.northAt = [W - 44, Math.min(H - (sh ? 96 : 78), ...[this.dock, this.libP].filter((p) => p && this.rect(p).w > W - 130).map((p) => this.rect(p).y - 40), H)]; ui.unmarked = this.trayK !== 'check'; }
-  painted(cv = this.plan) { if (cv !== this.plan) this.face = cv; if (cv === this.plan && this.api.ui.sheet) { /* it has paper of its own */ } this.dress(cv); if (this.source() !== cv) return; this.after(); }
+  painted(cv = this.plan) { if (cv !== this.plan) this.face = cv; if (cv === this.plan && this.api.ui.sheet) { /* it has paper of its own */ } this.dress(cv); if (this.api.elev && this.face && this.api.beside) return this.after(); if (this.source() !== cv) return; this.after(); }
   after() { this.follow(); this.glass.fresh = true; this.glass.paint(); clearTimeout(this.rest); this.rest = setTimeout(() => this.glass.adapt(), 120); }
-  frame(cv) { const s = this.seen; if (s.width !== cv.width || s.height !== cv.height) { s.width = cv.width; s.height = cv.height; } s.getContext('2d').drawImage(cv, 0, 0); if (this.turned) this.dress(s, true); if (this.mode === 'axon') this.after(); }
+  frame(cv) { const s = this.seen; if (s.width !== cv.width || s.height !== cv.height) { s.width = cv.width; s.height = cv.height; } s.getContext('2d').drawImage(cv, 0, 0); if (this.turned) this.dress(s, true); if (this.mode === 'axon' || (this.api.elev && this.api.beside === '3d')) this.after(); }
   // black ink in light, white ink in dark
   turn() { const mode = this.white ? 'light' : 'dark', { stage, glass } = this; if (glass.params.mode === mode && stage.classList.contains('dark') === this.white) return; stage.classList.add('turning'); stage.classList.toggle('dark', this.white); document.body.classList.toggle('night', this.dark); document.body.classList.toggle('turned3d', this.turned); glass.mode = mode; glass.set({ ...glass.params, mode }); this.lib?.reink(); this.tray?.ink(); this.gaps?.fresh(); setTimeout(() => stage.classList.remove('turning'), 60); }
   setDark(v) { this.dark = v; write('dark', v); document.body.classList.toggle('night', v); document.body.classList.toggle('turned3d', this.turned); if (this.mode === 'elev') this.api.elev.paint(); this.api.paint(); if (this.mode === 'axon') this.api.renderAll(); this.turn(); this.sync(); }
@@ -123,7 +128,18 @@ export class Studio {
   forked() { this.tray?.sync(); if (this.sheetK === 'ideas') this.stood(); }
   held() { if (!this.card) return; this.card.show(); this.tray?.sync(); this.start(); this.stood(); }
   // an elevation opened or closed
-  opened(e) { document.body.classList.toggle('facing', !!e); if (e) { this.shutTray(true); this.open('opening'); } else { this.face = null; this.hold?.remove(); for (const p of this.parts || []) p.remove(); this.hold = this.parts = null; if (this.trayK === 'opening') this.shutTray(); } this.sync(); this.glass.changed(); }
+  opened(e) { document.body.classList.toggle('facing', !!e); if (e) { this.shutTray(true); this.open('opening'); this.beside(); } else { this.drop(this.sideP); this.sideP = null; this.face = null; this.hold?.remove(); for (const p of this.parts || []) p.remove(); this.hold = this.parts = null; if (this.trayK === 'opening') this.shutTray(); } this.sync(); this.glass.changed(); }
+  // over a wall seen square on: what stands beside it, and which room's piece of it one is at
+  beside() {
+    this.drop(this.sideP); this.wasWall = this.api.held('wall'); const S = this.api, b = (k, t, tip) => h('button', { class: 'tx', 'data-k': k, 'data-tip': tip, onclick: () => { tick(); write('beside', k); S.setBeside(k); this.near(); } }, t), step = (d) => () => { tick(); const E = S.elev, n = E.rooms().length, i = E.roomNow(); E.showRoom(E.zoomed !== 1 && i < 0 ? -1 : i + d >= n ? -1 : i + d < -1 ? n - 1 : i + d); this.near(); };
+    this.sideB = [b('', 'Wall', 'The wall alone'), b('plan', 'Plan beside', 'The wall in one half, the plan in the other. Click another wall there to face it'), b('3d', '3D beside', 'The wall in one half, the room in the other. Every change shows in both')]; this.sideL = this.button('back', 'The room before', step(-1), { size: 17, id: 'sRoomL' }); this.sideR = this.button('back', 'The next room along this wall', step(1), { size: 17, id: 'sRoomR' }); this.sideN = h('button', { class: 'tx nm', id: 'sRoomN', 'data-tip': 'The whole wall again. The wheel or two fingers go nearer', onclick: () => { S.elev.showRoom(-1); this.near(); } });
+    this.sideP = this.panel('side', 'text', [...this.sideB, (this.sideI = h('i', { class: 'rule' })), this.sideL, this.sideN, this.sideR], { label: 'Beside the wall' }); this.near();
+  }
+  near() {
+    const S = this.api, E = S.elev; if (!E || !this.sideP) return; for (const b of this.sideB) b.setAttribute('aria-pressed', `${b.dataset.k === S.beside}`); const R = E.rooms(), i = E.roomNow(), z = E.zoomed, t = i >= 0 ? R[i].name : z > 1.01 ? `${z < 10 ? z.toFixed(1).replace('.0', '') : Math.round(z)} times nearer` : 'Whole wall'; if (this.sideN.textContent !== t) this.sideN.textContent = t; this.sideL.hidden = this.sideR.hidden = !R.length; this.sideN.disabled = z === 1 && i < 0;
+    // another wall picked on the plan beside it is the one to face
+    const id = S.held('wall'), w = S.beside === 'plan' && !this.swap && id !== this.wasWall && S.now.walls[id]; this.wasWall = id; if (w && !w.kind && w.id !== E.wallId) { this.swap = true; setTimeout(() => { this.swap = false; if (S.elev) S.showElevation(w.id); }); }
+  }
   // the fields, the outlines and the arrangements of an elevation stand in the Opening tray
   take(box) { const q = (s) => box.querySelector(s); this.parts = [q('#evP'), q('#evS'), q('.ev-up'), q('#evO'), q('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, ...this.parts.slice(0, 4))); }
   // ---- views ----
@@ -149,7 +165,7 @@ export class Studio {
   fly(to) { const S = this.api, v = S.view, a = { ...v }, t0 = performance.now(), slow = force.calm || matchMedia('(prefers-reduced-motion: reduce)').matches || S.ui.slow > 60; cancelAnimationFrame(this.flight); this.goal = null; const step = (t) => { const k = slow ? 1 : Math.min(1, (t - t0) / 220), e = 1 - (1 - k) ** 3; for (const q of ['scale', 'ox', 'oy']) v[q] = a[q] + (to[q] - a[q]) * e; S.ui.rounds = null; S.paint(); if (k < 1) this.flight = requestAnimationFrame(step); else { this.goal = null; S.settled(); } }; if (Math.hypot(a.ox - to.ox, a.oy - to.oy) > 1 || Math.abs(a.scale - to.scale) > 0.005) { this.goal = to; step(slow ? t0 + 1e4 : t0); } }
   // over its tool, and never farther out than the bar unless it is wider than the bar
   stand() { const p = this.trayP; if (!p) return; const W = innerWidth, b = this.rect(this.dock), t = this.at(this.trayK) ? this.rect(this.at(this.trayK)) : b, w = p.offsetWidth, c = b.x + b.w / 2, r = Math.max(0, (b.w - w) / 2); p.style.left = `${Math.round(clamp(clamp(t.x + t.w / 2, c - r, c + r) - w / 2, 10, Math.max(10, W - w - 10)))}px`; }
-  inset(tray = true, face = !!this.api.elev) { const lift = tray && this.over ? this.over.offsetHeight + 104 : 0; if (face) return { l: 90, r: 130, t: 92, b: Math.max(150, lift + 44) }; return { L: 56, R: 56, top: lift ? 66 : 76, bot: Math.max(100, Math.min(innerHeight * 0.45, lift)), pad: 8 }; }
+  inset(tray = true, face = !!this.api.elev) { const lift = tray && this.over ? this.over.offsetHeight + 104 : 0; if (face) { const by = !!this.api.beside, up = by && innerWidth < innerHeight, slim = innerWidth < 700; return { l: by && !slim ? 100 : slim ? 44 : 90, r: by || slim ? 44 : 130, t: up ? 34 : innerWidth < 1180 ? 136 : 92, b: Math.max(150, lift + 44) }; } return { L: 56, R: 56, top: lift ? 66 : 76, bot: Math.max(100, Math.min(innerHeight * 0.45, lift)), pad: 8 }; }
   // ---- panels that come and go ----
   shutFind() { if (!this.cmd) return false; this.drop(this.cmd); this.cmd = null; this.sync(); return true; }
   shutMenu() { if (!this.menuP) return false; this.drop(this.menuP); this.menuP = this.menuK = null; for (const [b, on] of this.lamps) b.setAttribute('aria-pressed', `${!!on()}`); this.reads?.sync(); this.stood(); return true; }

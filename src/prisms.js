@@ -108,6 +108,6 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
       }
     }
   }
-  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4));
+  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4).map((q) => (b.look ? Object.assign(q, { look: b.look }) : q)));
   return out;
 }

@@ -14,6 +14,7 @@ const RAD = Math.PI / 180, clamp = (v, a, b) => Math.max(a, Math.min(b, v)), typ
 export function createInside({ canvas, groups, ground, stairs, extent, busy, moved, out }) {
   const cam = new THREE.PerspectiveCamera(50, 1, NEAR, 4000), ray = new THREE.Raycaster(), V = (x, y, z) => new THREE.Vector3(x, y, z), down = V(0, -1, 0), up = V(0, 1, 0);
   let on = false, been = false, wide = WIDE, tall = EYE, yaw = 0, tilt = 0, aspect = 1, feet = V(0, 0, 0), eye = V(0, 0, 0), go = null, held = new Set(), grab = null, hold = false, then = 0, why = '';
+  let off = null, last = false, wideWas = 0; addEventListener('pointerdown', (e) => { last = e.target === canvas; }, true); const beside = () => document.body.classList.contains('elev-on');      // off: how much of the picture lies under panels. last: the last press was in this view
   const height = () => tall / 12, way = (a = yaw) => V(Math.sin(a), 0, -Math.cos(a)), gaze = () => V(Math.sin(yaw) * Math.cos(tilt), Math.sin(tilt), -Math.cos(yaw) * Math.cos(tilt));
   const solid = () => groups().flatMap((g) => { const L = []; g.updateMatrixWorld(); g.traverseVisible((m) => { if (m.isMesh && !m.geometry.isInstancedBufferGeometry && m.geometry.attributes.position?.count && !m.material.isShadowMaterial) L.push(m); }); return L; });
   let body = null; const things = () => (body ||= solid());      // until the building is drawn again
@@ -35,6 +36,7 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
   const floorAt = (x, z, y, from = 2.4) => { const h = near(V(x, y + from, z), down, from + 40); return h < Infinity ? y + from - h : ground() < 0.01 ? (y + from > 0 ? 0 : null) : null; };
   const headroom = (x, z, y) => near(V(x, y + 4.1, z), up, Math.max(0.1, height() + HEAD - 4.1)) === Infinity;      // what is lower than the chest is in the way of the body, not of the head: a handrail beside you
   function place() {
+    if (off) cam.setViewOffset(aspect, 1, off[0] * aspect, off[1], aspect, 1); else if (cam.view) cam.clearViewOffset();
     cam.fov = 2 * Math.atan(Math.tan(wide * RAD / 2) / Math.max(aspect, 0.4)) / RAD; cam.aspect = aspect; cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(eye.clone().add(gaze())); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   }
   // one short stride: where the feet are after it, or null and why
@@ -70,13 +72,20 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
   canvas.addEventListener('pointermove', (e) => { if (!grab || grab.id !== e.pointerId || !on) return; const dx = e.clientX - grab.x, dy = e.clientY - grab.y, k = (wide * RAD) / (canvas.clientWidth || 1); grab.far += Math.hypot(dx, dy); grab.x = e.clientX; grab.y = e.clientY; if (grab.far < 5) return; yaw -= dx * k; tilt = clamp(tilt + dy * k, -1.4, 1.4); place(); moved(); });
   const drop = (e) => { if (!grab || grab.id !== e.pointerId) return; const g = grab; grab = null; if (e.type === 'pointerup' && g.far < 5 && on) click(e.clientX, e.clientY); }; canvas.addEventListener('pointerup', drop); canvas.addEventListener('pointercancel', drop);
   canvas.addEventListener('wheel', (e) => { if (!on || busy()) return; e.preventDefault(); const l = clamp(-e.deltaY * (e.deltaMode ? 16 : 1) / 80, -2.5, 2.5); if (walk(l)) moved(); else moved(why === 'wall' ? '' : why); }, { passive: false });
-  addEventListener('keydown', (e) => { if (!on || !canvas.offsetParent || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return; if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); e.stopImmediatePropagation(); return out(); } if (!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); if (!held.has(e.key)) { held.add(e.key); press(e.key, 0.12); } }, true);
+  addEventListener('keydown', (e) => { if (!on || !canvas.offsetParent || e.metaKey || e.ctrlKey || e.altKey || typing(e.target)) return; if (beside() && (!last || e.key === 'Escape')) return; if (e.key === 'Escape' && !e.defaultPrevented) { e.preventDefault(); e.stopImmediatePropagation(); return out(); } if (!/^Arrow/.test(e.key)) return; e.preventDefault(); e.stopImmediatePropagation(); if (!held.has(e.key)) { held.add(e.key); press(e.key, 0.12); } }, true);
   addEventListener('keyup', (e) => held.delete(e.key), true); addEventListener('blur', () => held.clear());
   const press = (k, dt) => { if (k === 'ArrowLeft' || k === 'ArrowRight') { yaw += (k === 'ArrowLeft' ? -1 : 1) * 1.1 * dt; place(); moved(); } else if (walk((k === 'ArrowUp' ? 1 : -1) * 5 * dt)) moved(); else moved(why === 'wall' ? '' : why); };
   return {
     cam, get on() { return on; }, get wide() { return wide; }, get tall() { return tall; },
     enter() { on = true; if (!been) choose(); been = true; settle(); },
-    leave() { on = false; held.clear(); grab = go = null; },
+    leave() { on = false; held.clear(); grab = go = null; off = null; if (wideWas) { wide = wideWas; wideWas = 0; } },
+    // stand before a piece of a wall and look straight at it: m the middle of its foot, n the way out of it, len and high its size, in feet; sh: how much of the picture lies under panels.
+    // As far back as it takes to see all of it, but never through what stands behind one
+    before(m, n, len, high, sh) {
+      const y = ground(), d = V(n[0], 0, n[1]), from = (a, h) => V(m[0] + n[0] * a, y + h, m[1] + n[1] * a), top = Math.min(6.2, high - 1), back = Math.min(60, near(from(0.4, top), d, 60) + 0.4), clear = (a) => { const o = from(a, height()); for (let k = 0; k < 8; k++) if (near(o, way(k * Math.PI / 4), 0.8) < Infinity) return false; return true; };
+      wideWas ||= wide; off = sh; const want = Math.max(6, len / 2 / Math.tan(32 * RAD), high * 1.05); let a = Math.min(want, back - 1.2); for (let i = 0; i < 12 && a > 3 && !clear(a); i++) a -= 0.5; a = Math.max(2, a);
+      wide = clamp(2 * Math.atan((len / 2 + 0.6) / a) / RAD, 58, 96); feet.copy(from(a, 0)); yaw = Math.atan2(-n[0], n[1]); tilt = 0; been = true; settle();
+    },
     again() { choose(); settle(); },      // back to where one was put first
     lens(v) { wide = clamp(v, 25, 110); place(); moved(); }, eyes(v) { tall = clamp(v, 24, 120); settle(); },
     hold(v) { hold = v; if (v) grab = null; }, stale() { body = grid = null; }, size(a) { aspect = a; if (on) place(); },
