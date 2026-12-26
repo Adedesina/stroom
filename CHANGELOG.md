@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released yet · a garage door that slides to the side
+
+- **Side-sliding** is a fourth way for a garage door to open. Upright laths run on a track along the inside of the wall, so nothing hangs under the ceiling.
+- It is the garage door for a **curved wall**: it follows the curve, whichever way the wall bends. Put it in on the plan or square on. The other three kinds stay on straight walls.
+- When it opens it runs on along the wall and round the corner. The plan shows where it stands then, dashed. It picks the side with room by itself, and one button sends it the other way.
+- Stroom says when the wall ends too soon for it to open all the way, when it would stand in front of a window or a door, and when a wall, a column, a stair or furniture is in its way. It does not go round an outside corner.
+- It is in 3D, the section, the wall seen square on and the IFC file, with its laths and its track. These doors are made to order: the room it needs comes from figures a dealer publishes, still to be checked with the maker.
+
 ## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
 - **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season. The drawing is as high and as wide as the plant says, from a 6-inch carpet to a 115 ft oak.
@@ -142,7 +150,7 @@ Tight stairs, spirals, and walls under a stair:
 - Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
 - A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
 - Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.
-- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (Curved garage doors are made to order and slide to the side. Stroom does not draw those yet.)
+- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (For a curved wall there is the side-sliding door, above.)
 - When you bend a wall that already has a garage door, the door now closes its opening instead of hanging away from it. Stroom says it is wrong there, in red when the wall over it would stop it from opening.
 - The knobs in the trays no longer draw marks past their end.
 
