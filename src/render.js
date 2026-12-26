@@ -550,6 +550,10 @@ export function draw(cv, view, s, A, ui) {
 
 // a garage door: closed on its line, its tracks, and dashed the place it takes overhead when it is open; a swing-up one also comes out in front
 function drawGarage(g, d, X, Y, S, sel) {
+  if (d.up === 'slider') {      // shut, along its wall; dashed, where it stands when it is open
+    const way = (P) => { g.beginPath(); P.forEach((p, i) => g[i ? 'lineTo' : 'moveTo'](X(p[0]), Y(p[1]))); g.stroke(); }; g.save(); g.lineJoin = 'round'; if (sel) { g.fillStyle = 'rgba(17,18,17,0.07)'; poly(g, d.open, X, Y); g.fill(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; way(d.leafPts); g.lineCap = 'butt'; }
+    g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(1.6, S * 0.2); way(d.leafPts); g.setLineDash([6, 4]); g.lineWidth = 1; poly(g, d.open, X, Y); g.stroke(); g.restore(); return;
+  }
   const ring = (r) => poly(g, r, X, Y), [a, b] = d.leafLine; g.save(); if (sel) { g.fillStyle = 'rgba(17,18,17,0.07)'; ring(d.open); g.fill(); if (d.outward) { ring(d.outward); g.fill(); } g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.lineCap = 'butt'; }
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(2, (S * 2) / 6); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.setLineDash([6, 4]); g.lineWidth = 1; ring(d.open); g.stroke(); if (d.up !== 'rollup') { g.lineWidth = 0.7; for (const r of d.guides) { const p = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2], q = [(r[2][0] + r[3][0]) / 2, (r[2][1] + r[3][1]) / 2]; line(g, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); } }
   if (d.outward) { g.setLineDash([2, 3]); ring(d.outward); g.stroke(); } g.restore();

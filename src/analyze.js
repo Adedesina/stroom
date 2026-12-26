@@ -489,7 +489,7 @@ export function analyze(s, opts = {}) {
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
   furn.forEach((p, k) => {
-    if (!p.flat) for (const g of doors) if (g.valid && polyHitsRect(g.swingPoly, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.fp)) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
+    if (!p.flat) for (const g of doors) if (g.valid && (g.sweeps || [g.swingPoly]).some((q) => polyHitsRect(q, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.fp))) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
     for (const z of p.zones) {
       z.state = 'ok';
       for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {

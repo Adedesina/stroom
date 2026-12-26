@@ -1,9 +1,16 @@
 # Changelog
 
-## Not released yet · no lawn goes missing
+## 26 Dec 2026 · No lawn goes missing
 - **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
 - **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
-- **Two student houses brought up to date**, blue and cream. Same walls, windows and boards; new are one joined roof each, real garage doors, lawns, paving, planted beds and real trees. All of the new parts were put in with the pointer and the keyboard.
+
+## Not released yet · a garage door that slides to the side
+
+- **Side-sliding** is a fourth way for a garage door to open. Upright laths run on a track along the inside of the wall, so nothing hangs under the ceiling.
+- It is the garage door for a **curved wall**: it follows the curve, whichever way the wall bends. Put it in on the plan or square on. The other three kinds stay on straight walls.
+- When it opens it runs on along the wall and round the corner. The plan shows where it stands then, dashed. It picks the side with room by itself, and one button sends it the other way.
+- Stroom says when the wall ends too soon for it to open all the way, when it would stand in front of a window or a door, and when a wall, a column, a stair or furniture is in its way. It does not go round an outside corner.
+- It is in 3D, the section, the wall seen square on and the IFC file, with its laths and its track. These doors are made to order: the room it needs comes from figures a dealer publishes, still to be checked with the maker.
 
 ## Not released yet · plants and landscaping
 - **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
@@ -17,7 +24,7 @@
 - **Garden advice**: off until you ask. Trees too near the house, plants that grow over a window, soil at the siding. Each number says where it comes from, and nothing is changed without a tap.
 - Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
 - In the sun line of the 3D view the time the sun sets is no longer cut off on long days.
-- **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
+- **Plants and furniture stand straight on the panel**, without white cards behind them. Where nothing is drawn behind it, the panel has the colour of the page.
 - The style *Blueprint*, white on pure blue, is gone. Six styles are left.
 - On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
 - Garden has a key of its own, **Q**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
@@ -25,6 +32,9 @@
 - On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
 - Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
 - **A quick flick turns the building in 3D.** It used to spring back to where it was, because only the part of the turn already seen was counted. Now the whole drag counts, and it settles on the next corner.
+- **The garden stays in sight while you plant.** Put a lawn, a bed or a plant down, and the panel comes back as a low bar under the drawing. Your last five plants wait on it: click one and it is in your hand again, as large as before. Click the search box and all the plants are back, as you left them.
+- **The panel of plants and furniture is glass**: the drawing shows through, by day and at night, and every name stays easy to read. It keeps one height while you type.
+- In the view with one small row only one plant was shown at a time. Now they stand side by side.
 - **The tools fit narrow windows.** On an upright tablet or in half a screen they get a little narrower, and then stand in two rows, as on a phone. None is cut off.
 
 ## Not released yet · stairs: drawn along any line, built from real parts
@@ -142,7 +152,7 @@ Tight stairs, spirals, and walls under a stair:
 - Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
 - A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
 - Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.
-- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (Curved garage doors are made to order and slide to the side. Stroom does not draw those yet.)
+- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (For a curved wall there is the side-sliding door, above.)
 - When you bend a wall that already has a garage door, the door now closes its opening instead of hanging away from it. Stroom says it is wrong there, in red when the wall over it would stop it from opening.
 - The knobs in the trays no longer draw marks past their end.
 
