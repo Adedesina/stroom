@@ -1,0 +1,15 @@
+=Yildirimlia
+04tgracillima
+>pacis=Scorzonera pacis
+=Yinquania
+>muchuanensis=Cornus oblonga;oblonga=Cornus oblonga
+=Yinshania
+--trhombea
+04tacutangula;henryi;zayuensis
+04uhui
+06tfumarioides;paradoxa
+06ulichuanensis;rivulorum;sinuata;yixianensis
+5curupicola
+5mthunanensis
++acutangula subsp. acutangula;acutangula subsp. microcarpa;acutangula subsp. wilsonii;rupicola subsp. rupicola;rupicola subsp. shuangpaiensis;sinuata subsp. qianwuensis;sinuata subsp. sinuata
+>alatipes=Cardamine fragariifolia;albiflora=acutangula subsp. acutangula;exiensis=zayuensis;formosana=rivulorum;furcatopilosa=Bifurcipilus furcatopilosus;ganluoensis=zayuensis;microcarpa=acutangula subsp. microcarpa;qianningensis=acutangula subsp. wilsonii;warburgii=fumarioides;wenxianensis=acutangula subsp. acutangula;yunnanensis=Rorippa globosa;zhejiangensis=fumarioides

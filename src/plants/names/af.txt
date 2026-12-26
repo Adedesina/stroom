@@ -1,0 +1,176 @@
+=Afarca
+>parviflora=Sageretia minutiflora
+=Affonsea
+>aptera=Inga aptera;bahiensis=Inga aptera;bullata=Inga congesta;campestris=Inga aptera;comosa=Inga globularis;densiflora=Inga pleiogyna;dusenii=Inga edwallii;edwallii=Inga edwallii;gereauana=Inga gereauana;grandiflora=Inga pleiogyna;grazielae=Inga grazielae;hirsuta=Inga edwallii;juglandifolia=Inga globularis;lucyi=Archidendron lucyi;pedunculata=Inga pedunculata;pteropoda=Harpullia rhachiptera;schwebeliana=Inga edwallii;trigyna=Inga steinbachii;vaillantii=Archidendron vaillantii
+=Afgekia
+4owmahidoliae;sericea
+>filipes=Padbruggea filipes
+=Aflatunia
+>ulmifolia=Prunus ulmifolia
+=Afrachneria
+>ampla=Pentameris ampla;aurea=Pentameris aurea;capensis=Pentameris malouinensis;ecklonii=Pentameris ecklonii;steudelii=Pentameris malouinensis
+=Afraegle
+--wmildbraedii
+9awpaniculata
+?asso
+>gabonensis=Balsamocitrus gabonensis
+=Afrafzelia
+>africana=Afzelia africana;attenuata=Afzelia quanzensis;bracteata=Afzelia parviflora;petersiana=Afzelia quanzensis;quanzensis=Afzelia quanzensis
+=Aframmi
+>angolense=Heteromorpha gossweileri;longiradiatum=Physotrichia longiradiatum
+=Aframomum
+5cscolosseum;exscapum
+65salboviolaceum;angustifolium;cereum;chrysanthum;cordifolium;corrorima;longiscapum;luteoalbum;mala;melegueta;mildbraedii;orientale;polyanthum;stanfieldii;strobilaceum;thonneri;zambesiacum
+65walbiflorum;alpinum;arundinaceum;atewae;aulacocarpos;citratum;daniellii;dhetchuvii;elegans;elliottii;fragrans;giganteum;glaucophyllum;hirsutum;kamerunicum;kayserianum;kodmin;laxiflorum;leptolepis;letestuanum;limbatum;longiligulatum;longipetiolatum;lutarium;makandensis;mannii;ngamikkense;parvulum;pilosum;plicatum;pseudostipulare;rostratum;rotundum;scalare;sericeum;singulariflorum;spiroligulatum;submontanum;subsericeum;sulcatum;tchoutoui;uniflorum;verrucosum;wuerthii
+>amaniense=limbatum;baumannii=angustifolium;biauriculatum=alboviolaceum;candidum=alboviolaceum;chlamydanthum=zambesiacum;crassilabium=mala;cuspidatum=exscapum;dalzielii=leptolepis;erythrostachyum=strobilaceum;flavum=daniellii;geocarpum=limbatum;grana-paradisi=melegueta;hanburyi=daniellii;keniense=zambesiacum;korarima=corrorima;latifolium=alboviolaceum;laurentii=giganteum;leonense=exscapum;lycobasis=limbatum;macrospermum=alboviolaceum;masuianum=cereum;meleguetella=melegueta;oleraceum=exscapum;pruinosum=letestuanum;sanguineum=angustifolium;sceleratum=angustifolium;sceptrum=cereum;simiarum=strobilaceum;stipulatum=alboviolaceum;tectorum=giganteum;usambarense=corrorima;zimmermannii=alpinum
+=Afrardisia
+>bequaertii=Ardisia staudtii;bracteata=Ardisia bracteata;brunneopurpurea=Ardisia staudtii;buesgenii=Ardisia buesgenii;comosa=Ardisia comosa;conraui=Ardisia conraui;cymosa=Ardisia staudtii;dentata=Ardisia staudtii;didymopora=Ardisia didymopora;haemantha=Ardisia staudtii;hylophila=Ardisia zenkeri;ledermannii=Ardisia conraui;leucantha=Ardisia batangaensis;mayumbensis=Ardisia mayumbensis;mildbraedii=Ardisia mildbraedii;oligantha=Ardisia marcelianum;platyphylla=Ardisia dekinderi;polyadenia=Ardisia polyadenia;rosacea=Ardisia conraui;sadebeckiana=Ardisia sadebeckiana;schlechteri=Ardisia schlechteri;staudtii=Ardisia staudtii;zenkeri=Ardisia zenkeri
+=Afraurantium
+--ssenegalense
+=Afridia
+>nepetaeformis=Nepeta suavis;suavis=Nepeta suavis
+=Afroamphica
+1psafricana
+=Afroaster
+---ananthocladus;chimanimaniensis;comptonii;confertifolius;laevigatus;lydenburgensis;milanjiensis;nubimontis;peglerae;perfoliatus;pseudobakerianus;tansaniensis;zuluensis
+--ubowiei;erucifolius;hispidus;pleiocephalus;serrulatus
+=Afrobrunnichia
+0ywerecta
+4owafricana
+=Afrocalathea
+65wrhizantha
+=Afrocalliandra
+>gilbertii=Calliandra gilbertii;redacta=Calliandra redacta
+=Afrocanthium
+7xsngonii;rondoense
+7zsmundianum;parasiebenlistii;pseudoverticillatum;racemulosum;salubenii
+7zwkeniense;kilifiense;peteri
+9adgilfillanii
+9asburttii;lactescens;pseudorandii;shabanii;siebenlistii;vollesenii
++burttii subsp. burttii;burttii subsp. glabrum
+=Afrocarduus
+--mafromontanus;chamaecephalus;conjungens;ellenbeckii;eremocephalus;keniensis;kikuyorum;leptacanthus;macracanthus;millefolius;platyphyllus;ruwenzoriensis;silvarum;theodori
+--snyassanus
+5cmkazmii;nanus;schimperi
+=Afrocarpus
+9asdawei
+9aufalcatus
+9awgracilior;mannii;usambarensis
+>gaussenii=falcatus
+=Afrocarum
+>imbricatum=Berula imbricata
+=Afrocayratia
+0yslongiflora;triternata
+1msdelicatula;gracilis;ibuensis
+1pwdebilis
+4owimerinensis
+=Afrocirsium
+--mstraminispinum
+--sbuchwaldii
+--uschimperi
+=Afrocrania
+>volkensii=Cornus volkensii
+=Afrocrocus
+9duunifolius
+=Afrodaphne
+?calabarica
+>caudata=Beilschmiedia caudata;elata=Beilschmiedia elata;euryneura=Beilschmiedia caudata;fruticosa=Beilschmiedia fruticosa;gaboonensis=Beilschmiedia gaboonensis;grandifolia=Beilschmiedia grandifolia;mannii=Beilschmiedia mannii;minutiflora=Beilschmiedia minutiflora;nitida=Beilschmiedia nitida;obscura=Beilschmiedia gaboonensis;preussii=Beilschmiedia preussii;sessilifolia=Beilschmiedia sessilifolia;staudtii=Beilschmiedia staudtii;zenkeri=Beilschmiedia zenkeri
+=Afrofittonia
+84wsilvestris
+=Afroguatteria
+0ywglobosa
+4owbequaertii
+6xwdiscostigma
+=Afrohamelia
+>bracteata=Atractogyne bracteata
+=Afrohybanthus
+--sbennettiae;indicus;mahalingamii;trigonus;vatsavayae;verbi-divini
+--wbuxifolius;travancoricus
+04ddensifolius
+09userratus
+0csenneaspermus
+5csafer;nyassensis;pseudodanguyanus;tsavoensis
+5nwstellarioides
+5owlatifolius
+7xdaurantiacus
+7xsfasciculatus
+84sramosissimus
+>danguyanus=Pigea danguyana;decaryanus=Pigea decaryana;puberulus=Pigea puberula
+=Afroknoxia
+>manika=Knoxia manika
+=Afrolicania
+9awelaeosperma
+=Afroligusticum
+0kmelgonense
+5cmaculeolatum;mattirolii;petitianum;piovanii;runssoricum;townsendii;volkensii
+5csclaessensii
+5culinderi;scottianum;thodei;wilmsianum
+5mselliotii
+>chaerophylloides=elliotii
+=Afrolimon
+>amoenum=Limonium amoenum;capense=Limonium capense;longifolium=Limonium longifolium;namaquanum=Limonium namaquanum;peregrinum=Limonium peregrinum;purpuratum=Limonium purpuratum;teretifolium=Limonium teretifolium
+=Afromendoncia
+>cowanii=Mendoncia cowanii;floribunda=Mendoncia floribunda;gilgiana=Mendoncia gilgiana;iodioides=Mendoncia iodioides;lindaviana=Mendoncia lindaviana;madagascariensis=Mendoncia cowanii var. cowanii;phytocrenoides=Mendoncia phytocrenoides
+=Afromorus
+9awmesozygia
+=Afropapaver
+>aculeatum=Papaver aculeatum
+=Afropectinariella
+2hwatlantica;doratophylla;gabonensis;pungens;subulata
+=Afropteris
+>barklyae=Pteris barklyae;repens=Pteris repens
+=Afroqueta
+84scapensis
+=Afrorchis
+>angolensis=Brachycorythis angolensis;congoensis=Brachycorythis congoensis;paucifolia=Brachycorythis paucifolia;pilosa=Brachycorythis pilosa;sceptrum=Brachycorythis sceptrum
+=Afrorhaphidophora
+>africana=Rhaphidophora africana;pusilla=Rhaphidophora pusilla
+=Afrormosia
+>angolensis=Pericopsis angolensis;bequaertii=Pericopsis angolensis f. angolensis;brasseuriana=Pericopsis angolensis f. brasseuriana;elata=Pericopsis elata;laxiflora=Pericopsis laxiflora;schliebenii=Pericopsis angolensis f. brasseuriana
+=Afrosalsola
+8cudeschaseauxiana;divaricata
++divaricata subsp. divaricata;divaricata subsp. gymnomaschala;divaricata subsp. verticillata
+=Afrosciadium
+5cmabyssinicum;articulatum;dispersum;englerianum;friesiorum;kerstenii;nyassicum;rhodesicum
+5cslynesii
+5cuafrum;eylesii;gossweileri;harmsianum;lundense;magalismontanum;natalense;platycarpum;trisectum
++friesiorum var. bipinnatum;friesiorum var. friesiorum;harmsianum subsp. australe;harmsianum subsp. harmsianum
+=Afroscirpoides
+5mudioeca
+=Afroselaginella
+>chevalieri=Selaginella chevalieri;congoensis=Selaginella congoensis;myosurus=Selaginella myosurus;volubilis=Selaginella volubilis
+=Afrosersalisia
+>afzelii=Synsepalum afzelii;cerasifera=Synsepalum cerasiferum;chevalieri=Synsepalum cerasiferum;disaco=Synsepalum cerasiferum;kaessneri=Synsepalum kaessneri;micrantha=Synsepalum afzelii;rwandensis=Englerophytum rwandense;usambarensis=Synsepalum cerasiferum
+=Afrosison
+>djurense=Pimpinella buchananii var. longistyla;gallabatense=Pimpinella buchananii var. longistyla;schweinfurthii=Pimpinella buchananii var. longistyla
+=Afrosolen
+9ddavasmontanus;bainesii;coeruleus;erongoensis;gracilis;otaviensis
+9dsabyssinicus;erythranthus;rivularis;schimperi;setifolius;teretifolius;zambesiacus
+9dumasukuensis;sandersonii
++sandersonii subsp. limpopoensis;sandersonii subsp. sandersonii
+=Afrostyrax
+7zskamerunensis
+9awlepidophyllus;macranthus
+=Afrothismia
+3ysbaerae;insignis
+3ywamietii;foertheriana;fungiformis;gabonensis;gesnerioides;hydra;korupensis;kupensis;mhoroana;pachyantha;pusilla;saingei;ugandensis;winkleri;zambesiaca
+=Afrotrewia
+7zwkamerunica
+=Afrotrichloris
+5cdmartinii
+5cshyaloptera
+=Afrotrilepis
+5owjaegeri
+84spilosa
+=Afrotysonia
+5cuafricana;glochidiata;pilosicaulis
+=Afrovivella
+8smsemiensis
+=Afzelia
+7zsbella
+9asafricana;parviflora;quanzensis
+9awbipindensis;cambodensis;javanica;martabanica;pachyloba;peturei;rhomboidea;xylocarpa
+?bijuga;discolor
+>acuminata=rhomboidea;attenuata=quanzensis;australis=Cynometra ramiflora var. ramiflora;bakeri=Intsia palembanica;bequaertii=bipindensis;bipinnatisecta=Seymeria bipinnatisecta;borneensis=rhomboidea;bracteata=parviflora;brieyi=pachyloba;cassioides=Seymeria cassioides;caudata=bipindensis;chihuahuana=Seymeria bipinnatisecta;coahuilana=Seymeria coahuilana;cochinchinensis=xylocarpa;coriacea=Sindora coriacea;decurva=Seymeria decurva;deflexa=Seymeria deflexa;glandulosa=Seymeria bipinnatisecta;grandis=Erythrophleum suaveolens;havardii=Seymeria bipinnatisecta;integrifolia=Seymeria integrifolia;laciniata=Seymeria laciniata;latiflora=Seymeria decurva;laxa=Seymeria decurva;macrophylla=Dasistoma macrophylla;madagascariensis=Intsia bijuga var. bijuga;madrensis=Seymeria integrifolia;microcarpa=bella;palembanica=Intsia palembanica;pancovia=Pancovia bijuga;pectinata=Seymeria pectinata;petersiana=quanzensis;pinnatifida=Seymeria decurva;ramosissima=Seymeria virgata;retusa=Intsia bijuga var. retusa;scabra=Seymeria scabra;siamica=xylocarpa;sinaloana=Seymeria sinaloana;speciosa=africana;splendens=Carapa procera;stricta=Seymeria decurva;tashiroi=Intsia bijuga var. bijuga;tenuisecta=Seymeria bipinnatisecta;texana=Seymeria bipinnatisecta;virgata=Seymeria virgata;zenkeri=pachyloba
+=Afzeliella
+>ciliata=Guyonia ciliata;intermedia=Guyonia ciliata

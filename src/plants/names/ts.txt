@@ -1,0 +1,47 @@
+=Tsaiodendron
+--udioicum
+=Tsaiorchis
+9duneottianthoides
+9hukeiskeoides
+=Tsavo
+>ilicifolia=Populus ilicifolia
+=Tschudya
+>asperiuscula=Miconia asperiuscula;berbiceana=Miconia acinodendron;ibaguensis=Miconia ibaguensis;ionopogon=Miconia ionopogon;lanata=Miconia lanata;pulverulenta=Miconia aliquantula;robusta=Miconia tschudyoides;rufescens=Miconia asperiuscula;spondylantha=Miconia nervosa;strigillosa=Miconia stenopetala;verticillata=Miconia verticillifolia
+=Tschulaktavia
+--tsaxatilis
+=Tsebona
+9awmacrantha;mpanjaka
+=Tsiana
+>speciosa=Hellenia speciosa
+=Tsiangia
+>hongkongensis=Ixora chinensis
+=Tsimatimia
+>pedicellata=Garcinia tsimatimia;pervillei=Garcinia pervillei
+=Tsingya
+9asbemarana
+=Tsiorchis
+>kimballiana=Holcoglossum kimballianum;wangii=Holcoglossum wangii
+=Tsiramiramia
+9awchapelieri
+=Tsjeru-caniram
+>grossularioides=Antidesma ghaesembilla;helferianum=Cansjera parvifolia;lanceolatum=Cansjera rheedei;leptostachyum=Cansjera leptostachya;parvifolium=Cansjera parvifolia;pentandrum=Antidesma montanum var. montanum;rheedei=Cansjera rheedei
+=Tsoala
+7zstubiflora
+=Tsoongia
+>axillariflora=Vitex axillariflora
+=Tsoongiodendron
+>odorum=Magnolia odora
+=Tsuga
+9atcanadensis;caroliniana;chinensis;diversifolia;dumosa;forrestii;heterophylla;mertensiana;sieboldii;ulleungensis;× jeffreyi
++chinensis var. chinensis;chinensis var. oblongisquamata;chinensis var. robusta;mertensiana subsp. grandicona;mertensiana subsp. mertensiana
+>ajanensis=Picea jezoensis subsp. jezoensis;albertiana=heterophylla;americana=canadensis;araragi=sieboldii;argyrophylla=Cathaya argyrophylla;balfouriana=Picea likiangensis var. rubescens;blaringhemii=diversifolia;brunoniana=dumosa;calcarea=dumosa;crassifolia=mertensiana subsp. grandicona;douglasii=Pseudotsuga menziesii var. menziesii;dura=dumosa;formosana=chinensis var. chinensis;hookeriana=mertensiana subsp. grandicona;intermedia=dumosa;japonica=Pseudotsuga japonica;leptophylla=dumosa;lindleyana=Pseudotsuga menziesii var. glauca;longibracteata=Nothotsuga longibracteata;macrocarpa=Pseudotsuga macrocarpa;mairei=Taxus mairei;oblongisquamata=chinensis var. oblongisquamata;patens=chinensis var. chinensis;pattoniana=mertensiana subsp. mertensiana;pattonii=mertensiana subsp. mertensiana;roezlii=mertensiana subsp. grandicona;roulletii=Keteleeria evelyniana;sitchensis=Picea sitchensis;tchekiangensis=chinensis var. chinensis;tsuja=sieboldii;wardii=dumosa;williamsonii=mertensiana subsp. mertensiana;yunnanensis=dumosa
+=Tsusiophyllum
+>tanakae=Rhododendron tsusiophyllum
+=× Tsugoketeleeria
+>longibracteata=Nothotsuga longibracteata
+=× Tsugopicea
+>hookeriana=Tsuga mertensiana subsp. grandicona
+=× Tsugopiceopicea
+>crassifolia=Tsuga mertensiana subsp. grandicona
+=× Tsugopiceotsuga
+>jeffreyi=Tsuga × jeffreyi

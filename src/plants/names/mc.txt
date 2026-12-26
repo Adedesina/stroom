@@ -1,0 +1,10 @@
+=Mcdadea
+--sangolensis
+=Mcneillia
+5ctsaxifraga;tmolea
+84tgraminifolia;hungarica;pseudosaxifraga;rosanoi;stellata
++rosanoi subsp. clandestina;rosanoi subsp. moraldoi;rosanoi subsp. rosanoi
+>moraldoi=rosanoi subsp. moraldoi
+=Mcvaughia
+--spiauhiensis
+7xsbahiana;sergipana

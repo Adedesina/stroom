@@ -1,0 +1,55 @@
+=Skapanthus
+>oreophilus=Isodon oreophilus
+=Skaphium
+>lanceatum=Xanthophyllum lanceatum
+=Skeptrostachys
+5msbalanophorostachya;congestiflora;disoides;gigantea;latipetala;paraguayensis;rupestris
+5muarechavaletanii;berroana;correana
+>montevidensis=balanophorostachya;paranahybae=disoides;sancti-jacobi=Sacoila lanceolata;stenophylla=balanophorostachya;stenorrhynchoides=paraguayensis
+=Skiatophytum
+--uflaccidifolium
+8hutripolium
+8zuskiatophytoides
+=Skidanthera
+>dentata=Elaeocarpus dentatus
+=Skimmia
+7xtanquetilia;japonica;laureola;melanocarpa;reevesiana
+7ztmultinervia
+9atarborescens
++arborescens subsp. arborescens;arborescens subsp. nitida;japonica subsp. distincte-venulosa;japonica subsp. japonica;japonica var. intermedia;japonica var. lutchuensis;japonica var. orthoclada
+?× confusa*;× foremannii
+>arisanensis=reevesiana;arunachalensis=arborescens subsp. nitida;distincte-venulosa=japonica subsp. distincte-venulosa;euphlebia=arborescens subsp. arborescens;fortunei=reevesiana;fragrans=japonica subsp. japonica;fragrantissima=japonica subsp. japonica;hainanensis=reevesiana;intermedia=reevesiana;kamengensis=multinervia;kwangsiensis=arborescens subsp. arborescens;lutchuensis=japonica var. lutchuensis;oblata=japonica subsp. japonica;orthoclada=japonica var. orthoclada;philippinensis=reevesiana;repens=japonica var. intermedia;rubella=reevesiana;rugosa=japonica subsp. japonica;veitchii=japonica subsp. japonica;wallichii=melanocarpa;× rogersii=× foremannii
+=Skinnera
+>antarctica=Escallonia serrata;coccinea=Fuchsia coccinea;excorticata=Fuchsia excorticata
+=Skinneria
+>cespitosa=Merremia hirta var. hirta
+=Skiophila
+>melittifolia=Chrysothemis melittifolia;pulchella=Chrysothemis pulchella
+=Skirrhophorus
+>cunninghamii=Angianthus cunninghamii;demissus=Epitriche demissus;drummondii=Angianthus drummondii;eriocarpus=Gnephosis eriocarpa;eriocephalus=Angianthus preissianus;mucronulatus=Angianthus pygmaeus;muellerianus=Pogonolepis muelleriana;phyllocephalus=Cephalosorus carpesioides;preissianus=Angianthus preissianus;pygmaeus=Angianthus pygmaeus;strictus=Pogonolepis stricta
+=Skizima
+>pumila=Wurmbea capensis
+=Skofitzia
+>boliviana=Tradescantia boliviana
+=Skogea
+--uenpingensis
+=Skoinolon
+>officinale=Schoenocaulon officinale
+=Skolemora
+>pernambucensis=Andira vermifuga
+=Skoliopteris
+>lehmanniana=Heteropterys complicata
+=Skoliostigma
+>defolians=Solenocarpus philippinensis
+=Skottsbergianthus
+>colobanthoides=Xerodraba colobanthoides;sorianoi=Xerodraba colobanthoides
+=Skottsbergiella
+>colobanthoides=Xerodraba colobanthoides;fernandezia=Cuminia eriantha var. fernandezia;sorianoi=Xerodraba colobanthoides
+=Skottsbergiliana
+>lasiocephala=Sicyos lasiocephalus;partita=Sicyos lasiocephalus
+=Skutchia
+>caudata=Trophis mexicana
+=Skytanthus
+7xdacutus
+7xshancorniifolius;martianus
+>havanensis=Cameraria latifolia

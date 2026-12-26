@@ -1,0 +1,80 @@
+=Utahia
+>peeblesiana=Pediocactus peeblesianus;sileri=Pediocactus sileri
+=Utania
+--wcuspidata;spicata;teysmannii
+6xwstenophylla
+7zwaustromalayensis;montana;nervosa;peninsularis;philippinensis;volubilis
+9awmaingayi;racemosa
++volubilis var. microcalyx;volubilis var. volubilis
+>morindifolia=volubilis var. volubilis
+=Uterveria
+>breynia=Morisonia indica;comosa=Morisonia ferruginea subsp. ferruginea;cynophallophora=Morisonia cynophallophora;eustachiana=Morisonia flexuosa;frondosa=Morisonia frondosa;linearis=Morisonia linearis;tenuisiliqua=Morisonia tenuisiliqua;verrucosa=Morisonia verrucosa
+=Utleria
+>salicifolia=Decalepis salicifolia
+=Utleya
+1xwcostaricensis
+=Utricularia
+---bifida;naikii
+--sadamsii;biceps;bidentata;brennanii;catolesensis;cochleata;densiflora;disjuncta;gaagudju;inthanonensis;irwinica;jackii;janarthanamii;limmenensis;linearis;malabarica;phusoidaoensis;rostrata;simmonsii;spinomarginata;subramanyamii
+--ttaiwaniana
+--ualbertiana;baliboongarnang;barkeri;beaugleholei;blackmanii;byrneana;corneliana;cowiei;damingshanensis;fenshamii;grampiana;hamata;jobsonii;lihengiae;papilliscapa;paulineae;petertaylorii;wannanii
+--wameliae;amotape-huancabambensis;ariramba;artesiana;chiakiana;cornigera;elephanthoides;jaramacaru;julianae;kamarudeenii;kumtensis;lowriei;ramosissima;rosettifolia;sainthomia;sunilii;uxoris
+04salbiflora;antennifera;arcuata;arenaria;arnhemica;bisquamata;capilliflora;cecilii;cheiranthos;chiribiquetensis;chrysantha;circumvoluta;dunlopii;dunstaniae;firmula;georgei;holtzei;kamienskii;kenneallyi;laciniata;lasiocaulis;lazulina;leptorhyncha;letestui;lloydii;magna;minutissima;nigrescens;odontosepala;parthenopipes;pentadactyla;physoceras;pobeguinii;polygaloides;pusilla;quinquedentata;scandens;singeriana;tortilis;tridactyla;triflora
+04twarburgii
+04ubenthamii;inaequalis;mangshanensis;multifida;recta;subulata;tenella;troupinii;violacea;westonii
+04wschultesii;tenuissima;terrae-reginae
+07sfoveolata;fulva;laxa;reticulata;trinervia;uliginosa
+07wbabui;spruceana
+08mpulchra;steenisii
+08salbocaerulea;blanchetii;costata
+08tmulticaulis;peranomala
+08ufurcellata;regia
+08waureomaculata;praeterita;pubescens;stanfieldii
+09scaerulea;livida;nana
+1xsadpressa
+1xtkumaonensis
+1xwamethystina;buntingiana;mannii;simulans;triloba
+1ywstriatula
+26wnelumbifolia
+2nwneottioides
+2pwhumboldtii
+2swchoristotheca;determannii;heterochroma;rigida;tetraloba
+4csbiovularioides;cymbantha;perversa;raynalii;rhododactylos;warmingii
+4ctradiata
+4cuhelix
+4cwbreviscapa;cucullata;hydrocarpa;naviculata;olivacea;reflexa
+4hsfistulosa;hamiltonii;tubulata
+4htintermedia;resupinata;striata
+4hufloridana;purpurea;speciosa
+4ksbenjaminiana;muelleri;poconensis;× jacobsii
+4ktaustralis;bremii;dimorphantha;geminiscapa;inflata;macrorhiza;minor;multispinosa;tenuicaulis;vulgaris;× japonica;× neglecta;× ochroleuca
+4kugibba;platensis
+4kwaurea;foliosa;incisa;inflexa;mirabilis;myriocista;oliveriana;punctata;stellaris
+4tusandersonii
+4twcorynephora;garrettii;moniliformis;nephrophylla;panamensis
+4zshintonii
+4zupetersoniae
+4zwmacrocheilos;micropetala
+51tbrachiata;christopheri;forrestii
+5cmvitellina
+5csappendiculata;bicolor;bracteata;chapadensis;damazioi;hirta;hirtella;hispida;huntii;kimberleyensis;lindmanii;lunaris;meyeri;microcalyx;nervosa;odorata;pantaneira;podadena;praelonga;prehensilis;purpureocaerulea;spiralis;welwitschii;wightiana
+5ctdichotoma
+5cudelicatula;lateriflora;menziesii;simplex;tridentata;uniflora
+5cwcalycifida;delphinioides;fimbriata;geoffrayi;guyanensis;longeciliata;pierrei;roraimensis;sandwithii
+5gwpraetermissa;reniformis
+5iserectiflora;leptoplectra;limosa;tricolor
+5itcornuta;juncea
+5iubiloba;oppositiflora
+5iwbosminifera;cutleri;graminifolia;heterosepala;smithiana;trichophylla;velascoensis;viscosa
+5jsflaccida
+5muvolubilis
+8jsinvolvens;longifolia
+8jtsalwinensis
+8jwandongensis;steyermarkii
+9bwcampbelliana;jamesoniana
+9nwalpina;asplundii;endresii;geminiloba;quelchii;unifolia
++beaugleholei subsp. beaugleholei;beaugleholei subsp. orientalis;dichotoma subsp. aquilonia;dichotoma subsp. dichotoma;dichotoma subsp. fontana;dichotoma subsp. maritima;dichotoma subsp. monanthos;dichotoma subsp. novae-angliae;dichotoma subsp. novae-zelandiae;dichotoma subsp. oxleyensis
+?compressa;longissima;macroptera;standleyae;stapfiana
+>aberrans=welwitschii;acicularis=bisquamata;acuta=graminifolia;adenantha=hirtella;affinis=uliginosa;afromontana=livida;alata=bifida;alba=gibba;albina=caerulea;alutacea=amethystina;amazonasana=hydrocarpa;ambigua=gibba;amoena=myriocista;andicola=livida;angolensis=subulata;angulosa=juncea;angustifolia=hispida;anomala=gibba;anthropophora=striatula;antirrhinoides=bifida;aphylla=gibba;arenicola=nana;aureola=adpressa;aureolimba=adpressa;ayacuchae=cucullata;baldwinii=hispida;bangweolensis=reflexa;baouleensis=foveolata;barbata=chrysantha;baueri=biloba;baumii=spiralis;bifidocalcar=gibba;biflora=bifida;billardierei=dichotoma;bipartita=gibba;biseriata=vulgaris;blumei=aurea;bolivarana=hirtella;botecudorum=foliosa;brachyceras=bisquamata;brachypoda=uliginosa;bradei=subulata;brennensis=tenuicaulis;brevicaulis=bifida;brevilabris=minutissima;bryophila=mannii;calliphysa=minutissima;calumpitensis=aurea;campestris=caerulea;canacorum=dichotoma subsp. novae-zelandiae;capensis=bisquamata;capillacea=minutissima;capillaris=subulata;cavaleriei=caerulea;cearana=erectiflora;ceratophylla=inflata;ceratophylloides=limosa;cernua=foliosa;cervicornuta=benjaminiana;chamissonis=tricolor;charnleyensis=caerulea;charoidea=reflexa;clandestina=geminiscapa;cleistogama=subulata;coccinea=hydrocarpa;colensoi=dichotoma subsp. novae-zelandiae;colorata=laxa;complanata=caerulea;concinna=jamesoniana;conferta=gibba;confervifolia=aurea;congesta=simulans;connellii=pubescens;crenata=gibba;cuspidata=calycifida;cyanea=uliginosa;dawsonii=damazioi;decipiens=uliginosa;deightonii=pubescens;delicata=bisquamata;dentata=praelonga;denticulata=livida;diantha=gibba;diflora=gibba;diploglossa=reflexa;dissectifolia=flaccida;dregei=livida;dubia=nana;dusenii=nephrophylla;eburnea=livida;ecklonii=bisquamata;elachista=uliginosa;elegans=gibba;elephas=cucullata;elevata=livida;emarginata=gibba;engleri=livida;equiseticaulis=graminifolia;evrardii=minutissima;exilis=arenaria;exoleta=gibba;extensa=aurea;falcata=tortilis;fasciculata=aurea;fernaldiana=pubescens;fibrosa=gibba;filamentosa=gibba;filicaulis=caerulea;filiformis=subulata;flava=chrysantha;flexuosa=aurea;fluitans=punctata;fockeana=hydrocarpa;fontana=tricolor;forgetiana=longifolia;fornicata=gibba;furcata=gibba;fusiformis=tricolor;gayana=gibba;genliseoides=hirtella;gentryi=livida;gibbosa=gibba;gibbsiae=scandens;gilletii=benjaminiana;glandulosa=Genlisea violacea;globulariifolia=tricolor;glochidiata=striatula;glueckii=hispida;goebelii=purpureocaerulea;gomezii=tricolor;gracilis=gibba;grafiana=intermedia;grandiflora=macrorhiza;grandivesiculosa=reflexa;graniticola=pubescens;greenei=resupinata;griffithii=uliginosa;guianensis=foliosa;gyrans=tortilis;harlandii=striatula;herzogii=neottioides;hians=prehensilis;hoehnei=warmingii;hookeri=inaequalis;humbertiana=livida;humilis=livida;hydrocotyloides=pubescens;ibarensis=livida;imerinensis=reflexa;integra=gibba;intricata=uliginosa;janthina=reniformis;kaieteurensis=hirtella;kalmaloensis=gibba;kerrii=caerulea;khasiana=gibba;kirkii=arenaria;kuhlmannii=trichophylla;lagoensis=breviscapa;latilabiata=inaequalis;latiloba=multifida;lawsonii=biloba;lehmannii=bisquamata;leptantha=pusilla;lilacina=uliginosa;lilliput=minutissima;linarioides=welwitschii;linearifolia=inaequalis;lingulata=nana;lobata=livida;longecalcarata=livida;longirostris=gibba;lundii=praelonga;macerrima=hispida;macrocarpa=stellaris;macroceras=menziesii;macrolepis=scandens;macrophylla=uliginosa;macrorhyncha=gibba;madagascariensis=livida;magnavesica=reflexa;magnifica=myriocista;maguirei=calycifida;mairii=australis;major=× neglecta;malmeana=cucullata;marcelliana=subulata;mauroyae=livida;maxima=reniformis;media=intermedia;micrantha=erectiflora;microcarpa=pusilla;millefolia=intermedia;minima=olivacea;mixta=foliosa;modesta=amethystina;monantha=tricolor;monanthos=dichotoma subsp. monanthos;monophylla=arenaria;montana=alpina;moorei=speciosa;muscosa=calycifida;nagurae=gibba;natans=gibba;nayarii=uliginosa;nepalensis=minor;nigricaulis=minutissima;nipponica=minutissima;nivea=caerulea;novae-zelandiae=dichotoma subsp. novae-zelandiae;obovata=Genlisea repens;obsoleta=subulata;obtusa=gibba;obtusiloba=caerulea;odontosperma=livida;officinalis=vulgaris;ogmosperrna=arcuata;oligocista=subulata;oliveri=inflexa;olygosperma=foliosa;ophirensis=caerulea;orbiculata=striatula;orinocensis=simulans;oryzetorum=reticulata;ostenii=tridentata;pachyceras=singeriana;palatina=cucullata;pallens=gibba;papillosa=pubescens;paradoxa=spiralis;parkeri=bisquamata;parkeriana=gibba;parviflora=lateriflora;pauciflora=gibba;paucifolia=caerulea;peckii=guyanensis;pectinata=longeciliata;pedicellata=graminifolia;peltata=pubescens;peltatifolia=pubescens;perminuta=violacea;perpusilla=subulata;personata=juncea;philetas=striatula;picta=praelonga;pilifera=reflexa;pilosa=aurea;platyptera=reflexa;polyschista=praelonga;porphyrophylla=incisa;preissii=multifida;protrusa=australis;pterocalycina=odorata;pterosperma=gibba;puberula=pubescens;pulchella=bremii;pulcherrima=myriocista;pumila=subulata;punctifolia=trinervia;purpurascens=graminifolia;pygmaea=minutissima;quadricarinata=prehensilis;quinqueradiata=breviscapa;racemosa=caerulea;ramosa=caerulea;reclinata=aurea;recurva=bifida;regnellii=pubescens;rehmannii=bisquamata;rendlei=subulata;rhodocnemis=foliosa;rhyterophylla=longifolia;riccioides=gibba;robbinsii=macrorhiza;rogersiana=minor;rosea=caerulea;roseopurpurea=caerulea;rosulata=striatula;rotundifolia=tricolor;roxburghii=gibba;rubra=tridentata;rubricaulis=guyanensis;saccata=purpurea;saharunporensis=gibba;salzmannii=hydrocarpa;sampathii=caerulea;sanguinea=livida;saudadensis=geminiloba;schimperi=jamesoniana;schinzii=bisquamata;schweinfurthii=scandens;sciaphila=pubescens;sclerocarpa=juncea;secunda=gibba;selloi=trinervia;sematophora=livida;setacea=subulata;siakujiiensis=macrorhiza;siamensis=minutissima;similis=multifida;sinuata=livida;sootepensis=caerulea;spartea=livida;spartioides=livida;spatulata=hirtella;spatulifolia=amethystina;spicata=erectiflora;spirandra=gibba;spiricaulis=reticulata;sprengelii=bisquamata;squamosa=wightiana;stolonifera=amethystina;stricta=juncea;stricticaulis=uliginosa;strumosa=bisquamata;suaveolens=rigida;subpeltata=pubescens;subrecta=graminifolia;subsimilis=dichotoma subsp. novae-zelandiae;sumatrana=gibba;superba=Genlisea aurea var. aurea;surinamensis=simulans;taikankoensis=striatula;tayloriana=hirta;tenerrima=foveolata;tenuifolia=gibba;tenuis=gibba;tenuiscapa=subulata;tepuiana=roraimensis;ternata=tridentata;tertia=pusilla;thomasii=pubescens;thonningii=inflexa;transrugosa=livida;tremula=pusilla;treubii=sandersonii;tribracteata=arenaria;trichoschiza=stellaris;tricrenata=gibba;triphylla=geminiloba;turumiquirensis=amethystina;uliginoides=graminifolia;vaga=hydrocarpa;venezuelana=pubescens;verapazensis=jamesoniana;versicolor=amethystina;verticillata=limosa;villosula=benjaminiana;virgatula=juncea;vulcanica=dichotoma subsp. novae-zelandiae;wallichiana=scandens;wallichii=scandens;williamsii=amethystina;yakusimensis=uliginosa;× bentensis=× ochroleuca;× brevicornis=× ochroleuca;× dubia=× neglecta;× galloprovincialis=× neglecta;× incerta=× neglecta;× jankae=× neglecta;× litoralis=× ochroleuca;× mutata=× neglecta;× occidentalis=× ochroleuca;× pollichii=× neglecta;× sacciformis=× neglecta;× siakujiiensis=× neglecta;× spectabilis=× neglecta;× stygia=× ochroleuca
+=Utsetela
+--wgabonensis;neglecta

@@ -1,0 +1,28 @@
+=Equilabium
+--sintrusum;pinetorum;pulcherrimum;spananthum
+04sagnewii;annuum;candelabriforme;gracile;masukense;megafolium;molle;parvum;pauciflorum;stenosiphon;subincisum;vesiculare
+0csflaccidum;orbiculare
+5csequisetiforme;jebel-marrae;pubescens;rungwense
+5cudissectum
+5oslongipes;mabwense
+5qsglandulosum
+6qupetiolare
+6tskamerunense;laxiflorum
+6tustolzii;wollastonii
+7oscinereum
+7xsscopulicola
+84sacaule;caespitosum;goetzei;janthinothryx;mafiense;selukwense
+9dsdolomiticum;stenophyllum
+9tsradiatum;viphyense
++dissectum var. chambense;dissectum var. dissectum;masukense var. dissectum;masukense var. masukense;viphyense subsp. viphyense;viphyense subsp. zebrarum
+=Equisetum
+65-bogotense;myriochaetum
+65a× lapponicum
+65dxylochaetum
+65tarvense;braunii;diffusum;hyemale;laevigatum;praealtum;pratense;ramosissimum;scirpoides;sylvaticum;telmateia;variegatum;× alsaticum;× bowmanii;× dycei;× ferrissii;× font-queri;× geissertii;× jesupii;× litorale;× lofotense;× mchaffieae;× meridionale;× mildeanum;× montellii;× moorei;× nelsonii;× robertsii;× rothmaleri;× sergijevskianum;× trachyodon;× willmotii
+65ugiganteum;× haukeanum
+65w× schaffneri
+67tfluviatile;palustre
++ramosissimum var. huegelii;ramosissimum var. ramosissimum
+?lyi;montanum;scoparium
+>abietinum=sylvaticum;affine=praealtum;alaskanum=variegatum;albomarginatum=ramosissimum var. ramosissimum;alpestre=arvense;alpinum=hyemale;altissimum=ramosissimum var. ramosissimum;amphibolium=pratense;aphyllum=fluviatile;aquaticum=fluviatile;aquatile=palustre;araucanum=giganteum;arboreum=ramosissimum var. ramosissimum;arcticum=arvense;arenarium=variegatum;azoricum=ramosissimum var. ramosissimum;bauhinii=variegatum;bolivianum=giganteum;boreale=arvense;brasiliense=giganteum;burchellii=ramosissimum var. ramosissimum;caenosum=telmateia;calderi=arvense;californicum=praealtum;campanulatum=ramosissimum var. ramosissimum;campestre=arvense;capense=Elegia capensis;capillare=sylvaticum;caracasanum=giganteum;curvifolium=sylvaticum;debile=ramosissimum var. huegelii;drummondii=pratense;duffortianum=arvense;eburneum=telmateia;ehrhartii=pratense;elongatum=ramosissimum var. ramosissimum;ephedroides=ramosissimum var. ramosissimum;fontinale=laevigatum;funstonii=laevigatum;heleocharis=fluviatile;huegelii=ramosissimum var. huegelii;humboldtianum=giganteum;humboldtii=giganteum;hybridum=palustre;incanum=ramosissimum var. ramosissimum;kansanum=laevigatum;komarovii=praealtum;lacustre=fluviatile;laxum=ramosissimum var. huegelii;lechleri=xylochaetum;limosum=fluviatile;macrostachion=telmateia;majus=fluviatile;martii=giganteum;maximum=fluviatile;mekongense=diffusum;mexicanum=myriochaetum;multicaule=ramosissimum var. ramosissimum;multiforme=ramosissimum var. ramosissimum;nemorosum=arvense;nodosum=palustre;opbraculense=sylvaticum;pallidum=ramosissimum var. ramosissimum;pannonicum=ramosissimum var. ramosissimum;philippii=giganteum;poeppigianum=xylochaetum;polystachium=fluviatile;procerum=ramosissimum var. ramosissimum;pyramidale=giganteum;ramosum=ramosissimum var. ramosissimum;reptans=scirpoides;rinihuense=bogotense;riparium=arvense;ripense=ramosissimum var. ramosissimum;robustum=praealtum;saxicola=arvense;scandens=giganteum;serotinum=variegatum;sieboldii=ramosissimum var. ramosissimum;stipulaceum=bogotense;tarapacanum=giganteum;tenellum=scirpoides;tenue=ramosissimum var. ramosissimum;thunbergii=ramosissimum var. ramosissimum;timorianum=ramosissimum var. huegelii;torgesianum=palustre;tuberosum=palustre;uliginosum=fluviatile;umbrosum=pratense;veronense=palustre;virgatum=ramosissimum var. huegelii;wallichianum=diffusum;× ascendens=× moorei;× gamsii=× lapponicum;× intermedium=× ferrissii;× inundatum=× litorale;× kochianum=× litorale;× mackayi=× trachyodon;× naegelianum=× meridionale;× occidentale=× moorei;× samuelssonii=× moorei;× schleicheri=× moorei

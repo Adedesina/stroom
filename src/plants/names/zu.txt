@@ -1,0 +1,39 @@
+=Zucca
+>commersoniana=Momordica cochinchinensis
+=Zuccagnia
+7zdpunctata
+>angulata=Erythrostemon angulatus;eremophila=Hoffmannseggia eremophila;microphylla=Balsamocarpon brevifolium;mucronata=Hoffmannseggia eremophila
+=Zuccangnia
+>serotina=Dipcadi serotinum;viridis=Dipcadi viride
+=Zuccarinia
+9awmacrophylla
+?verbenacea
+>cordata=macrophylla;ornata=Jackiopsis ornata
+=Zucchellia
+>angolensis=Raphionacme welwitschii
+=Zuckertia
+--smanuelii
+1mwcordata
+=Zuckia
+>arizonica=Grayia arizonica;brandegeei=Grayia brandegeei
+=Zuelania
+>belizensis=Casearia laetioides;crenata=Casearia laetioides;guidonia=Casearia laetioides;icosandra=Casearia laetioides;laetioides=Casearia laetioides;roussoviae=Casearia laetioides;tremula=Casearia tremula
+=Zugilus
+>virginica=Ostrya virginiana
+=Zulatia
+?alata;grandiflora;levigata
+=Zuloagaea
+5csplena
+5qubulbosa
+=Zuloagocardamum
+--ajujuyensis
+=Zulusia
+>delagoensis=Drimia delagoensis;edwardsii=Drimia edwardsii;lydenburgensis=Drimia delagoensis
+=Zulustylis
+5muhygrophila;variegata
+=Zunilia
+>alba=Ardisia verapazensis subsp. verapazensis;cucullata=Ardisia verapazensis subsp. cucullata;eciliata=Ardisia verapazensis subsp. verapazensis;hyalina=Ardisia hyalina;mirandae=Ardisia verapazensis subsp. cucullata;purpusii=Ardisia verapazensis subsp. verapazensis;sexpartita=Ardisia verapazensis subsp. verapazensis;verapazensis=Ardisia verapazensis
+=Zurloa
+>insignis=Carapa procera;splendens=Carapa procera
+=Zuvanda
+>crenulata=Plagioloba crenulata;exacoides=Plagioloba crenulata var. exacoides;meyeri=Plagioloba meyeri

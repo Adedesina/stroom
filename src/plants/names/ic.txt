@@ -1,0 +1,82 @@
+=Icacina
+1mwtrichantha
+4owclaessensii
+6ywmannii
+7zwguessfeldtii
+84soliviformis
++mannii var. lebrunii;mannii var. mannii;oliviformis var. oliviformis;oliviformis var. pubescens
+>dubia=Mappia racemosa;grandifolia=Apodytes grandifolia;ledermannii=Leptaulus daphnoides;macrocarpa=Lavigeria macrocarpa;mauritiana=Apodytes dimidiata;poeppigiana=Leretia cordata;senegalensis=oliviformis var. oliviformis
+=Icacinopsis
+>annonoides=Dichapetalum barteri
+=Icacorea
+>acuminata=Ardisia guianensis;acuminifolia=Ardisia guianensis;aequilonga=Ardisia subcrenulata;alajuelae=Ardisia alajuelae;albipetala=Ardisia costaricensis;alstonii=Ardisia compressa;amanuensis=Ardisia guianensis;angustifolia=Ardisia guianensis;antonensis=Ardisia fendleri;apoda=Ardisia apoda;aurantiaca=Ardisia compressa;bahamensis=Heberdenia bahamensis;baracoensis=Ardisia baracoensis;baruana=Ardisia costaricensis;bawae=Ardisia subcrenulata;bekomiensis=Ardisia costaricensis;belizensis=Ardisia compressa;borbonica=Badula borbonica;brasiliensis=Ardisia guianensis;brevipes=Ardisia costaricensis;brevis=Ardisia brevis;burgeri=Ardisia copeyana;calvarioana=Hymenandra crosbyi;campanensis=Ardisia fendleri;capollina=Ardisia compressa;catharinensis=Ardisia guianensis;caudatifolia=Ardisia compressa;chahalana=Ardisia compressa;chiapensis=Ardisia chiapensis;chiriquiensis=Ardisia costaricensis;chocoana=Ardisia chocoana;clavelligera=Ardisia costaricensis;compressa=Ardisia compressa;conzattii=Parathesis conzattii;cookii=Ardisia guianensis;copeyana=Ardisia copeyana;costaricensis=Ardisia costaricensis;crassa=Badula crassa;crenipetala=Ardisia liebmannii subsp. liebmannii;crosbyi=Hymenandra crosbyi;cuspidata=Ardisia compressa;decumbens=Badula decumbens;deminuta=Ardisia guianensis;dentata=Ardisia dentata;denticulata=Ardisia subcrenulata;digitata=Ardisia compressa;dukei=Ardisia dukei;duripetala=Ardisia costaricensis;edwardsii=Ardisia compressa;eugenioides=Ardisia rigidifolia;fendleri=Ardisia fendleri;fluminensis=Stylogyne pauciflora;foreroi=Ardisia brevis;foveolata=Ardisia rigidifolia;fruticosa=Ardisia fruticosa;furfuracella=Ardisia furfuracella;geniculata=Ardisia geniculata;glauciflora=Ardisia glauciflora;gorgonae=Ardisia gorgonae;grammisticta=Badula grammisticta;granatensis=Stylogyne turbacensis subsp. turbacensis;guadalupensis=Myrsine coriacea subsp. coriacea;guanacastensis=Ardisia costaricensis;guancheana=Ardisia costaricensis;guianensis=Ardisia guianensis;guinealensis=Ardisia fendleri;hamiltonii=Ardisia obovata;hatoana=Ardisia storkii;herbert-smithii=Ardisia guianensis;hintonii=Ardisia hintonii;huallagae=Ardisia huallagae;humboldtii=Ardisia guianensis;humilis=Ardisia elliptica;ibaguensis=Stylogyne turbacensis subsp. turbacensis;insularis=Badula insularis;irazuensis=Ardisia compressa;ixcanensis=Ardisia compressa;jaliscensis=Ardisia mexicana subsp. mexicana;jamaicensis=Ardisia jamaicensis;jefeana=Ardisia jefeana;kallunkii=Ardisia costaricensis;karwinskyana=Ardisia paschalis;lajana=Ardisia hintonii;lasseri=Stylogyne lasseri;latisepala=Ardisia staminosa;liebmannii=Ardisia liebmannii subsp. liebmannii;lindenii=Ardisia paschalis;longicaudata=Ardisia guianensis;loretensis=Ardisia loretensis;luquillensis=Ardisia luquillensis;maasolae=Ardisia costaricensis;manglillo=Ardisia manglillo;martinensis=Ardisia guianensis;matagalpana=Ardisia costaricensis;maxonii=Ardisia maxonii;metensis=Ardisia guianensis;microcalyx=Ardisia costaricensis;minima=Ardisia vesca;minutiflora=Ardisia minutiflora;mombachoana=Ardisia costaricensis;monteverdeana=Ardisia subcrenulata;morii=Ardisia costaricensis;neei=Ardisia subcrenulata;nicaraguensis=Ardisia compressa;nigrescens=Ardisia nigrescens;novitensis=Ardisia novitensis;oaxacana=Ardisia fendleri;oerstediana=Ardisia compressa;opaca=Ardisia opaca;ovalifolia=Badula ovalifolia;paniculata=Ardisia escallonioides;panurensis=Stylogyne nigricans;parvifolia=Ardisia costaricensis;parvipunctata=Ardisia hintonii;paschalis=Ardisia paschalis;pectinata=Ardisia pellucida subsp. pectinata;pellucida=Ardisia pellucida;pergracilis=Ardisia guianensis;pichinchana=Ardisia pichinchana;platyphylla=Stylogyne turbacensis subsp. turbacensis;pluriflora=Ardisia scheryi;polyantha=Ardisia standleyana;polydactyla=Ardisia standleyana;popayanensis=Ardisia popayanensis;principis=Ardisia guianensis;proctorii=Ardisia fendleri;raveniana=Ardisia fendleri;reflexa=Ardisia rigidifolia;reflexiflora=Ardisia compressa;revoluta=Ardisia revoluta;rigidifolia=Ardisia rigidifolia;rimiformis=Ardisia maxonii;rivasensis=Ardisia costaricensis;rusbyana=Stylogyne turbacensis subsp. turbacensis;salvadorensis=Ardisia compressa;samalana=Ardisia compressa;sanmartensis=Ardisia sanmartensis;santafeana=Ardisia fendleri;scheryi=Ardisia scheryi;semicrenata=Ardisia guianensis;siltepecana=Ardisia mexicana subsp. siltepecana;solanacea=Ardisia elliptica;spicigera=Ardisia bracteosa;standleyana=Ardisia standleyana;stenophylla=Hymenandra stenophylla;storkii=Ardisia storkii;subcrenulata=Ardisia subcrenulata;subsessilifolia=Ardisia subsessilifolia;tacarcunana=Ardisia brevis;tenuicaulis=Ardisia tenuicaulis;tenuis=Ardisia tenuis;terrabana=Ardisia geniculata;triangula=Ardisia costaricensis;utleyi=Ardisia costaricensis;veraguasensis=Ardisia compressa;whitei=Ardisia compressa;woodsonii=Ardisia maxonii;zeylanica=Ardisia elliptica
+=Icaria
+>fictilis=Miconia fictilis
+=Icarus
+>filiformis=Blechnum filiforme
+=Ichnanthus
+04sannuus;dasycoleus;hoffmannseggii;oplismenoides;piresii;tenuis
+5csadpressus;bambusiflorus;inconstans;mollis;nemorosus;pallens;ruprechtii;tectus;zehntneri
+5cwbreviscrobs;calvescens;ephemeroblepharis;glaber;hirtus;leiocarpus;longhi-wagnerae;longiglumis;nemoralis;panicoides;riedelii;robustus;tarumanensis
+5mwlancifolius;leptophyllus
++calvescens var. calvescens;calvescens var. scabrior;lancifolius var. lancifolius;lancifolius var. weberbaueri;pallens var. major;pallens var. pallens
+>acuminatus=calvescens var. calvescens;affinis=riedelii;almadensis=nemoralis;alsinoides=tenuis;altus=calvescens var. calvescens;amplifolius=ruprechtii;amplus=calvescens var. calvescens;angustifolius=tenuis;angustus=ephemeroblepharis;apiculatus=Parodiophyllochloa ovulifera;areolatus=pallens var. pallens;attenuatus=tenuis;auriculatus=calvescens var. scabrior;australiensis=Panicum australiense;axillaris=pallens var. pallens;bacularius=pallens var. major;bolivianus=ruprechtii;bradei=pallens var. major;brasiliensis=ruprechtii;breviacuminatus=tenuis;brevipaniculatus=pallens var. major;brevivaginatus=pallens var. pallens;camporum=Oedochloa camporum;candicans=hirtus;chaseae=calvescens var. calvescens;colonarius=nemorosus;confertus=pallens var. pallens;congestus=inconstans;conjunctus=Oedochloa mayarensis;cordatus=Oedochloa mayarensis;cynotis=glaber;damazianus=bambusiflorus;dewildemanii=Chevalierella dewildemanii;dispermus=Isachne disperma;drepanophyllus=riedelii;duidensis=lancifolius var. weberbaueri;erectus=calvescens var. calvescens;exilis=ruprechtii;fastigiatus=leiocarpus;firmus=tarumanensis;foliolosus=Panicum foliolosum;gardneri=Ocellochloa gardneri;glaberrimus=lancifolius var. lancifolius;glazioui=pallens var. major;goiasensis=ruprechtii;gracilis=nemorosus;grandifolius=Oedochloa grandifolia;harmandii=Panicum trachyrhachis;hispidus=calvescens var. calvescens;hitchcockii=pallens var. pallens;ichnodes=calvescens var. scabrior;indutus=calvescens var. calvescens;itacolumensis=ruprechtii;lagotis=nemoralis;lanceolatus=Oedochloa lanceolata;lasiochlamys=inconstans;latifolius=pallens var. pallens;lilloi=Oedochloa minarum;longiflorus=Homolepis longispicula;longifolius=ephemeroblepharis;longispiculus=glaber;luetzelburgii=calvescens var. scabrior;majusculus=Panicum majusculum;martianus=nemoralis;mayarensis=Oedochloa mayarensis;mexicanus=inconstans;minarum=Oedochloa minarum;montanus=inconstans;mueensis=Trichanthecium mueense;muelleri=Panicum muelleri;neblinaensis=ephemeroblepharis;nervosus=Oedochloa grandifolia;nubigenus=nemorosus;nubilis=nemorosus;oblongus=Ottochloa nodosa;pallidus=calvescens var. scabrior;papillatus=pallens var. pallens;parodii=ruprechtii;pauciflorus=Panicum pauciflorum;peruvianus=inconstans;petiolatus=nemoralis;petraeus=tenuis;pilosomarginatus=Oedochloa mayarensis;pilosus=tenuis;planotis=hirtus;polycladus=inconstans;polythyrsus=tenuis;procurrens=Oedochloa procurrens;pubescens=inconstans;ramosissimus=ruprechtii;reclinatus=inconstans;reclivis=inconstans;riparius=Oedochloa minarum;rondonii=breviscrobs;sabulosus=tenuis;scaberrimus=pallens var. pallens;sericans=inconstans;serratus=ephemeroblepharis;silvestris=calvescens var. scabrior;standleyi=Oedochloa standleyi;subinclusus=inconstans;subpellucidus=tenuis;sucrensis=tenuis;swallenii=pallens var. major;tamayonis=tenuis;tarijianus=ruprechtii;tenuifolius=nemorosus;tipuaniensis=pallens var. pallens;tonkinensis=pallens var. major;trinii=Renvoizea trinii;trinitensis=calvescens var. scabrior;umbraphilus=Oedochloa grandifolia;velutinus=inconstans;venezuelanus=tenuis;venturii=ruprechtii;verticillatus=calvescens var. scabrior;vestitus=calvescens var. scabrior;vicinus=pallens var. major;villosissimus=calvescens var. calvescens;villosus=dasycoleus;vimineus=calvescens var. calvescens;weberbaueri=lancifolius var. weberbaueri;wrightii=Oedochloa mayarensis
+=Ichnocarpus
+0ywfulvus;uliginosus
+1mwfrutescens
+>acuminatus=Amphineurion marginatum;affinis=frutescens;africanus=Apocynum africanum;afzelii=Secamone afzelii;andamanica=Micrechites andamanicus;archboldianus=Micrechites archboldianus;baillonii=Micrechites polyanthus;bantamensis=frutescens;bertieroides=Papuechites aambe;caryophyllatus=Aganosma heynei;cymosus=Aganosma cymosa;dasycalyx=frutescens;elegans=Aganosma cymosa var. elegans;fragrans=Trachelospermum lucidum;grandiflorus=Micrechites grandiflorus;himalaicus=Micrechites polyanthus;inflatus=Trachelospermum lucidum;jacquetii=Micrechites jacquetii;leptodictyus=frutescens;loureiroi=Apocynum africanum;macrocarpus=Amphineurion marginatum;malipoensis=Micrechites malipoensis;marginatus=Amphineurion marginatum;microcalyx=frutescens;moluccanus=frutescens;morlae=Pleiostachya pruinosa;navesii=frutescens;novoguineensis=Micrechites novoguineensis;oliganthus=Micrechites oliganthus;ovatifolius=frutescens;oxypetalus=frutescens;paniculatus=Anodendron parviflorum;parkinsonii=Micrechites parkinsonii;polyanthus=Micrechites polyanthus;pruinosus=Pleiostachya pruinosa;pubiflorus=Micrechites polyanthus;radicans=Micrechites polyanthus;rhombifolius=Micrechites rhombifolius;roxburghii=Kamettia caryophyllata;sabitae=Micrechites polyanthus;salomonensis=Micrechites rhombifolius;serpyllifolius=Micrechites serpyllifolius;sogerensis=frutescens;velutinus=Amphineurion marginatum;volubilis=frutescens;wallichii=Aganosma wallichii;wariana=Micrechites warianus;xanthogalax=Micrechites novoguineensis
+=Ichthyomethia
+>acuminata=Piscidia carthagenensis;americana=Piscidia carthagenensis;communis=Piscidia piscipula;cubensis=Piscidia cubensis;grandifolia=Piscidia grandifolia;havanensis=Piscidia havanensis;mollis=Piscidia mollis;piscipula=Piscidia piscipula
+=Ichthyophora
+>leptocarpa=Pouteria elegans
+=Ichthyosma
+>wehdemannii=Sarcophyte sanguinea;weinmannii=Sarcophyte sanguinea
+=Ichthyostoma
+7xdthulinii
+=Ichthyostomum
+>pygmaeum=Bulbophyllum pygmaeum
+=Ichthyothere
+---connata;cordata;davidsei;elliptica;garcia-barrigae;grandifolia;granvillei;latifolia;linearis;macdanielii;matogrossensis;mollis;palustris;pastazensis;perfoliata;peruviana;petiolata;ternifolia;woodii
+--scunabi;hirsuta;rufa;sasakiae;terminalis
+--wsuffruticosa
+1jwscandens
+5csquinquenervia
+?angustifolia;dubia;ulei
+>agrestis=quinquenervia;cearaensis=terminalis;curvifolia=terminalis;integrifolia=quinquenervia;ovata=quinquenervia;pruinosa=connata
+=Ichtyoselmis
+5mtmacrantha
++macrantha subsp. macrantha;macrantha subsp. porphyrantha
+=Icianthus
+>atratus=Streptanthus hyacinthoides;glabrifolius=Streptanthus hyacinthoides;hyacinthoides=Streptanthus hyacinthoides
+=Icica
+?acuchini;acuminata;rufa
+>abilo=Garuga floribunda var. floribunda;altissima=Protium altissimum;ambrosiaca=Protium heptaphyllum subsp. heptaphyllum;aracouchini=Protium aracouchini;attenuata=Protium attenuatum;bengalensis=Protium serratum;carana=Protium carana;confusa=Protium confusum;copal=Protium cubense;costaricensis=Protium costaricense;crassifolia=Protium giganteum var. crassifolium;cubensis=Protium cubense;cuspidata=Protium altissimum;decandra=Protium decandrum;dentata=Clausena anisata;enneandra=Protium decandrum;fragrans=Protium fragrans;glabra=Protium glabrum;goudotiana=Protium goudotianum;guianensis=Protium guianense;hedwigia=Protium balsamiferum;heptaphylla=Protium heptaphyllum;heterophylla=Protium aracouchini;hostmannii=Protium guianense;icicariba=Protium icicariba;indica=Protium serratum;insignis=Protium insigne;leptophloeos=Commiphora leptophloeos;leptostachya=Protium leptostachyum;lucida=Mauria heterophylla;macrophylla=Protium macrophyllum;maritima=Protium brasiliense;obovata=Protium copal;palmeri=Protium copal;panamensis=Protium panamense;parvifolia=Protium aracouchini;pentandra=Protium decandrum;pittieri=Protium pittieri;polybotrya=Protium polybotryum subsp. polybotryum;protium=Protium javanicum;pubescens=Protium unifoliolatum;rhynchophylla=Protium rhynchophyllum;salzmannii=Protium heptaphyllum subsp. heptaphyllum;sellowii=Protium icicariba var. icicariba;serrata=Bursera sarcopoda;sessiliflora=Protium tenuifolium subsp. sessiliflorum;simplicifolia=Protium unifoliolatum;spruceana=Protium spruceanum;surinamensis=Protium heptaphyllum subsp. heptaphyllum;tacamahaca=Protium heptaphyllum subsp. heptaphyllum;timoriensis=Pleiogynium timoriense;trianensis=Protium aracouchini;unifoliolata=Protium unifoliolatum;viridiflora=Protium guianense
+=Icicariba
+>simaruba=Bursera simaruba
+=Icicaster
+>planchonii=Santiria rubiginosa var. rubiginosa
+=Icicopsis
+>brasiliensis=Protium warmingianum;caudata=Protium sagotianum;ferruginea=Protium ferrugineum;insignis=Protium insigne;reticulata=Protium reticulatum;subserrata=Protium subserratum;tenuifolia=Protium tenuifolium
+=Icma
+>involucrata=Baccharis gilliesii
+=Icmane
+?nerifolia
+>heterophyla=Hakea drupacea
+=Icomum
+>albocandelabrum=Aeollanthus homblei;biformifolium=Aeollanthus subacaulis var. subacaulis;elongatum=Aeollanthus subacaulis var. linearis;ericoides=Aeollanthus subacaulis var. subacaulis;fouta-djalonense=Aeollanthus paradoxus;gambicola=Aeollanthus paradoxus;grandifolium=Aeollanthus subacaulis var. subacaulis;hockii=Orthosiphon allenii;lineare=Aeollanthus subacaulis var. linearis;paradoxum=Aeollanthus paradoxus;salicifollum=Aeollanthus subacaulis var. subacaulis;subacaule=Aeollanthus subacaulis;tuberculatum=Aeollanthus subacaulis var. subacaulis
+=Icosandra
+>rufescens=Cryptocarya alba
+=Icosinia
+>paniculata=Cola acuminata
+=Icostegia
+>flava=Clusia flava
+=Icotorus
+>montanus=Physocarpus monogynus
+=Icthyoctonum
+>madagascariensis=Lonchocarpus madagascariensis
+=Ictinus
+>gorterioides=Gorteria diffusa subsp. diffusa;piloselloides=Gorteria piloselloides
+=Ictodes
+>foetidus=Symplocarpus foetidus
+=Icuria
+9asdunensis

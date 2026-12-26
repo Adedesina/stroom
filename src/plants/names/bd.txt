@@ -1,0 +1,6 @@
+=Bdallophytum
+41samericanum;andrieuxii;oxylepis
+41wcaesareum
+>bambusarum=americanum;ceratantherum=americanum
+=Bdellium
+>africanum=Commiphora africana var. africana

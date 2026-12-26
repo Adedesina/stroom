@@ -1,0 +1,8 @@
+=Oakes-amesia
+>cryptantha=Ornithocephalus cryptanthus
+=Oakesia
+>conradii=Corema conradii;floridana=Uvularia floridana;puberula=Uvularia puberula;sessilifolia=Uvularia sessilifolia
+=Oakesiella
+>floridana=Uvularia floridana;nitida=Uvularia puberula;puberula=Uvularia puberula;sessilifolia=Uvularia sessilifolia
+=Oaxacania
+>malvifolia=Hofmeisteria malvifolia

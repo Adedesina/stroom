@@ -20,6 +20,7 @@ import { OPEN_SITE, rid } from './model.js';
 import { newProject } from './history.js';
 import { union, difference, ringArea, centerline, pathLength, pointAt, closest } from './walls.js';
 import { RULES } from './rules.js';
+import { bare } from './materials.js';
 
 export const L1 = 'unit-1';
 export const levelHeightDefault = () => RULES.floorToFloor.value;   // inches
@@ -47,12 +48,12 @@ export const storeOf = (p, id) => { const s = sourceOf(p, id); return s === L1 ?
 // every level drawn from the same stream as this one, itself included
 export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === sourceOf(p, id));
 const STORE = ['shell', 'branches', 'current', 'head'];
-// A copy of a level's history leaves out the steps that set level heights and slabs or deleted a level: those are about the building, not this floor.
+// A copy of a level's history leaves out the steps that set level heights and slabs, deleted a level or changed a material: those are about the building, not this floor.
 const take = (st) => {
   const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
   for (const b of Object.values(c.branches || {})) {
-    const mine = (o) => o.t !== 'setLevel' && o.t !== 'dropLevel', keep = (n) => b.ops.slice(0, n).filter(mine).length;
-    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine); if (b.redo) b.redo = b.redo.filter(mine);
+    const mine = (o) => o.t !== 'setLevel' && o.t !== 'dropLevel' && !!bare(o), keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine).map(bare); if (b.redo) b.redo = b.redo.filter(mine).map(bare);
   }
   return c;
 };
@@ -141,7 +142,8 @@ export function putLevels(p, to, from) { let kept = 0; for (const [id, v] of Obj
 // windows in them. Doors are left out: a front door does not repeat on the floor above. If nothing is enclosed yet,
 // every wall is copied. New ids, so each level's elements are its own.
 // tall: the level's height. An opening that reaches past it comes up into the new level by itself (through.js), so it is not copied
-export function outsideWallOps(s, A, tall = Infinity) {
+// the walls with a room on one side and outdoors on the other
+export function outsideWalls(s, A) {
   const outside = new Set();
   const roomAt = (x, y) => { const i = Math.floor(x) - A.ox, j = Math.floor(y) - A.oy; return i >= 0 && j >= 0 && i < A.W && j < A.H && !A.rooms[A.roomOf[j * A.W + i]]?.out ? A.roomOf[j * A.W + i] : -1; };
   for (const g of A.geo.walls.values()) {
@@ -154,7 +156,10 @@ export function outsideWallOps(s, A, tall = Infinity) {
       if ((roomAt(q[0] + n[0] * k, q[1] + n[1] * k) >= 0) !== (roomAt(q[0] - n[0] * k, q[1] - n[1] * k) >= 0)) { outside.add(g.id); break; }
     }
   }
-  const ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];
+  return [...outside];
+}
+export function outsideWallOps(s, A, tall = Infinity) {
+  const outside = new Set(outsideWalls(s, A)), ids = outside.size ? [...outside] : Object.keys(s.walls), map = {}, ops = [];
   for (const id of ids) {
     const w = s.walls[id]; if (!w) continue;
     const nid = rid('w'); map[id] = nid;

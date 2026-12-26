@@ -28,7 +28,9 @@ export const ICONS = Object.fromEntries([
   A('grid', { t: 'Structural grid', c: `${circ(8, 5, 2.4)}${circ(17, 5, 2.4)}`, s: 'M8 7.4v14M17 7.4v14M3 12h18.5M3 18h18.5', f: 1 }),
   // circulation
   A('stair', { t: 'Stair', c: 'M2.8 20.2h4.6v-4H12v-4h4.6v-4h4.6v12z', s: 'M4.5 11.6 14.4 3', f: 1 }),
+  A('landing', { t: 'Landing', c: 'M2.8 20.5v-3.4h3.6v-3.4h9.8v-3.4h3.6V6.900h1.400v13.600z', s: 'M6.8 8.300h9M6.8 8.300l2-2M6.8 8.300l2 2M15.800 8.300l-2-2M15.800 8.300l-2 2', f: 1 }),
   A('ramp', { t: 'Ramp', c: 'M2.8 19.5 21.2 11.5v8z', s: 'M4.5 14 19.5 7.4M4.5 14v4M19.5 7.4v4', f: 1 }),
+  A('closet', { t: 'Closet', c: 'M3.5 3.5h17v6.500h-10.500v10.500h-6.500z', s: 'M6.700 20V6.700H20M9.500 5v3.400M12.500 5v3.400M15.500 5v3.400M18.300 5v3.400M5 12.500h3.400M5 15.500h3.400M5 18.200h3.400', f: 1 }),
   A('lift', { t: 'Elevator', c: 'M4.5 3.5h15v14h-15z', s: 'M4.5 3.5 19.5 17.5M19.5 3.5 4.5 17.5', f: 'M7.5 19.6h9v1.8h-9z', k: 'M7.5 19.6h9v1.8h-9z' }),
   // floors
   A('slab', { t: 'Slab', c: 'M12 5.5 21 10.2 12 15 3 10.2z', s: 'M3 10.2v3.6l9 4.7 9-4.7v-3.6M12 15v3.5', f: 1 }),
@@ -64,6 +66,7 @@ export const ICONS = Object.fromEntries([
   // documentation
   A('dims', { t: 'Dimensions', c: 'M4 14.5l3-5M17 14.5l3-5', s: 'M2.5 12h19M5.5 5.5v13M18.5 5.5v13' }),
   A('note', { t: 'Annotation', c: 'M3.5 20.5 10 11.5h11M3.5 20.5l.6-4.2M3.5 20.5l3.8-1.9', s: 'M11 8h8M11 4.5h10' }),
+  A('print', { t: 'Print', c: 'M3.5 9h17v8h-3.500v-3h-10v3H3.500z', s: 'M7 9V3.500h10V9M7 14v6.500h10V14M9.500 16.500h5M9.500 18.500h5', f: 'M3.5 9h17v8h-3.500v-3h-10v3H3.500z' }),
   A('sheet', { t: 'Sheet', c: 'M3.5 4h17v16h-17z', s: 'M14.5 4v16M6 7h6v6H6zM6 10.5h3M16.5 16.5h2M16.5 14h2', f: 'M14.5 4h6v16h-6z' }),
   A('export', { t: 'Export', c: 'M12 14.5v-11M8.2 7.3 12 3.5l3.8 3.8', s: 'M4 12.5v8h16v-8' }),
   // site
@@ -80,6 +83,7 @@ export const ICONS = Object.fromEntries([
   A('one', { t: 'Only this one', c: 'M9 18.5V11a3 3 0 0 1 6 0v7.5', s: 'M2.5 18.5h19', d: 'M2.5 15v-3a2 2 0 0 1 3.5-1.3M21.5 15v-3a2 2 0 0 0-3.5-1.3', f: 'M9 18.5V11a3 3 0 0 1 6 0v7.5z' }), A('all', { t: 'The whole row', c: 'M3 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5M9.8 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5M16.6 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5', s: 'M1.5 18.5h21', f: 'M3 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5zM9.8 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5zM16.6 18.5V12a2.2 2.2 0 0 1 4.4 0v6.5z' }),
   A('ends-half', { t: 'Half a gap at the ends', c: 'M2.5 4v16M21.5 4v16', s: 'M5 18V9h4.5v9M14.5 18V9H19v9', f: 'M5 18V9h4.5v9zM14.5 18V9H19v9z' }), A('ends-full', { t: 'A whole gap at the ends', c: 'M2.5 4v16M21.5 4v16', s: 'M6.8 18V9h3.6v9M13.6 18V9h3.6v9', f: 'M6.8 18V9h3.6v9zM13.6 18V9h3.6v9z' }), A('ends-none', { t: 'No gap at the ends', c: 'M2.5 4v16M21.5 4v16', s: 'M2.5 18V9H8v9M16 18V9h5.5v9', f: 'M2.5 18V9H8v9zM16 18V9h5.5v9z' }),
   A('glazed', { t: 'Glazed', c: 'M5 20.5V11a7 7 0 0 1 14 0v9.5z', s: 'M12 4v16.5M5 11h14M7.5 17l2.5-2.5M14.5 17l2.5-2.5' }), A('empty', { t: 'Open, no glass', c: 'M5 20.5V11a7 7 0 0 1 14 0v9.5M2.5 20.5H5M19 20.5h2.5', f: 'M5 20.5V11a7 7 0 0 1 14 0v9.5z' }),
+  A('front', { t: 'Put on top', c: 'M3.5 14.5 12 10l8.5 4.5L12 19z', s: 'M12 9.5V2.8M8.8 5.8 12 2.6l3.2 3.2', f: 1 }),
   A('copy', { t: 'Duplicate', c: 'M8.5 8.5h12v12h-12z', s: 'M15.5 5.5v-2h-12v12h2', f: 1 }), A('trash', { t: 'Delete', c: 'M5.5 7.5l1 13h11l1-13', s: 'M3.5 7.5h17M9 7.5V4h6v3.5M10 11v6M14 11v6' }), A('fit', { t: 'Fit the view', c: 'M3.5 8.5v-5h5M15.5 3.5h5v5M20.5 15.5v5h-5M8.5 20.5h-5v-5' }),
   A('night', { t: 'Dark drawing', c: 'M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z', f: 1 }), A('tune', { t: 'Arrange', c: `${circ(8.5, 7, 2.2)}${circ(15.5, 17, 2.2)}`, s: 'M2.5 7h3.8M10.7 7h10.8M2.5 17h10.8M17.7 17h3.8', f: 1 }), A('more', { t: 'More', c: `${circ(5, 12, 1.2)}${circ(12, 12, 1.2)}${circ(19, 12, 1.2)}`, f: 1 }),
   A('cards', { t: 'Cards', c: 'M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7z', s: 'M3.5 13.5h7v7h-7zM13.5 13.5h7v7h-7z', f: 'M3.5 3.5h7v7h-7zM13.5 3.5h7v7h-7z' }), A('names', { t: 'Names and sizes', c: 'M3.5 5h17M3.5 10.5h11', s: 'M3.5 18h17M3.5 16v4M20.5 16v4' }), A('detail', { t: 'Detail', c: 'M4 4h16v16H4z', s: 'M7 7h10v10H7zM10 10h4v4h-4z' }),

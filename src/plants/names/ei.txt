@@ -1,0 +1,43 @@
+=Eichhornia
+>aquatica=Pontederia azurea;azurea=Pontederia azurea;caracasana=Pontederia paradoxa;cordifolia=Pontederia crassipes;costaricana=Pontederia paradoxa;crassicaulis=Pontederia crassipes;crassipes=Pontederia crassipes;diversifolia=Pontederia diversifolia;graminea=Heteranthera seubertiana;heterosperma=Pontederia heterosperma;martiana=Pontederia paniculata;martiusiana=Pontederia paniculata;meyeri=Pontederia meyeri;natans=Pontederia natans;paniculata=Pontederia paniculata;paradoxa=Pontederia paradoxa;pauciflora=Pontederia natans;schultesiana=Pontederia paradoxa;speciosa=Pontederia crassipes;subovata=Pontederia subovata;tricolor=Pontederia paniculata;venezuelensis=Pontederia heterosperma
+=Eichlerago
+>tysoniana=Prostanthera tysoniana
+=Eichlerangraecum
+>birrimense=Angraecum birrimense;eichlerianum=Angraecum eichlerianum;infundibulare=Angraecum infundibulare;spectabile=Angraecum spectabile
+=Eichleria
+>albescens=Manilkara valenzuelana;blanchetiana=Rourea blanchetiana;discolor=Manilkara discolor;lucida=Rourea discolor
+=Eichlerina
+>densiflora=Struthanthus quercicola;deppeana=Struthanthus deppeanus;elegans=Struthanthus elegans;liebmannii=Struthanthus deppeanus;orbicularis=Struthanthus orbicularis;rhynchophylla=Struthanthus rhynchophyllus;vulgaris=Struthanthus marginatus
+=Eichlerodendron
+>calophyllum=Xylosma intermedia;intermedium=Xylosma intermedia;mexicanum=Xylosma intermedia;paucinervosum=Xylosma paucinervosa
+=Eichwaldia
+>oxiana=Reaumuria oxiana;persica=Reaumuria persica
+=Eidothea
+--uhardeniana
+9aszoexylocarya
+=Eigia
+04dlongistyla
+=Eilemanthus
+>strobilifer=Indigofera strobilifera
+=Einadia
+>allanii=Chenopodium allanii;hastata=Chenopodium robertianum;linifolia=Chenopodium nutans subsp. linifolium;nutans=Chenopodium nutans;polygonoides=Chenopodium polygonoides;triandra=Chenopodium triandrum;trigonos=Chenopodium trigonon
+=Einomeia
+>berlandieri=Aristolochia micrantha;bracteata=Aristolochia pentandra;brevipes=Aristolochia brevipes;hastata=Aristolochia pentandra;pentandra=Aristolochia pentandra
+=Einsteinia
+>sericantha=Kutchubaea sericantha;speciosa=Kutchubaea sericantha
+=Eionitis
+>chiovendae=Oldenlandia chiovendae;psammophila=Oldenlandia richardsonioides
+=Eirmocephala
+8cwbrachiata;cainarachiensis;megaphylla
+=Eisenmannia
+>clandestina=Blainvillea acmella
+=Eisocreochiton
+>bracteatus=Creochiton bracteata;furfuracea=Creochiton furfuracea;monticola=Creochiton monticola
+=Eitenia
+---polyseta;praxeloides
+=Eithea
+>blumenavia=Zephyranthes blumenavia;lagopaivae=Zephyranthes lagopaivae
+=Eizaguirrea
+>candollei=Leucheria floribunda;cirsioides=Leucheria floribunda;sonchifolia=Leucheria floribunda
+=Eizia
+8cwmexicana

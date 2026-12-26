@@ -1,0 +1,12 @@
+=Tweeddalea
+4twmultiflora
+5mwbauensis;bulbifera;confinis;dulosa;erecta;hayana;iliata;jitinae;maelii;mayoana;monoplacenta;nicolsonii;roseospatha
+>schottii=Schismatoglottis schottii
+=Tweedia
+1pubrunonis
+5ctaucaensis
+5custipitata
+84uandina;birostrata;echegarayi
+>australis=Diplolepis australis;brevipes=birostrata;coerulea=Oxypetalum coeruleum;confertiflora=birostrata;floribunda=Oxypetalum solanoides;hookeri=birostrata;macrolepis=Oxypetalum macrolepis;obliquifolia=birostrata;odonellii=Diplolepis australis;pubescens=Oxypetalum solanoides;rosea=Oxypetalum solanoides;solanoides=Oxypetalum solanoides;versicolor=Oxypetalum coeruleum
+=Twisselmannia
+>californica=Tropidocarpum californicum

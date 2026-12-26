@@ -16,10 +16,13 @@ export function garageNeeds(up, head) {
 }
 const add = (p, q, k) => [p[0] + q[0] * k, p[1] + q[1] * k];
 // what the plan and the checks need, on the solved opening g: A, B its two ends, side the way into the garage
-// bow: on a curved wall, how far its middle stands in from the straight line between A and B, on this side (cells). The door hangs clear of it
+// bow: on a curved wall, how far its middle stands in from the straight line between A and B, on this side (cells). The door hangs straight across, on the inside of its two jambs, so shut it does close the opening
+// how far a wall curves across a width of it, from the straight line between its two ends (cells), and whether a garage door, which is straight, can go there
+export function bowAt(F, s, width) { const A = F.at(s).p, B = F.at(s + width).p, L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1; let b = 0; for (let i = 1; i < 12; i++) { const p = F.at(s + (width * i) / 12).p; b = Math.max(b, Math.abs((p[0] - A[0]) * (B[1] - A[1]) - (p[1] - A[1]) * (B[0] - A[0])) / L); } return b; }
+export const tooBent = (bow) => bow * CELL > RULES.garageBow.value;
 export function garageShape(g, o, A, B, side, bow = 0) {
-  const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = garageNeeds(o.up, o.head), k = g.t / 2 + Math.max(0, bow);
-  const P = (a, d) => add(add(A, u, a / CELL), side, k + d / CELL), W = L * CELL, rect = (a0, a1, d0, d1) => [P(a0, d0), P(a1, d0), P(a1, d1), P(a0, d1)], back = -(g.t + Math.abs(bow)) * CELL; g.bow = Math.abs(bow); g.off = k;
+  const L = Math.hypot(B[0] - A[0], B[1] - A[1]) || 1, u = [(B[0] - A[0]) / L, (B[1] - A[1]) / L], N = garageNeeds(o.up, o.head), k = g.t / 2;
+  const P = (a, d) => add(add(A, u, a / CELL), side, k + d / CELL), W = L * CELL, rect = (a0, a1, d0, d1) => [P(a0, d0), P(a1, d0), P(a1, d1), P(a0, d1)], back = -(g.t + Math.max(0, -bow)) * CELL; g.bow = Math.abs(bow); g.into = Math.max(0, bow); g.off = k;
   Object.assign(g, { up: o.up, head: o.head, need: N, u, inn: side, A0: A, W, open: rect(0, W, 0, N.back), guides: [rect(-3, -1, 0, N.back), rect(W + 1, W + 3, 0, N.back)], room: rect(-N.side, W + N.side, 0, N.back), leafLine: [P(0, 1), P(W, 1)] });
   if (N.out) g.outward = rect(0, W, back, back - N.out);
   // what it sweeps at the floor: a strip along the wall, and in front of it when its foot swings out

@@ -1,0 +1,11 @@
+=Svenhedinia
+>minor=Magnolia minor;truncata=Magnolia orbiculata
+=Svenkoeltzia
+5mscongestiflora;luzmariana;patriciae
+>pamelae=congestiflora
+=Svensonia
+>hyderabadensis=Chascanum hyderabadense;laeta=Chascanum laetum;moldenkei=Chascanum moldenkei;pterygocarpa=Chascanum laetum
+=Sventenia
+>bupleuroides=Sonchus bupleuroides
+=Svitramia
+>canescens=Pleroma bandeirae;hatschbachii=Pleroma gertii;integerrima=Pleroma integerrimum;minor=Pleroma minus;petiolata=Pleroma petiolatum;pulchra=Pleroma bandeirae;wurdackiana=Pleroma wurdackianum

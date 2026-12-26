@@ -1,0 +1,46 @@
+=Ida
+5twalexportillae;andreettae;angustitepala;barringtoniae;castanea;ciliata;cinnabarina;cobbiana;dunstervillei;dyeriana;ecuadorensis;ejirii;gigantea;insolita;jamesiorum;jimenezii;lacheliniae;lanipes;lata;linguella;mejia;nana;pegueroi;rikii;rossyi;shigerui;uribei;× monopampanensis;× tornemezae;× troyanoi
+5vwbarrowiorum;heynderycxii;reichenbachii
+5xwacaroi;ariasii;costata;fimbriata;fulvescens;hirtzii;laciniata;lionetii;maxibractea;peruviana;priscilae
+5ywgrandis
+5zwdiastasia;locusta
+60wmunaensis
++andreettae var. andreettae;andreettae var. pallida
+>carina=fimbriata;fragrans=ciliata;hajekii=diastasia;labelloviridis=gigantea
+=Idahoa
+04tscapigera
+=Idalia
+>albiflora=Convolvulus siculus subsp. elongatus
+=Idanthisa
+?ligustrina
+=Ideleria
+>capensis=Cyathocoma hexandra;hexandra=Cyathocoma hexandra;neesii=Cyathocoma hexandra
+=Idenburgia
+>arfakensis=Sphenostemon arfakensis;elaeocarpoides=Nouhuysia elaeocarpoides;novoguineensis=Nouhuysia novoguineensis;pachyphylla=Nouhuysia pachyphylla;pauciflora=Sphenostemon papuanus
+=Idertia
+7zwaxillaris
+>mildbraedii=axillaris;morsonii=axillaris
+=Idesia
+9atpolycarpa
+>fujianensis=polycarpa
+=Idianthes
+>pulchra=Crepis pulchra
+=Idimanthus
+9dwamorphophalloides
+=Idiogramma
+>microphylla=Cerosora microphylla
+=Idiopappus
+---saloyensis
+>quitensis=saloyensis
+=Idiopteris
+>hookeriana=Pteris hookeriana
+=Idiospermum
+9awaustraliense
+=Idiothamnus
+---clavisetus;lilloi;orgyaloides;pseudorgyalis
+=Idothea
+>altissima=Drimia altissima;barteri=Drimia altissima;burchellii=Drimia elata;ciliaris=Drimia elata;concolor=Drimia elata;cowanii=Dipcadi cowanii;drimioides=Drimia physodes;elata=Drimia elata;humilis=Drimia elata;laxiflora=Drimia zambesiaca;ludwigii=Ledebouria ensifolia;marginata=Drimia marginata;media=Drimia media;physodes=Drimia physodes;purpurascens=Drimia purpurascens;pusilla=Drimia elata;rigidifolia=Drimia media;robusta=Drimia elata;villosa=Drimia elata
+=Idothearia
+>ciliaris=Drimia elata;elata=Drimia elata;humilis=Drimia elata;media=Drimia media;purpurascens=Drimia purpurascens;pusilla=Drimia elata;villosa=Drimia elata
+=Idria
+>columnaria=Fouquieria columnaris

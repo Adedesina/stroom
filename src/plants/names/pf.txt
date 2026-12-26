@@ -1,0 +1,33 @@
+=Pfaffia
+--sbrunae;rotundifolia
+--wdensipellita;eriocephala
+1pwmiraflorensis;tayronensis
+1ssfruticulosa
+5csgleasonii;helichrysoides;tuberculosa
+5cuninae
+5osargyrea;jubata;sericantha;siqueiriana;townsendii
+5qstuberosa
+74sglomerata
+7xselata
+7xwpatiensis
+84saphylla;cipoana;gnaphalioides;hirtula;nudicaulis;rupestris;sarcophylla;velutina
+84wiresinoides
+8csacutifolia;denudata;glabrata;minarum
++fruticulosa var. diffusa;fruticulosa var. fruticulosa
+>aurata=Pedersenia argentata;bangii=Hebanthe occidentalis var. bangii;brachiata=Hebanthe occidentalis var. occidentalis;cinerea=sericantha;completa=Pedersenia completa;costaricensis=Pedersenia costaricensis;divergens=glomerata;dunaliana=glomerata;equisetiformis=Gomphrena equisetiformis;erianthos=Hebanthe erianthos;eriophylla=Gomphrena eriophylla;fiebrigii=glomerata;glabratoides=Quaternella glabratoides;glabrescens=glomerata;glauca=glomerata;grandiflora=Hebanthe grandiflora;guianensis=Sertuernera guianensis;holosericea=Gomphrena vaga;hookeriana=Hebanthe grandiflora;lanata=gnaphalioides;laurifolia=Hebanthe erianthos;luzuliflora=glomerata;meridensis=Alternanthera lanceolata;occidentalis=Hebanthe occidentalis;paniculata=Hebanthe erianthos;paraguayensis=Hebanthe erianthos;poiretiana=gnaphalioides;puberula=Alternanthera puberula;pulverulenta=Hebanthe pulverulenta;reticulata=Hebanthe reticulata;rufa=Alternanthera rufa;schomburgkii=Sertuernera schomburgkii;sericea=tuberosa;soratensis=Gomphrena mandonii;spicata=Hebanthe spicata;stenophylla=glomerata;tenuis=gnaphalioides;tomentosa=gnaphalioides;vana=glomerata;villosa=Alternanthera martii
+=Pfeiffera
+--dboliviana
+1xsasuntapatensis;miyagawae;paranganiensis
+8nsianthothele;monacantha
++monacantha subsp. kimnachii;monacantha subsp. monacantha
+>brevispina=Lymanbensonia brevispina;cereiformis=ianthothele;crenata=Lymanbensonia crenata;erecta=ianthothele;gracilis=ianthothele;incahuasina=monacantha subsp. monacantha;mataralensis=ianthothele;micrantha=Lymanbensonia micrantha;multigona=ianthothele
+=Pfeifferago
+>ferruginea=Codia ferruginea;floribunda=Codia montana;montana=Codia montana;obcordata=Codia spatulata;spathulata=Codia spatulata
+=Pfeifferia
+>suaveolens=Cuscuta suaveolens
+=Pfitzeria
+>schaeferi=Comparettia schaeferi
+=Pfosseria
+>bithynica=Scilla bithynica
+=Pfundia
+>arvensis=Ranunculus arvensis

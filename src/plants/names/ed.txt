@@ -1,0 +1,66 @@
+=Edanthe
+>veraepacis=Chamaedorea tepejilote
+=Edanyoa
+>difformis=Bolbitis difformis
+=Edbakeria
+>madagascariensis=Pearsonia madagascariensis
+=Eddya
+>gossypina=Tiquilia gossypina;hispidissima=Tiquilia hispidissima
+=Edechia
+>inermis=Guettarda odorata;spinosa=Guettarda divaricata
+=Edemias
+>aegyptiaca=Nidorella aegyptiaca;gouanii=Eschenbachia gouanii
+=Edgaria
+>darjeelingensis=Herpetospermum darjeelingense
+=Edgeworthia
+7xtchrysantha
+7ztalbiflora;gardneri
+7zueriosolenoides;longipes
+>buxifolia=Sideroxylon mascatense;papyrifera=chrysantha;tomentosa=chrysantha
+=Edisonia
+>pubiflora=Chthamalia pubiflora
+=Editeles
+>thymifolia=Lythrum thymifolia
+=Edithcolea
+8zdgrandis
+>sordida=grandis
+=Edithea
+?schiblii
+>floribunda=Deppea schultzei;guerrerensis=Deppea guerrerensis;miahuatlanica=Deppea miahuatlantica;oaxacana=Deppea oaxacana;rupicola=Deppea rupicola;serboi=Deppea serboi;sousae=Deppea sousae
+=Edmondia
+---fasciculata;pinifolia;sesamoides
+>bicolor=sesamoides;bracteata=sesamoides;spectabilis=Calycophysum spectabile;splendens=sesamoides
+=Edmonstonia
+>pacifica=Tetrathylacium macrophyllum
+=Edmundoa
+1xwambigua;lindenii;perplexa
+=Edosmia
+>gairdneri=Perideridia gairdneri;montana=Perideridia gairdneri;neurophylla=Pterygopleurum neurophyllum;oregana=Perideridia oregana;praealta=Perideridia gairdneri
+=Edraianthus
+5ctcaespitosus;canescens;dalmaticus;horvatii;pilosulus;pubescens;pulevicii;sutjeskae;tarae;× lakusicii;× murbeckii
+5otglisicii;graminifolius;pumilio;serpyllifolius;tenuifolius;wettsteinii;× intermedius
+84taustralis;dinaricus;hercegovinus;niveus;serbicus;stankovicii
++wettsteinii subsp. lovcenicus;wettsteinii subsp. wettsteinii
+?× linifolius
+>albanicus=graminifolius;calaminthifolius=Campanula orphanidea;caricinus=tenuifolius;caudatus=dalmaticus;croaticus=graminifolius;jugoslavicus=graminifolius;kitaibelii=graminifolius;montenegrinus=graminifolius;owerinianus=Muehlbergella oweriniana;parnassicus=Campanula parnassica;siculus=graminifolius;thymifolius=serpyllifolius;vesovicii=graminifolius;zogovicii=graminifolius
+=Edrastima
+04uuniflora
+0csangolensis;goreensis
+0cucephalotes
+0cwtrinervia
++goreensis var. goreensis;goreensis var. trichocaula
+=Edritria
+>compressa=Carex canescens subsp. canescens;concinna=Carex concinna;dasycarpa=Carex dasycarpa;digitalis=Carex digitalis;ferruginea=Carex ferruginea;formosa=Carex formosa;glaucescens=Carex glaucescens;laevigata=Carex laevigata;linkii=Carex distachya subsp. distachya;livida=Carex livida;mucronata=Carex mucronata;paludosa=Carex acutiformis;parviflora=Carex parviflora;petraea=Carex rupestris subsp. rupestris;pubescens=Carex hirtifolia;recurva=Carex cherokeensis;rupestris=Carex rupestris;schkuhrii=Carex liparocarpos subsp. bordzilowskii;supina=Carex supina;sylvatica=Carex sylvatica;viridula=Carex oederi var. oederi;vulpina=Carex vulpina
+=Eduandrea
+5cwselloana
+=Eduardoregelia
+>heterophylla=Tulipa heterophylla
+=Edusaron
+>canadense=Desmodium canadense
+=Edwardia
+>acuminata=Cola acuminata;argentea=Cola argentea;caricifolia=Cola caricifolia;cauliflora=Cola cauliflora;clavata=Cola clavata;digitata=Cola digitata;ficifolia=Cola ficifolia;gabonensis=Cola gabonensis;heterophylla=Cola heterophylla;laurifolia=Cola laurifolia;lurida=Cola acuminata;quinqueloba=Sterculia quinqueloba
+=Edwardsia
+?parvifolia
+>cassioides=Sophora cassioides;chilensis=Sophora macrocarpa;chrysophylla=Sophora chrysophylla;denudata=Sophora denudata;eximia=Sophora macrocarpa;fernandeziana=Sophora fernandeziana;grandiflora=Sophora tetraptera;griffithii=Sophora mollis subsp. griffithii;hortensis=Sophora mollis subsp. mollis;hydaspica=Sophora mollis subsp. mollis;intermedia=Sophora tetraptera;macnabiana=Sophora macnabiana;macrophylla=Sophora tetraptera;maderaspatana=Sophora velutina subsp. velutina;masafuerana=Sophora masafuerana;microphylla=Sophora microphylla;minima=Sophora tetraptera;mollis=Sophora mollis;myriophylla=Sophora tetraptera;nitida=Sophora denudata;persica=Sophora mollis subsp. mollis;prostrata=Sophora prostrata;reedeana=Sophora reedeana;tetraptera=Sophora tetraptera;toromiro=Sophora toromiro;unifoliata=Sophora chrysophylla
+=Edwinia
+>americana=Jamesia americana;californica=Jamesia americana var. americana;macrocalyx=Jamesia americana var. macrocalyx;wrightii=Fendlera rupicola

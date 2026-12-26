@@ -1,0 +1,113 @@
+=Wodyetia
+9awbifurcata
+=Woehleria
+>serpyllifolia=Iresine cubensis
+=Wokoia
+>rhopalocarpa=Pichonia rhopalocarpa
+=Wolffia
+4cscylindracea;globosa;microscopica;neglecta
+4ctborealis
+4cuarrhiza;australiana;brasiliensis;columbiana
+4cwangusta;elongata
+>conguensis=Wolffiella welwitschii;delilei=Wolffiella hyalina;denticulata=Wolffiella denticulata;floridana=Wolffiella gladiata;gladiata=Wolffiella gladiata;hyalina=Wolffiella hyalina;lingulata=Wolffiella lingulata;michelii=arrhiza;oblonga=Wolffiella oblonga;papulifera=brasiliensis;punctata=brasiliensis;repanda=Wolffiella repanda;schleidenii=globosa;welwitschii=Wolffiella welwitschii
+=Wolffiella
+4csdenticulata;hyalina;lingulata;oblonga;repanda;rotunda;welwitschii
+4cugladiata
+4cwcaudata;neotropica
+>floridana=gladiata;monodii=hyalina
+=Wolffiopsis
+>welwitschii=Wolffiella welwitschii
+=Wolfia
+?brasiliensis
+>spectabilis=Eulophia nuda
+=Wolkensteinia
+>theophrasta=Ouratea theophrasta
+=Wollastonia
+---elongata;glabrata;serrulata
+5ctdentata
+5ouuniflora
+74wbiflora
+84wlifuana
++biflora var. biflora;biflora var. canescens;biflora var. ryukyuensis
+?javana;javanica;lantanoides;repens
+>asperrima=Lipoblepharis asperrima;bryanii=Lipochaeta bryanii;canescens=biflora var. canescens;ecliptoides=Eclipta platyglossa subsp. platyglossa;fauriei=Lipochaeta fauriei;forsteriana=uniflora;horsfieldiana=Indocypraea montana;insularis=Acunniana procumbens;integrifolia=Lipochaeta integrifolia;junghuhniana=Lipoblepharis asperrima;kamolensis=Lipochaeta kamolensis;lavarum=Lipochaeta lavarum;micrantha=Lipochaeta micrantha;moluccana=Quadribractea moluccana;montana=Indocypraea montana;peduncularis=Lipoblepharis asperrima;perdita=Lipochaeta perdita;populifolia=Lipochaeta populifolia;procumbens=Acunniana procumbens;prostrata=dentata;remyi=Lipochaeta remyi;scaberrima=Indocypraea montana;scabriuscula=Lipoblepharis asperrima;strigulosa=biflora var. biflora;subcordata=Lipochaeta subcordata;tenuifolia=Lipochaeta tenuifolia;tenuis=Lipochaeta tenuis;urticifolia=Lipoblepharis urticifolia;venosa=Lipochaeta venosa;waimeaensis=Lipochaeta waimeaensis;zanzibarensis=biflora var. biflora;zollingeriana=Lipoblepharis urticifolia subsp. urticifolia
+=Wollemia
+9aunobilis
+=Wollemiaster
+--ucordatus
+=Woodburnia
+9awpenduliflora
+=Woodfordia
+6zsuniflora
+7zsfruticosa
+>floribunda=fruticosa;tomentosa=fruticosa
+=Woodia
+5cumucronata;singularis;verruculosa
+>marginata=mucronata;trifurcata=mucronata;trilobata=Xysmalobium undulatum var. undulatum
+=Woodianthus
+7xssotoi
+=Woodiella
+>sympetala=Monoon sympetalum
+=Woodiellantha
+>grandifolia=Monoon sympetalum;sympetala=Monoon sympetalum
+=Woodrowia
+>diandra=Dimeria stapfiana
+=Woodsia
+---angolensis;canescens;cinnamomea;cochisensis;cystopteroides;gorovoii;guizhouensis;indusiosa;kangdingensis;macrospora;mexicana;oblonga;obtusa;oregana;phillipsii;pilosa;plummerae;shensiensis;sinica;× abbeae
+--tasiatica;cycloloba;hancockii;kungiana;lanosa;pinnatifida;pseudopolystichoides;rosthorniana;scopulina;taigischensis;× kansana;× maxonii;× tryonis
+--uelongata;hieronymi;neomexicana
+--wpubescens
+4tapallida
+4ttandersonii;okamotoi
+4tujujuiensis;montevidensis
+5ctalpina;caucasica;pulchella
+5jtcalcarea;glabella;macrochlaena;manchuriensis;subcordata;taishanensis;× gracilis
+5juburgessiana
+5mtilvensis;polystichoides
+5mwperuviana
+65umollis
++glabella subsp. asplenioides;glabella subsp. glabella;obtusa subsp. obtusa;obtusa subsp. occidentalis;oregana subsp. cathcartiana;oregana subsp. oregana;scopulina subsp. appalachiana;scopulina subsp. laurentiana;scopulina subsp. scopulina
+>acuminata=ilvensis;appalachiana=scopulina subsp. appalachiana;asplenioides=glabella subsp. asplenioides;bellii=alpina;brandtii=macrochlaena;brownii=Hypoderris brownii;cathcartiana=oregana subsp. cathcartiana;commixta=subcordata;confusa=× abbeae;conmixta=subcordata;crenata=montevidensis;cumingiana=montevidensis;delavayi=rosthorniana;dubia=Calochlaena dubia;eriosora=subcordata;euporolepis=montevidensis;fragilis=mollis;frigida=ilvensis;frondosa=macrochlaena;gracillima=hancockii;guatemalensis=mollis;heterophylla=glabella subsp. glabella;himalaica=alpina;hyperborea=alpina;incisa=montevidensis;insularis=manchuriensis;intermedia=taishanensis;japonica=macrochlaena;jeholensis=rosthorniana;kitadakensis=subcordata;laetevirens=Cystopteris tasmanica;lapponica=glabella subsp. glabella;longifolia=subcordata;microsora=subcordata;nikkoensis=glabella subsp. glabella;nivalis=Cystopteris diaphana;paleacea=ilvensis;pellaeopsis=lanosa;perriniana=obtusa subsp. obtusa;pilosella=subcordata;pseudoilvensis=subcordata;pusilla=mexicana;raiana=ilvensis;rufidula=ilvensis;rupicola=ilvensis;saitoana=subcordata;sinuata=subcordata;subintermedia=taishanensis;tsurugianensis=hancockii;uralensis=ilvensis;veitchii=Dryopteris serratodentata;vestita=ilvensis;viridis=subcordata;xanthosporangia=Dryopteris fragrans;yazawae=glabella subsp. glabella
+=Woodsiopsis
+>appalachiana=Woodsia scopulina subsp. appalachiana;cochisensis=Woodsia cochisensis;cystopteroides=Woodsia cystopteroides;mexicana=Woodsia mexicana;neomexicana=Woodsia neomexicana;obtusa=Woodsia obtusa;oregana=Woodsia oregana;phillipsii=Woodsia phillipsii;plummerae=Woodsia plummerae;scopulina=Woodsia scopulina
+=Woodsonia
+>scheryi=Neonicholsonia watsonii
+=Woodvillea
+>calendulacea=Erigeron glaucus
+=Woodwardia
+---fimbriata;magnifica
+--ssemicordata;spinulosa
+--tareolata
+--umartinezii
+5ctorientalis;× intermedia
+5cujaponica;radicans
+5itvirginica
+65t× izuensis
+65uharlandii;kempii;prolifera;unigemmata
+8cwauriculata
+>affinis=japonica;angustifolia=areolata;angustiloba=prolifera;aspera=Blechnum neohollandicum;banisteriana=virginica;biserrata=fimbriata;blechnoides=Blechnum maximum;caudata=Blechnum spinulosum;chamissoi=fimbriata;cochin-chinensis=japonica;connexa=Blechnum medium;cyatheoides=Blechnum cyatheoides;desvauxii=Doodia blechnoides;dispar=Thelypteris tetragona subsp. tetragona;dives=Blechnum dives;duriuscula=Blechnum medium;exaltata=prolifera;floridana=areolata;heteropinnata=kempii;himalaica=unigemmata;kunthiana=Blechnum norfolkense;latiloba=unigemmata;lunulata=Blechnum medium;maxima=unigemmata;media=Blechnum medium;omeiensis=japonica;onocleoides=areolata;paradoxa=fimbriata;stans=radicans;takeoi=kempii;thelypteroides=virginica;yunnanensis=unigemmata
+=Wooleya
+8zdfarinosa
+=Woollsia
+--upungens
+=Woonyoungia
+>septentrionalis=Magnolia kwangsiensis;thailandica=Magnolia thailandica
+=Wootonella
+>nana=Verbesina nana
+=Wootonia
+>parviflora=Dicranocarpus parviflorus
+=Worcesterianthus
+>casearioides=Microdesmis magallanensis;magallanensis=Microdesmis magallanensis
+=Wormia
+>alata=Dillenia alata;albiflos=Dillenia albiflos;apetala=Dillenia alata;artocarpifolia=Dillenia triquetra;augusta=Dillenia pentagyna;auriculata=Dillenia auriculata;biflora=Dillenia biflora;blanchardii=Dillenia blanchardii;bracteata=Dillenia bracteata;burbidgei=Dillenia suffruticosa;calothyrsa=Dillenia papuana;castaneifolia=Dillenia castaneifolia;coromandelina=Dillenia pentagyna;crenata=Dillenia crenatifolia;dentata=Dillenia triquetra;excelsa=Dillenia excelsa;ferruginea=Dillenia ferruginea;fischeri=Dillenia fischeri;floribunda=Dillenia pentagyna;grandiflora=Dillenia excelsa;hamata=Ancistrocladus hamatus;hirta=Dillenia castaneifolia;ingens=Dillenia ingens;insignis=Dillenia insignis;integra=Dillenia retusa;kunstleri=Dillenia grandifolia;longepetiolata=Dillenia castaneifolia;luzonensis=Dillenia reifferscheidia;luzoniensis=Dillenia luzoniensis;macdonaldii=Dillenia castaneifolia;macrophylla=Dillenia schlechteri;madagascariensis=Dillenia triquetra;mansonii=Dillenia mansonii;megalantha=Dillenia megalantha;meliosmifolia=Dillenia sumatrana;membranifolia=Dillenia biflora;misorensis=Dillenia castaneifolia;mollissima=Dillenia reticulata var. reticulata;montana=Dillenia montana;nitida=Dillenia schlechteri;oblonga=Dillenia excelsa;obovata=Dillenia obovata;ochreata=Dillenia ochreata;papuana=Dillenia papuana;papyracea=Dillenia pteropoda;parviflora=Dillenia excelsa;pauciflora=Dillenia excelsa;pteropoda=Dillenia pteropoda;pulchella=Dillenia pulchella;quercifolia=Dillenia quercifolia;retusa=Dillenia retusa;revoluta=Dillenia suffruticosa;salomonensis=Dillenia salomonensis;scabrella=Dillenia scabrella;schlechteri=Dillenia schlechteri;scortechinii=Dillenia grandifolia;sibuyanensis=Dillenia sibuyanensis;subsessilis=Dillenia suffruticosa;suffruticosa=Dillenia suffruticosa;tomentella=Dillenia excelsa;triquetra=Dillenia triquetra
+=Wormskioldia
+>abyssinica=Streptopetalum serratum;auriculata=Tricliceras auriculatum;biviniana=Tricliceras bivinianum;brevicaulis=Tricliceras brevicaule;diversifolia=Tricliceras pilosum;elata=Tricliceras elatum;glandulifera=Tricliceras glanduliferum;heterophylla=Tricliceras pilosum;hildebrandtii=Streptopetalum hildebrandtii;juttae=Tricliceras schinzii var. juttae;lacerata=Tricliceras schinzii subsp. laceratum;lanceolata=Tricliceras lanceolatum;lobata=Tricliceras lobatum;longepedunculata=Tricliceras longepedunculatum;mossambicensis=Tricliceras mossambicense;pilosa=Tricliceras pilosum;prittwitzii=Tricliceras prittwitzii;rehmii=Tricliceras schinzii var. juttae;rosulata=Tricliceras brevicaule var. rosulatum;schinzii=Tricliceras schinzii;serrata=Streptopetalum serratum;tanacetifolia=Tricliceras tanacetifolium
+=Woronowia
+>speciosa=Geum speciosum
+=Worsleya
+0nsprocera
+>rayneri=procera
+=Woytkowskia
+>kuhlmannii=Tabernaemontana cuspidata;spermatochorda=Tabernaemontana cuspidata
+=× Woodsimatium
+>abbeae=Woodsia × abbeae

@@ -1,6 +1,6 @@
 # Changelog
 
-## 25 Dec 2026 · column grids
+## Not released yet · column grids, and the walls under beams
 - In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
 - **Beams rest on your walls.** A new grid puts no column inside a wall that can carry, and no beam along the top of one. Columns stand only where there is no wall. Choose **Walls only** for no columns at all, or **Columns** for one at every crossing. With no columns, click a crossing to put one just there. Glass, curtain walls, guards and low walls carry nothing. Take a wall away and columns stand in its place. Grids in older drawings stay as they were until you choose.
 - Type how far apart, then Enter, or set the number of bays. Pull a line by its number or letter, or type how far it is from the line before. Add a line, or take one out.
@@ -22,7 +22,149 @@
 - The number or letter of a line can be clicked whatever you are drawing in Structure.
 - Fixed: the numbers and letters of the grid's lines sit in the middle of their circles.
 
-## 25 Dec 2026 · lifts go on a wall
+## Not released yet · plants and landscaping
+- **Every plant has a name here.** All species on Kew's world list, their old names, everyday names and tens of thousands of garden varieties, in the same search box as the furniture. Names that botanists have not settled are there too, and say so. A letter wrong still finds it, and so does what you need it for: hedge, lawn, roof, shade tree. No list ends before its last plant: scroll on and all 920 oaks come by. One nobody has listed is grown from what you say of it.
+- **Its real sizes, beside a person.** Young, medium and full grown, and only the sizes a plant really has. A drawn picture, and *View in 3D* to walk round it, in any season. The drawing is as high and as wide as the plant says, from a 6-inch carpet to a 115 ft oak.
+- **Garden**, a new tool: Lawn, Bed, Paving, Gravel and the edge of your site. One click lays a bed along a wall, a walk from the middle of a door, or fills what is left. Every piece knows its size, what lies along its edges, what it is laid of and what grows on it.
+- **Beds fill themselves.** Drop a plant in: it stands as far apart as it grows. Drop another and they share. Type a number and it is kept. Drag along a line for a row.
+- **The garden follows the house**: move, turn, mirror or copy it, and the bed stays at its wall and the walk at its door.
+- **A courtyard** can hold a garden: the floor and the roof stop there.
+- A flat shape you drew becomes lawn, bed, paving or gravel with one click.
+- **Plant list**, counted from the drawing, with a table for a spreadsheet.
+- **Garden advice**: off until you ask. Trees too near the house, plants that grow over a window, soil at the siding. Each number says where it comes from, and nothing is changed without a tap.
+- Sections cut through soil, mulch and paving. In IFC every piece of ground is a space with its area, layers and plants.
+- In the sun line of the 3D view the time the sun sets is no longer cut off on long days.
+- **Plants and furniture stand straight on the panel**, without white cards behind them. The panel has the colour of the page, and a drawing behind it goes faint so that names stay easy to read.
+- The style *Blueprint*, white on pure blue, is gone. Six styles are left.
+- On an empty drawing the card *Start on a real site* no longer lies over the furniture and the plants.
+- Garden has a key of its own, **Q**. Light opens from the Wall and the Stairs tools too; it used to do nothing there.
+- After many edits in 3D some walls could lose a side. They no longer do.
+- On a sharp screen the panels could turn black while the 3D view moved. They no longer do.
+- Trees far from the house no longer slow the plan down, and a tree's crown over a door is no longer called a blocked door.
+- **A quick flick turns the building in 3D.** It used to spring back to where it was, because only the part of the turn already seen was counted. Now the whole drag counts, and it settles on the next corner.
+- **The tools fit narrow windows.** On an upright tablet or in half a screen they get a little narrower, and then stand in two rows, as on a phone. None is cut off.
+
+## Not released yet · stairs: drawn along any line, built from real parts
+- **Free line**, in the Stairs tool: click along the way people walk, double-click at the top. The stair bends with it, may be wider at the foot, and is pulled into shape by its dots, in plan and in 3D, or by typing.
+- **Make**: Sculpted, On strings or Slab. Then change what you like: steps, side walls, underside, handrail, posts, lights. As before stays as before.
+- **See the detail** opens a page cut from the very same solids, with every size measured on the cut. Loads, bolts and reinforcement are not designed: the page says "Engineer to check".
+- Stroom checks that no part of a stair stands in another part, the floor, its opening, a guard or a wall, and that a person can pass under it. What is wrong is said in red, with its place.
+- Plan, section, elevation, 3D and IFC all come from the same solids.
+- A spiral that goes round once keeps the floor at its top to step off on.
+- Stairs can be copied, cut, pasted and duplicated. Ctrl+Z takes back the last point of a line while it is being drawn.
+- Four examples with their files, pictures and click counts are in `docs/geometry/examples/stairs`.
+
+Offset, landings and fixes:
+- **Offset** (O) for shapes: the same outline further in or out, by pointing or by a number. A planter is one outline now and its hollow is that outline 4 in further in: nothing is drawn twice. Works on a picked shape, and in 3D on a flat face or the side of a wall.
+- **Put in a landing** in any stair, a curved one too. Slide it along the stair, pull it deeper, double-click it away. The foot and the top of a curved stair stay where they are. The steps beside it stay as deep as the code asks wherever there is a way, also when you slide it, or type its depth or the risers of a flight.
+- **Fix** beside each thing the code speaks against in a stair, and **Fix all**. Point to see it, tap to do it. No fix pushes a stair into a wall of the room: one that is too narrow beside a wall grows away from it.
+- A landing can be slid to every riser, also over from one run into the next and in short, tight stairs. Where it cannot be built it stops at the last place that works and says why beside the pointer.
+- **A spiral that is too shallow** has a Fix as well: a thicker pole, fewer and higher risers, or a little more turn, whichever changes the stair least.
+- **End the wall under the stair**: one tap on the stair's card and a wall that runs into the stair stops just under its steps, in plan, 3D, section, elevation and IFC. It is whole again when the stair moves away.
+- The inner corner of a U stair is one clean, square corner.
+- A handrail that turns back to its wall now ends whole against that wall (half of its end stuck out past it), and a string stays above the last nosing at the head of the stair (it dipped a little below).
+
+Trees, floors and soft edges:
+- **Trees grow**: trunk, limbs and leaves, as high and as wide as you type, standing on the soil of their bed. They keep clear of floors, walls and stairs. The same tree is in plan, 3D, section and IFC. New on the shelf: a Japanese maple.
+- **Made of**: a drawn shape can be marble, dark stone, concrete, wood, steel, brass or glass. A hollow can hold soil, gravel or water.
+- **A floor fits itself** round the foot of a stair, the walls and a planter, and follows when they move. Draw it right over them. *Right through* turns that off.
+- **Soft edge** for an opening in a ceiling: one number on the room that is open to below. The end of a side wall of a stair can be soft too.
+- The check for things that pass through each other now covers the stairs of every level, and the shapes that are drawn.
+
+On paper, by finger, and faster:
+- **Print** gives a white sheet at a true scale, with a scale bar and its size in the file. The browser's own Print gives the same sheet, not the screen with its panels.
+- **Tablet and phone**: Stroom opens there now. **Done** and **Cancel** are buttons, Undo takes a point back, two fingers zoom without putting anything down, and dots are caught from a finger's width away.
+- A plan of 480 walls answers a tap at once, and a wall being drawn follows the pointer twice as fast.
+- 3D is much faster to turn, most of all on a computer without a graphics card, and rests when nothing changes, also with windows in the drawing.
+- A drawing opened from a file is shown whole. The furniture shelf no longer blurs the plan while a piece is being placed.
+
+Then the loose ends:
+- In a stair that turns back beside itself, the side wall between the flights keeps its height at the landing (it fell to 31 in where 38 was asked, now at least 35), and a handrail dips 2 in at most where a climb ends in a level.
+- A handrail on top of a side wall, and a bracket beside a post, no longer share a face with what they touch, so nothing flickers.
+- The two flights of such a stair need not end level with each other, and its landing can be made deeper by typing or by its handle while both flights stay where they are.
+- Stroom tells you when the opening over a stair has an edge without a guard. It is advice, shown with the code checks on.
+- Arrow keys move a stair, Ctrl+A takes stairs along, and a locked stair stays as it is until you unlock it. "Turn the other way" works for every stair that has another way to turn.
+- When two stairs overlap, both say so.
+- "Save a picture" of a drawing sheet has the whole section on it. It used to cut the top off.
+- In 3D the view settles on its corner as fast on a slow computer as on a quick one.
+
+Standing inside, and what a stair has to be to be climbed:
+- **Stand inside**, a tile in the 3D view: the building seen in perspective by somebody standing in it, eyes 64 in up. Drag to look, click a floor or a step to go there, or walk with the wheel or the arrow keys, up the stairs too. Walls stop you, and so does an edge without a guard. Lens and Eye height are two knobs. Esc comes out again. "Save a picture" saves what you see.
+- A stair that turns so far that it comes out over its own steps, with no floor to step off on, now says so.
+- With the code checks on, a stair is measured where it is narrowest: treads on the inside of a free line, a foot that is pulled in, each run's own tread. New advice: no handrail, a handrail too low or too high, a side that is open where one can fall, treads that change within one climb, open risers, an uncomfortable step. A stair round a pole is held to the numbers for spiral stairs.
+- Posts under a handrail can stand as close as you ask (type Apart): several on each tread, a row of balusters.
+- A low wall under the high end of a stair is no longer called a wall in the stair, and two stairs that pass well over each other no longer count as overlapping.
+- The card of a stair shows up to three problems, and says how many more there are.
+- Repaired: a handrail on top of a steep wall hung above it, some brackets held on to nothing, a rail stood on one post, and the landing of a stair on strings with plain treads lay 1½ in too low.
+
+Tight stairs, spirals, and walls under a stair:
+- A landing slides to every riser of its climb, in short and tight stairs too, and from one run over into the next where they carry on into each other. Where a stair cannot be built any further it stops at the last place that works and says why. Where the steps can only get narrower than the code asks it goes on, and says so while you pull.
+- **Fix** for a spiral stair whose treads are too shallow: a thicker pole, fewer and higher risers, a little more turn, or two of these, whichever changes the stair least. It keeps clear of the walls of the room and of the guard round the opening above. One that comes out in the wrong place is turned back.
+- A spiral is held to the numbers for spiral stairs in its risers and widths too. Those numbers are still to be checked against the printed code.
+- The inner wall of a U stair turns its corner square, in plan and as a solid. It used to run aslant there.
+- **A wall can end under a stair.** Where a wall stands in a stair, its card now offers "End the wall under the stair". One tap, and the wall ends half an inch under the steps, whatever their shape: in plan, 3D, section, square on and in the IFC file. Move the stair away and the wall is whole again. Until you tap, nothing about the wall changes.
+
+## Not released yet · your own materials
+- Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops, roofs and shapes. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
+- Open the drawing's menu and choose Materials, or type "materials" in the search. Oak, Walnut, Kitchen green, Stone and Slate are there to begin with. Each one says how much wears it.
+- To put it on things: pick them on the plan, one or many, and choose a place in the Materials panel, such as "3 closets and cabinets" or "2 worktops". Every paint menu lists your materials too, and "New material…" makes one from the colour that is there now.
+- Walls can now be painted inside. Outside walls keep their siding outdoors. A wall between two rooms is painted on both sides for now.
+- They belong to the building, so every level and every version of the drawing shares them.
+- Taking a material off the list does not strip anything: what wears it keeps its colour.
+- Paint shows in 3D, also on what is picked, so you see a colour as you choose it. In 3D, an open panel or menu no longer lies over the sun readings or the tray, and the settings of what is picked move out from under it. The card of a room or a picked thing keeps off closets and drawn shapes, as it does off furniture.
+- Not there yet: wood grain and stone veins (a material is a name and a colour for now), one side of an inside wall only, and paint in the IFC file.
+
+## Not released yet · cabinets are cut where the walls are
+- In 3D, with the walls cut open at 4 ft, wall cabinets no longer hang in the air. Closets and cabinets are built in, so they are cut at the same height as the walls.
+- A closet cut open shows what is in it: the rail and the clothes. A tall cabinet shows its shelves.
+
+## Not released yet · advice checked against the code itself
+- Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
+- Ohio's house code differs from the national model code on stairs, and Stroom now says both: steps up to 8¼ in high (the model code: 7¾), treads from 9 in deep (10), and at most 12 ft 4½ in climbed in one flight (12 ft 7 in). The model code's own numbers could not be opened, so they still say "to verify".
+- Corrected: a kitchen of its own is no longer told to be 7 ft wide. A 60 × 60 in lift car with a 36 in door is no longer called too small; the standard allows it. The 21 in beside a bathtub was called a code number and is not one.
+- In a stair's settings, headroom under 6 ft 8 in no longer gets a tick.
+
+## Not released yet · real doors in 3D, and neighbours you can trust
+- Doors are doors in 3D now, not holes in the wall: a frame, a leaf with its panels, and a handle on the side away from the hinge. A wide door is a pair, a glass door has glass in a rim, a lift has two sliding panels. They stand shut; where the walls are cut open at 4 ft they stand open, the way the plan draws them. Elevations and sections show them too.
+- A door can be painted, in the same 14 colours as the walls: open its settings and choose Paint. A garage door too.
+- Around a real site, some mapped roof heights cannot be right: a two-storey house 88 ft high, perhaps because a tree over it was measured. Such a height is no longer drawn. The house is drawn as high as the ones like it nearby, marked as assumed, and pointing at it shows what the map says. This looks at houses, garages and other small buildings only; the site's own data is not changed.
+- In 3D, a neighbour that stands between you and your building is drawn as an outline, so it no longer hides it. Which ones changes as you turn the view.
+
+## Not released yet · closets and cabinets you draw
+- Closets, shelves, kitchen counters, wall cabinets and tall cabinets are drawn, not placed piece by piece. Choose Closet in the bar (or press N), press on a wall and drag, or click where it starts and where it ends. It follows the walls and turns the corners by itself.
+- It is one object. The rail, the shelf and the worktop run round a corner without a break, and the doors are shared out again whenever it changes. Drag either end along the wall and it carries on round the next corner, or type the length of a side.
+- It can stand on open floor too, like a kitchen island, and at any angle. Tab puts it on the other side of its line.
+- Sliding doors, hinged doors, drawers or no doors. An open closet shows its rail and the clothes on it. A counter can have a sink, a cooktop, or a gap for a fridge or a range.
+- The checks know about it: a run that is too short to turn its corner, that stands across a door, or that something else stands in, is flagged. Nothing is moved or corrected for you.
+- A flat rug under a door is no longer said to block it.
+- The sizes it starts with (24 in deep, a rail at 66 in, and so on) are usual ones, from memory. All of them can be changed.
+- Not there yet: closets in the IFC file (the export says so). The wardrobe and the ready-made kitchen are still in the furniture shelf.
+
+## Not released yet · siding, shingles and paint
+- Outside walls can wear lap siding, upright boards, brick or smooth paint in 14 colours. The white boards round windows and doors and at the corners are made from the openings and corners, so they move with them. Gables wear it up to the roof.
+- Roofs can wear shingles in any of those colours, and their edges another. Shapes can be painted too. Pick a roof or a shape and press the paint button on its card, or open its settings.
+- There is one Roof tool (key J). Drawings made with the first roofs, tried before this release, open with the same roofs on the new tool, and undo and versions still work in them.
+- A piece of furniture or a tall cabinet that would go up through a roof is flagged.
+- Sections and elevations show the shapes without their paint for now.
+
+## Not released yet · cars, a bicycle and the corner house
+- Four cars and a bicycle are in the furniture shelf, under "Cars": a hatchback, a sedan, an SUV and a pickup. Each has its own plan drawing and its own body in 3D, with glass, wheels and mirrors. They can be turned, resized and moved like any other piece. Their sizes are typical ones, from memory, not a maker's.
+- An open archway at least 6 ft tall now counts as a way into a room. Before, a room reached only through an arch was said to have no way in. A low, raised or glazed opening still does not count.
+- 3D frames a building whole when its top would not fit in the picture, also when it is only a little taller than wide.
+- A drawing without a real site shows its own name at the top left, in place of "New drawing".
+- A benchmark: a five-storey family house on a street corner, built from a hand sketch signed "Terasak" (seen on Pinterest) with nothing but Stroom's own walls, windows, stairs, lift and furniture. The drawing and its pictures are in `docs/houses/corner-house`. The house, its inside and its story are made up, and it stands on no real site.
+
+## Not released yet · garage doors and lifts, put in square on
+
+- Look at a wall square on and you can now put a **garage door** or a **lift** in it. Pick the tile, point at the wall and see it in place, then click.
+- A lift opens towards you, and its shaft stands behind the wall. Look from the other side to put it the other way round.
+- Drag a garage door, a lift or a plain door to slide it along its wall. Its size and the wall left on each side show as it goes. How a garage door opens, its width and its height, and how a lift is driven, change in the same tray.
+- A garage door no longer goes on a curved wall. It is straight, and it looked wrong there. Stroom says so, and asks for a straight wall. (Curved garage doors are made to order and slide to the side. Stroom does not draw those yet.)
+- When you bend a wall that already has a garage door, the door now closes its opening instead of hanging away from it. Stroom says it is wrong there, in red when the wall over it would stop it from opening.
+- The knobs in the trays no longer draw marks past their end.
+
+## Not released yet · lifts go on a wall
+
 - A lift is now placed **on a wall**, as a door is. Point at a wall: the opening and the whole lift show before you click. One click places it. The shaft goes on the side of the wall you point to.
 - Each kind keeps its own parts: shaft, car, rails, counterweight or jacks, machine room and pit.
 - The lift stays on its wall. Move, thicken, split, bend or stretch the wall and the lift and its opening go along. If the wall is deleted, the lift stays where it was, on its own.
@@ -31,7 +173,7 @@
 - The small drawings in the trays were stretched and cut off on high-resolution screens. They are whole again.
 - Away from any wall, two clicks still place a lift that stands free. Lifts in older drawings are as they were.
 
-## 25 Dec 2026 · garage doors, lifts and escalators: the hard cases
+## Not released yet · garage doors, lifts and escalators: the hard cases
 - Stroom now says more of what stands in the way. Nothing is stopped, moved or corrected.
 - **Garage doors:** a wall lower than the door, a column, a stair or tall furniture where the door goes when it is open, two doors that open into the same place, and a wall, a column or the lot line where the foot of a swing-up door comes out.
 - In a curved wall a garage door stays straight, hangs clear of the wall on the inside, and Stroom says how far the wall bends behind it.
@@ -40,7 +182,7 @@
 - **Duplicate, copy and paste** now work for stairs, lifts and escalators. A duplicate lands beside the first, with room for both.
 - A garage door is as high as the roof over its wall lets it be. Mirror on a garage door says that it is the same either way round.
 
-## 25 Dec 2026 · escalators
+## Not released yet · escalators
 - **Escalator** is a new tile in Lifts. Click the middle of its lower end, then the way it climbs. It climbs to the next level, and its length follows from the height between the two floors.
 - Choose steps 24, 32 or 40 in wide, a slope of 30° or 27.3°, and whether it runs up or down. You can change each of them later.
 - It opens the floor above where people need headroom, and the floor it stands on for its pit. Truss, pit, bends and widths come from a maker's published planning guide.
@@ -48,7 +190,7 @@
 - Stroom says when a wall, a stair or a lift stands in its way, or when it has no floor at one end. Nothing is stopped or moved.
 - Escalators go into the IFC file as escalators, with their real parts. The pit sizes go along as numbers.
 
-## 25 Dec 2026 · garage doors
+## Not released yet · garage doors
 - **Garage door** is a new tile in Opening, next to Door, Window and Arch. Choose how it opens: **sectional** (panels that run back under the ceiling), **roll-up** (a curtain that rolls onto a barrel) or **swing-up** (one leaf that tilts out and up). Then click a wall.
 - It starts at 9 ft by 7 ft. Turn the knobs or type its width and height. You can change how it opens, or which side it opens into, at any time.
 - The plan shows the door closed, and dashed the place it takes overhead when it is open. A swing-up door also shows the ground its foot swings over in front.
@@ -57,7 +199,7 @@
 - Garage doors go into the IFC file as doors that roll up, run overhead or swing up.
 - Doors in older drawings are as they were.
 
-## 25 Dec 2026 · lifts of their own
+## Not released yet · lifts of their own
 - **Lifts** has its own button, next to Stairs (press U). The lift is no longer a choice inside Stairs.
 - A lift now has a kind: **machine-room-less** (its machine hangs in the top of the shaft), **traction** (a machine room above the shaft) or **hydraulic** (two jacks push the car, with a machine room beside the shaft). Pick it before you place the lift, or change it later. Each kind brings its own shaft size, pit and height over the top floor, taken from published planning sheets, and the tray shows the lift cut through, to scale in your building.
 - The plan shows the shaft, the car, the guide rails, and the counterweight or the jacks; the machine room a kind needs is a dashed outline. In 3D and in the section you see the real parts, from the pit floor to what stands over the roof. The lift opens the lowest slab for its pit, and the roof when its shaft goes through it.
@@ -67,14 +209,15 @@
 - A hydraulic lift that travels further than 28 ft 6 in gets a note. Nothing is stopped.
 - Lifts in older drawings have no kind. They open as they were, in plan and in 3D, until you pick one.
 
-## 25 Dec 2026 · Simulate: will it stand?
+## Not released yet · Simulate: will it stand?
+
 - A new button, **Simulate** (key Y). Draw freely; nothing interrupts. Press it and the floors and roofs that nothing carries sag, break and fall in 3D, slowly, with the walls, beams and furniture that stood on them. What holds stays up, seen through.
 - It says why in plain words: "It reaches 29 ft 6 in with nothing under it." Step through each thing that falls.
 - It offers what could go under it, already sized: beams with columns, a frame for a glass box, or a larger beam in place of one that gives way. It goes in when you tap it, and one step back takes it out.
 - Where you drew no joists, floors are taken as ordinary wood ones, which reach about 17 ft 6 in. For trusses, steel or concrete, set how far your floors reach.
 - When nothing falls it says so, and that this is not proof. It never says a building is safe: an engineer decides.
 
-## 25 Dec 2026 · columns and beams
+## Not released yet · columns and beams
 - A new tool, **Structure** (key B): columns, beams, rows of joists and lintels, each a thing of its own. Click one support and then the other for a beam. Drag across a room for joists and type how far apart. Pull an end past its support to hang it out. In 3D, pull the arrow under a beam to make it deeper.
 - A beam knows what holds each end and what rests on it. Move a column and its beams go along. Take one away and Stroom says which end has nothing under it.
 - Solid, built-up, glued and veneer wood; wide flanges, channels, angles and tubes with their real sizes; concrete with its bars. Bare, wrapped in boards, or inside an outline you drew. Only the part inside carries, and a beam can be there only for show.
@@ -98,7 +241,7 @@
 - What is still not counted or checked is listed in `docs/geometry/STRUCTURE.md`.
 - Knobs for things sold in fixed sizes now stop at those sizes, by hand and by the arrow keys.
 
-## 25 Dec 2026 · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
+## Not released yet · shapes: draw, extrude, loft, sweep, turn, slope, cut, repeat
 - A new tool, **Shape** (key X). Draw an outline on the plan, on the floor in 3D or on any flat face, then: pull it up, loft it to another outline, sweep it along a path, turn it about a line, or slope its sides. Cut with it, join it, wave its edge, repeat it.
 - Ten examples, made with the tool by mouse and keyboard and nothing else, are in `docs/geometry/examples`: a picture and a file to open for each. The wavy tower now has a guard along every balcony, swept round the waving edge.
 
@@ -134,7 +277,7 @@ Three people then tried it as newcomers. What they ran into, and how it is now:
 - Lines: a square that becomes a circle keeps its corner lines whole, and two solids that stand in each other show where they meet.
 - Exact solids no longer stay rough after quick edits, and prints, pictures and IFC files are made from exact ones.
 - After a wall was dragged, a green band stayed on the plan. It shows only while the wall is in your hand. Room names step aside for solids, and the card can be read over black walls.
-- Still missing: a real column that carries weight. On a tablet up to 1100 pixels wide Stroom still says that it needs a computer.
+- Still missing: a real column that carries weight.
 
 Two more people then tried to break the roofs and drew six real houses with them. How it is now:
 - Some houses had a hole, or got no roof at all: a tall narrow wing, wings with walls a little higher, gables over unlike wings, wings at an angle, wall heights changed one by one. The rules behind them are mended.

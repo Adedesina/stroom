@@ -1,0 +1,66 @@
+=Ibadja
+>walkeri=Loesenera walkeri
+=Ibania
+5mwbelonis;fossae;gaesa;gangsai;gephyra;imbakensis;patentinervia;pectinervia;pichinensis;puncakborneensis;retinervia;smaragdina
+=Ibarraea
+>avendanoi=Ardisia paschalis;dichropetala=Ardisia paschalis;karwinskyana=Ardisia paschalis;leucocarpa=Ardisia paschalis;lindenii=Ardisia paschalis;matudae=Ardisia paschalis;mayana=Ardisia paschalis;paschalis=Ardisia paschalis;petenensis=Ardisia paschalis;tonii=Ardisia paschalis;wendtii=Ardisia paschalis
+=Ibatia
+--sciliata;pucara;roulinioides
+--uhirta
+--wfontana
+0yselliptica;lanosa;maritima;mollis;morilloana;rusbyi;santosii;warscewiczii
+0yufoetida;venturii;woodii
+0ywcumanensis;demuneri;dugandii;laciniata;pacifica
+1nufriesii
+1pscordata;ganglinosa;harleyi;nigra
+1puboliviensis;fiebrigii
+1pwholtonii
+4oudummelii
+5oucalchaquina
+70saristeguietae;rubra
+7xssartago-diaboli
+84umicrantha;schreiteri
+?arechavaletae
+>albiflora=cumanensis;diversifolia=Matelea diversifolia;fimbriata=cumanensis;marsdenioides=warscewiczii;muricata=maritima;quinquelobata=ganglinosa;selloana=lanosa;xerohylica=holtonii
+=Ibatiria
+>furfuracea=Pongamia furfuracea
+=Ibbetsonia
+>genistoides=Cyclopia genistoides
+=Iberidella
+>andersonii=Noccaea andersonii;caespitosa=Noccaea caespitosa;heterophylla=Noccaea trinervia;ovalifolia=Noccaea trinervia;pygmaea=Noccaea brevistyla subsp. brevistyla;rotundifolia=Noccaea rotundifolia;sagittata=Noccaea trinervia;tenuis=Noccaea tenuis;tibetica=Noccaea andersonii;trinervia=Noccaea trinervia
+=Iberis
+--tatlantica;balansae;gypsicola;halophila
+--upeyerimhoffii;runemarkii
+04tamara;carica;odorata;pectinata;pinnata
+04ufontqueri
+06tcarnosa;linifolia;simplex;umbellata
+06uspruneri
+0jtattica
+84taurosica;bernardiana;ciliata;contracta;gibraltarica;grosii;intermedia;nazarita;procumbens;saxatilis;semperflorens;sempervirens;spathulata;timeroyi
++aurosica subsp. aurosica;aurosica subsp. nana;carnosa subsp. carnosa;carnosa subsp. embergeri;carnosa subsp. granatensis;carnosa subsp. grosmiquelii;carnosa subsp. lagascana;carnosa subsp. lereschiana;carnosa subsp. senneniana;ciliata subsp. ciliata;ciliata subsp. welwitschii;contracta subsp. contracta;contracta subsp. rifana;intermedia subsp. beugesiaca;intermedia subsp. intermedia;intermedia subsp. violletii;linifolia subsp. linifolia;linifolia subsp. stricta;procumbens subsp. microcarpa;procumbens subsp. procumbens;saxatilis subsp. cinerea;saxatilis subsp. longistyla;saxatilis subsp. magnesiana;saxatilis subsp. pseudosaxatilis;saxatilis subsp. saxatilis
+?aperta;cottiana;extensa;fiorii;glabrescens;hispidula;humifusa;humilis;libanotica;macrodonta;montana;neglecta;praeruptorum;pubescens;reverchonii;tenorei;× bretonii;× correifolia*
+>acutiloba=odorata;affinis=amara;amoena=umbellata;apricorum=amara;arabica=Aethionema arabicum;arbuscula=runemarkii;arvatica=amara;badalii=carnosa subsp. carnosa;badensis=Noccaea fendleri subsp. fendleri;bellidifolia=carnosa subsp. carnosa;benthamiana=bernardiana;bicolor=amara;bicorymbifera=amara;boppardensis=linifolia subsp. linifolia;bourgaei=contracta subsp. contracta;bouteloui=pectinata;brachystyla=Noccaea iberidea;bubanii=bernardiana;bursa-pastoris=Capsella bursa-pastoris subsp. bursa-pastoris;bursifolia=Teesdalia nudicaulis;campestris=Lepidium campestre;candicans=Dimorphocarpa candicans;candolleana=aurosica subsp. nana;cappadocica=Bornmuellera cappadocica;cepaeifolia=Noccaea cepaeifolia;ceratophylla=pinnata;chlorifolia=Noccaea oppositifolia;cinerea=saxatilis subsp. cinerea;collina=linifolia subsp. linifolia;commutata=sempervirens;conferta=Teesdalia conferta;contejeanii=linifolia subsp. linifolia;corifolia=saxatilis subsp. saxatilis;coronaria=umbellata;corymbosa=umbellata;crassifolia=carnosa subsp. carnosa;crenata=amara;cretica=linifolia subsp. linifolia;cuneata=semperflorens;decipiens=amara;deflexifolia=linifolia subsp. linifolia;delphinensis=linifolia subsp. linifolia;dentata=gibraltarica;divaricata=linifolia subsp. linifolia;dunalii=linifolia subsp. linifolia;durandii=linifolia subsp. linifolia;embergeri=carnosa subsp. embergeri;epirota=aurosica subsp. nana;florida=semperflorens;forestieri=amara;garrexiana=saxatilis subsp. saxatilis;gastonis=carnosa subsp. carnosa;glauca=Teesdalia conferta;glaucescens=Aethionema glaucinum;graminifolia=Lepidium graminifolium;granatensis=carnosa subsp. granatensis;grosmiquelii=carnosa subsp. grosmiquelii;hegelmaieri=carnosa subsp. lagascana;hirsuta=pubescens;hortensis=umbellata;integerrima=carnosa subsp. carnosa;integrifolia=simplex;jordanii=attica;jucunda=Aethionema coridifolium;lagascana=carnosa subsp. lagascana;lamottii=linifolia subsp. linifolia;lapeyrousii=spathulata;latealata=saxatilis subsp. cinerea;latifolia=amara;leptophylla=linifolia subsp. stricta;linearifolia=Lepidium linifolium;liviensis=amara;lusitanica=ciliata subsp. welwitschii;maialis=linifolia subsp. linifolia;martini=amara;microcarpa=procumbens subsp. microcarpa;molineri=ciliata subsp. ciliata;montolivensis=amara;nana=carnosa subsp. carnosa;nudicaulis=Teesdalia nudicaulis;numidica=odorata;olympica=carnosa subsp. carnosa;oppositifolia=Noccaea oppositifolia;oschtenica=simplex;panduriformis=amara;parviflora=Aethionema saxatile subsp. saxatile;paularensis=contracta subsp. contracta;petitii=carnosa subsp. carnosa;petraea=carnosa subsp. carnosa;pilosa=carnosa subsp. carnosa;pinardii=simplex;pinetorum=amara;platyptera=umbellata;polita=intermedia subsp. violletii;prostii=linifolia subsp. linifolia;pruitii=carnosa subsp. carnosa;pulchra=umbellata;pumila=Noccaea pumila;pyrenaica=Aethionema saxatile subsp. saxatile;radicans=Teesdalia conferta;repens=Noccaea rotundifolia;resedifolia=amara;reynevalii=contracta subsp. contracta;rhodocarpa=carnosa subsp. granatensis;rifana=contracta subsp. rifana;rollii=pinnata;roseopurpurea=umbellata;rotundifolia=Noccaea rotundifolia;ruderalis=Lepidium ruderale;sabauda=amara;sampaiana=pectinata;serotina=amara;serrulata=sempervirens;soyeri=linifolia subsp. linifolia;speciosa=gibraltarica;stilosa=Noccaea stilosa;stricta=linifolia subsp. stricta;subvelutina=saxatilis subsp. cinerea;taurica=simplex;tenoreana=carnosa subsp. carnosa;tenuifolia=linifolia subsp. linifolia;thracica=carnosa subsp. carnosa;vermiculata=saxatilis subsp. saxatilis;villarsii=intermedia subsp. violletii;vinetorum=amara;violacea=carnosa subsp. carnosa;violletii=intermedia subsp. violletii;virginica=Lepidium virginicum;visianii=umbellata;welwitschii=ciliata subsp. welwitschii;zanardinii=saxatilis subsp. saxatilis
+=Iberodes
+04tbrassicifolia;kuzinskyana;linifolia;littoralis
+04ucommutata
++littoralis subsp. gallaecica;littoralis subsp. littoralis
+=Ibervillea
+--smillspaughii
+15dsonorae
+15ulindheimeri
+1vdmacdougalii
+1vsfusiformis;hypoleuca;maxima
+6mdtenuisecta
+>guatemalensis=Doyerea emetocathartica;tenella=lindheimeri;tripartita=lindheimeri
+=Ibetralia
+>surinamensis=Kutchubaea surinamensis
+=Ibicella
+04ulutea;parodii
+>nelsoniana=lutea
+=Ibidium
+?× intermedium
+>beckii=Spiranthes praecox;cernuum=Spiranthes cernua;coloratum=Stenorrhynchos millei;crystalligerum=Sacoila lanceolata;elatum=Cyclopogon elatus;floridanum=Spiranthes brevilabris var. floridana;gracile=Spiranthes lacera var. gracilis;incurvum=Spiranthes incurva;laciniatum=Spiranthes laciniata;longilabre=Spiranthes longilabris;lucayanum=Mesadenus lucayanus;ochroleucum=Spiranthes ochroleuca;odoratum=Spiranthes odorata;ovale=Spiranthes ovalis;plantagineum=Spiranthes lucida;porrifolium=Spiranthes porrifolia;praecox=Spiranthes praecox;quinquelobatum=Spiranthes torta;romanzoffianum=Spiranthes romanzoffiana;speciosum=Stenorrhynchos speciosum;spirale=Spiranthes sinensis;strictum=Spiranthes romanzoffiana;tortile=Spiranthes torta;vernale=Spiranthes vernalis;viridiflorum=Spiranthes australis;xyridifolium=Spiranthes torta
+=Iboga
+>vateriana=Tabernanthe iboga
+=Iboza
+>bainesii=Tetradenia bainesii;barberae=Tetradenia barberae;brevispicata=Tetradenia brevispicata;galpinii=Tetradenia galpinii;multiflora=Tetradenia multiflora;riparia=Tetradenia riparia;urticifolia=Tetradenia urticifolia

@@ -1,0 +1,420 @@
+Phyllanthus|leafflower, phyllanthus|bush|oval|0.8|E|green|||||4|3.5|9.2|medium|brown|z10-12
+Poranthera||leafy|linear|0.6|E|green||flat|white|3-6|0.7|0.7|1.2|||native-au z8-11
+Synostemon||bush|oval|0.5|E|green|||||1.3|1.3|2.3|medium|brown|native-au native-as z10-12
+Thecacoris||bush|oval|5|E|green||catkin|green|1-12|8|6|16|medium|brown|native-af z11-12
+Uapaca|sugar plum, mahobohobo|round|spoon|8|E|dark|||||24|22|41|slow|dark|edible shade native-af z10-12
+Wielandia||bush|oval|2.5|E|green|||||8|6|16|medium|grey|native-af z10-12
+Phytolacca|pokeweed, pokeberry|leafy|oval|8|D|green|red|spike|white|6-9|5|3.5|7|||toxic z6-11
+Picramnia|bitterbush|multi|pinnate|12|E|green|||||12|8|22|medium|grey|shade native-na native-sa z10-12
+Austrobuxus||oval|oval|3.5|E|dark|||||22|14|40|slow|grey|native-au z10-12
+Pseudanthus||bush|linear|0.4|E|green||star|white|2-5|1.5|1.5|2.7|slow|brown|native-au z9-11
+Stachystemon||bush|linear|0.4|E|green||star|yellow|1-5|1|1|1.8|slow|brown|native-au z9-11
+Abies|fir|spire|needle|1|E|dark|||||50|20|100|medium|grey|screen z4-7
+Larix|larch|spire|needle|1.2|D|light|gold||||50|25|100|medium|brown|z3-6
+Picea|spruce|spire|needle|0.7|E|dark|||||50|20|95|medium|brown|screen z3-7
+Pinus|pine|pine|bundle|5|E|green|||||50|30|90|medium|brown|screen z4-9
+Tsuga|hemlock, hemlock spruce|spire|needle|0.6|E|dark|||||50|28|95|medium|brown|shade hedge screen z4-8
+Peperomia|radiator plant, peperomia|leafy|oval|1.8|E|green||spike|cream|1-12|0.7|0.8|1.1|slow||indoor pot native-sa native-na z10-12
+Piper|pepper, piper|bush|heart|6|E|dark||spike|cream|1-12|6|5|12|medium|green|shade z10-12
+Billardiera|appleberry, bluebell creeper|vine|lance|1.5|E|green||bell|yellow|4-9|5|4|9|medium|brown|pot wall native-au z8-11
+Bursaria|blackthorn, bursaria|bush|spoon|1|E|dark||panicle|white|6-9|8|6|18|medium|grey|hedge native-au z8-11
+Cheiranthera|finger flower|bush|linear|1.3|E|green||star|blue|3-6|1|1|1.6|medium|green|native-au z8-11
+Marianthus||vine|lance|1.5|E|green||star|white|3-6|4|3|8|medium|brown|native-au z9-11
+Pittosporum|cheesewood, pittosporum, mock orange|round|oval|3.5|E|dark||star|cream|3-6|14|10|31|medium|grey|hedge screen z8-12
+Adenosma||leafy|toothed|2|D|green||lip|violet|8-11|1.6|1|2.5|||medicinal native-as native-au z10-12
+Anarrhinum||rosette|spoon|2|D|green||spike|violet|4-8|2|0.8|2.5|||native-eu native-af z6-9
+Angelonia|summer snapdragon, angelonia|leafy|lance|2|E|green||spike|purple|5-10|1.6|1.1|2.5|||pot native-sa z9-12
+Antirrhinum|snapdragon|leafy|lance|1.8|S|green||lip|pink|4-10|1.8|1.3|2.9|||pot cutflower native-eu z7-10
+Aragoa||upright|scale|0.3|E|dark||star|white|1-12|4|3|8|slow|brown|native-sa z9-10
+Bacopa|water hyssop|mat|spoon|0.7|E|light||star|white|5-10|0.4|1.5|0.76|||water groundcover z8-12
+Basistemon||bush|oval|2|E|green||trumpet|violet|1-12|5|4|8.2|medium|brown|native-sa z10-12
+Callitriche|water starwort|float|spoon|0.5|S|light|||||0.2|1|0.4|||water z4-10
+Campylanthus||bush|needle|1|E|grey||trumpet|pink|11-5|3|3|5.4|slow|grey|native-af native-as z10-12
+Chaenorhinum|dwarf snapdragon, dwarf toadflax|leafy|spoon|0.7|D|green||lip|lavender|5-9|0.6|0.7|0.99|||pot wall native-eu z6-9
+Cheilophyllum||mat|toothed|0.4|D|green||lip|white|1-12|0.2|0.6|0.38|||native-na z10-12
+Collinsia|Chinese houses, blue-eyed Mary|leafy|lance|1.4|D|green||lip|lavender|3-6|1|0.7|1.5|||cutflower native-na z4-10
+Cymbalaria|ivy-leaved toadflax, toadflax|trail|fig|1|S|green||lip|lavender|4-10|0.3|2|0.43|||wall groundcover pot native-eu z5-9
+Digitalis|foxglove|rosette|lance|8|S|green||spike|pink|5-7|3.5|1.3|5.1|||cutflower toxic medicinal native-eu z4-9
+Dopatrium||leafy|spoon|0.8|D|green||lip|violet|8-11|0.6|0.4|0.99|||water native-af native-as z10-12
+Globularia|globe daisy, globularia|mat|spoon|1.2|E|dark||globe|blue|4-6|0.6|1|1.1|||wall roof native-eu z5-9
+Gratiola|hedge hyssop|leafy|lance|1.3|D|green||trumpet|white|5-9|1|0.8|1.5|||water toxic medicinal z5-9
+Kickxia|fluellen|trail|arrow|1|D|green||lip|yellow|6-10|0.4|1.6|0.66|||native-eu native-as z6-10
+Lagotis||clump|oval|4|D|green||spike|blue|6-8|0.6|0.6|0.99|||native-as z2-6
+Limnophila|ambulia, marshweed|under|cut|1|E|light||lip|lavender|1-12|1|0.7|1.6|||water native-as z9-12
+Linaria|toadflax|leafy|linear|1.3|D|grey||lip|violet|5-9|1.4|0.8|2.4|||cutflower native-eu z5-9
+Matourea||leafy|toothed|1.2|E|green||lip|blue|1-12|1.2|1|1.9|||native-sa z10-12
+Mecardonia|baby jump-up, mecardonia|mat|toothed|0.8|D|green||lip|yellow|5-10|0.4|1.4|0.76|||pot groundcover native-na native-sa z8-12
+Misopates|lesser snapdragon, weasel's snout|leafy|linear|1.6|D|green||lip|pink|4-10|1|0.5|1.6|||native-eu native-af z6-10
+Nanorrhinum||trail|arrow|0.7|E|grey||lip|yellow|1-12|0.6|1.8|1.1|||native-af native-as z9-12
+Ourisia|mountain foxglove, ourisia|mat|toothed|1.8|E|green||trumpet|white|5-8|0.7|1.2|1.2|||shade native-au native-sa z6-9
+Penstemon|beardtongue, penstemon|clump|lance|3.5|S|green||bell|purple|5-8|1.8|1.3|3.2|||cutflower native-na z4-9
+Philcoxia||rosette|round|0.1|D|green||lip|violet|1-6|0.6|0.3|0.79|||native-sa z10-12
+Plantago|plantain, ribwort|rosette|lance|5|S|green||spike|brown|5-9|0.9|0.8|1.6|||medicinal edible z3-10
+Russelia|firecracker plant, coral plant, coralblow|arch|oval|1.5|E|green||trumpet|red|1-12|4|5|6.4|fast|green|pot wall native-na z9-12
+Sairocarpus|California snapdragon, snapdragon|leafy|lance|1.4|D|green||lip|pink|4-8|2.3|0.9|4.1|||native-na z7-10
+Scoparia|sweet broom, licorice weed, broomweed|leafy|lance|1|D|green||star|white|1-12|1.8|1.4|2.6|||medicinal native-sa native-na z9-12
+Stemodia|twintip, stemodia|leafy|toothed|1.4|E|green||lip|purple|3-11|1|1.4|1.9|||groundcover z9-12
+Veronica|speedwell, veronica, hebe|leafy|toothed|1.3|D|green||spike|blue|4-8|1|1.2|1.9|||groundcover cutflower z4-9
+Veronicastrum|Culver's root|leafy|lance|4.5|D|green|yellow|spike|lavender|6-9|4|2|5.6|||cutflower medicinal native-na native-as z3-8
+Platanus|plane, plane tree, sycamore|spread|maple|7|D|green|yellow||||70|60|102|fast|peeling|street shade z5-9
+Acantholimon|prickly thrift, prickly heath|cushion|needle|1|E|grey||spike|pink|6-8|0.4|1|0.66|slow|brown|roof wall native-as z5-8
+Armeria|thrift, sea pink|clump|blade|3|E|green||globe|pink|4-7|0.8|0.9|1.3|||groundcover roof cutflower native-eu z4-9
+Goniolimon|German statice, Tatarian statice|rosette|spoon|3.5|S|grey||panicle|lavender|6-9|1.1|1.3|1.4|||cutflower native-eu native-as z4-8
+Limonium|sea lavender, statice|rosette|spoon|4|E|green||panicle|lavender|6-9|1.3|1.2|2.3|||cutflower z6-11
+Plumbago|leadwort, plumbago|bush|oval|2|E|green||star|blue|1-12|3.5|4.5|7.1|medium|green|hedge native-af z9-12
+Psylliostachys|Russian statice, rat's tail statice|rosette|oak|4|D|green||spike|pink|5-9|1.2|0.7|1.6|||cutflower native-as z4-10
+Achnatherum|spear grass, silver spike grass, needlegrass|fountain|blade|18|D|green|gold|plume|silver|6-9|3|2.5|4|||cutflower native-as native-eu z5-9
+Acidosasa||bamboo|blade|6|E|green|||||18|12|29|fast|green|screen native-as z8-10
+Acroceras||mat|blade|5|E|green||panicle|green|1-12|1.4|2|2.4|||water z10-12
+Acrospelion|mountain oat grass|turf|blade|2.5|S|light||panicle|silver|6-8|0.7|0.9|1.1|||native-eu z4-7
+Adenochloa||fountain|blade|5|D|green|gold|panicle|purple|11-5|1.3|1|2.1|||native-af z9-12
+Aegilops|goatgrass, goat grass|erect|blade|4|D|green|gold|spike|green|4-6|1|0.6|1.6|||native-eu native-as z6-10
+Agropyron|crested wheatgrass, wheatgrass|erect|blade|6|S|grey|gold|spike|green|5-7|1.7|1|2.4|||native-as native-eu z3-7
+Agrostis|bentgrass, bent|turf|blade|4|S|green||panicle|purple|6-8|1|1|2.2|||lawn z3-9
+Aira|hair-grass, hairgrass|erect|blade|1.5|D|green|gold|panicle|silver|4-7|0.5|0.4|0.82|||cutflower native-eu z5-9
+Alopecurus|foxtail, foxtail grass|erect|blade|6|S|green||spike|green|4-7|1.8|1.1|2.8|||z3-8
+Ampelocalamus||bamboo|blade|6|E|green|||||10|10|18|fast|green|native-as z8-10
+Amphibromus|swamp wallaby grass|erect|blade|8|S|green||panicle|green|4-7|2.4|1.2|3.4|||water native-au z8-11
+Amphipogon|greybeard grass|erect|blade|4|E|grey||plume|silver|2-5|1|0.8|1.6|||native-au z8-11
+Anadelphia||erect|blade|8|D|light|orange|spike|brown|9-12|3|1|4.9|||native-af z10-12
+Anatherum|broomsedge, bluestem|erect|blade|10|D|green|orange|plume|silver|8-11|3.3|1.5|4.7|||native-na native-sa z6-12
+Andropogon|bluestem, beardgrass|erect|blade|12|D|green|bronze|spike|purple|8-11|3.8|1.8|5.9|||z4-12
+Anthephora|wool grass|fountain|blade|8|D|grey|gold|spike|cream|11-5|2.3|1.2|3.4|||native-af z9-12
+Anthosachne|Australian wheatgrass, blue wheatgrass|erect|blade|7|S|blue||spike|green|4-7|1.8|1|2.6|||native-au z7-10
+Anthoxanthum|vernal grass, sweet grass, holy grass|clump|blade|7|S|green||panicle|gold|4-7|1.3|1.1|1.9|||herb z3-9
+Apochloa||erect|blade|4|E|green||panicle|purple|1-6|1.5|1|2.5|||native-sa z10-12
+Apocopis||fountain|blade|3|D|green|bronze|spike|gold|8-11|0.9|0.8|1.6|||native-as z9-12
+Arctopoa||erect|blade|9|D|blue|gold|panicle|green|6-8|1.8|1.5|2.6|||native-as native-na z2-6
+Aristida|three-awn, wiregrass|fountain|blade|8|S|green|gold|plume|purple|6-10|1.8|1.3|2.9|||z6-12
+Arthraxon|carpetgrass, small carpetgrass|mat|blade|1.5|D|light|bronze|spike|purple|8-11|0.7|1.5|1.3|||native-as z6-12
+Arthrostylidium||bamboo|blade|4|E|light|||||14|11|23|fast|green|native-na native-sa z10-12
+Arundinella|reedgrass, rabo de gato|erect|blade|10|D|green|bronze|panicle|purple|7-10|3|1.5|4.3|||z6-12
+Aulonemia||bamboo|blade|8|E|green|||||8|7|14|fast|green|native-sa z9-11
+Austrostipa|spear grass, feather speargrass|fountain|blade|10|E|green||plume|silver|3-7|2.5|1.8|4.1|||native-au z8-11
+Avena|oat, oats|erect|blade|10|D|green|gold|panicle|green|5-7|3|0.8|4|||edible cutflower native-eu native-as z3-10
+Axonopus|carpetgrass|turf|blade|5|E|light||spike|green|5-11|0.9|1.5|2.1|||lawn native-sa native-na z8-12
+Bambusa|clumping bamboo, tropical bamboo|bamboo|blade|7|E|green|||||35|18|54|fast|green|hedge screen native-as z9-12
+Borinda|blue bamboo, borinda|bamboo|blade|5|E|green|||||16|11|22|fast|grey|screen native-as z7-10
+Bothriochloa|beardgrass, bluestem|fountain|blade|8|D|grey|bronze|plume|silver|6-10|2.3|1.5|3.4|||z5-11
+Bouteloua|grama, grama grass|clump|blade|5|D|grey|gold|spike|purple|6-9|1.2|1|2|||native-na z4-11
+Brachypodium|false brome|fountain|blade|9|S|light|gold|spike|green|6-8|2|1.5|2.8|||shade native-eu z5-9
+Bromus|brome, brome grass|clump|blade|8|D|green|gold|panicle|green|5-7|2.3|1.2|3.4|||z3-9
+Calamagrostis|feather reed grass, small-reed, reedgrass|erect|blade|14|D|green|gold|plume|purple|6-9|3.5|2|5.1|||cutflower z4-8
+Campeiostachys|nodding wild rye|fountain|blade|8|D|green|gold|spike|purple|6-8|2.4|1.2|3.4|||native-as z3-8
+Capillipedium|scented-top, scented topgrass|erect|blade|8|D|green|bronze|panicle|purple|8-11|3|1.5|4.3|||native-as native-au native-af z8-12
+Catapodium|fern grass|clump|blade|2.3|D|green|purple|spike|green|4-7|0.4|0.4|0.76|||wall native-eu native-af z7-10
+Cenchrus|fountain grass, buffelgrass, sandbur, Pennisetum|fountain|blade|14|D|green|gold|brush|purple|6-10|3|2.3|4.9|||z7-12
+Cephalostachyum||bamboo|blade|8|E|green|||||25|14|38|fast|green|native-as native-af z10-12
+Chimonobambusa|square bamboo, marbled bamboo|bamboo|blade|5|E|dark|||||10|9|16|fast|green|screen native-as z7-10
+Chimonocalamus|fragrant bamboo|bamboo|blade|5|E|green|||||18|10|26|fast|green|edible native-as z9-11
+Chionochloa|snow tussock, snow grass, tussock grass|fountain|blade|28|E|gold||plume|cream|5-8|3.3|3.3|4.7|||native-au z7-9
+Chloothamnus||bamboo|blade|7|E|green|||||22|14|37|fast|green|native-as native-au z10-12
+Chloris|windmill grass, Rhodes grass, fingergrass|fountain|blade|8|S|green|gold|spike|purple|6-11|2|1.5|3.2|||z8-12
+Chrysopogon|vetiver, golden beard grass|erect|blade|12|S|green|gold|panicle|purple|7-11|2.8|1.7|4.9|||z9-12
+Chusquea|chusquea bamboo, solid bamboo, colihue|bamboo|blade|4|E|green|||||14|10|23|fast|green|screen native-sa native-na z8-11
+Cinnagrostis|puna grass, paramo grass|fountain|blade|10|E|gold||plume|silver|1-6|1.8|1.4|3.2|||native-sa z7-10
+Cleistogenes|hidden-flower grass|erect|blade|3|D|grey|orange|panicle|purple|7-10|1.3|1|2.3|||native-as native-eu z3-8
+Coelachne||mat|blade|0.7|D|light||panicle|green|8-12|0.3|0.6|0.57|||water z10-12
+Colanthelia||bamboo|blade|4|E|green|||||8|7|13|fast|green|shade native-sa z9-12
+Coleataenia|redtop panicgrass, maidencane, beaked panicgrass|erect|blade|14|D|green|bronze|panicle|purple|7-10|2.8|1.8|4.2|||water native-na native-sa z6-12
+Colpodium||turf|blade|2.5|D|green||panicle|purple|6-8|0.5|0.5|0.9|||native-as native-af z4-7
+Cortaderia|pampas grass|fountain|blade|55|E|green||plume|cream|8-11|7|6|9.6|||screen cutflower native-sa z7-11
+Cryptochloa||leafy|lance|3|E|dark|||||1.2|1|2|||shade native-na native-sa z10-12
+Ctenium|toothache grass, sickle grass|erect|blade|10|S|green|gold|spike|brown|6-9|2.8|1.1|3.9|||native-na native-sa native-af z8-12
+Cymbopogon|lemongrass, oil grass|fountain|blade|28|E|light||panicle|brown|9-12|4|3|5.6|||herb edible medicinal pot native-as native-af z9-12
+Cynodon|Bermuda grass, couch grass, dogtooth grass|turf|blade|2|S|green|gold|spike|purple|6-9|0.5|2|1.1|||lawn groundcover z7-12
+Cyrtococcum||mat|blade|2.5|E|green||panicle|green|9-12|0.9|1.6|1.6|||shade native-as native-au z10-12
+Dactyloctenium|crowfoot grass, button grass|mat|blade|4|D|green|gold|spike|green|6-11|0.8|1.2|1.5|||native-af native-au z8-12
+Danthonia|oatgrass, poverty oatgrass|clump|blade|5|S|green|gold|spike|green|5-7|1.2|0.9|1.7|||native-na native-eu native-sa z4-9
+Danthoniopsis||fountain|blade|8|D|green|gold|panicle|brown|1-5|2|1.4|3.3|||native-af z10-12
+Dendrocalamus|giant bamboo, giant clumping bamboo|bamboo|blade|9|E|green|||||55|25|78|fast|green|edible screen native-as z10-12
+Deschampsia|hair grass, tufted hair grass|fountain|blade|13|S|green|gold|plume|gold|6-8|2.2|1.9|3.4|||cutflower z4-8
+Dichanthelium|rosette panicgrass, rosette grass|clump|blade|4|S|green|bronze|plume|green|5-9|1.2|1|1.9|||native-na native-sa z4-10
+Dichanthium|marvel grass, bluegrass|fountain|blade|7|S|blue|bronze|spike|purple|7-11|2|1.4|3.2|||native-as native-au native-af z9-12
+Digitaria|crabgrass, finger grass|fountain|blade|6|D|green|gold|spike|green|7-10|1.6|1.4|2.6|||z6-12
+Dimeria||erect|blade|3|D|green|bronze|spike|purple|8-11|0.8|0.5|1.5|||native-as z9-12
+Dinebra|viper grass, sprangletop|erect|blade|8|D|green|gold|panicle|green|7-11|1.8|1.1|2.9|||water z8-12
+Dinochloa|climbing bamboo|vine|blade|8|E|green|||||20|10|40|fast|green|native-as z11-12
+Distichlis|saltgrass|turf|blade|3|D|grey|gold|spike|cream|5-8|0.8|1.7|1.4|||lawn groundcover water native-na native-sa z4-10
+Drepanostachyum|Himalayan weeping bamboo|bamboo|blade|6|E|light|||||11|10|16|fast|green|screen pot native-as z8-11
+Echinochloa|barnyard grass, barnyard millet|erect|blade|12|D|green|gold|panicle|purple|7-10|3|1.6|4.3|||water edible z4-12
+Ehrharta|veldt grass|fountain|blade|5|S|green|gold|panicle|green|3-6|1.8|1.3|3.2|||native-af z9-11
+Eleusine|goosegrass, finger millet|fountain|blade|9|D|green|gold|spike|green|7-10|1.6|1.4|3|||edible native-af z8-12
+Elionurus|balsamscale|fountain|blade|9|S|grey|gold|spike|silver|6-11|1.8|1.2|2.9|||native-af native-sa native-na z8-12
+Elyhordeum||erect|blade|7|D|green|gold|spike|green|6-7|2.2|1|3|||native-na z3-8
+Elyleymus||erect|blade|10|D|blue|gold|spike|green|6-8|2.8|1.5|3.9|||native-na z3-8
+Elymus|wild rye, wheatgrass|clump|blade|9|D|green|gold|spike|green|6-8|2.7|1.4|3.9|||z3-9
+Enneapogon|bottlewashers, nineawn, pappusgrass|fountain|blade|4|S|grey|gold|plume|cream|1-12|1|0.8|1.6|||native-au native-af z8-12
+Enteropogon|curly windmill grass, umbrella grass|fountain|blade|8|S|green|gold|spike|brown|1-6|2|1.4|3|||native-au native-af native-as z9-12
+Eragrostis|lovegrass, love grass|fountain|blade|12|S|green|gold|plume|purple|7-10|2|1.8|3.2|||z6-12
+Eremitis||leafy|oval|3.5|E|dark|||||0.8|0.8|1.3|||shade native-sa z11-12
+Eremochloa|centipede grass|turf|blade|2.5|S|light|bronze|spike|purple|7-10|0.4|1.6|0.92|||lawn groundcover native-as z7-12
+Eriachne|wanderrie grass|fountain|blade|5|E|grey||panicle|silver|1-6|1.3|1|2.1|||native-au z9-12
+Erianthus|plumegrass, plume grass|erect|blade|24|D|green|bronze|plume|silver|8-11|6|2.8|8.6|||screen cutflower native-na native-sa z6-11
+Eriochloa|cupgrass|erect|blade|7|D|green|gold|panicle|green|7-10|2|1.2|3|||z7-12
+Eriochrysis||erect|blade|13|S|green|gold|panicle|brown|1-6|3.4|1.5|5.1|||water native-sa native-af z9-12
+Eriocoma|Indian ricegrass, needlegrass|clump|blade|9|S|light|gold|panicle|cream|5-7|1.8|1.3|2.8|||cutflower native-na z4-9
+Eulalia|silky browntop, sugar grass|fountain|blade|9|D|green|bronze|plume|brown|8-12|2.3|1.4|3.7|||native-as native-au native-af z9-12
+Eustachys|fingergrass|fountain|blade|6|S|blue|gold|spike|brown|6-10|1.7|1.4|2.7|||native-na native-sa native-af z8-12
+Fargesia|fountain bamboo, umbrella bamboo, clumping bamboo|bamboo|blade|4|E|green|||||10|8|14|medium|green|hedge screen pot native-as z5-9
+Festuca|fescue|clump|blade|8|E|green||spike|green|5-7|1.2|1|2.2|||lawn groundcover z3-8
+Garnotia||fountain|blade|6|S|green||panicle|purple|8-12|1.7|1.3|2.7|||native-as native-au z9-12
+Gelidocalamus||bamboo|blade|8|E|dark|||||6|5|9.2|medium|green|shade native-as z8-10
+Germainia||erect|blade|3|D|green|bronze|head|brown|8-12|1|0.7|1.8|||native-as native-au z10-12
+Gigantochloa|giant tropical bamboo, black bamboo|bamboo|blade|11|E|green|||||42|20|61|fast|green|edible screen native-as z10-12
+Glyceria|mannagrass, sweet-grass|erect|blade|12|D|light|gold|panicle|green|6-8|3|2|4.6|||water z3-9
+Glyphochloa||clump|blade|2.5|D|green|gold|spike|purple|8-11|0.7|0.5|1.2|||native-as z10-12
+Gouinia||erect|blade|14|D|green|gold|panicle|green|7-12|3.4|1.9|5.1|||native-sa native-na z10-12
+Graphephorum|awnless trisetum, Wolf's trisetum|erect|blade|6|D|green|gold|panicle|green|6-8|1.8|0.8|2.6|||native-na z3-7
+Guadua|guadua, American giant bamboo|bamboo|blade|7|E|green|||||40|22|63|fast|green|screen native-sa native-na z9-12
+Gymnopogon|skeletongrass, skeleton grass|clump|blade|3|D|blue|gold|panicle|purple|8-10|1.2|1.1|2|||native-na native-sa z7-12
+Helictochloa|meadow oat grass|clump|blade|7|E|green||panicle|silver|5-7|1.6|1|2.5|||native-eu native-as z4-8
+Helictotrichon|blue oat grass, oat grass|fountain|blade|13|E|blue||panicle|cream|5-7|2.6|2|3.5|||native-eu native-as native-af z4-9
+Hemarthria|mat grass, limpo grass|mat|blade|5|S|green|bronze|spike|green|6-11|1.6|2.2|3|||water native-as native-af native-au z8-12
+Hesperochloa|spike fescue, rough fescue|fountain|blade|12|S|green|gold|panicle|green|6-8|2.5|1.7|3.8|||native-na native-as z3-8
+Hilaria|galleta, tobosa, curly mesquite|clump|blade|3|D|grey|gold|spike|cream|6-9|1.1|1.1|2|||native-na z6-10
+Himalayacalamus|candy stripe bamboo, blue bamboo, Himalayan bamboo|bamboo|blade|6|E|light|||||17|10|23|fast|green|screen native-as z8-10
+Holcus|Yorkshire fog, velvetgrass|clump|blade|5|S|grey||plume|pink|5-8|1.6|1.2|2.5|||native-eu native-af z5-9
+Hordeum|barley|clump|blade|7|D|green|gold|spike|gold|5-7|1.9|0.8|2.8|||edible cutflower z3-10
+Hymenachne|marsh grass, trompetilla|reed|blade|11|E|green||spike|green|8-12|4|3|6|||water native-sa native-as z9-12
+Hyparrhenia|thatching grass, jaragua|erect|blade|16|D|green|orange|panicle|brown|9-1|5|2.5|7.6|||native-af z8-12
+Ichnanthus||leafy|blade|3.5|E|green||panicle|green|1-12|1.3|1.8|2.4|||shade native-sa native-na z10-12
+Imperata|cogon grass, blood grass, satintail|erect|blade|20|D|green|bronze|plume|silver|5-9|2.3|1.8|3.7|||z6-12
+Indocalamus|large-leaved bamboo|bamboo|blade|12|E|dark|||||5|5|7.6|medium|green|groundcover shade screen native-as z6-10
+Indosasa||bamboo|blade|7|E|green|||||24|14|36|fast|green|native-as z8-11
+Isachne|swamp millet|mat|blade|2.5|S|green||panicle|purple|7-11|1.1|1.4|2|||water native-as native-au z9-12
+Ischaemum|muraina grass|fountain|blade|6|S|green|bronze|spike|purple|8-12|1.6|1.6|2.8|||native-as native-au z9-12
+Iseilema|Flinders grass|clump|blade|5|D|green|red|panicle|red|2-7|1|0.9|1.8|||native-au native-as z9-12
+Jarava|ichu, needlegrass|fountain|blade|14|E|green||plume|silver|4-8|2.3|1.6|3.4|||native-sa z7-10
+Kengyilia||erect|blade|5|D|blue|gold|spike|green|7-9|1.4|0.8|2.1|||native-as z3-7
+Koeleria|June grass, hair grass|clump|blade|6|S|grey|gold|spike|silver|5-7|1.2|0.8|1.9|||roof z3-9
+Lachnagrostis|blown grass, wind grass|clump|blade|5|S|green|gold|panicle|silver|4-7|1.2|1|2|||water native-au z7-10
+Lasiacis|smallcane, cane grass, tibisee|bamboo|blade|4|E|green|||||8|6|13|fast|green|native-na native-sa z9-12
+Leersia|cutgrass|erect|blade|7|D|light|yellow|panicle|green|7-10|2.3|2|3.6|||water z3-12
+Leptochloa|sprangletop|erect|blade|10|S|green|gold|panicle|purple|6-11|2.5|1.5|3.8|||z7-12
+Lepturus|thintail|turf|blade|4|E|green||spike|green|1-12|0.9|1.4|1.8|||groundcover native-au native-as native-af z10-12
+Leymus|lyme grass, wild rye, wildrye|erect|blade|18|D|blue|gold|spike|cream|6-8|3|2.4|4.4|||native-as native-na native-eu z3-9
+Lolium|ryegrass, tall fescue, darnel|clump|blade|9|S|dark||spike|green|5-8|1.7|1.1|3.1|||lawn native-eu native-as native-af z4-9
+Loudetia|russet grass|erect|blade|9|D|green|bronze|panicle|brown|11-5|2.8|1.3|4.2|||native-af z9-12
+Loudetiopsis||erect|blade|9|D|green|bronze|panicle|gold|8-12|2.5|1.2|3.8|||native-af native-sa z10-12
+Luziola|watergrass|turf|blade|4|S|light||panicle|green|6-11|0.6|2|1.3|||water native-sa native-na z8-12
+Melica|melick, melic grass|clump|blade|7|D|green|gold|panicle|cream|5-7|2|1.3|3.2|||cutflower z5-9
+Melinis|Natal grass, ruby grass, molasses grass|fountain|blade|6|S|green|bronze|plume|pink|6-11|1.7|1.5|2.7|||pot native-af z8-12
+Melocalamus|climbing bamboo|bamboo|blade|8|E|green|||||28|15|42|fast|green|native-as z10-12
+Merostachys||bamboo|blade|6|E|green|||||22|12|30|fast|green|native-sa z9-12
+Mesosetum||erect|blade|5|S|grey|gold|spike|brown|1-6|1.5|1|2.3|||native-sa z10-12
+Micraira||mat|blade|0.4|E|grey||panicle|purple|1-6|0.3|1.1|0.57|||native-au z10-12
+Microstegium|stiltgrass, browntop|leafy|blade|2.8|D|light|purple|spike|green|8-10|1.6|1.8|2.5|||shade native-as native-af z5-12
+Miscanthus|silver grass, maiden grass, miscanthus|fountain|blade|30|D|green|gold|plume|silver|8-11|6|4|8.6|||screen cutflower native-as z5-10
+Muhlenbergia|muhly, muhly grass, deergrass|fountain|blade|14|S|grey|gold|plume|purple|7-11|2.3|2|3.6|||native-na z5-11
+Myriocladus||bamboo|blade|4|E|green|||||8|5|13|medium|green|native-sa z10-12
+Nassella|feather grass, needlegrass, tussock grass|fountain|blade|12|S|light|gold|plume|silver|5-8|1.9|1.7|2.8|||cutflower native-sa native-na z7-11
+Nastus|calumet bamboo|bamboo|blade|4|E|light|||||20|12|30|fast|green|native-af z9-12
+Neurachne|mulga grass, foxtail mulga grass|clump|blade|4|E|grey||spike|silver|2-6|1.1|0.9|1.6|||native-au z9-11
+Ocellochloa||leafy|blade|4|E|green||panicle|green|1-12|1.5|1.7|2.5|||shade native-sa native-na z10-12
+Ochlandra|reed bamboo, elephant grass bamboo|bamboo|blade|11|E|green|||||12|9|17|fast|green|screen native-as z10-12
+Oligostachyum||bamboo|blade|5|E|green|||||16|10|25|fast|green|screen native-as z7-10
+Olyra|carrycillo|leafy|lance|7|E|green||panicle|green|1-12|3.8|2.5|6.5|||shade native-sa native-na z10-12
+Oplismenus|basket grass, basketgrass|trail|blade|3|E|green||spike|purple|7-11|0.6|2|1.1|||shade groundcover pot indoor z8-12
+Oryza|rice|erect|blade|14|D|light|gold|panicle|gold|7-10|3.3|1.2|4.7|||edible water native-as native-af z9-12
+Otachyrium||erect|blade|4|S|green|gold|panicle|green|1-6|1.6|1.3|2.5|||water native-sa z10-12
+Otatea|Mexican weeping bamboo|bamboo|blade|6|E|light|||||14|12|19|fast|green|screen pot native-na z9-11
+Panicum|panicgrass, switchgrass, millet|erect|blade|13|D|green|gold|panicle|purple|7-10|3.2|2|5|||z5-12
+Pappostipa|coiron|fountain|blade|8|E|grey||plume|silver|5-8|1.3|1.1|2.1|||native-sa z6-9
+Pariana||leafy|lance|5|E|dark||spike|cream|1-12|1.4|1.2|2.3|||shade native-sa z11-12
+Paspalum|dallisgrass, bahiagrass, crowngrass|fountain|blade|10|S|green|gold|spike|green|6-10|2.2|1.8|3.7|||lawn native-sa native-na z7-12
+Pentameris||fountain|blade|6|E|green||panicle|silver|3-6|1.5|1.2|2.5|||native-af z8-10
+Pentapogon|plumegrass, plume grass|clump|blade|5|S|green|gold|plume|silver|4-7|1.6|1|2.6|||native-au z7-10
+Perotis|comet grass|clump|blade|1.5|D|green|gold|brush|purple|7-12|0.9|0.8|1.4|||native-as native-af native-au z10-12
+Peyritschia||erect|blade|6|S|green|gold|panicle|silver|8-11|2|1|3|||native-na native-sa z8-11
+Phalaris|canary grass, ribbon grass|erect|blade|8|D|green|gold|spike|cream|5-7|2.5|1.4|4|||cutflower native-eu native-af z4-10
+Phleum|timothy, cat's-tail|erect|blade|6|S|green||spike|green|6-8|1.5|0.8|2.7|||native-eu native-as z3-8
+Phyllostachys|running bamboo, timber bamboo, golden bamboo|bamboo|blade|4|E|green|||||24|15|40|fast|green|screen edible native-as z6-10
+Piptatherum|ricegrass, smilo grass|fountain|blade|9|S|green|gold|panicle|green|5-8|2.3|1.6|3.5|||native-as native-eu z6-10
+Piptochaetium|speargrass, piptochaetium|fountain|blade|7|S|green|gold|panicle|brown|4-7|1.6|1.2|2.5|||native-sa native-na z7-11
+Pleioblastus|dwarf bamboo, Simon bamboo|bamboo|blade|6|E|green|||||6|6|11|fast|green|groundcover screen pot native-as z6-10
+Poa|meadow-grass, bluegrass, tussock grass|turf|blade|5|S|green||panicle|green|5-7|1|1|2.2|||lawn z3-9
+Podagrostis||clump|blade|3|S|green||panicle|purple|6-9|0.7|0.6|1.3|||native-na native-sa z4-10
+Poecilostachys||leafy|blade|4|E|green||panicle|green|1-12|1.3|1.6|2.3|||shade native-af z10-12
+Polypogon|rabbitfoot grass, beard grass|clump|blade|5|D|light|gold|brush|cream|5-8|1.3|0.9|2.3|||water cutflower native-eu native-as z7-11
+Polytoca||erect|blade|16|D|green|gold|spike|green|8-12|4.8|2.4|6.9|||native-as z10-12
+Psathyrostachys|Russian wildrye|clump|blade|10|D|grey|gold|spike|green|5-7|2.1|1.4|2.9|||native-as z3-8
+Pseudobromus||fountain|blade|12|E|green||panicle|green|1-6|2.9|1.8|4.3|||shade native-af z9-11
+Pseudoroegneria|bluebunch wheatgrass|fountain|blade|7|D|blue|gold|spike|green|6-8|2.1|1.3|2.9|||native-na native-as z3-8
+Pseudosasa|arrow bamboo|bamboo|blade|8|E|dark|||||10|8|15|fast|green|hedge screen pot native-as z6-10
+Ptilagrostis|false needlegrass|fountain|blade|6|D|green|gold|plume|silver|7-8|1|0.8|1.6|||native-as native-na z3-7
+Puccinellia|alkali grass, saltmarsh grass|clump|blade|4|S|grey|gold|panicle|green|6-8|1.1|1|1.9|||water z3-9
+Racemobambos||bamboo|blade|5|E|green|||||12|12|20|fast|green|native-as native-au z10-12
+Raddia|fern bamboo|leafy|lance|1.6|E|dark|||||0.8|0.9|1.3|||shade pot native-sa z11-12
+Raddiella||mat|oval|0.5|D|green|||||0.3|0.4|0.57|||shade native-sa native-na z11-12
+Renvoizea||erect|blade|9|E|grey||panicle|purple|1-6|1.9|1.2|2.9|||native-sa z10-12
+Rhipidocladum||bamboo|blade|4|E|light|||||20|12|32|fast|green|native-sa native-na z10-12
+Rhytachne||erect|blade|10|S|green|gold|spike|green|1-12|2.2|1.1|3.4|||water native-af native-sa z10-12
+Rostraria|Mediterranean hairgrass, annual cat's-tail|clump|blade|3|D|green|gold|spike|silver|3-6|0.7|0.5|1.3|||native-eu native-af z7-11
+Rottboellia|itchgrass, jointtail grass|erect|blade|14|D|green|bronze|spike|green|7-11|3.8|1.7|6.5|||native-as native-af z8-12
+Rytidosperma|wallaby grass, danthonia|clump|blade|6|E|grey||plume|cream|4-7|1.2|0.9|2|||lawn native-au z7-10
+Saccharum|sugarcane, sugar cane|reed|blade|38|E|green||plume|silver|9-1|9|5|14|||edible screen native-as z8-12
+Sacciolepis|cupscale grass|erect|blade|6|S|green|gold|spike|green|8-12|1.8|1.3|3.2|||water native-as native-af z9-12
+Sarga|native sorghum, spear grass|erect|blade|14|D|green|gold|panicle|brown|2-5|5.5|1.8|8.1|||native-au native-af native-as z10-12
+Sasa|broad-leaved bamboo, sasa|bamboo|blade|9|E|dark|||||4.5|5|6.8|medium|green|groundcover shade native-as z5-9
+Sasaella||bamboo|blade|6|E|green|||||3.5|4.5|5.8|medium|green|groundcover shade native-as z6-10
+Schizachyrium|little bluestem, bluestem|erect|blade|8|D|green|orange|spike|silver|8-11|2.6|1.4|3.7|||z4-12
+Schizostachyum||bamboo|blade|10|E|green|||||30|16|43|fast|green|screen native-as native-au z10-12
+Secale|rye|erect|blade|9|D|blue|gold|spike|green|5-7|3.6|0.9|4.8|||edible native-as native-eu z3-9
+Sesleria|moor grass|clump|blade|8|E|green||spike|purple|4-7|1|1.1|1.5|||groundcover native-eu z4-9
+Setaria|foxtail millet, bristlegrass, foxtail|erect|blade|12|D|green|gold|brush|green|7-10|2.8|1.6|4.6|||z5-12
+Sinobambusa|temple bamboo|bamboo|blade|5|E|green|||||20|12|29|fast|green|screen native-as z7-10
+Sinosasa||bamboo|blade|8|E|dark|||||3.5|3.5|5.1|medium|green|groundcover shade native-as z8-10
+Sorghastrum|Indiangrass, Indian grass|erect|blade|16|D|green|orange|plume|gold|8-10|4.3|2|6.1|||native-na native-sa native-af z4-12
+Sorghum|sorghum, millet, Johnson grass|erect|blade|22|D|green|gold|panicle|brown|7-10|5.5|2|8.4|||edible native-af native-as native-au z6-12
+Spodiopogon|frost grass, silver spike, graybeard grass|erect|blade|10|D|green|red|plume|silver|7-9|3.2|2.3|4.4|||cutflower native-as z5-9
+Sporobolus|dropseed, cordgrass|fountain|blade|13|D|green|gold|panicle|silver|7-10|2.2|1.9|3.6|||z4-12
+Stapfochloa|windmill grass|fountain|blade|7|S|blue|gold|spike|silver|6-11|2.1|1.3|3.1|||native-sa native-na z8-12
+Stipa|feather grass, needle grass, spear grass|fountain|blade|14|S|green|gold|plume|silver|5-7|2|1.6|2.8|||cutflower native-eu native-as z5-9
+Stipagrostis|bushman grass, feather bushman grass|fountain|blade|8|E|grey||plume|silver|1-6|2|1.6|3.4|||native-af native-as z8-12
+Tenaxia||fountain|blade|9|E|green||panicle|brown|1-6|1.7|1.3|2.5|||native-af native-as z7-10
+Tetrapogon||clump|blade|5|S|green|gold|spike|silver|1-12|1.2|1|1.9|||native-af native-as z9-12
+Thaumastochloa||clump|blade|3|D|green|gold|spike|green|2-6|0.8|0.6|1.3|||native-au z10-12
+Themeda|kangaroo grass, red grass|fountain|blade|13|D|green|bronze|panicle|brown|6-10|3|2|4.8|||native-au native-af native-as z8-12
+Thinopyrum|tall wheatgrass, sand couch|erect|blade|12|D|blue|gold|spike|green|6-8|3|1.8|4.6|||native-eu native-as z4-9
+Tragus|burr grass, bur grass, carrot-seed grass|mat|blade|1.5|D|green|gold|spike|purple|6-11|0.6|0.9|1.1|||native-af native-au native-as z8-12
+Tribolium||clump|blade|3|S|green|gold|spike|green|3-6|0.9|0.7|1.5|||native-af z8-10
+Trichanthecium||mat|blade|2|E|green||panicle|purple|1-12|0.8|1.2|1.5|||water native-sa native-af z10-12
+Trichoneura||clump|blade|5|D|green|gold|panicle|green|7-11|1.2|0.9|1.9|||native-af z9-12
+Tridens|purpletop, fluffgrass|erect|blade|10|D|green|bronze|panicle|purple|7-10|2.7|1.3|4.1|||native-na native-sa z5-11
+Triodia|spinifex, porcupine grass|mound|needle|10|E|grey||panicle|gold|1-6|2|3.5|3.6|slow||native-au z8-12
+Tripogon|five-minute grass|clump|blade|4|S|green|gold|spike|green|7-11|0.7|0.6|1.2|||native-as native-af native-au z8-12
+Tripsacum|gamagrass, Guatemala grass|fountain|blade|34|D|green|bronze|spike|gold|5-9|5.5|4.5|8.4|||water native-na native-sa z5-12
+Trisetaria||clump|blade|3|D|light|gold|plume|silver|4-6|0.9|0.5|1.5|||native-eu native-as native-af z7-11
+Trisetopsis|African oat grass|fountain|blade|9|S|green|gold|panicle|silver|1-6|2.3|1.4|3.4|||native-af z8-11
+Tristachya|trident grass|erect|blade|10|D|green|bronze|panicle|brown|11-4|2.7|1.4|4.2|||native-af native-sa z9-12
+Urelytrum|quinine grass|erect|blade|12|D|green|bronze|spike|green|11-4|3.5|1.6|5.5|||native-af z9-12
+Urochloa|signal grass, signalgrass, palisade grass|fountain|blade|9|S|green|gold|spike|green|6-11|2.2|1.9|3.9|||native-af z8-12
+Ventenata|North Africa grass, wiregrass|erect|blade|2.5|D|light|gold|panicle|gold|5-7|1|0.5|1.6|||native-eu native-as z5-9
+Yushania||bamboo|blade|5|E|green|||||9|9|15|fast|green|screen native-as z7-10
+Zeugites||leafy|lance|2|E|green||panicle|green|1-12|1.8|1.9|3.2|||shade native-na native-sa z10-12
+Zoysia|zoysia grass, lawngrass, Manila grass|turf|blade|2.3|S|green|gold|spike|purple|4-7|0.3|2|0.62|||lawn groundcover native-as native-au z6-11
+Dacrycarpus|kahikatea, white pine|spire|scale|0.2|E|green|||||35|14|75|medium|grey|native-au native-as z9-11
+Dacrydium|rimu, dacrydium|round|scale|0.2|E|green|||||28|18|55|slow|brown|native-au native-as z9-12
+Podocarpus|yew pine, plum pine, podocarp|round|linear|2.5|E|dark|||||26|16|53|slow|brown|hedge screen pot z9-12
+Apinagia|riverweed|under|cut|5|D|green||star|lavender|7-12|0.4|0.7|0.76|||water native-sa z11-12
+Castelnavia|riverweed|under|cut|0.8|D|green|||||0.1|0.4|0.17|||water native-sa z11-12
+Cladopus|riverweed|under|cut|0.4|D|green||star|pink|11-2|0.1|0.5|0.17|||water native-as native-au z10-12
+Dalzellia|riverweed|under|spoon|0.2|D|green|||||0.1|0.5|0.17|||water native-as z11-12
+Hydrobryum|riverweed|under|linear|0.4|D|green|||||0.1|0.6|0.17|||water native-as z9-12
+Inversodicraea|riverweed|under|cut|1|D|green|||||0.4|0.5|0.76|||water native-af z11-12
+Ledermanniella|riverweed|under|cut|3|D|green|||||0.5|0.6|0.95|||water native-af z11-12
+Lophogyne|riverweed|under|cut|3.5|D|green|||||0.3|0.5|0.57|||water native-sa z11-12
+Marathrum|riverweed, pasacarne|under|cut|10|D|green||star|pink|12-4|0.6|1|1.1|||water native-sa native-na z11-12
+Mourera|riverweed, mourera|under|cut|18|D|green||spike|pink|8-12|1|2|1.8|||water native-sa z11-12
+Podostemum|hornleaf riverweed, threadfoot|under|cut|3|S|dark|||||0.4|0.6|0.76|||water native-na native-sa z5-12
+Polypleurum|riverweed|under|linear|0.8|D|green|||||0.15|0.5|0.28|||water native-as z10-12
+Rhyncholacis|riverweed|under|cut|13|D|green||star|white|8-12|0.9|1.1|1.7|||water native-sa z11-12
+Terniopsis|riverweed|under|spoon|0.2|D|green|||||0.1|0.4|0.17|||water native-as native-au z11-12
+Zeylanidium|riverweed|under|linear|0.6|D|green|||||0.1|0.5|0.19|||water native-as z10-12
+Aliciella|gilia|rosette|cut|1.6|D|green||trumpet|pink|4-7|0.8|0.6|1.5|||native-na z4-9
+Cantua|sacred flower of the Incas, cantuta|bush|oval|1.3|E|green||trumpet|pink|2-6|5.5|4.5|11|medium|brown|pot native-sa z9-11
+Cobaea|cup and saucer vine, cathedral bells|vine|pinnate|6|D|green||bell|purple|7-11|14|6|25|fast|green|wall screen native-na native-sa z9-12
+Collomia|mountain trumpet, collomia|leafy|lance|1.8|D|green||trumpet|pink|5-8|1|0.6|1.8|||native-na native-sa z4-9
+Eriastrum|woollystar, woolly star|leafy|linear|1|D|grey||star|blue|5-8|0.7|0.6|1.2|||native-na z6-10
+Gilia|gilia, bird's eyes|leafy|cut|1.8|D|green||star|lavender|3-7|1.1|0.7|1.8|||cutflower native-na z4-10
+Giliastrum|blue bowls|mound|cut|0.8|D|green||cup|blue|3-9|0.6|0.9|0.93|||native-na z6-10
+Ipomopsis|scarlet gilia, skyrocket, standing cypress|leafy|cut|1.8|D|green||trumpet|red|5-9|1.8|0.7|3.4|||cutflower native-na z4-9
+Leptosiphon|babystars, false babystars|leafy|cut|0.5|D|green||star|pink|4-6|0.6|0.5|0.93|||native-na z6-10
+Linanthus|desert trumpets, evening snow|leafy|cut|0.7|D|green||star|white|3-6|0.5|0.5|0.82|||native-na z5-10
+Loeselia|false calico, loeselia|bush|toothed|1.3|E|green||lip|lavender|10-3|2.3|2|4.5|medium|green|medicinal native-na native-sa z9-12
+Navarretia|pincushionplant, navarretia|clump|cut|1|D|green||head|blue|5-7|0.4|0.4|0.76|||native-na z5-10
+Phlox|phlox|mat|linear|1|S|green||star|pink|4-7|0.7|1.2|1.2|||groundcover wall native-na z4-9
+Polemonium|Jacob's ladder|clump|feathery|6|D|green||bell|blue|5-7|1.3|1|2.4|||shade cutflower z3-8
+Asemeia|milkwort|leafy|lance|1.5|E|green||pea|violet|1-12|1.4|1.2|2.4|||native-sa native-na z9-12
+Bredemeyera||arch|oval|2.5|E|green||panicle|cream|8-3|8|6|16|medium|grey|medicinal native-sa z10-12
+Caamembeca||leafy|lance|3.5|E|green||pea|magenta|1-12|2.4|1.5|4.6|||shade native-sa z10-12
+Comesperma|milkwort, matchheads, love creeper|bush|linear|0.6|E|green||pea|violet|2-5|2.5|2|5.3|medium|green|native-au z9-11
+Hebecarpa|velvetseed milkwort|leafy|oval|0.9|S|grey||pea|purple|3-10|0.9|0.9|1.7|||native-na native-sa z8-12
+Monnina||bush|lance|2.5|E|dark||spike|blue|1-12|5|4|11|medium|green|native-sa native-na z9-11
+Moutabea||arch|oval|5|E|dark||trumpet|white|8-1|11|9|25|medium|grey|edible native-sa z11-12
+Muraltia|purple gorse, tortoise berry|bush|needle|0.4|E|green||pea|pink|1-8|2.3|2.3|4.5|medium|brown|native-af z9-10
+Polygala|milkwort, polygala|leafy|lance|1|S|green||pea|purple|4-9|1|1.1|1.8|||z5-11
+Rhinotropis|spiny milkwort|bush|spoon|0.6|D|grey||pea|magenta|4-7|0.7|1|1.6|slow|pale|native-na z5-10
+Securidaca|violet tree, flor de San Jose|vine|oval|2.5|E|green||pea|magenta|2-6|14|8|32|fast|brown|wall z10-12
+Senega|milkwort, snakeroot|leafy|linear|0.9|D|green||spike|pink|5-10|0.8|0.5|1.5|||medicinal native-na native-sa z4-12
+Xanthophyllum||oval|oval|5.5|E|dark||panicle|white|1-12|32|20|62|medium|grey|shade native-as native-au z11-12
+Atraphaxis|goatwheat, goat's wheat|bush|oval|0.7|D|grey||star|pink|5-8|2.3|2.5|4.5|slow|brown|native-as native-eu z4-9
+Bistorta|bistort, knotweed|clump|lance|5|D|green|bronze|spike|pink|6-9|1.5|1.5|2.3|||groundcover cutflower z3-8
+Calligonum|jointfir, orta, calligonum|bush|needle|0.3|D|grey||star|white|4-6|5|5|11|medium|pale|native-as native-af z5-10
+Chorizanthe|spineflower|mat|spoon|1|D|grey|red|star|pink|4-7|0.4|0.7|0.76|||native-na native-sa z7-10
+Coccoloba|sea grape, pigeon plum|round|oval|7|E|green||spike|cream|3-8|18|14|37|medium|grey|native-na native-sa z10-12
+Eriogonum|wild buckwheat, buckwheat|mound|spoon|1|S|grey||ball|cream|5-10|1.1|1.5|2.1|medium|brown|native-na z4-10
+Fagopyrum|buckwheat|leafy|arrow|2.8|D|green|red|panicle|white|6-10|2.3|1.2|3.7|||edible native-as z3-10
+Fallopia|bindweed, Russian vine, silver lace vine|vine|heart|2.8|D|green|yellow|panicle|white|7-10|10|6|20|fast|brown|wall screen native-as native-eu z4-9
+Koenigia|mountain fleeceflower, alpine knotweed|leafy|lance|4|D|green|yellow|panicle|white|6-9|2.6|2.3|4.8|||native-as z3-8
+Muehlenbeckia|wire vine, maidenhair vine, lignum|vine|round|0.6|E|green||star|cream|6-9|5|5|12|fast|dark|wall groundcover pot native-au native-sa z8-10
+Oxygonum||leafy|lance|1.8|D|green||star|white|1-12|1|1.2|1.9|||native-af z9-12
+Persicaria|knotweed, smartweed, persicaria|leafy|lance|4.5|D|green||spike|pink|7-10|2.2|1.7|4|||water z4-10
+Polygonum|knotgrass, knotweed|sprawl|lance|0.8|D|green||star|white|6-10|0.5|1.6|0.95|||z3-10
+Rheum|rhubarb|petiole|heart|17|D|green||plume|cream|5-7|3.5|3.6|6.4|||edible medicinal native-as z4-8
+Rumex|dock, sorrel|clump|lance|8|D|green|red|spike|green|5-8|2.3|1.3|3.7|||edible z3-9
+Ruprechtia|viraru, ruprechtia|oval|oval|4|S|green|yellow|panicle|pink|2-6|20|15|38|medium|peeling|native-sa native-na z10-12
+Triplaris|ant tree, long John|column|oval|11|E|green||panicle|red|12-4|38|16|64|fast|peeling|street native-sa native-na z10-12
+Arachniodes|holly fern, upside-down fern|fern|frond|20|E|dark|||||1.6|2|2.4|||shade native-as z6-10
+Arthropteris|climbing fishbone fern|fern|frond|10|E|light|||||0.8|1.6|1.3|||shade native-af native-au native-as z10-12
+Bolbitis|creeping fern, water fern|fern|frond|14|E|dark|||||1.2|1.4|2.1|||shade water z10-12
+Campyloneurum|strap fern|fern|strap|17|E|light|||||1.4|1.6|2.4|||shade pot native-sa native-na z10-12
+Ctenitis|lace fern, lacefern|fern|frond|30|E|green|||||2.3|2.8|3.7|||shade z9-12
+Cyclodium||fern|frond|26|E|green|||||2.1|2|3.3|||shade native-sa z11-12
+Cyrtomium|holly fern, Japanese holly fern|fern|frond|20|E|dark|||||1.6|2.2|2.4|||shade pot indoor native-as z7-10
+Davallia|rabbit's foot fern, hare's foot fern|fern|frond|12|E|green|||||1|1.5|1.6|||indoor shade pot native-as native-au z9-12
+Didymochlaena|mahogany fern|fern|frond|32|E|bronze|||||2.5|2.7|4.1|||shade pot z10-12
+Drynaria|basket fern, oak-leaf fern|fern|frond|27|E|green|||||2.2|2.7|3.4|||shade pot medicinal native-as native-au z10-12
+Dryopteris|wood fern, buckler fern, male fern|fern|frond|26|S|green|||||2.2|2.4|3.4|||shade z4-8
+Elaphoglossum|tongue fern, paddle fern|fern|strap|8|E|dark|||||0.8|1|1.5|||shade pot native-sa native-na z10-12
+Goniophlebium|weeping polypody|fern|frond|26|E|light|||||1.8|2.1|3.2|||shade pot native-as native-au z9-12
+Grammitis|dwarf polypody, finger fern|fern|frond|5|E|green|||||0.4|0.5|0.76|||shade z10-12
+Lastreopsis|shield fern|fern|frond|24|E|green|||||1.9|2.2|2.9|||shade native-au native-as z9-12
+Lecanopteris|ant fern, kangaroo fern|fern|frond|14|E|light|||||1.2|1.4|1.9|||indoor shade pot native-as native-au z10-12
+Lepisorus|weeping fern, ribbon fern|fern|linear|9|E|green|||||0.7|0.9|1.2|||shade pot wall native-as z7-11
+Leptochilus|Java fern|fern|strap|11|E|dark|||||1|1.2|1.6|||shade water pot native-as z9-12
+Lomagramma||vine|frond|20|E|green|||||9|3|19|medium|green|shade native-as native-au z11-12
+Lomariopsis|climbing holly fern|vine|frond|20|E|dark|||||7|3|16|medium|green|shade z11-12
+Loxogramme||fern|strap|8|E|dark|||||0.7|0.9|1.2|||shade pot native-as native-af z9-12
+Megalastrum||fern|frond|45|E|green|||||3.5|4|5.1|||shade native-sa native-na z10-12
+Mickelia||vine|frond|18|E|green|||||4|2.4|8.8|medium|green|shade native-sa z11-12
+Microgramma|snakefern, creeping fern|trail|lance|2.6|E|green|||||0.3|2|0.49|||shade pot native-sa native-na z10-12
+Microsorum|crocodile fern, kangaroo fern, microsorum|fern|strap|20|E|light|||||1.6|1.9|2.5|||indoor shade pot native-as native-au z10-12
+Nephrolepis|sword fern, Boston fern, fishbone fern|fern|frond|30|E|light|||||2.3|2.8|3.7|||indoor shade pot groundcover z9-12
+Niphidium|graceful fern|fern|strap|18|E|dark|||||1.5|1.8|2.3|||shade pot native-sa native-na z10-12
+Oleandra|oleander fern|fern|lance|10|E|green|||||1.5|2|2.5|||shade pot z10-12
+Parapolystichum|shield fern|fern|frond|25|E|dark|||||2|2.2|3|||shade z10-12
+Pecluma|plume polypody, comb fern|fern|frond|15|E|green|||||1.1|1.1|1.9|||shade pot native-sa native-na z9-12
+Phanerophlebia|Mexican holly fern, vein fern|fern|frond|22|E|green|||||1.8|2|2.6|||shade native-na z8-11
+Phymatosorus|wart fern, monarch fern, musk fern|fern|frond|19|E|green|||||1.6|2.2|2.5|||shade pot groundcover native-as native-au native-af z10-12
+Platycerium|staghorn fern, elkhorn fern|fern|frond|28|E|grey|||||2.2|2.4|4|slow||indoor shade pot wall z10-12
+Pleocnemia||fern|frond|48|E|green|||||3.8|4.2|5.9|||shade native-as native-au z11-12
+Pleopeltis|resurrection fern, scaly polypody|fern|frond|6|E|grey|||||0.5|0.9|0.95|||shade wall native-sa native-na z8-12
+Polybotrya||vine|frond|34|E|dark|||||7|4.5|16|medium|green|shade native-sa native-na z11-12
+Polypodium|polypody, rockcap fern|fern|frond|11|E|green|||||0.9|1.3|1.5|||shade wall roof groundcover z4-9
+Polystichopsis||fern|frond|27|E|green|||||2.1|2.2|3.3|||shade native-na native-sa z10-12
+Polystichum|shield fern, holly fern, sword fern|fern|frond|22|E|dark|||||1.8|2.2|3.1|||shade z4-9
+Pteridrys||fern|frond|38|E|green|||||3|3.2|4.3|||shade native-as z11-12
+Pyrrosia|felt fern, tongue fern|fern|strap|8|E|grey|||||0.8|1.2|1.5|||indoor shade pot wall native-as z8-12
+Rumohra|leatherleaf fern, iron fern|fern|frond|20|E|dark|||||1.6|2.2|2.5|||shade pot cutflower z9-12
+Selliguea||fern|lance|8|E|green|||||0.8|1.1|1.5|||shade pot native-as z9-12
+Serpocaulon||fern|frond|22|E|green|||||1.7|1.8|2.7|||shade pot native-sa native-na z10-12
+Stigmatopteris||fern|frond|26|E|green|||||2.1|2.2|3.3|||shade native-sa native-na z10-12
+Tectaria|halberd fern, button fern|fern|frond|22|E|green|||||1.9|2.1|3.3|||shade pot z10-12
+Teratophyllum||vine|frond|12|E|green|||||6|2|12|medium|green|shade native-as z11-12
+Triplophyllum||fern|frond|22|E|light|||||1.8|2|2.6|||shade native-af native-sa z11-12
+Heteranthera|mud plantain, water stargrass|petiole|round|1.6|D|green||star|blue|7-10|0.5|0.9|0.95|||water native-na native-sa z6-12
+Pontederia|pickerelweed, water hyacinth, monochoria|petiole|heart|5|D|green||spike|blue|6-10|1.7|1.5|3.1|||water z8-12
+Portulaca|purslane, moss rose|mat|thick|0.7|D|green||cup|yellow|6-10|0.4|0.9|0.66|||edible pot groundcover z2-12
+Posidonia|Neptune grass, tapeweed|under|blade|22|E|green|||||2|3|3.3|||water native-au native-eu z9-11
+Althenia||under|linear|2|D|green|||||0.9|0.8|1.7|||water native-au native-eu native-af z8-11
+Potamogeton|pondweed|under|lance|3|D|green||spike|green|6-9|2|1.5|3.8|||water z3-10
+Stuckenia|sago pondweed, fennel pondweed|under|linear|4|D|green|||||2.2|1.6|4.2|||water z3-11
+Androsace|rock jasmine|cushion|spoon|0.4|E|green||star|pink|4-7|0.2|0.6|0.38|||wall roof z3-7
+Ardisia|coralberry, marlberry, spiceberry|upright|oval|5|E|dark||star|pink|5-9|5|3.5|12|slow|brown|shade pot z9-12
+Badula||upright|spoon|4.5|E|dark||star|pink|1-12|7|3.5|16|slow|grey|native-af z10-12
+Bonellia|barbasco, cudjoewood|bush|spoon|1.8|E|dark||star|orange|11-6|7|5|13|slow|grey|hedge toxic native-na native-sa z10-12
+Clavija||yucca|spoon|16|E|dark||spike|orange|1-12|5.5|4|12|slow|grey|shade pot native-sa native-na z10-12
+Cybianthus||upright|oval|5|E|green|||||9|5|21|medium|grey|shade native-sa native-na z10-12
+Cyclamen|cyclamen, sowbread|petiole|heart|2.5|D|variegated||orchid|pink|9-4|0.35|0.6|0.5|||shade pot toxic native-eu native-as native-af z6-9

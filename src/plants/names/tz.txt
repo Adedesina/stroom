@@ -1,0 +1,15 @@
+=Tzellemtinia
+>nervosa=Bridelia scleroneura subsp. scleroneura
+=Tzeltalia
+--sgracielae
+--wamphitricha;calidaria;esenbeckii
+=Tzvelevia
+>kerguelensis=Poa kerguelensis
+=Tzveleviochloa
+--tyadavii
+5caparviflora
+5ctdelavayi;potaninii;schmidii;uniyalii
+5cuburmanica
+=Tzvelevopyrethrum
+--tkhorassanicum
+5ctturcomanicum;walteri

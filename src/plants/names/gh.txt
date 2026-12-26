@@ -1,0 +1,9 @@
+=Ghaznianthus
+>rechingeri=Acantholimon rechingeri
+=Ghiesbreghtia
+>calanthoides=Calanthe calanthoides;dentata=Agave pedunculifera;grandiflora=Eremogeton grandiflorus;mexicana=Calanthe calanthoides;mollis=Agave attenuata
+=Ghikaea
+7xsspeciosa
+>spectabilis=speciosa
+=Ghinia
+>alpina=Cardamine bellidifolia subsp. alpina;amara=Cardamine amara subsp. amara;boxiana=Tamonea boxiana;cardenasii=Tamonea cardenasii;curassavica=Tamonea curassavica;euphrasiifolia=Tamonea euphrasiifolia;hirsuta=Cardamine hirsuta;impatiens=Cardamine impatiens;juncea=Tamonea juncea;mutica=Tamonea spicata;pratensis=Cardamine pratensis;raphanifolia=Cardamine raphanifolia;resedifolia=Cardamine resedifolia;spicata=Tamonea spicata;spinosa=Tamonea boxiana;subbiflora=Tamonea subbiflora;sylvatica=Cardamine hirsuta;tamonea=Tamonea spicata;verbenacea=Tamonea curassavica

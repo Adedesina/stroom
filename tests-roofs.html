@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom roof and siding tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
+<body><h1 style="font:600 18px sans-serif">Older roofs, what stands under a slope, siding and paint (R01–R07)</h1><div id="sum"></div><div id="out"></div>
+<script type="module">
+// Every test builds a state from ops and asks the real engine. The expected numbers are worked out by hand here, or by looking straight up through the finished solid,
+// never by the code under test. The Roof tool itself is tested in tests-shapes.html and in the Studio suite.
+import { OPEN_SITE, baseState, applyOp, cloneState } from './src/model.js';
+import { analyze } from './src/analyze.js';
+import { builtLevel, partsOf, project, READY } from './src/built.js';
+import { cutLevel, carving } from './src/carve.js';
+import { solidOf, metOf } from './src/solids.js';
+import { closed, volume } from './src/loft.js';
+import { asShape, withoutOldRoofs } from './src/oldroofs.js';
+import { dress, dressShape, trims } from './src/finish.js';
+import { footprint, ensureLevels, addLevel } from './src/levels.js';
+import * as hist from './src/history.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0, cur = ''; const results = {};
+const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
+const ok = (name, c, extra = '') => { c ? passes++ : (fails++, results[cur] = false); out.insertAdjacentHTML('beforeend', `<div class="${c ? 'p' : 'f'}">${c ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const build = (ops) => { const s = baseState(OPEN_SITE); ops.forEach((o) => applyOp(s, structuredClone(o))); return s; }, near = (a, b, e = 0.5) => Math.abs(a - b) <= e;
+const W = (id, x1, y1, x2, y2, o = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6, ...o });
+// a house of 246 x 150 in to the outside faces of its walls
+const HOUSE = (o = {}) => [W('n', 0, 0, 40, 0, o), W('e', 40, 0, 40, 24, o), W('s', 40, 24, 0, 24, o), W('w', 0, 24, 0, 0, o)], R0 = { x: -0.5, y: -0.5, w: 41, d: 25 };
+// every height at which a line straight up from a point meets the solid
+function up(m, x, y) { const z = []; for (const [i, j, k] of m.t) { const [a, b, c] = [m.v[i], m.v[j], m.v[k]], d = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]); if (Math.abs(d) < 1e-9) continue; const u = ((x - a[0]) * (c[1] - a[1]) - (y - a[1]) * (c[0] - a[0])) / d, v = ((b[0] - a[0]) * (y - a[1]) - (b[1] - a[1]) * (x - a[0])) / d; if (u > 0 && v > 0 && u + v < 1) z.push(a[2] + u * (b[2] - a[2]) + v * (c[2] - a[2])); } return z.sort((p, q) => p - q); }
+// the way a roof was written from 23 to 25 Dec 2026, and the shape it becomes
+const was = (o) => ({ kind: 'gable', dir: 'x', pitch: 12, over: 12, rake: 8, thick: 10, ...o }), roof = (id, o, on = ['n', 'e', 's', 'w']) => ({ t: 'addShape', id, shape: asShape(was(o), 96, on) });
+const clone = structuredClone, area = (q) => q.t.reduce((a, [i, j, k]) => { const u = [0, 1, 2].map((n) => q.v[j][n] - q.v[i][n]), v = [0, 1, 2].map((n) => q.v[k][n] - q.v[i][n]); return a + Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; }, 0);
+const top = (sh, x, y) => up(solidOf(sh), x, y);
+
+sec('R01', 'an older roof as a shape: the same place, the same height, the same thickness');
+{ const s = build([...HOUSE(), roof('r', R0)]), m = solidOf(s.shapes.r); ok('the library that joins solids is there', READY); ok('it is one closed solid', !m.say && closed(m));
+  ok('its volume is its outline on the plan times its thickness straight up', near(volume(m), 262 * 174 * 10 * Math.SQRT2, 5), `${Math.round(volume(m))}, by hand ${Math.round(262 * 174 * 10 * Math.SQRT2)} cu in`);
+  const z = top(s.shapes.r, 100, 72.0001); ok('at 12 in 12 the underside over the middle is half the span above the walls', near(z[0], 171, 0.01) && near(z[1], 171 + 10 * Math.SQRT2, 0.01), z.map((x) => x.toFixed(2)).join(', '));
+  const hip = asShape(was({ kind: 'hip', x: 0, y: 0, w: 60, d: 40, pitch: 6 }), 96, []), hz = [top(hip, 60.01, 120.02)[0], top(hip, 180.01, 60.02)[0]]; ok('a hip roof slopes on all four sides', near(hz[0], 126, 0.05) && near(hz[1], 126, 0.05), hz.map((v) => v.toFixed(2)).join(', '));
+  for (const [dir, [x, y], hi] of [['s', [100, 0.02], 36], ['n', [100, 143.98], 36], ['e', [0.02, 70], 60], ['w', [239.98, 70], 60]]) { const q = top(asShape(was({ kind: 'shed', dir, x: 0, y: 0, w: 40, d: 24, pitch: 3 }), 96, []), x, y)[0]; ok(`a single slope with its low side ${dir} is highest across from it`, near(q, 96 + hi, 0.05), q?.toFixed(2)); }
+  ok('eaves at a height of their own', near(top(asShape(was({ ...R0, plate: 48 }), 96, []), 100, -2.98)[0], 48.02, 0.05)); }
+
+sec('R02', 'an older drawing opened: its steps are the same steps, on shapes');
+{ const O = (t, o) => ({ t, ...o }), steps = [...HOUSE(), O('addRoof', { id: 'r', roof: { kind: 'gable', ...R0, look: { color: '#565b60' } } }), O('setRoof', { id: 'r', set: { pitch: 12, thick: 10, plate: 60 }, label: 'Pitch' }), O('setRoof', { id: 'r', set: { plate: null } }), O('setFlags', { ids: ['r'], set: { lock: true } }),
+    O('xform', { walls: ['n', 'e', 's', 'w'], furn: [], stairs: [], roofs: ['r'], m: [0, 1, -1, 0, 24, 0] }), O('batch', { ops: [O('addRoof', { id: 'q', roof: { kind: 'shed', dir: 'e', x: 60, y: 0, w: 20, d: 10 } }), O('xform', { walls: [], furn: [], stairs: [], roofs: ['q'], m: [-1, 0, 0, 1, 140, 0] })] }), O('delRoof', { id: 'q' })];
+  const p = hist.newProject(OPEN_SITE, clone(steps)); ensureLevels(p); hist.undo(p); hist.undo(p); const at = (n) => hist.stateAt(p, n), n = withoutOldRoofs(p), B = p.branches.main;
+  ok('written again once, and nothing of the old kind is left', n === 1 && !/Roof"|"roofs"/.test(JSON.stringify(p))); ok('as many steps as before, the undone ones still there to redo', B.ops.length === steps.length - 2 && B.redo.length === 2 && p.head === B.ops.length); ok('opened a second time nothing changes', withoutOldRoofs(p) === 0);
+  const a = at(5).shapes.r, b = at(6).shapes.r, c = at(7).shapes.r, d = at(8).shapes.r, e = at(9).shapes.r; ok('put on with the pitch it had, its paint kept', a.slope.pitch === 8 && a.look.color === '#565b60' && a.look.trim === '#f4f3ee'); ok('it rests on the four walls under it', [...a.slope.on].sort().join('') === 'ensw');
+  ok('changed, and its height given back to the walls', b.slope.pitch === 12 && b.at.o[2] === 60 && c.at.o[2] === 108, `${b.at.o[2]}, ${c.at.o[2]}`); ok('locked', d.lock === true); const box = e.profile.pts.map((q) => q.p), X = box.map((q) => q[0]), Y = box.map((q) => q[1]); ok('a quarter turn swaps its sides and its ridge', Math.max(...X) - Math.min(...X) === 150 && Math.max(...Y) - Math.min(...Y) === 246 && '0' in e.slope.by && '2' in e.slope.by && e.lock === true, JSON.stringify(e.slope.by));
+  hist.redo(p); const f = hist.stateAt(p).shapes.q; ok('redo: a single slope, mirrored in the same step, falls the other way', f && Object.keys(f.slope.by).join('') === '012', f && JSON.stringify(f.slope.by)); hist.redo(p); ok('and taken off', !hist.stateAt(p).shapes.q && !!hist.stateAt(p).shapes.r);
+  const w = hist.newProject(OPEN_SITE, [...HOUSE()]); ensureLevels(w); addLevel(w, clone([...HOUSE(), W('x', 40, 0, 80, 0), O('addRoof', { id: 'r', roof: { kind: 'gable', ...R0 } })])); const up2 = w.compartments[w.levelOrder[1]]; ok('on a floor above, inside one step', withoutOldRoofs(w) === 1 && hist.stateAt(up2).shapes.r.slope.on.length === 4, 'the wall that goes on past the roof is not under it'); }
+
+sec('R03', 'what does not fit is said, and only that');
+{ const win = (sill, head, wall = 's') => ({ t: 'addWin', id: 'o', wall, s: 18, width: 4, sill, head }), find = (ops, rule, opts = {}) => analyze(build(ops), opts).checks.filter((c) => c.rule === rule);
+  ok('a window lower than the eaves: nothing', !find([...HOUSE(), roof('r', { ...R0, plate: 90 }), win(30, 84)], 'roofOpening').length); const bad = find([...HOUSE(), roof('r', { ...R0, plate: 60 }), win(30, 84)], 'roofOpening'); ok('one that goes up through the roof: red, and counted as geometry', bad.length === 1 && bad[0].level === 'hard' && bad[0].kind === 'geometry', bad[0]?.msg);
+  ok('the same window in the gable end, under the ridge: nothing', !find([...HOUSE(), roof('r', { ...R0, plate: 60 }), { ...win(30, 84, 'e'), s: 10 }], 'roofOpening').length);
+  const pc = (y) => ({ t: 'addFurn', id: 'f', type: 'wardrobe', x: 10, y, rot: 0 }), A = analyze(build([...HOUSE(), pc(1)])).furn[0]; ok('the test piece is 84 in tall', A?.def.h === 84, A?.def.name); ok('a tall piece under the ridge: nothing', !find([...HOUSE(), roof('r', { ...R0, plate: 48 }), pc(11)], 'roofPiece').length); ok('pushed out under the slope: red', find([...HOUSE(), roof('r', { ...R0, plate: 48 }), pc(1)], 'roofPiece').length === 1);
+  const bed = [...HOUSE(), { t: 'addFurn', id: 'b', type: 'bed_queen', x: 16, y: 8, rot: 0 }], lowR = roof('r', { ...R0, plate: 12, pitch: 9 }); ok('headroom under the slope is code: quiet unless asked for', !find([...bed, lowR], 'slopeCeil').length && find([...bed, lowR], 'slopeCeil', { code: true }).length === 1, find([...bed, lowR], 'slopeCeil', { code: true })[0]?.msg); }
+
+sec('R04', 'siding and paint on walls');
+{ const look = { face: 'lap', color: '#5f8fb4', course: 6, trim: '#f4f3ee', casing: 4 }, s = build([...HOUSE({ look }), W('p', 20, 0, 20, 24), { t: 'addWin', id: 'o', wall: 's', s: 10, width: 6, sill: 30, head: 84 }, roof('r', R0)]), geo = analyze(s).geo, fp = footprint(geo), K = cutLevel(s, geo, 96), m = K.wall(builtLevel(geo, 96, K.fit).list[0].mesh), D = dress(m, geo, fp);
+  const worn = D.filter((q) => q.look).reduce((a, q) => a + area(q.mesh), 0), want = 2 * 246 * 96 + 2 * (150 * 96 + 150 * 75 / 2) - 36 * 54;
+  ok('only the outside faces wear it, gables included, windows left out', near(worn, want, 1), `${Math.round(worn)}, by hand ${want} sq in`); ok('nothing is lost when the faces are sorted', near(D.reduce((a, q) => a + area(q.mesh), 0), area(m), 0.5));
+  const T = trims(geo, fp, 96, K); ok('boards: four round the window, two at each of four corners', T.length === 12, `${T.length}`); ok('each board is a closed solid', T.every((q) => closed(q.mesh) && volume(q.mesh) > 0)); const s2 = applyOp(cloneState(s), { t: 'setWin', id: 'o', set: { s: 20 } }), g2 = analyze(s2).geo, K2 = cutLevel(s2, g2, 96), x = (L) => L.slice(0, 1)[0].mesh.v.reduce((a, p) => a + p[0], 0) / 8; ok('they go with the window', near(Math.abs(x(trims(g2, footprint(g2), 96, K2)) - x(T)), 60, 0.01));
+  const c = applyOp(cloneState(s), { t: 'editWall', id: 's', set: { look: null }, carry: false }); ok('taken off one wall', !('look' in c.walls.s) && c.walls.n.look.face === 'lap'); ok('the paint is kept with the wall when the drawing is copied', JSON.stringify(cloneState(s).walls) === JSON.stringify(s.walls));
+  const tall = K.wall(builtLevel(geo, 96, K.fit).list[0].mesh); ok('the gable goes up to the roof over it', near(Math.max(...tall.v.map((p) => p[2])), 171, 0.1)); }
+
+sec('R05', 'paint on roofs and on other shapes');
+{ const s = build([...HOUSE(), roof('r', { ...R0, look: { color: '#565b60', trim: '#f4f3ee', course: 5 } }), { t: 'addShape', id: 'b', shape: { make: 'extrude', as: 'mass', at: { o: [600, 0, 0], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[0, 0], [60, 0], [60, 40], [0, 40]].map((p) => ({ p })) }, h: 30 } }]), m = solidOf(s.shapes.r), D = dressShape(m, s.shapes, 'r'), by = (c) => D.filter((q) => q.color === c);
+  const slopes = 262 * 174 * Math.SQRT2; ok('shingles on what looks up, and only there', by('#565b60').length === 1 && near(area(by('#565b60')[0].mesh), slopes, 2), `${Math.round(area(by('#565b60')[0].mesh))}, by hand ${Math.round(slopes)} sq in`); ok('its courses are as high as they show on the slope', near(by('#565b60')[0].rise, 5 * Math.SQRT1_2, 0.006)); ok('its edges and its underside in the other colour, without courses', by('#f4f3ee').length === 1 && by('#f4f3ee')[0].rise === 0); ok('nothing is lost', near(D.reduce((a, q) => a + area(q.mesh), 0), area(m), 0.5));
+  const c = dressShape(solidOf(s.shapes.b), s.shapes, 'b'); ok('a shape nobody painted keeps the look of the drawing', c.length === 1 && c[0].color === null); const t = applyOp(cloneState(s), { t: 'setShape', id: 'b', set: { look: { color: '#8a5a3a' } } }), e = dressShape(solidOf(t.shapes.b), t.shapes, 'b'); ok('painted, it is one colour all over', e.length === 1 && e[0].color === '#8a5a3a' && e[0].rise === 0 && near(area(e[0].mesh), 2 * 60 * 40 + 200 * 30, 0.5));
+  const u = applyOp(t, { t: 'setShape', id: 'b', set: { look: null } }); ok('and taken off again', !('look' in u.shapes.b)); }
+
+sec('R06', 'the drawings read the same solid');
+{ const s = build([...HOUSE(), roof('r', R0), { t: 'addDoor', id: 'd', wall: 's', s: 10, width: 6 }]), A = analyze(s), K = carving(s, A.geo, 96), P = partsOf(A, { clearIn: 96, carve: K }), E = project(P, { o: [0, 600, 0], r: [0, 1, 0], u: [0, 0, 1], d: [1, 0, 0] }, { cut: false }), hi = Math.max(...E.lines.flatMap((l) => [l.a[1], l.b[1]])); ok('an elevation of the gable end is as high as the top of the roof', near(hi, 171 + 10 * Math.SQRT2, 0.05), hi.toFixed(2));
+  const d = P.filter((q) => q.id === 'd' && q.mesh.v.some((v) => v[2] > 40)), x = d.flatMap((q) => q.mesh.v.map((v) => v[0])); ok('the door in them is the one 3D shows, in its place', d.length > 0 && Math.max(...x) - Math.min(...x) <= 36 + 10, `${d.length} parts, ${(Math.max(...x) - Math.min(...x)).toFixed(1)} in wide`); }
+
+sec('R07', 'how long it takes');
+{ const s = build([...HOUSE(), roof('a', { x: 0, y: 0, w: 80, d: 48 }, []), roof('b', { x: 20, y: 20, w: 30, d: 50, dir: 'y' }, []), roof('c', { x: 60, y: 10, w: 20, d: 50, dir: 'y' }, [])]); metOf(s.shapes); const t = []; for (let i = 0; i < 15; i++) { const n = applyOp(cloneState(s), { t: 'setShape', id: 'c', set: { at: { ...s.shapes.c.at, o: [0, 0, 96 + i / 7] } } }), q = performance.now(); analyze(n); t.push(performance.now() - q); } t.sort((a, b) => a - b); ok('three crossing roofs, one of them pulled: the whole check of the floor', t[7] < 100, `median ${t[7].toFixed(1)} ms`); }
+const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__roofTests = { passes, fails, results };
+</script></body></html>

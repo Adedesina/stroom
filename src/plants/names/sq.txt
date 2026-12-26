@@ -1,0 +1,11 @@
+=Squamaria
+>orobanche=Lathraea squamaria
+=Squamataxus
+>albertiana=Saxegothaea conspicua
+=Squamellaria
+23wgrayi;guppyana;huxleyana;imberbis;kajewskii;major;thekii;vanuatuensis
+>jebbiana=Hydnophytum grandiflorum;tenuiflora=Hydnophytum longiflorum;wilkinsonii=Hydnophytum longiflorum;wilsonii=imberbis
+=Squamopappus
+7zwskutchii
+=Squilla
+>anthericoides=Drimia anthericoides;aphylla=Drimia aphylla;glaucophylla=Drimia glaucophylla;hesperia=Drimia hesperia;insularis=Drimia pancration;littoralis=Drimia pancration;maritima=Drimia maritima;maura=Drimia maura;numidica=Drimia numidica;palaestina=Drimia palaestina;pancration=Drimia pancration;secundiflora=Drimia secundiflora;serotina=Drimia serotina;sphaeroidea=Drimia numidica;undulata=Drimia purpurascens

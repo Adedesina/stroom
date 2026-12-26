@@ -1,0 +1,14 @@
+=Iaera
+>lanaensis=Costera lanaensis;loheri=Costera loheri;lucida=Costera lucida
+=Ianhedgea
+04aminutiflora
++minutiflora subsp. brevipedicellata;minutiflora subsp. minutiflora
+=Iantha
+>pallidiflora=Ionopsis utricularioides
+=Ianthe
+>acida=Pauridia acida;aemulans=Pauridia aemulans;alba=Pauridia alba;andrewsii=Hypoxis andrewsii;aquatica=Pauridia aquatica;curculigioides=Pauridia curculigoides;cuspidata=Pauridia gracilipes subsp. gracilipes;declinata=Pauridia curculigoides;dielsiana=Pauridia serrata subsp. serrata;flaccida=Pauridia flaccida;glabella=Pauridia glabella;gracilipes=Pauridia gracilipes;leptantha=Pauridia occidentalis var. occidentalis;linearis=Pauridia linearis;maximiliani=Pauridia maximiliani;minuta=Pauridia pygmaea;monophylla=Pauridia monophylla;occidentalis=Pauridia occidentalis;ovata=Pauridia ovata;pusilla=Pauridia glabella var. glabella;schlechteri=Pauridia affinis;scullyi=Pauridia scullyi;serrata=Pauridia serrata;stellata=Pauridia capensis;trifurcillata=Pauridia trifurcillata;umbraticola=Pauridia umbraticola
+=Ianthopappus
+---corymbosus
+=Iaravaea
+?aquatica;villosa
+>bivalvis=Noterophila bivalvis;scandens=Adelobotrys scandens;trivalvis=Noterophila bivalvis

@@ -1,0 +1,69 @@
+=Uladendron
+>codesuri=Marcanodendron codesuri
+=Ulantha
+>apinnula=Chloraea apinnula;grandiflora=Chloraea bletioides
+=Ulbrichia
+>beatensis=Thespesia beatensis
+=Uldinia
+>ceratocarpa=Trachymene ceratocarpa;mercurialis=Trachymene ceratocarpa
+=Uleanthus
+9awerythrinoides
+=Ulearum
+--wdonburnsii
+65wsagittatum
++sagittatum var. sagittatum;sagittatum var. viridispadix
+>reconditum=Bognera recondita
+=Uleiorchis
+3ywliesneri;longipedicellata;prataensis;ulei
+>cogniauxiana=ulei
+=Uleodendron
+>amarum=Naucleopsis ulei subsp. amara;ulei=Naucleopsis ulei
+=Uleophytum
+---scandens
+=Uleopsis
+>wittianus=Geogenanthus poeppigii
+=Ulex
+--tcantabricus
+7xteuropaeus;gallii;jussiaei;× dalilae;× lagrezii
+7xuaustralis;baeticus;borgiae;canescens;erinaceus;eriocladus;parviflorus
+84tdensus;micranthus
+84uargenteus
+8ctminor
++argenteus subsp. argenteus;argenteus subsp. subsericeus;australis subsp. australis;australis subsp. welwitschianus;baeticus subsp. baeticus;baeticus subsp. scaber;europaeus subsp. europaeus;europaeus subsp. latebracteatus;gallii subsp. breoganii;gallii subsp. gallii;parviflorus subsp. africanus;parviflorus subsp. airensis;parviflorus subsp. parviflorus;parviflorus subsp. rivasgodayanus
+?eriophorus;spicatus
+>africanus=parviflorus subsp. africanus;airensis=parviflorus subsp. airensis;aphyllus=Stauracanthus genistoides;armoricanus=europaeus subsp. europaeus;autumnalis=minor;baicheri=parviflorus subsp. parviflorus;boivinii=Stauracanthus boivinii;bonnieri=gallii subsp. gallii;bourgaeanus=baeticus subsp. baeticus;brachyacanthus=parviflorus subsp. parviflorus;breoganii=gallii subsp. breoganii;capensis=Muraltia spinosa;ceballosii=Stauracanthus boivinii;compositus=europaeus subsp. europaeus;congestus=parviflorus subsp. parviflorus;cossonii=Stauracanthus boivinii;ericetarum=parviflorus subsp. parviflorus;escayracii=Stauracanthus boivinii;fastigiatus=europaeus subsp. europaeus;flahaultii=europaeus subsp. europaeus;floridus=europaeus subsp. europaeus;funkii=parviflorus subsp. parviflorus;genistoides=Stauracanthus genistoides;grandiflorus=europaeus subsp. europaeus;hibernicus=europaeus subsp. europaeus;hispanicus=Genista hirsuta subsp. hirsuta;ianthocladus=australis subsp. australis;intermedius=gallii subsp. gallii;lanuginosus=Genista hirsuta subsp. hirsuta;latebracteatus=europaeus subsp. latebracteatus;luridus=Stauracanthus boivinii;lusitanicus=micranthus;major=europaeus subsp. europaeus;mauritii=parviflorus subsp. africanus;maximiliani=parviflorus subsp. africanus;megalorites=Stauracanthus boivinii;microclada=parviflorus subsp. africanus;mitis=europaeus subsp. europaeus;nanus=minor;narcissi=Stauracanthus boivinii;opistholepis=gallii subsp. gallii;provincialis=parviflorus subsp. parviflorus;recurvatus=parviflorus subsp. parviflorus;richteri=gallii subsp. gallii;rivasgodayanus=parviflorus subsp. rivasgodayanus;salzmannii=Stauracanthus boivinii;scaber=baeticus subsp. scaber;sparsiflorus=canescens;spartioides=minor;spectabilis=Stauracanthus spectabilis;strictus=europaeus subsp. europaeus;subsericeus=argenteus subsp. subsericeus;tazensis=Stauracanthus boivinii;vaillantii=Stauracanthus boivinii;vernalis=europaeus subsp. europaeus;vicentinus=Stauracanthus spectabilis;vidalii=Stauracanthus boivinii;webbianus=Stauracanthus boivinii;welwitschianus=australis subsp. welwitschianus;willkommii=Stauracanthus genistoides;× gonnetii=× lagrezii
+=Ulina
+>germanica=Pentanema germanicum;hirta=Pentanema hirtum;salicina=Pentanema salicinum
+=Ulleria
+>angustifolia=Ruellia geminiflora;geminiflora=Ruellia geminiflora;surinamensis=Ruellia microcalyx
+=Ulloa
+>parasitica=Juanulloa parasitica
+=Ullucus
+9dutuberosus
+>aborigineus=tuberosus;kunthii=tuberosus
+=Ulmaria
+>angustifolia=Filipendula vulgaris;aruncus=Aruncus dioicus subsp. dioicus;camtschatica=Filipendula camtschatica;denudata=Filipendula ulmaria subsp. ulmaria;digitata=Filipendula digitata;filipendula=Filipendula vulgaris;glauca=Filipendula ulmaria subsp. ulmaria;lobata=Filipendula rubra;multijuga=Filipendula multijuga;obtusiloba=Filipendula ulmaria subsp. ulmaria;palmata=Filipendula digitata;palustris=Filipendula ulmaria subsp. ulmaria;pentapetala=Filipendula ulmaria subsp. ulmaria;quinqueloba=Filipendula ulmaria subsp. ulmaria;rubra=Filipendula rubra;spiraea-ulmaria=Filipendula ulmaria subsp. ulmaria;trifoliata=Gillenia trifoliata;ulmaria=Filipendula ulmaria;variegata=Filipendula ulmaria subsp. ulmaria;vestita=Filipendula vestita;vulgaris=Filipendula ulmaria subsp. ulmaria;× purpurea=Filipendula × purpurea
+=Ulmarronia
+>corymbosa=Varronia linnaei;crenata=Varronia crenata;dichotoma=Varronia dichotoma;lanceolata=Varronia lanceolata;lima=Varronia lima;mariquitensis=Varronia polycephala;patens=Varronia polycephala;serratifolia=Varronia globosa
+=Ulmus
+9atalata;americana;bergmanniana;boissieri;castaneifolia;changii;chenmoui;chumlia;crassifolia;davidiana;elliptica;elongata;gaussenii;glabra;glaucescens;harbinensis;kunmingensis;laciniata;laevis;lamellosa;macrocarpa;microcarpa;minor;parvifolia;prunifolia;pseudopropinqua;pumila;rubra;serotina;szechuanica;thomasii;uyematsui;villosa;wallichiana;× androssowii;× brandisiana;× hollandica;× intermedia;× mesocarpa
+9auismaelis;lanceifolia;mexicana
++bergmanniana var. bergmanniana;bergmanniana var. lasiophylla;davidiana var. davidiana;davidiana var. japonica;glaucescens var. glaucescens;glaucescens var. lasiocarpa;minor subsp. canescens;minor subsp. minor
+?erosa;longifolia;× arbuscula*;× praestans
+>abelicea=Zelkova abelicea;acuta=laevis;adiantifolia=glabra;alba=laevis;ambigua=minor subsp. minor;anglica=minor subsp. minor;angustifolia=minor subsp. minor;antarctica=minor subsp. minor;aquatica=Planera aquatica;araxina=minor subsp. minor;asperrima=minor subsp. minor;asymmetrica=minor subsp. minor;atinia=minor subsp. minor;aurea=minor subsp. minor;berandii=minor subsp. minor;camperdowni=glabra;campestris=glabra;canescens=minor subsp. canescens;carpinifolia=minor subsp. minor;cavaleriei=Pteroceltis tatarinowii;cebennensis=glabra;celtidea=laevis;chinensis=parvifolia;ciliata=laevis;cinerea=glabra;communis=glabra;coreana=parvifolia;coritana=minor subsp. minor;cornubiensis=minor subsp. minor;corylacea=glabra;corylifolia=minor subsp. minor;crispa=glabra;cucullata=minor subsp. minor;densa=minor subsp. minor;dentata=americana;dimidiata=rubra;discolor=minor subsp. minor;divaricata=serotina;diversifolia=minor subsp. minor;effusa=laevis;erythrocarpa=szechuanica;excelsa=glabra;exoniensis=glabra;expansa=glabra;fastigiata=minor subsp. minor;ferruginea=castaneifolia;floridana=americana;foliacea=minor subsp. minor;forficata=glabra;fulva=rubra;fungosa=minor subsp. minor;gallica=glabra;georgica=minor subsp. minor;germanica=minor subsp. minor;gigantea=glabra;glandulosa=glabra;glutinosa=glabra;grossheimii=minor subsp. minor;heyderi=rubra;hispanica=minor subsp. minor;hookeriana=lanceifolia;horizontalis=glabra;humilis=pumila;inflexa=laevis;integrifolia=Holoptelea integrifolia;intermedia=glabra;japonica=parvifolia;keaki=Zelkova serrata;keia-ki=Zelkova serrata;kijimana=davidiana var. japonica;koopmannii=minor subsp. minor;laevigata=villosa;lancifolia=lanceifolia;lasiophylla=bergmanniana var. lasiophylla;latifolia=glabra;lesueurii=Ostrya virginiana subsp. guatemalensis;leucocarpa=glabra;macrophylla=macrocarpa;major=minor subsp. minor;manshurica=pumila;microphylla=pumila;modiolina=minor subsp. minor;mollifolia=americana;montana=glabra;monterreyensis=crassifolia;monumentalis=minor subsp. minor;mossii=glabra;multinervis=castaneifolia;multinervosa=serotina;nana=minor subsp. minor;nemoralis=Zelkova carpinifolia;nemorosa=minor subsp. minor;nigra=glabra;nitens=minor subsp. minor;nuda=minor subsp. minor;oblongata=laevis;obovata=americana;octandra=laevis;ontariensis=glabra;opaca=crassifolia;pedunculata=laevis;pendula=rubra;pinguis=rubra;pinnatoramosa=pumila;planereoides=minor subsp. minor;plotii=minor subsp. minor;polygama=Zelkova carpinifolia;procera=minor subsp. minor;propinqua=davidiana var. japonica;pseudocoritana=minor subsp. minor;pseudosuberosa=minor subsp. minor;pubescens=rubra;purpurea=minor subsp. minor;pyramidalis=glabra;racemosa=thomasii;reticulata=minor subsp. minor;rosseelsii=minor subsp. minor;rotundata=laevis;rotundifolia=minor subsp. minor;sarniensis=minor subsp. minor;sativa=minor subsp. minor;scabra=glabra;scotica=glabra;shirasawana=parvifolia;sieboldii=parvifolia;simplicidens=laevis;sowerbyi=minor subsp. minor;sparsa=minor subsp. minor;stricta=minor subsp. minor;suberosa=minor subsp. minor;sukaczevii=glabra;surculosa=minor subsp. minor;taihangshanensis=lamellosa;tetrandra=minor subsp. minor;tiliifolia=minor subsp. minor;tomentosa=glabra;tonkinensis=lanceifolia;tortuosa=minor subsp. minor;transbaicalensis=pumila;tridens=rubra;triserrata=rubra;turkestanica=pumila;urticifolia=glabra;uzbekistanica=minor subsp. minor;vanhouttei=minor subsp. minor;viminalis=minor subsp. minor;virens=minor subsp. minor;virgata=parvifolia;viscosa=glabra;vulgaris=minor subsp. minor;wallichii=wallichiana;wheatleyi=minor subsp. minor;wilsoniana=davidiana var. japonica;wyssotzky=minor subsp. minor;× acuminatissima=× hollandica;× acutissima=× hollandica;× alta=× hollandica;× anglosaxonica=× hollandica;× angustiformis=× hollandica;× atrovirens=× hollandica;× batavina=× hollandica;× belgica=× hollandica;× cantabrigiensis=× hollandica;× chaterorum=× hollandica;× cordifrons=× hollandica;× coriaceifolia=× hollandica;× crassa=× hollandica;× crenata=× hollandica;× cuneiformis=× hollandica;× curvifolia=× hollandica;× dampieri=× hollandica;× dauvessei=× hollandica;× daveyi=× hollandica;× dippeliana=× hollandica;× elegantissima=× hollandica;× fordii=× hollandica;× gyrophylla=× hollandica;× hillieri=× hollandica;× incisa=× hollandica;× insularum=× hollandica;× longicaudata=× hollandica;× longidens=× hollandica;× longidentata=× hollandica;× madingleyensis=× hollandica;× major=× hollandica;× microdon=× hollandica;× modiolina=× hollandica;× multidentata=× hollandica;× obesidens=× hollandica;× obesifolia=× hollandica;× oblanceolata=× hollandica;× occidentalis=× hollandica;× pendula=× hollandica;× peninsularis=× hollandica;× pitteursii=× hollandica;× platyphylla=× hollandica;× prionophylla=× hollandica;× proceriformis=× hollandica;× prominentidens=× hollandica;× pseudelegantissima=× hollandica;× pseudobovata=× hollandica;× rasilis=× hollandica;× rhombifolia=× hollandica;× scabrosa=× hollandica;× scampstoniensis=× hollandica;× serpentina=× hollandica;× serrata=× hollandica;× serratifrons=× hollandica;× serratula=× hollandica;× smithii=× hollandica;× superba=× hollandica;× sylvatica=× hollandica;× vegeta=× hollandica;× verschaffeltii=Zelkova × verschaffeltii;× webbiana=× hollandica;× wentworthii-pendula=× hollandica
+=Uloma
+>telfairiae=Rhodocolea telfairiae
+=Uloptera
+>macrocarpa=Lophosciadium macrocarpum
+=Ulospermum
+>dichotomum=Krubera peregrina;siculum=Cachrys sicula;tauricum=Trinia crithmifolia
+=Ulostoma
+>filamentosa=Gentianella calanchoides
+=Ulricia
+>pyramidata=Lepechinia caulescens
+=Ulticona
+>aspera=Jaltomata aspera;biflora=Jaltomata bicolor;viridiflora=Jaltomata viridiflora
+=Ultragossypium
+?× armadense
+=Ulugbekia
+>tschimganica=Arnebia tschimganica

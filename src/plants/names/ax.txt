@@ -1,0 +1,45 @@
+=Axanthes
+>arborea=Urophyllum arboreum;blumeana=Urophyllum arboreum;ceylanica=Urophyllum ceylanicum;corymbosa=Urophyllum corymbosum;elliptica=Urophyllum ellipticum;enneandra=Urophyllum enneandrum;griffithiana=Urophyllum griffithianum;hirsuta=Urophyllum hirsutum;longifolia=Urophyllum longifolium;macrophylla=Urophyllum macrophyllum;philippensis=Medinilla venosa;strigosa=Urophyllum strigosum;timoriensis=Timonius timon var. timon;tomentosa=Urophyllum villosum;zeylanica=Urophyllum ceylanicum
+=Axanthopsis
+>elongata=Urophyllum elongatum
+=Axenfeldia
+>intermedia=Mallotus resinosus
+=Axia
+>cochinchinensis=Boerhavia diffusa
+=Axinaea
+---alata;campii;carolina-telleziae;colombiana;confusa;costaricensis;crassinoda;dentata;disrupta;fallax;fernando-cabiesii;glandulosa;glauca;grandifolia;lanceolata;lawessonii;lehmannii;luteynii;merianiae;mertensioides;nitida;pauciflora;pendula;pennellii;quitensis;reginae;ruizteranii;scutigera;sessilifolia;sodiroi;tomentosa;wurdackii
+--wdependens;filandiensis;flava;macrophylla;oblongifolia;sclerophylla
+7xwminutiflora
+?integrifolia;weberbaueri
+>affinis=macrophylla;bracteata=Medinilla bracteata;drakei=Meriania drakei;floribunda=macrophylla;lepidota=merianiae;muricata=Miconia muricata;ninakurorum=Meriania ninakurorum;purpurea=Meriania radula;radula=Meriania radula;robusta=costaricensis;rugosa=dependens;speciosa=Meriania brittoniana;tetragona=Meriania tetragona;tovarii=tomentosa
+=Axinandra
+9aszeylanica
+9awalata;beccariana;coriacea
+>borneensis=beccariana;maingayi=beccariana
+=Axinanthera
+>bellucia=Bellucia pentamera;hostmannii=Bellucia grossularioides;macrophylla=Bellucia pentamera
+=Axiniphyllum
+---corymbosum;durangense;sagittalobum
+--spinnatisectum;scabrum
+>tomentosum=scabrum
+=Axolopha
+>aegyptia=Malva aegyptia;althaeoides=Malva cretica subsp. althaeoides;hirsuta=Malva setigera;ludwigii=Malva ludwigii;maritima=Malva subovata subsp. subovata;wigandii=Malva subovata subsp. subovata
+=Axolus
+>angustifolius=Cephalanthus angustifolius
+=Axonopus
+--sfusiformis;graniticola
+--wlaegaardii
+04sboliviensis;capillaris;complanatus;singularis
+04woiapocensis
+09scompressus;fissifolius;grandifolius
+5csandinus;argentinus;brasiliensis;bryoides;chaseae;chrysoblepharis;ciliatifolius;comans;conduplicatus;debilis;eminens;fastigiatus;flexuosus;furcatus;gracilis;herzogii;hydrolithicus;kuhlmannii;laxus;leptostachyus;longispicus;magallanesiae;marginatus;paschalis;polydactylus;polystachyus;purpusii;rosei;rupestris;scoparius;siccus;succulentus;suffultus;volcanicus;yutajensis
+5cwamapaensis;anceps;casiquiarensis;caulescens;centralis;chimantensis;comatus;cuatrecasasii;elegantulus;equitans;flabelliformis;hoehnei;jeanyae;morronei;orinocensis;passourae;pennellii;piccae;poiophyllus;pubivaginatus;ramosus;schultesii;senescens;steyermarkii;suffultiformis;surinamensis;triglochinoides;zuloagae
+5msjunciformis;laxiflorus;pressus
+5mwaureus
+?compressoides
+>affinis=fissifolius;amplifolius=compressus;anomalus=purpusii;appendiculatus=chrysoblepharis;apricus=marginatus;arcuatus=polydactylus;arenosus=flexuosus;arsenei=compressus;arundinaceus=yutajensis;ater=fissifolius;attenuatus=elegantulus;aturensis=anceps;barbatus=siccus;barbigerus=siccus;bijugus=brasiliensis;blakei=poiophyllus;brevipedunculatus=compressus;burchellii=aureus;caespitosus=poiophyllus;camargoanus=comans;canaliculatus=fastigiatus;canescens=aureus;caracarahyensis=anceps;carajasensis=siccus;carinatovaginatus=aureus;chaseanus=furcatus;chloridiformis=suffultus;chrysites=aureus;chrysodactylus=aureus;chrysostachyus=aureus;cimicinus=Alloteropsis cimicina;columbiensis=centralis;corymbosus=Digitaria compacta;deludens=scoparius;derbyanus=pressus;digitatus=Digitaria nuda;dissitiflorus=brasiliensis;ecklonianus=Adenochloa ecklonii;elongatus=compressus;erectus=anceps;exasperatus=aureus;excavatus=chrysoblepharis;extenuatus=capillaris;flexilis=purpusii;fockei=surinamensis;gentilis=eminens;hagenbeckianus=suffultus;hirsutus=fissifolius;hitchcockii=longispicus;holochrysus=aureus;immersus=chrysoblepharis;iridaceus=suffultus;iridifolius=scoparius;jesuiticus=compressus;kaietukensis=flabelliformis;kisantuensis=compressus;kleinii=comans;latifolius=Alloteropsis cimicina;lineatus=poiophyllus;longicilius=marginatus;macrostachyus=leptostachyus;maguirei=pubivaginatus;maidenianus=Alloteropsis semialata subsp. semialata;malmei=siccus;mathewsii=scoparius;mexicanus=scoparius;micay=scoparius;minutus=aureus;monticola=siccus;multipes=compressus;obtusifolius=furcatus;oteroi=equitans;paniceus=Digitaria panicea;paniculatus=Alloteropsis paniculata;paraguayensis=argentinus;paranaensis=leptostachyus;paucisetosus=aureus;pellitus=siccus;perlongus=siccus;pilosus=siccus;plumosus=comans;poiretii=Sporobolus junceus;proximus=Paspalum ellipticum;pruinosus=anceps;pseudochloris=suffultus;pulcher=aureus;purpurellus=flabelliformis;radiatus=aureus;ramboi=argentinus;ramosissimus=aureus;reederi=poiophyllus;repens=Paspalum repens;rhizomatosus=poiophyllus;rivularis=centralis;rojasii=siccus;rosengurttii=compressus;savannarum=chrysoblepharis;semialatus=Alloteropsis semialata;sprucei=aureus;stragulus=fissifolius;sulcatus=pubivaginatus;swallenii=siccus;tamayonis=flabelliformis;tenuis=aureus;ulei=siccus;uninodis=comans;villosus=comatus
+=Axonotechium
+>trianthemoides=Corbichonia decumbens
+=Axyris
+04tamaranthoides;caucasica;hybrida;koreana;mira;prostrata;sphaerosperma
+>ceratoides=Krascheninnikovia ceratoides;moorcroftiana=Krascheninnikovia ceratoides;pamirica=prostrata;pentandra=Atriplex cristata;triflora=amaranthoides;villosa=Bassia lasiantha

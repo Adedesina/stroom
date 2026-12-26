@@ -1,0 +1,420 @@
+Ancistrorhynchus||spray|strap|8|E|green||head|white|1-12|0.8|1|1.4|||indoor pot shade z10-12 native-af
+Andinia||clump|spoon|0.9|E|green||orchid|red|1-12|0.15|0.2|0.3|||indoor pot shade z10-11 native-sa
+Andreettaea||clump|spoon|1.5|E|green||orchid|purple|1-12|0.25|0.25|0.5|||indoor pot shade z10-11 native-sa native-na
+Angraecopsis||spray|strap|3.5|E|green||orchid|white|1-12|0.5|0.6|0.9|||indoor pot shade z10-12 native-af
+Angraecum|comet orchid, star orchid, angraecum|spray|strap|8|E|green||orchid|white|10-4|1.1|1.3|3.5|||indoor pot z10-12 native-af
+Anguloa|tulip orchid, cradle orchid|petiole|paddle|18|D|green||cup|yellow|4-7|1.8|2|2.6|||indoor pot shade z10-11 native-sa
+Anoectochilus|jewel orchid, marbled jewel orchid|mat|oval|2|E|purple||spike|white|8-12|0.4|0.6|0.8|||indoor pot shade z10-12 native-as
+Aphyllorchis|leafless orchid, pauper orchid|bulb|none|0|D|bronze||spike|cream|6-10|1.5|0.2|3.5|||shade z10-12 native-as
+Apostasia|grass orchid, apostasia|leafy|linear|7|E|green||star|yellow|5-8|1|0.6|2|||shade z10-12 native-as native-au
+Appendicula||trail|oval|0.9|E|green||head|white|1-12|1|0.8|2.2|||indoor pot shade z10-12 native-as
+Arachnis|scorpion orchid, spider orchid|leafy|strap|5|E|green||orchid|yellow|4-11|5|2|15|||indoor pot cutflower z10-12 native-as
+Arthrochilus|elbow orchid|rosette|lance|2|D|green||spike|green|12-5|0.7|0.3|1.1|||pot native-au z9-12
+Aulosepalum||clump|lance|6|D|green||spike|cream|1-5|1.2|0.7|2.2|||pot z10-12 native-na
+Barbosella||mat|spoon|1|E|green||orchid|yellow|1-12|0.25|0.4|0.4|||indoor pot shade z10-12 native-sa native-na
+Barkeria|barkeria|cane|lance|3.5|D|green||orchid|pink|10-3|1.3|0.7|2.4|||indoor pot z10-12 native-na
+Baskervilla||clump|oval|8|E|green||spike|white|1-12|1.5|1|2.6|||shade z10-11 native-sa native-na
+Beloglottis||clump|oval|4|D|green||spike|white|1-5|0.9|0.6|1.6|||shade z10-12 native-na native-sa
+Benthamia||clump|lance|5|D|green||spike|cream|1-5|1|0.6|1.9|||z10-12 native-af
+Benzingia||clump|strap|5|E|grey||orchid|white|1-12|0.5|0.7|0.7|||indoor pot shade z10-11 native-sa native-na
+Biermannia||spray|strap|3|E|green||orchid|white|3-9|0.3|0.5|0.5|||indoor pot shade z10-12 native-as
+Bifrenaria|bifrenaria|spray|lance|10|E|dark||orchid|cream|3-6|0.9|1|1.4|||indoor pot z10-12 native-sa
+Bipinnula||bulb|lance|5|D|green||orchid|green|3-6|1.2|0.4|2|||native-sa z8-10
+Bletia|pine pink, bletia|clump|strap|20|D|green||orchid|pink|3-8|2.2|1.3|4|||pot z9-12 native-na native-sa
+Bonatea|green wood orchid, bonatea|leafy|lance|4.5|D|green||orchid|green|8-12|1.6|0.7|3|||pot native-af z9-11
+Brachionidium|cup orchid|mat|oval|0.8|E|green||orchid|purple|1-12|0.3|0.5|0.6|||indoor pot shade z10-11 native-sa native-na
+Brachycorythis||leafy|lance|2|D|green||spike|pink|6-9|1.4|0.5|3|||native-af native-as z9-12
+Brachypeza||spray|strap|8|E|green||orchid|white|1-12|0.8|1.1|1.3|||indoor pot shade z10-12 native-as
+Brachystele||bulb|lance|4|D|green||spike|white|1-5|1|0.4|1.7|||native-sa native-na z9-12
+Brassavola|lady of the night orchid, brassavola|spray|linear|9|E|green||orchid|white|1-12|0.9|0.9|1.6|||indoor pot z10-12 native-na native-sa
+Brassia|spider orchid, brassia|spray|strap|12|E|green||orchid|green|4-8|1.6|1.5|2.6|||indoor pot z10-12 native-na native-sa
+Bromheadia|reed orchid|cane|strap|4|E|green||orchid|white|1-12|2|0.9|6|||z10-12 native-as native-au
+Broughtonia|Jamaican orchid, broughtonia|spray|oval|4|E|grey||orchid|crimson|1-12|1|0.6|1.7|||indoor pot z10-12 native-na
+Brownleea||leafy|lance|4|D|green||spike|lavender|7-10|1|0.4|2|||native-af z9-11
+Bryobium||clump|lance|6|E|green||spike|white|1-12|0.7|0.7|1.1|||indoor pot shade z10-12 native-as native-au
+Bulbophyllum|bulbophyllum, bulb-leaf orchid|mat|oval|4|E|green||orchid|yellow|1-12|0.5|0.9|1.2|||indoor pot shade z10-12 native-as native-af native-au
+Caladenia|spider orchid, fairy fingers, pink fairies|bulb|linear|5|D|green||orchid|pink|2-5|0.9|0.3|1.7|||pot native-au z8-10
+Calanthe|calanthe, ebine, Christmas orchid, nun's orchid|clump|oval|12|E|green||spike|white|3-7|1.6|1.6|3|||shade pot native-as native-au z8-11
+Caleana|duck orchid, flying duck orchid|bulb|linear|3|D|red||orchid|crimson|3-7|0.8|0.2|1.5|||native-au z8-10
+Calochilus|beard orchid|bulb|linear|10|D|green||orchid|purple|3-7|1.2|0.3|2.4|||native-au z8-11
+Campylocentrum|bentspur orchid|leafy|oval|2|E|green||spike|white|1-12|0.7|0.6|1.5|||indoor pot shade z10-12 native-sa native-na
+Catasetum|catasetum, monk's head orchid|spray|paddle|11|D|green||orchid|green|6-12|1.1|1.2|1.6|||indoor pot z10-12 native-sa native-na
+Cattleya|cattleya, corsage orchid, Sophronitis|spray|strap|7|E|green||orchid|pink|1-12|1|0.9|2.5|||indoor pot cutflower z10-12 native-sa native-na
+Caucaea||spray|strap|6|E|green||orchid|white|1-12|0.8|0.7|1.4|||indoor pot shade z10-11 native-sa
+Cephalanthera|helleborine, white helleborine|leafy|lance|4|D|green||orchid|white|5-7|1.3|0.5|2.2|||shade native-eu native-as z5-8
+Ceratostylis||clump|linear|3.5|E|green||orchid|white|1-12|0.4|0.4|0.8|||indoor pot shade z10-12 native-as
+Chaubardiella||clump|lance|4|E|green||orchid|cream|1-12|0.4|0.6|0.6|||indoor pot shade z10-11 native-sa
+Cheirostylis|velvet jewel orchid, caterpillar orchid|mat|oval|1.2|S|green||spike|white|2-6|0.3|0.4|0.7|||shade z10-12 native-as native-au native-af
+Chiloglottis|bird orchid, wasp orchid, ant orchid|rosette|oval|2.5|D|green||orchid|brown|3-9|0.4|0.3|0.9|||shade native-au z8-10
+Chiloschista|starfish orchid, leafless orchid|spray|none|0|E|green||orchid|yellow|3-6|0.5|0.6|0.9|||indoor pot shade z10-12 native-as native-au
+Chloraea|Chilean ground orchid|clump|lance|6|D|green||orchid|yellow|4-7|1.6|0.6|2.8|||native-sa z8-10
+Chondroscaphe||clump|strap|9|E|green||orchid|yellow|1-12|0.8|1|1.1|||indoor pot shade z10-11 native-sa
+Chysis|baby orchid, chysis|spray|lance|12|D|green||orchid|cream|3-6|1.1|1.5|1.7|||indoor pot z10-12 native-na native-sa
+Cischweinfia||spray|strap|5|E|green||orchid|yellow|1-12|0.5|0.5|0.8|||indoor pot shade z10-12 native-sa native-na
+Cleisostoma||spray|strap|6|E|green||spike|brown|3-10|1|0.9|2.2|||indoor pot z10-12 native-as
+Cleistes|rosebud orchid|leafy|lance|4|D|green||orchid|pink|1-12|1.8|0.4|3.6|||native-sa z10-12
+Clowesia||spray|paddle|11|D|green||orchid|pink|7-12|0.9|1.2|1.3|||indoor pot z10-12 native-na native-sa
+Coccineorchis||clump|oval|9|E|green||spike|orange|1-12|1.8|1.1|3|||shade z10-11 native-na native-sa
+Coelogyne|necklace orchid, coelogyne, rattlesnake orchid, Pholidota, Dendrochilum|spray|lance|10|E|green||orchid|white|1-6|1.1|1.1|2.2|||indoor pot shade z10-12 native-as
+Collabium||petiole|oval|5|E|green||spike|yellow|5-10|1|0.7|1.6|||shade pot z9-12 native-as
+Comparettia|comparettia|spray|strap|4.5|E|green||orchid|orange|7-12|0.8|0.6|1.5|||indoor pot shade z10-12 native-sa native-na
+Corallorhiza|coralroot|leafy|scale|0.6|D|purple||spike|crimson|5-9|0.9|0.3|1.6|||shade native-na z3-8
+Coryanthes|bucket orchid|petiole|paddle|16|E|green||orchid|yellow|4-9|1.3|1.4|2|||indoor pot z10-12 native-na native-sa
+Corybas|helmet orchid, spider orchid|rosette|heart|1|D|green||orchid|crimson|1-6|0.12|0.15|0.3|||shade pot native-au native-as z8-12
+Corycium|monkshood orchid|leafy|lance|5|D|green||spike|cream|2-5|1|0.4|1.7|||native-af z9-10
+Corymborkis|cinnamon ball orchid|cane|oval|11|E|dark||panicle|white|5-10|4|2.5|8|||shade z10-12 native-as native-af native-sa
+Cranichis|helmet orchid|clump|oval|3.5|E|green||spike|white|10-4|0.9|0.5|1.6|||shade z10-12 native-sa native-na
+Crepidium|spur-lip orchid, crepidium|leafy|oval|4|D|green||spike|purple|5-9|0.8|0.7|1.4|||shade pot z10-12 native-as native-au
+Crossoglossa||leafy|oval|3|E|green||spike|green|1-12|0.6|0.5|1.2|||shade z10-11 native-sa native-na
+Cryptostylis|tongue orchid|petiole|lance|5|E|green||orchid|crimson|5-9|1.1|0.6|2|||shade pot native-au native-as z9-12
+Cyclopogon|speckled ladies' tresses|rosette|oval|4|E|green||spike|green|12-5|0.9|0.6|1.7|||shade pot z10-12 native-sa native-na
+Cycnoches|swan orchid|spray|paddle|12|D|green||orchid|green|7-11|1.2|1.3|2|||indoor pot z10-12 native-sa native-na
+Cylindrolobus||cane|lance|4|E|green||orchid|cream|1-12|1.2|0.7|2.2|||indoor pot shade z10-12 native-as
+Cymbidium|cymbidium, boat orchid|clump|strap|22|E|green||orchid|green|11-5|2|2.2|3.5|||indoor pot cutflower z9-11 native-as native-au
+Cymboglossum||clump|strap|9|E|green||spike|cream|1-12|0.9|0.8|1.6|||indoor pot shade z10-12 native-as
+Cynorkis|Madagascar ground orchid, cynorkis|clump|lance|5|D|green||orchid|pink|1-9|0.9|0.5|2|||pot shade z10-12 native-af
+Cypripedium|lady's slipper orchid, slipper orchid, moccasin flower|leafy|oval|6|D|green||orchid|pink|5-6|1.2|0.9|2.3|||shade pot native-na native-as native-eu z3-8
+Cyrtochilum||spray|strap|15|E|green||orchid|brown|1-12|2.2|1.6|6|||indoor pot shade z10-11 native-sa
+Cyrtopodium|cigar orchid, cowhorn orchid, bee-swarm orchid|cane|strap|18|D|green||orchid|yellow|3-6|2.8|2.2|5|||pot z10-12 native-sa native-na
+Cyrtorchis||spray|strap|6|E|green||orchid|white|1-12|0.9|0.9|1.8|||indoor pot shade z10-12 native-af
+Cystorchis||leafy|oval|2|E|green||spike|white|1-12|0.6|0.4|1.1|||shade z10-12 native-as
+Dactylocamptis|hybrid marsh orchid|leafy|lance|5|D|green||spike|purple|5-7|1|0.5|1.7|||native-eu z5-8
+Dactylodenia|hybrid spotted orchid, hybrid fragrant orchid|leafy|lance|6|D|green||spike|pink|6-7|1.2|0.5|2|||native-eu z4-8
+Dactylorhiza|marsh orchid, spotted orchid|leafy|lance|6|D|green||spike|purple|5-7|1.2|0.6|2.3|||water pot native-eu native-as z4-8
+Deiregyne||rosette|lance|4|D|green||spike|white|1-4|0.9|0.5|1.7|||z9-11 native-na
+Dendrobium|dendrobium, bamboo orchid, rock orchid|cane|lance|4|E|green||orchid|purple|1-12|1.4|0.9|4|||indoor pot cutflower z10-12 native-as native-au
+Dendrolirium||clump|lance|7|E|green||spike|yellow|1-7|0.9|0.9|1.4|||indoor pot z10-12 native-as
+Dendrophylax|ghost orchid, leafless orchid|spray|none|0|E|green||orchid|white|4-10|0.5|0.9|0.9|||indoor pot shade z10-12 native-na
+Diaphananthe||spray|strap|6|E|green||orchid|cream|1-12|0.8|0.9|1.5|||indoor pot shade z10-12 native-af
+Dichaea|dichaea|trail|lance|0.8|E|green||orchid|lavender|1-12|0.9|0.7|2|||indoor pot shade z10-12 native-sa native-na
+Didymoplexiella||bulb|none|0|D|bronze||orchid|white|4-10|0.6|0.1|1.2|||shade z10-12 native-as
+Didymoplexis|crystal orchid|bulb|none|0|D|bronze||bell|white|1-12|0.4|0.1|0.8|||shade z10-12 native-as native-af native-au
+Dilochia||cane|oval|6|E|green||panicle|cream|1-12|3|1.5|7|||shade z10-12 native-as
+Dimorphorchis||spray|strap|22|E|green||orchid|yellow|6-11|3|3.5|7|||z11-12 native-as
+Dipodium|hyacinth orchid|leafy|strap|9|E|green||orchid|pink|5-10|1.8|1|4|||shade z9-12 native-au native-as
+Disa|disa, African ground orchid|leafy|lance|5|D|green||orchid|pink|6-9|1.2|0.5|2.5|||pot native-af z9-10
+Disperis|witch orchid, moederkappie, granny bonnet orchid|leafy|heart|1|D|green||orchid|pink|1-9|0.5|0.2|1|||shade native-af native-as z9-12
+Diuris|donkey orchid, double-tail orchid|bulb|linear|7|D|green||orchid|yellow|2-5|1|0.3|1.8|||pot native-au z8-10
+Draconanthes||leafy|oval|0.3|E|green||orchid|red|1-12|0.4|0.3|0.8|||shade z9-11 native-sa
+Dracula|dracula orchid, monkey orchid, little dragon orchid|clump|lance|8|E|green||orchid|crimson|1-12|0.7|0.8|1|||indoor pot shade z10-11 native-sa native-na
+Drakaea|hammer orchid|rosette|heart|0.8|D|green||orchid|crimson|2-4|0.7|0.1|1.3|||native-au z9-10
+Dresslerella||clump|oval|3|E|grey||orchid|crimson|1-12|0.3|0.5|0.6|||indoor pot shade z10-12 native-na native-sa
+Dressleria||spray|paddle|12|E|green||orchid|green|6-11|1|1.2|1.5|||indoor pot shade z10-12 native-na native-sa
+Dryadella|partridge in the grass orchid, dryadella|clump|linear|3|E|green||orchid|brown|1-12|0.25|0.3|0.4|||indoor pot shade z10-11 native-sa native-na
+Drymoanthus||spray|strap|2|E|green||spike|green|3-7|0.2|0.3|0.3|||shade native-au z9-12
+Duckeella||clump|linear|14|E|green||orchid|yellow|1-12|2.2|0.8|4|||water native-sa z11-12
+Dunstervillea||spray|linear|1|E|green||orchid|green|1-12|0.15|0.2|0.25|||indoor pot shade z10-12 native-sa
+Echinosepala||clump|lance|7|E|green||orchid|crimson|1-12|0.9|0.7|1.6|||indoor pot shade z10-12 native-na native-sa
+Elleanthus||cane|lance|6|E|green||head|magenta|1-12|2.5|1.5|5|||shade z10-12 native-sa native-na
+Eltroplectris|long-claw orchid|petiole|oval|6|D|green||orchid|green|12-5|1.4|0.7|2.5|||shade z10-12 native-sa native-na
+Encyclia|encyclia, butterfly orchid|spray|strap|11|E|green||orchid|yellow|3-9|1.6|1|3|||indoor pot z10-12 native-na native-sa
+Epiblastus||clump|strap|8|E|green||orchid|red|1-12|1|0.9|1.8|||indoor pot shade z10-12 native-as
+Epidendrum|star orchid, reed orchid, epidendrum|cane|lance|4|E|green||orchid|green|1-12|1.6|1|5|||indoor pot z10-12 native-sa native-na
+Epipactis|helleborine|leafy|oval|4|D|green||orchid|green|6-8|1.4|0.6|2.8|||shade native-eu native-as native-na z4-8
+Epipogium|ghost orchid|bulb|none|0|D|pink||orchid|cream|6-9|0.5|0.15|1.2|||shade native-eu native-as native-af z4-12
+Epistephium||leafy|oval|4|E|green||orchid|magenta|1-12|2.8|0.8|6|||native-sa z10-12
+Eria||clump|lance|8|E|green||spike|white|1-8|0.9|0.9|1.4|||indoor pot shade z10-12 native-as
+Eriochilus|bunny orchid, parson's bands|bulb|oval|1|D|green||orchid|white|8-12|0.6|0.2|1.2|||native-au z8-10
+Erythrodes||leafy|oval|3|E|green||spike|white|1-5|1|0.6|1.7|||shade z10-12 native-as
+Eulophia|corduroy orchid, ground orchid, eulophia, Oeceoclades|clump|strap|15|D|green||orchid|yellow|4-9|1.8|1|4|||pot native-af native-as z9-12
+Eurystyles||rosette|spoon|1|E|green||head|white|1-12|0.15|0.25|0.25|||indoor pot shade z10-12 native-sa native-na
+Fernandezia||leafy|lance|0.4|E|green||orchid|orange|1-12|0.3|0.3|0.8|||shade pot z9-11 native-sa
+Funkiella||rosette|lance|2.5|D|green||spike|white|12-4|0.6|0.3|1|||z9-11 native-na
+Galeandra|galeandra|cane|strap|8|D|green||orchid|pink|6-11|1.3|0.8|2.3|||indoor pot z10-12 native-sa native-na
+Galearis|showy orchis|clump|oval|5|D|green||orchid|pink|4-7|0.6|0.6|1|||shade native-na native-as z4-8
+Galeottia||spray|lance|11|E|green||orchid|brown|3-9|1.1|1.1|1.7|||indoor pot shade z10-12 native-sa native-na
+Gastrochilus||spray|lance|3|E|green||orchid|yellow|9-4|0.35|0.6|0.7|||indoor pot shade z9-12 native-as
+Gastrodia|potato orchid, tianma, cinnamon bells|bulb|none|0|D|bronze||bell|brown|5-9|0.9|0.2|3|||shade medicinal native-as native-au z7-12
+Gavilea||clump|lance|5|D|green||spike|yellow|5-7|1.2|0.5|2.3|||native-sa z7-9
+Genoplesium|midge orchid|bulb|linear|6|D|green||spike|crimson|7-11|0.6|0.1|1.2|||native-au z8-10
+Glomera||leafy|linear|1.5|E|green||head|white|1-12|1.2|1|3|||shade z10-12 native-as native-au
+Gomesa|little man orchid, gomesa, dancing lady orchid|spray|strap|8|E|green||orchid|yellow|1-12|1.3|1|2.6|||indoor pot z10-12 native-sa
+Gomphichis||clump|strap|10|E|green||spike|cream|1-12|1.9|0.9|3.5|||native-sa z9-11
+Gongora|Punch and Judy orchid, gongora|petiole|paddle|12|E|dark||orchid|brown|4-9|1.1|1.2|1.7|||indoor pot shade z10-12 native-na native-sa
+Goodyera|rattlesnake plantain, jewel orchid, creeping lady's tresses|rosette|oval|2|E|silver||spike|white|7-9|0.6|0.5|1.2|||shade pot native-as native-na native-eu z5-10
+Govenia||clump|oval|15|D|green||spike|yellow|7-12|1.8|1.1|3|||shade pot z9-12 native-na native-sa
+Grammatophyllum|tiger orchid, giant orchid, letter orchid|clump|strap|20|E|green||orchid|yellow|4-10|3.2|3|9|||pot z11-12 native-as native-au
+Grosourdya||spray|strap|4|E|green||orchid|yellow|1-12|0.3|0.6|0.6|||indoor pot shade z10-12 native-as
+Gymnadenia|fragrant orchid, vanilla orchid, Nigritella|leafy|lance|6|D|green||spike|pink|6-8|1.1|0.4|2|||native-eu native-as z4-8
+Habenaria|bog orchid, rein orchid, egret orchid|leafy|lance|5|D|green||orchid|white|6-10|1.6|0.6|3|||pot native-af native-as native-sa z9-12
+Hapalorchis||rosette|oval|1.5|E|green||orchid|white|1-12|0.4|0.3|0.8|||shade z10-12 native-sa native-na
+Hemipilia|hemipilia|clump|lance|3|D|green||orchid|pink|6-9|0.6|0.4|1.1|||pot native-as z6-9
+Herminium|musk orchid|clump|lance|4|D|green||spike|green|6-8|0.7|0.3|1.6|||native-as native-eu z5-9
+Hetaeria||leafy|oval|3|E|green||spike|white|1-5|1|0.6|1.7|||shade z10-12 native-as native-af native-au
+Himantoglossum|lizard orchid|clump|lance|7|S|green||spike|green|3-7|1.7|0.8|3|||native-eu native-af native-as z6-9
+Holcoglossum|holcoglossum|spray|linear|10|E|green||orchid|white|11-5|1|0.9|1.8|||indoor pot z9-11 native-as
+Holothrix|tryphia|rosette|round|1.2|D|green||spike|white|3-7|0.6|0.2|1.2|||native-af z9-10
+Homalopetalum||mat|lance|1.2|E|green||orchid|green|1-12|0.25|0.3|0.4|||indoor pot shade z10-12 native-na native-sa
+Houlletia||petiole|paddle|16|E|green||orchid|brown|6-11|1.8|1.3|2.8|||indoor pot shade z10-11 native-sa
+Huntleya|star orchid, huntleya|clump|strap|12|E|light||star|brown|5-10|1|1.4|1.5|||indoor pot shade z10-12 native-sa native-na
+Hymenorchis||spray|oval|0.6|E|green||orchid|white|1-12|0.1|0.15|0.2|||indoor pot shade z10-11 native-as
+Ida|Andean lycaste, Sudamerlycaste|spray|paddle|20|E|green||orchid|green|3-10|1.7|2|2.8|||indoor pot shade z10-11 native-sa
+Isochilus|equal-lip orchid|leafy|linear|1.6|E|green||spike|magenta|1-12|1.1|0.8|2|||indoor pot z10-12 native-na native-sa
+Ixyophora||clump|strap|7|E|green||orchid|cream|1-12|0.6|0.9|0.9|||indoor pot shade z10-11 native-sa
+Jacquiniella|tufted orchid|leafy|linear|1.2|E|green||orchid|green|1-12|0.6|0.4|1.2|||indoor pot shade z10-12 native-na native-sa
+Jumellea|jumellea, faham orchid|spray|strap|7|E|green||orchid|white|1-12|1|0.9|2.4|||indoor pot z10-12 native-af
+Karma||clump|spoon|1.6|E|green||orchid|yellow|1-12|0.4|0.4|0.9|||indoor pot shade z10-11 native-sa native-na
+Kefersteinia||clump|strap|6|E|green||orchid|cream|1-12|0.5|0.8|0.7|||indoor pot shade z10-11 native-sa native-na
+Koellensteinia|grass-leaved orchid|clump|linear|9|E|green||orchid|white|1-12|0.9|0.8|1.7|||indoor pot shade z10-12 native-sa
+Laelia|laelia, flor de San Miguel, Schomburgkia|spray|strap|7|E|green||orchid|pink|10-2|2|0.9|5|||indoor pot z10-12 native-na native-sa
+Lankesterella||rosette|oval|1|E|green||orchid|white|1-12|0.2|0.2|0.3|||indoor pot shade z10-12 native-sa native-na
+Lankesteriana||clump|spoon|0.8|E|green||orchid|crimson|1-12|0.12|0.15|0.25|||indoor pot shade z10-11 native-na native-sa
+Lecanorchis||bulb|none|0|D|bronze||orchid|cream|5-9|0.9|0.2|1.7|||shade z8-12 native-as
+Leochilus|smooth-lip orchid|spray|strap|4|E|green||orchid|yellow|1-12|0.6|0.5|1.1|||indoor pot shade z10-12 native-na native-sa
+Lepanthes|babyboot orchid, lepanthes|clump|oval|1.2|E|green||orchid|orange|1-12|0.2|0.2|0.6|||indoor pot shade z10-11 native-sa native-na
+Lepanthopsis||clump|oval|1|E|green||spike|crimson|1-12|0.25|0.25|0.5|||indoor pot shade z10-12 native-na native-sa
+Leptotes|leptotes|clump|linear|3.5|E|green||orchid|white|2-6|0.4|0.5|0.6|||indoor pot z10-12 native-sa
+Liparis|wide-lip orchid, twayblade, fen orchid|clump|oval|5|D|green||spike|green|5-10|0.8|0.6|1.5|||shade pot z8-12 native-as native-af native-sa
+Lockhartia|braided orchid|leafy|lance|1|E|green||orchid|yellow|1-12|0.9|0.6|1.6|||indoor pot z10-12 native-na native-sa
+Luisia|luisia|leafy|needle|5|E|green||orchid|purple|3-8|1|0.7|1.8|||indoor pot z10-12 native-as
+Lycaste|lycaste|spray|paddle|16|D|green||orchid|yellow|1-6|1|1.5|1.7|||indoor pot shade z10-12 native-na native-sa
+Macodes|jewel orchid|mat|oval|3|E|striped||spike|cream|9-2|0.5|0.6|1|||indoor pot shade z10-12 native-as
+Macradenia|long-gland orchid|spray|strap|5|E|green||orchid|brown|10-3|0.6|0.5|1|||indoor pot shade z10-12 native-sa native-na
+Macroclinium||spray|lance|1|E|green||head|pink|1-12|0.15|0.2|0.3|||indoor pot shade z10-12 native-sa native-na
+Macropodanthus||spray|strap|7|E|green||orchid|white|1-12|0.7|1|1.2|||indoor pot shade z10-12 native-as
+Madisonia||mat|spoon|0.6|E|green||orchid|yellow|1-12|0.12|0.2|0.2|||indoor pot shade z10-12 native-sa
+Malaxis|adder's mouth orchid|clump|oval|3|D|green||spike|green|6-9|0.7|0.3|1.4|||shade z8-12 native-na native-as native-sa
+Masdevallia|masdevallia, kite orchid, tailed orchid|clump|spoon|5|E|green||orchid|orange|1-12|0.6|0.5|1.4|||indoor pot shade z10-11 native-sa
+Maxillaria|maxillaria, tiger orchid, flame orchid|clump|strap|10|E|green||orchid|yellow|1-12|0.9|1|2.2|||indoor pot shade z10-12 native-sa native-na
+Mediocalcar|cherry orchid|mat|lance|1|E|green||bell|orange|10-4|0.25|0.6|0.5|||indoor pot shade z10-12 native-as
+Mesadenella||rosette|oval|7|E|green||spike|pink|1-12|1.3|0.9|2|||shade z10-12 native-sa native-na
+Microchilus||leafy|oval|3|E|green||spike|white|1-12|0.9|0.6|1.7|||shade z10-12 native-sa native-na
+Microcoelia|leafless African orchid|spray|none|0|E|green||spike|white|1-12|0.4|0.6|0.7|||indoor pot shade z10-12 native-af
+Micropera||leafy|strap|5|E|green||orchid|yellow|1-12|1.8|0.9|4|||indoor pot z10-12 native-as native-au
+Microsaccus||trail|lance|0.8|E|green||orchid|white|1-12|0.6|0.4|1|||indoor pot shade z10-12 native-as
+Microtis|onion orchid|bulb|linear|10|D|green||spike|green|3-6|1|0.2|2|||pot native-au native-as z8-11
+Miltonia|Brazilian pansy orchid, miltonia|spray|strap|9|E|green||orchid|white|7-11|1|0.9|1.7|||indoor pot z10-12 native-sa
+Mormodes|goblin orchid|spray|paddle|11|D|green||orchid|crimson|9-3|0.9|1.2|1.6|||indoor pot z10-12 native-na native-sa
+Mycaranthes||cane|linear|6|E|green||spike|yellow|1-12|1.7|1|3.5|||indoor pot z10-12 native-as
+Myoxanthus||clump|lance|5|E|green||orchid|brown|1-12|0.8|0.8|1.8|||indoor pot shade z10-12 native-sa native-na
+Myrmecophila|cowhorn orchid, banana orchid, ant orchid|spray|strap|9|E|green||orchid|pink|3-8|3.5|1.6|8|||indoor pot z10-12 native-na native-sa
+Myrosmodes||rosette|lance|1.6|D|green||spike|white|5-10|0.3|0.2|0.6|||water native-sa z7-9
+Mystacidium|African star orchid|spray|strap|2.5|E|green||orchid|white|4-10|0.4|0.5|0.7|||indoor pot shade z10-11 native-af
+Neotinea|burnt orchid, toothed orchid|bulb|lance|3.5|D|green||spike|pink|4-6|0.7|0.3|1.2|||native-eu native-af native-as z6-9
+Neottia|twayblade, bird's-nest orchid, Listera|clump|oval|2.5|D|green||spike|green|5-7|0.8|0.4|1.7|||shade native-as native-eu native-na z3-8
+Nephelaphyllum||mat|heart|2.8|E|bronze||spike|cream|4-9|0.5|0.8|0.8|||indoor pot shade z10-12 native-as
+Nervilia|shield orchid, round-leaf ground orchid|petiole|heart|4|D|green||orchid|green|3-7|0.5|0.4|1|||shade pot z10-12 native-as native-af native-au
+Neuwiedia||clump|lance|18|E|green||spike|yellow|4-9|1.8|1.7|3|||shade z10-12 native-as
+Notylia||spray|strap|5|E|green||spike|white|1-12|0.6|0.5|1|||indoor pot shade z10-12 native-sa native-na
+Oberonia|fairy orchid, soldier's crest orchid|clump|sword|3.5|E|green||spike|orange|8-3|0.5|0.4|1.1|||indoor pot shade z10-12 native-as native-au
+Octarrhena||leafy|linear|1.5|E|green||spike|cream|1-12|0.4|0.3|0.9|||shade z10-12 native-as native-au
+Octomeria||clump|lance|3.5|E|green||orchid|yellow|1-12|0.6|0.5|1.2|||indoor pot shade z10-12 native-sa
+Odontochilus|jewel orchid|leafy|oval|2|E|dark||spike|white|7-10|0.6|0.5|1.1|||shade pot z9-12 native-as
+Oliveriana||spray|strap|9|E|green||orchid|green|1-12|1.6|1.1|3.2|||shade z10-11 native-sa
+Oncidium|dancing lady orchid, golden shower orchid, Odontoglossum|spray|strap|14|E|green||orchid|yellow|1-12|2|1.4|7|||indoor pot cutflower z10-12 native-sa native-na
+Ophidion||clump|oval|4|E|green||orchid|crimson|1-12|0.5|0.5|0.8|||indoor pot shade z10-11 native-sa native-na
+Ophrys|bee orchid, spider orchid, fly orchid|bulb|oval|3.5|S|green||orchid|brown|3-5|0.9|0.4|1.6|||native-eu native-af native-as z7-10
+Orchis|orchis, early purple orchid, military orchid|bulb|lance|5|D|green||orchid|purple|4-6|1.2|0.5|2.4|||native-eu native-as native-af z5-9
+Oreorchis|mountain orchid|bulb|strap|10|D|green||spike|cream|5-7|1.1|0.5|1.7|||shade native-as z5-8
+Ornithocephalus|bird's head orchid|spray|lance|2|E|green||spike|white|1-12|0.25|0.4|0.4|||indoor pot shade z10-12 native-sa native-na
+Otoglossum||spray|strap|9|E|green||orchid|brown|3-9|1.7|1.5|2.8|||indoor pot shade z10-11 native-sa native-na
+Oxystophyllum||trail|lance|1.2|E|green||orchid|crimson|1-12|1|0.5|2|||indoor pot shade z10-12 native-as
+Pabstiella||clump|spoon|1.6|E|green||orchid|cream|1-12|0.35|0.3|0.7|||indoor pot shade z10-12 native-sa
+Palmorchis||cane|lance|9|E|green||orchid|white|1-12|2.2|1.6|4.5|||shade z11-12 native-sa native-na
+Paphinia||spray|lance|8|E|green||orchid|crimson|6-11|0.6|0.9|0.9|||indoor pot shade z10-12 native-sa
+Paphiopedilum|slipper orchid, Venus slipper, lady slipper orchid|rosette|strap|9|E|green||orchid|green|11-5|1|1|2|||indoor pot shade cutflower z10-12 native-as
+Papilionanthe|pencil orchid, terete vanda|leafy|needle|5|E|green||orchid|pink|3-10|4|1.5|9|||indoor pot z10-12 native-as
+Pecteilis|egret flower, white bird orchid|leafy|oval|5|D|green||orchid|white|7-10|1.6|0.7|3|||pot native-as z8-12
+Pelexia||petiole|lance|7|D|green||spike|green|1-6|1.5|0.8|3|||shade z10-12 native-sa native-na
+Pennilabium||spray|strap|3.5|E|green||orchid|white|1-12|0.25|0.5|0.5|||indoor pot shade z10-12 native-as
+Peristeria|dove orchid, Holy Ghost orchid, flor del Espiritu Santo|petiole|paddle|26|E|green||orchid|white|6-10|2.4|2.2|4.5|||indoor pot shade z10-12 native-sa native-na
+Peristylus||leafy|lance|3.5|D|green||spike|green|6-10|1.3|0.4|2.6|||native-as native-au z9-12
+Pescatoria|pescatorea|clump|strap|14|E|green||orchid|white|6-12|1|1.6|1.5|||indoor pot shade z10-11 native-sa native-na
+Phalaenopsis|moth orchid, phalaenopsis|spray|oval|9|E|green||orchid|pink|1-12|1.4|1.1|3|||indoor pot shade cutflower z10-12 native-as native-au
+Phragmipedium|South American slipper orchid, mandarin orchid, phrag|rosette|strap|18|E|green||orchid|green|1-12|1.8|1.9|3.3|||indoor pot shade z10-12 native-sa native-na
+Phreatia||clump|linear|4.5|E|green||spike|white|1-12|0.6|0.6|1.3|||indoor pot shade z10-12 native-as native-au
+Phymatidium||spray|linear|1.1|E|green||spike|white|1-12|0.25|0.2|0.4|||indoor pot shade z10-12 native-sa
+Pinalia||clump|lance|6|E|green||spike|cream|1-12|0.9|0.7|1.7|||indoor pot shade z10-12 native-as native-au
+Platanthera|butterfly orchid, fringed orchid, rein orchid, bog orchid|leafy|lance|5|D|green||spike|white|6-8|1.6|0.5|3.2|||shade water native-na native-as native-eu z3-8
+Platylepis||leafy|oval|3.5|E|green||spike|white|1-12|1.1|0.7|1.7|||shade z10-12 native-af
+Platystele||clump|spoon|0.9|E|green||orchid|yellow|1-12|0.15|0.2|0.35|||indoor pot shade z10-11 native-sa native-na
+Plectrophora||spray|linear|3|E|green||trumpet|yellow|1-12|0.3|0.4|0.5|||indoor pot shade z10-12 native-sa
+Pleione|windowsill orchid, Indian crocus, peacock orchid, pleione|bulb|lance|7|D|green||orchid|pink|2-5|0.5|0.5|0.8|||pot shade indoor native-as z8-10
+Pleurothallis|bonnet orchid, pleurothallis|clump|heart|4.5|E|green||orchid|purple|1-12|0.7|0.6|1.7|||indoor pot shade z10-11 native-sa native-na
+Pleurothallopsis||clump|oval|1.4|E|green||orchid|yellow|1-12|0.4|0.4|0.8|||indoor pot shade z10-11 native-sa native-na
+Plocoglottis||clump|oval|11|E|green||spike|yellow|1-12|1.6|1.3|2.8|||shade z10-12 native-as native-au
+Podochilus||trail|lance|0.5|E|green||orchid|white|1-12|0.5|0.5|1|||indoor pot shade z10-12 native-as
+Polycycnis|swan orchid|petiole|paddle|13|E|green||orchid|brown|6-11|1.4|1.2|2.2|||indoor pot shade z10-12 native-sa native-na
+Polystachya|yellowspike orchid, many-spiked orchid|clump|lance|5|E|green||orchid|yellow|1-12|0.8|0.6|1.8|||indoor pot shade z10-12 native-af native-sa native-as
+Pomatocalpa||spray|strap|9|E|green||spike|yellow|3-9|1|1.2|2.2|||indoor pot z10-12 native-as native-au
+Ponthieva|shadow witch|rosette|oval|4.5|E|green||orchid|white|9-3|1|0.6|1.8|||shade pot z9-12 native-na native-sa
+Porpax||mat|oval|1.2|D|green||orchid|crimson|6-11|0.15|0.3|0.4|||indoor pot shade z10-12 native-as
+Porroglossum|trap-lip orchid|clump|spoon|3|E|green||orchid|pink|1-12|0.5|0.3|0.8|||indoor pot shade z10-11 native-sa
+Prasophyllum|leek orchid|bulb|linear|13|D|green||spike|green|3-6|1.4|0.2|3|||native-au z8-10
+Prescottia||rosette|oval|5|D|green||spike|green|1-6|1.1|0.6|2.6|||shade z10-12 native-sa native-na
+Prosthechea|cockleshell orchid, clamshell orchid, prosthechea|spray|strap|9|E|green||orchid|cream|1-12|1.1|0.9|2.2|||indoor pot z10-12 native-na native-sa
+Pseuderia||vine|lance|4|E|green||orchid|yellow|1-12|6|2|15|||shade z11-12 native-as
+Pseudocentrum||clump|oval|8|E|green||spike|green|1-12|1.7|1|2.8|||shade z10-11 native-sa native-na
+Pseudolaelia||spray|strap|7|E|green||orchid|pink|1-12|1.8|0.9|4|||pot z10-12 native-sa
+Pseudovanilla|giant leafless climbing orchid|vine|none|0|D|bronze||orchid|yellow|6-12|15|4|45|||shade z11-12 native-as native-au
+Psilochilus|ghost orchid|leafy|oval|3|E|green||orchid|cream|1-12|0.9|0.5|1.6|||shade z10-12 native-sa native-na
+Psychilis|peacock orchid|spray|strap|7|E|green||orchid|purple|1-12|2.4|0.9|5|||indoor pot z10-12 native-na
+Pterichis||rosette|lance|5|D|green||spike|yellow|1-12|1|0.4|1.9|||native-sa z8-10
+Pteroceras||spray|strap|6|E|green||orchid|yellow|1-12|0.5|0.9|0.9|||indoor pot shade z10-12 native-as
+Pteroglossa||clump|lance|8|D|green||spike|green|9-3|2|0.9|3.3|||z10-12 native-sa
+Pterostylis|greenhood orchid, rufous greenhood|rosette|oval|1.6|D|green||orchid|green|1-5|0.7|0.3|1.5|||pot shade native-au z8-10
+Pterygodium|bonnet orchid, moederkappie|leafy|lance|4|D|green||spike|yellow|2-5|0.9|0.3|1.7|||native-af z9-10
+Renanthera|fire orchid, renanthera|leafy|strap|5|E|green||orchid|red|3-8|4|2|12|||indoor pot cutflower z10-12 native-as
+Restrepia|cockroach orchid, restrepia|clump|oval|3|E|green||orchid|yellow|1-12|0.5|0.5|0.8|||indoor pot shade z10-11 native-sa native-na
+Rhipidoglossum||spray|strap|4|E|green||orchid|cream|1-12|0.6|0.7|1.3|||indoor pot shade z10-12 native-af
+Rhomboda||leafy|oval|2.5|E|dark||spike|white|1-12|0.8|0.5|1.5|||shade pot z10-12 native-as
+Rhynchostele|rhynchostele|spray|strap|7|E|green||orchid|white|10-5|0.8|0.7|1.8|||indoor pot shade z9-11 native-na
+Robiquetia|foxtail orchid|spray|strap|7|E|green||spike|pink|1-12|1.2|1|2.4|||indoor pot z10-12 native-as native-au
+Rodriguezia|coral orchid|spray|strap|5|E|green||orchid|pink|1-12|0.7|0.7|1.2|||indoor pot z10-12 native-sa native-na
+Rossioglossum|tiger orchid, clown orchid|spray|oval|10|E|green||orchid|yellow|9-4|1.2|1.2|2.5|||indoor pot z10-12 native-na native-sa
+Saccolabiopsis||spray|strap|2.5|E|green||spike|green|1-12|0.25|0.4|0.4|||indoor pot shade z10-12 native-as native-au
+Sacoila|leafless beaked orchid, scarlet ladies' tresses|clump|lance|10|D|green||spike|red|4-7|1.9|0.9|3.3|||native-na native-sa z9-12
+Sarcochilus|orange blossom orchid, fairy bells, ravine orchid|spray|strap|5|E|green||orchid|white|3-6|0.7|0.8|1.3|||indoor pot shade z9-11 native-au
+Sarcoglottis||rosette|lance|8|E|silver||spike|green|12-5|1.5|1.1|2.6|||shade pot z10-12 native-sa native-na
+Sarcoglyphis||spray|strap|4|E|green||orchid|pink|3-8|0.4|0.7|0.8|||indoor pot shade z10-12 native-as
+Satyrium|satyr orchid, satyrium|clump|oval|5|D|green||spike|pink|3-9|1.4|0.5|2.6|||pot native-af native-as z9-11
+Sauroglossum||clump|lance|10|D|green||spike|cream|9-3|2|1|3.3|||shade z9-12 native-sa
+Scaphosepalum|bat orchid|clump|spoon|4.5|E|green||orchid|yellow|1-12|0.5|0.5|0.9|||indoor pot shade z10-11 native-sa native-na
+Scaphyglottis||clump|linear|4|E|green||orchid|cream|1-12|0.8|0.7|1.7|||indoor pot shade z10-12 native-na native-sa
+Schiedeella|fairy ladies' tresses|rosette|lance|3|D|green||spike|white|2-6|0.8|0.3|1.4|||native-na z8-11
+Schizochilus||clump|linear|4|D|green||spike|white|6-9|0.9|0.3|1.6|||native-af z8-10
+Schoenorchis||spray|linear|2|E|green||spike|purple|3-9|0.5|0.5|1|||indoor pot shade z10-12 native-as native-au
+Selenipedium|giant slipper orchid|cane|lance|7|E|green||orchid|yellow|1-12|5|2.5|14|||shade z11-12 native-sa
+Serapias|tongue orchid|bulb|linear|5|S|green||orchid|crimson|4-6|0.9|0.3|1.6|||native-eu native-af native-as z7-10
+Serapicamptis|hybrid tongue orchid|bulb|lance|5|S|green||orchid|purple|4-5|0.9|0.4|1.5|||native-eu z7-10
+Sertifera||cane|lance|5|E|green||head|pink|1-12|3|1.5|6|||shade z9-11 native-sa
+Sievekingia||petiole|lance|6|E|green||orchid|yellow|4-10|0.6|0.8|0.9|||indoor pot shade z10-12 native-sa native-na
+Skeptrostachys||clump|lance|8|D|green||spike|cream|9-3|2|0.7|3.6|||z10-12 native-sa
+Sobralia|bamboo orchid, sobralia, reed orchid|cane|lance|8|E|green||orchid|pink|3-10|3.5|2.5|9|||pot z10-12 native-na native-sa
+Spathoglottis|ground orchid, garden orchid, spathoglottis|clump|strap|22|E|green||orchid|purple|1-12|2|1.8|3.3|||pot groundcover z10-12 native-as native-au
+Specklinia||clump|spoon|2|E|green||orchid|orange|1-12|0.25|0.3|0.7|||indoor pot shade z10-11 native-na native-sa
+Spiranthes|ladies' tresses|bulb|lance|6|D|green||spike|white|7-10|1.1|0.3|2.2|||native-na native-eu native-as z4-9
+Stanhopea|upside-down orchid, bull orchid, stanhopea|petiole|paddle|15|E|dark||orchid|cream|5-10|1.4|1.4|2|||indoor pot shade z10-12 native-na native-sa
+Stelis|leach orchid, stelis|clump|spoon|3.5|E|green||spike|purple|1-12|0.6|0.5|1.3|||indoor pot shade z10-11 native-sa native-na
+Stenia||clump|lance|5|E|green||orchid|cream|1-12|0.4|0.7|0.6|||indoor pot shade z10-11 native-sa
+Stenotyla||clump|strap|7|E|green||orchid|white|1-12|0.6|0.9|0.9|||indoor pot shade z10-11 native-na
+Stereochilus||spray|strap|3|E|green||orchid|pink|3-9|0.4|0.6|0.7|||indoor pot shade z10-12 native-as
+Stichorkis||clump|strap|7|E|green||spike|yellow|8-2|0.7|0.7|1.2|||indoor pot shade z10-12 native-as native-au
+Stigmatodactylus||leafy|heart|0.3|D|green||orchid|green|7-10|0.25|0.1|0.4|||shade z8-12 native-as native-au
+Taeniophyllum|ribbon root orchid, leafless orchid|spray|none|0|E|green||orchid|yellow|1-12|0.12|0.3|0.25|||shade z10-12 native-as native-au
+Tainia|tainia, ground orchid|petiole|lance|12|E|green||orchid|brown|1-6|1.7|0.9|3|||shade pot z9-12 native-as native-au
+Teagueia||clump|spoon|2|E|green||orchid|crimson|1-12|0.4|0.3|0.8|||shade z10-11 native-sa
+Telipogon|fly orchid, telipogon|spray|lance|1.5|E|green||orchid|yellow|1-12|0.5|0.3|1.1|||shade z10-11 native-sa native-na
+Tetramicra|wallflower orchid|spray|linear|3.5|E|green||orchid|pink|1-12|1.3|0.5|2.3|||pot z10-12 native-na
+Thelasis||clump|strap|5|E|green||spike|cream|1-12|0.6|0.6|1.2|||indoor pot shade z10-12 native-as native-au
+Thelymitra|sun orchid|bulb|linear|9|D|green||star|blue|2-5|1.3|0.3|2.6|||pot native-au z8-10
+Thrixspermum|hairseed orchid|spray|strap|3.5|E|green||orchid|cream|1-12|0.6|0.7|1.5|||indoor pot shade z10-12 native-as native-au
+Tolumnia|equitant oncidium, dancing lady orchid|spray|lance|2.5|E|green||orchid|pink|1-12|0.9|0.4|1.6|||indoor pot z10-12 native-na
+Trachoma||spray|strap|3.5|E|green||orchid|cream|1-12|0.25|0.5|0.5|||indoor pot shade z10-12 native-as native-au
+Trichocentrum|mule-ear orchid, rat-tail orchid|spray|oval|10|E|green||orchid|yellow|1-12|1.4|1.1|3.5|||indoor pot z10-12 native-na native-sa
+Trichoceros|fly orchid, flor de mosca|leafy|lance|1.2|E|green||orchid|brown|1-12|0.7|0.6|1.1|||pot z9-11 native-sa
+Trichoglottis|cherub orchid|leafy|strap|3.5|E|green||orchid|yellow|4-10|1.7|1|4|||indoor pot z10-12 native-as
+Trichopilia|corkscrew orchid|spray|lance|7|E|green||orchid|white|1-12|0.7|0.9|1.1|||indoor pot shade z10-12 native-na native-sa
+Trichosalpinx||clump|oval|2.2|E|green||orchid|purple|1-12|0.5|0.5|0.9|||indoor pot shade z10-11 native-sa native-na
+Trichotosia|hairy orchid|cane|lance|4|E|green||orchid|cream|1-12|2.2|1.2|5|||shade z10-12 native-as
+Tridactyle||leafy|strap|4.5|E|green||spike|cream|1-12|1.3|0.8|2.8|||indoor pot shade z10-12 native-af
+Triphora|three birds orchid, noddingcaps|leafy|oval|0.6|D|green||orchid|pink|7-10|0.5|0.2|0.9|||shade native-na native-sa z5-12
+Trisetella||clump|linear|2|E|green||orchid|crimson|1-12|0.2|0.25|0.4|||indoor pot shade z10-11 native-sa native-na
+Tropidia|crown orchid|cane|lance|7|E|green||spike|white|5-10|1.6|1.1|3.2|||shade z10-12 native-as native-au
+Tuberolabium|tuberolabium|spray|strap|5|E|green||spike|white|9-4|0.5|0.8|0.9|||indoor pot shade z10-12 native-as native-au
+Vanda|vanda, blue orchid, Neofinetia, Ascocentrum|spray|strap|10|E|green||orchid|blue|1-12|1.9|1.3|5|||indoor pot cutflower z10-12 native-as native-au
+Vanilla|vanilla orchid, vanilla vine|vine|oval|6|E|green||orchid|cream|3-7|10|3|40|||indoor pot shade z10-12 native-sa native-na native-af native-as
+Vrydagzynea||leafy|oval|1.8|E|green||spike|white|1-12|0.5|0.5|0.9|||shade z10-12 native-as native-au
+Warczewiczella||clump|strap|8|E|green||orchid|white|4-10|0.7|1|1|||indoor pot shade z10-12 native-sa native-na
+Xylobium||petiole|lance|14|E|green||orchid|cream|1-12|1.3|1.1|2.2|||indoor pot shade z10-12 native-sa native-na
+Ypsilopus||spray|linear|7|E|green||orchid|white|1-12|0.7|0.6|1.4|||indoor pot shade z10-12 native-af
+Zeuxine|lawn orchid, soldier's orchid|leafy|lance|2|D|green||spike|white|12-5|0.5|0.3|1.2|||z9-12 native-as native-af native-au
+Zootrophion|menagerie orchid|clump|spoon|4.5|E|green||orchid|crimson|1-12|0.6|0.6|1|||indoor pot shade z10-11 native-sa native-na
+Zygostates||spray|lance|2|E|green||orchid|white|1-12|0.3|0.4|0.6|||indoor pot shade z10-12 native-sa
+Agalinis|false foxglove, gerardia|leafy|linear|1|D|green||bell|pink|8-10|2|1|3.5|||native-na native-sa z4-10
+Alectra|yellow witchweed|leafy|lance|1.1|D|green||bell|yellow|7-11|1|0.4|2.2|||native-af native-as z9-12
+Aureolaria|yellow false foxglove, oak-leach|leafy|pinoak|4|D|green||bell|yellow|7-9|3|1.8|5|||shade native-na z4-9
+Brandisia||vine|oval|3|E|green||trumpet|orange|11-3|7|5|12|medium|brown|native-as z9-11
+Buchnera|bluehearts|leafy|lance|2|D|green||spike|purple|6-10|1.5|0.5|3|||native-af native-na native-au z5-12
+Castilleja|Indian paintbrush, paintbrush, prairie fire|leafy|lance|1.8|D|green||spike|red|5-8|1.2|0.9|2.5|||native-na native-sa z3-9
+Centranthera||leafy|linear|1.6|D|green||bell|pink|8-11|1|0.4|2|||native-as native-au z9-12
+Christisonia||bulb|none|0|D|purple||trumpet|lavender|6-11|0.4|0.3|0.8|||shade native-as z10-12
+Cistanche|desert hyacinth, desert broomrape, rou cong rong|leafy|scale|0.8|D|gold||spike|yellow|3-5|1.3|0.5|3|||medicinal native-as native-af z7-11
+Cordylanthus|bird's beak|leafy|linear|1|D|green||lip|purple|7-9|1.6|1|3.3|||native-na z6-10
+Cycnium|mushroom flower, tissue paper flower, ink plant|leafy|toothed|2|D|green||star|white|11-4|0.8|0.9|2|||native-af z10-12
+Euphrasia|eyebright|leafy|toothed|0.4|D|green||lip|white|6-9|0.5|0.3|1|||medicinal native-eu native-as native-na native-au z3-8
+Harveya|ink flower, inkblom, harveya|leafy|scale|0.7|D|purple||trumpet|pink|5-9|0.6|0.5|1.4|||native-af z9-11
+Hyobanche|cat's nails, katnaels, scarlet broomrape|leafy|scale|0.5|D|red||spike|crimson|2-5|0.4|0.4|0.6|||native-af z9-10
+Lamourouxia||leafy|toothed|1.5|D|green||trumpet|red|8-12|3|1.7|6|||native-na native-sa z9-11
+Lindenbergia||leafy|toothed|1.5|S|green||lip|yellow|1-12|1|1|2.5|||native-as native-af z10-12
+Melampyrum|cow-wheat|leafy|lance|2.2|D|green||lip|yellow|6-8|1|0.6|1.7|||shade native-eu native-as native-na z3-7
+Neobartsia|Andean bartsia|leafy|toothed|0.7|E|green||spike|purple|1-7|0.8|0.6|1.8|||native-sa z8-10
+Nesogenes||sprawl|oval|0.7|E|green||star|white|1-12|0.5|1|1.1|||native-af z11-12
+Odontites|red bartsia|leafy|lance|1|D|green||spike|pink|7-9|0.9|0.7|1.8|||native-eu native-as native-af z5-9
+Orobanche|broomrape|leafy|scale|0.7|D|bronze||spike|cream|5-7|1|0.35|2|||native-eu native-as native-af z5-10
+Orthocarpus|owl's clover|leafy|linear|1|D|green||spike|yellow|6-8|0.7|0.3|1.3|||native-na z4-9
+Pedicularis|lousewort, wood betony, elephant's head|clump|cut|4|D|green||spike|pink|6-8|0.9|0.7|2|||native-as native-na native-eu z2-7
+Pterygiella||leafy|lance|1.3|D|green||trumpet|yellow|7-10|1.4|0.7|2.5|||native-as z8-10
+Rhinanthus|yellow rattle, hay rattle, meadow rattle|leafy|toothed|1.5|D|green||lip|yellow|5-8|1.1|0.5|2|||native-eu native-as native-na z3-8
+Seymeria|blacksenna|leafy|cut|1.2|D|green||bell|yellow|7-10|2.5|1.6|4.5|||native-na z7-10
+Sopubia||leafy|linear|1.2|D|green||spike|pink|7-11|1.7|0.6|3|||native-af native-as z9-12
+Striga|witchweed|leafy|linear|1.1|D|green||spike|pink|7-11|0.9|0.4|2|||native-af native-as z9-12
+Leptopteris|crape fern, Prince of Wales feathers|fern|frond|32|E|dark|||||2.6|2.8|4.5|||shade native-au native-as z8-11
+Osmunda|royal fern, flowering fern|fern|frond|36|D|light|gold||||3.2|3|6|||shade water native-na native-as native-eu z3-9
+Biophytum|little tree plant, sensitive wood sorrel|rosette|feathery|3.2|E|green||star|pink|1-12|0.5|0.5|1|||indoor pot shade native-af native-as native-sa z10-12
+Oxalis|wood sorrel, shamrock, sorrel|clump|three|1.8|D|green||star|pink|3-10|0.5|0.7|0.9|||pot groundcover native-sa native-af native-na z7-11
+Sarcotheca||round|oval|6|E|green||panicle|pink|1-12|20|13|45|medium|brown|edible native-as z11-12
+Paeonia|peony, paeony|clump|twice|11|D|green|bronze|cup|pink|4-6|2.4|2.5|4|||cutflower native-as native-eu z4-8
+Microdesmis||multi|oval|4.5|E|green|||||10|8|22|medium|grey|shade native-af native-as z11-12
+Benstonea|screwpine|yucca|sword|42|E|green|||||7|6|15|slow|grey|native-as native-au z11-12
+Freycinetia|climbing pandanus, climbing screwpine, kiekie|vine|sword|18|E|green||spathe|orange|1-12|15|4|45|medium|brown|wall native-as native-au z10-12
+Pandanus|screw pine, pandan, pandanus|yucca|sword|45|E|green|||||15|13|35|slow|grey|edible pot native-as native-af native-au z10-12
+Argemone|prickly poppy|leafy|pinoak|6|D|blue||cup|white|4-9|2.3|1.4|4|||toxic native-na native-sa z5-11
+Bocconia|tree celandine, tree poppy, parrotweed|multi|pinoak|13|E|grey||panicle|cream|11-3|11|8|20|fast|brown|toxic native-na native-sa z9-12
+Corydalis|corydalis, fumewort|clump|cut|5|D|green||spike|purple|3-7|0.9|0.9|2|||shade native-as native-eu z5-8
+Dactylicapnos|climbing bleeding heart, yellow bleeding heart vine, golden tears|vine|three|3|D|light||bell|yellow|7-10|8|3|13|||wall toxic native-as z6-9
+Eschscholzia|California poppy, golden poppy|clump|cut|3|D|blue||cup|yellow|3-6|0.8|0.8|1.5|||native-na z7-11
+Fumaria|fumitory|leafy|cut|2|D|grey||spike|pink|3-9|0.8|1.1|2|||medicinal native-eu native-af native-as z5-10
+Glaucium|horned poppy, sea poppy|rosette|pinoak|8|S|blue||cup|yellow|5-8|1.8|1.5|3|||toxic native-eu native-as z6-9
+Hypecoum||rosette|cut|4|D|blue||star|yellow|3-6|0.7|0.8|1.3|||native-eu native-af native-as z6-10
+Meconopsis|blue poppy, Himalayan poppy, Asiatic poppy|rosette|lance|9|D|green||cup|blue|6-8|2.4|1.2|5|||shade native-as z5-7
+Oreomecon|Iceland poppy, arctic poppy, alpine poppy|clump|pinnate|4|D|green||cup|yellow|5-8|0.7|0.6|1.2|||pot native-na native-eu native-as z2-7
+Papaver|poppy|leafy|pinnate|5.5|D|green||cup|red|5-7|1.7|0.9|3.5|||cutflower native-eu native-as native-af z4-9
+Roemeria|violet horned poppy, prickly-headed poppy, wind poppy|leafy|cut|4|D|green||cup|red|4-6|1.1|0.7|2|||native-eu native-as native-af z6-10
+Quintinia|possumwood, tawheowheo|oval|lance|4.5|E|green||panicle|white|3-6|22|14|55|medium|brown|native-au native-as z9-11
+Sphenostemon||round|oval|4.5|E|dark|||||13|9|32|slow|grey|native-au native-as z10-12
+Adenia|adenia, bottle liana|vine|fig|4.5|D|green||bell|green|4-10|7|3|25|slow|green|pot toxic native-af native-as z10-12
+Basananthe||leafy|lance|2|D|green||star|cream|10-3|1.2|1.1|2.5|||native-af z10-12
+Dilkea||vine|oval|7|E|dark||star|white|1-12|12|5|35|medium|brown|shade native-sa z11-12
+Malesherbia||bush|lance|2|E|grey||star|lavender|3-8|1.6|1.4|3.5|medium|brown|native-sa z9-11
+Oxossia||bush|toothed|4|E|green||cup|yellow|1-12|4.5|3.5|9|medium|brown|native-sa z10-12
+Paropsia||multi|oval|4|E|green||star|white|9-3|12|9|30|medium|brown|native-af native-as z10-12
+Passiflora|passionflower, passion flower, passion fruit, granadilla|vine|fig|4|E|green||star|purple|5-10|14|6|30|fast|green|wall screen native-sa native-na z9-12
+Piriqueta|stripeseed|leafy|lance|1.6|D|green||cup|yellow|5-10|1.2|0.8|2.5|||native-sa native-na z8-12
+Tricliceras||leafy|pinoak|3|D|green||cup|orange|11-4|1.2|0.7|2|||native-af z10-12
+Turnera|yellow alder, damiana, Cuban buttercup, ramgoat dashalong|bush|toothed|2.5|E|green||cup|yellow|1-12|2.5|2.2|5|fast|brown|pot native-sa native-na z9-12
+Paulownia|foxglove tree, empress tree, princess tree, kiri|round|heart|10|D|green|brown|panicle|lavender|4-5|38|33|60|fast|grey|shade street native-as z6-9
+Pterodiscus||bush|lance|2.4|D|green||trumpet|pink|4-9|0.7|0.7|1.3|slow|grey|pot indoor native-af z10-11
+Sesamum|sesame|leafy|lance|3.5|D|green||bell|pink|7-10|3|1.2|5.5|||edible native-af native-as z8-12
+Uncarina|mouse trap tree, uncarina|multi|maple|4.5|D|green||trumpet|yellow|5-10|8|7|18|medium|grey|pot native-af z10-12
+Olinia|hard pear, olinia|round|oval|2.2|E|dark||panicle|white|2-6|18|13|45|medium|grey|shade native-af z9-11
+Penaea||bush|oval|0.5|E|green||bell|yellow|1-12|2.5|2|5|slow|brown|native-af z9-10
+Pentaphragma||clump|oval|7|E|green||bell|cream|1-12|0.9|1.2|1.7|||shade native-as z11-12
+Adinandra||oval|oval|4|E|dark||cup|white|5-8|20|13|45|medium|brown|native-as z9-12
+Cleyera|cleyera, sakaki|oval|oval|3.3|E|dark||star|cream|5-7|12|9|30|slow|brown|hedge screen pot native-as native-na z7-11
+Eurya|eurya, hisakaki|bush|toothed|2.2|E|dark|||||7|6|20|slow|brown|hedge screen native-as z7-11
+Freziera||oval|lance|5|E|green||bell|white|1-12|20|13|45|medium|grey|native-sa native-na z10-11
+Ternstroemia|ternstroemia|oval|spoon|3.2|E|dark||cup|cream|5-8|14|10|40|slow|grey|hedge screen native-as native-sa native-na z8-12
+Chaetocarpus||round|oval|4|E|green|||||30|20|75|medium|grey|native-as native-af native-sa z11-12
+Clutia|lightning bush, bliksembos|bush|lance|1.5|E|green||star|cream|1-12|3.5|3|7|fast|brown|medicinal native-af z9-11
+Pera||oval|oval|4|E|green|||||25|17|60|medium|grey|native-sa native-na z10-12
+Phelline||multi|spoon|7|E|dark||panicle|white|1-12|10|7|25|slow|grey|native-au z11-12
+Cyrtandromoea||leafy|toothed|9|E|green||trumpet|cream|1-12|2.5|2|5|||shade native-as z11-12
+Diplacus|monkeyflower, bush monkeyflower|leafy|lance|1.1|D|green||trumpet|magenta|4-7|0.6|0.5|2|||native-na z7-10
+Erythranthe|monkeyflower, monkey flower, mimulus|leafy|toothed|1.2|D|green||trumpet|yellow|4-9|0.8|0.7|2.5|||water native-na native-sa z6-10
+Actephila||bush|oval|5.5|E|dark|||||7|5|16|slow|grey|shade native-as native-au z10-12
+Amanoa||round|oval|5|E|dark|||||35|22|80|medium|grey|native-sa native-af z11-12
+Andrachne||sprawl|oval|0.5|D|blue|||||0.8|1.3|2.2|medium|brown|native-as native-eu native-af z7-11
+Antidesma|currant tree, bignay, Chinese laurel|round|oval|5|E|dark||catkin|green|4-8|16|12|35|medium|grey|edible native-as native-af native-au z10-12
+Aporosa||round|oval|5.5|E|green||catkin|yellow|11-4|25|17|55|medium|grey|native-as z10-12
+Baccaurea|rambai, tampoi, Burmese grape|round|oval|8|E|dark||spike|yellow|2-5|28|22|60|slow|brown|edible shade native-as z10-12
+Breynia|snow bush, coffee bush, Sauropus|bush|oval|1.5|E|green|||||5|4|9|fast|brown|native-as native-au z10-12
+Bridelia|mitzeeri|round|oval|4|S|green|yellow||||22|18|50|medium|grey|medicinal native-af native-as z10-12
+Cleistanthus||round|oval|4|E|green|||||25|17|65|medium|grey|native-as native-af native-au z10-12
+Flueggea|bushweed, white-berry bush|bush|oval|1.5|D|light|yellow||||7|6|14|fast|brown|medicinal native-as native-af z6-12
+Glochidion|cheese tree|round|oval|4|E|green|||||20|16|50|medium|brown|shade native-as native-au z10-12
+Hieronyma|pilon, zapatero, urucurana|round|oval|7|E|green|||||50|32|110|medium|red|shade native-sa native-na z10-12
+Leptopus||bush|oval|1.6|D|light|||||3|3|6.5|medium|brown|native-as z6-10
+Maesobotrya||multi|oval|6|E|green||catkin|yellow|1-12|14|10|30|medium|grey|edible shade native-af z11-12
+Margaritaria||round|oval|2.5|D|green|yellow||||22|16|55|medium|brown|native-af native-as native-sa z10-12
+Meineckia||bush|oval|1.8|D|green||star|white|11-4|4|3|9|medium|brown|native-af z10-12

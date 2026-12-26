@@ -1,0 +1,17 @@
+=Llagunoa
+7xdglandulosa
+7xwvenezuelana
+7zsnitida
+>mandonii=nitida;mollis=nitida;prunifolia=nitida
+=Llanosia
+>toquian=Ternstroemia toquian
+=Llavea
+65wcordifolia
+>integrifolia=Neopringlea integrifolia;viscosa=Neopringlea viscosa
+=Llerasia
+---assuensis;beckii;boliviensis;caucana;fuliginea;hutchisonii;hypoleuca;ledifolia;lindenii;macrocephala;pascoensis;rufescens;sanmartinensis;soratensis
+>lucidula=macrocephala
+=Llewelynia
+>williamsii=Henriettea williamsii
+=Lloydia
+>alpina=Gagea serotina;cretica=Gagea graeca;delavayi=Gagea delavayi;delicatula=Gagea noltiei;filiformis=Gagea yunnanensis;flavonutans=Gagea flavonutans;forrestii=Gagea oxycarpa;graeca=Gagea graeca;himalensis=Gagea himalensis;ixiolirioides=Gagea ixiolirioides;kunawurensis=Gagea kunawurensis;libanotica=Gagea libanotica;longiscapa=Gagea lasiantha;mairei=Gagea yunnanensis;melanantha=Iphigenia indica;montana=Gagea tibetica;nana=Gagea nana;oxycarpa=Gagea oxycarpa;peregrina=Cenchrus petiolaris;rubroviridis=Gagea libanotica;serotina=Gagea serotina;sicula=Gagea serotina;striata=Gagea serotina;szechenyiana=Gagea pauciflora;tibetica=Gagea tibetica;triflora=Gagea triflora;trinervia=Gagea trinervia;yanyuanensis=Gagea yunnanensis;yunnanensis=Gagea yunnanensis

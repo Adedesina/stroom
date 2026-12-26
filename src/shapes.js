@@ -43,6 +43,7 @@ export function shapeSay(sh) {
     const { o, u, v } = frameOf(sh); if (![o, u, v].every((x) => list(x, 3))) return 'The plane it was drawn on has no place';
     if (Math.abs(len(u) - 1) > 1e-3 || Math.abs(len(v) - 1) > 1e-3 || Math.abs(dot(u, v)) > 1e-3) return 'The two directions of its plane have to be at right angles';
   }
+  if (sh.fill != null && (typeof sh.fill.mat !== 'string' || !sh.fill.mat || (sh.fill.down != null && (!num(sh.fill.down) || sh.fill.down < 0)))) return 'What a hollow holds needs a name, and how far below its rim it stays';
   // a loft may begin or end in a single point: an outline with one corner
   const tip = (P) => sh.make === 'loft' && Array.isArray(P?.pts) && P.pts.length === 1 && list(P.pts[0]?.p, 2);
   const say = tip(sh.profile) ? null : outlineSay(sh.profile, 'The outline', sh.make === 'revolve'); if (say) return say;
@@ -122,6 +123,7 @@ export function moveShape(sh, m) {
   const F = frameOf(sh), turned = sh.make === 'revolve', out = { ...sh }; let u = unit(lin(F.u)), v = lin(F.v); const s = dot(u, v); v = unit(v.map((x, i) => x - u[i] * s));
   if (flip && !turned) u = u.map((x) => fine(-x));
   out.at = { o: pt(F.o), u, v };
+  if (flip && !turned && sh.ground?.grid) out.ground = { ...sh.ground, grid: [-sh.ground.grid[0], sh.ground.grid[1]] };      // the rows of a bed (planting.js) turn with its outline
   if (sh.path) out.path = { ...sh.path, pts: sh.path.pts.map((q) => ({ ...q, p: pt(q.p), ...(q.mid ? { mid: pt(q.mid) } : {}) })) };
   if (flip && turned) { if (Math.abs(sh.angle ?? 360) < 359.99) out.angle = -sh.angle; }
   else if (flip) {

@@ -1,0 +1,19 @@
+=Ekebergia
+7xspumila
+9asbenguelensis;capensis
+9aupterophylla
+>arborea=benguelensis;buchananii=capensis;chevalieri=capensis;complanata=capensis;convallariiodora=Lepidotrichilia convallariiodora;dahomensis=capensis;discolor=benguelensis;fruticosa=benguelensis;holtzii=capensis;indeniensis=capensis;indica=Cipadessa baccifera;meyeri=capensis;mildbraedii=capensis;nana=benguelensis;petitiana=capensis;rueppelliana=capensis;sclerophylla=benguelensis;senegalensis=capensis;suavis=Lepidotrichilia convallariiodora;velutina=benguelensis;welwitschii=benguelensis
+=Ekimia
+--tozcan-secmenii
+5ctbornmuelleri;glauca;petrophila
+=Ekmania
+---lepidota
+=Ekmanianthe
+9asactinophylla;longiflora
+=Ekmaniocharis
+>crassinervis=Miconia crassinervis
+=Ekmaniopappus
+---mikanioides
+>alainii=Nesampelos alainii
+=Ekmanochloa
+3rwaristata;subaphylla

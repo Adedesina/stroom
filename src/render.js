@@ -1,4 +1,8 @@
+import { drawGround, nameGround, drawSiteEdge, tagBeds, cutGround } from './groundplan.js';
+import { bedPieces, plantingOf, nameOfKind } from './planting.js';
+import { landOf, levelOfGround } from './ground.js';
 import { runPoint } from './stairs.js';
+import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 import { DRIVES } from './lifts.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
@@ -12,7 +16,10 @@ import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
+import { marksOf as caseMarks, sidesOf } from './casework.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
+import { scaleBar, foot } from './paper.js';
+import { isGrown, treeOf, marksOf } from './trees.js';
 export const midOf = (wg) => pointAt(wg.P, 0.5);
 
 // Monochrome (Stroom design, 2026-12-17): rooms are near-white greys, walls ink. Colour only means something:
@@ -28,13 +35,16 @@ const sheetPalette = (L) => ({ ink: hexStr(L.deep), paper: hexStr(L.paper), floo
 const SANS = '"Helvetica Neue", Helvetica, Arial, sans-serif', MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
 let FACE = MONO;      // the Studio writes everything in one face
 
+let stateNow = null;      // what is being drawn: a tree stands on its shapes
 export function draw(cv, view, s, A, ui) {
+  stateNow = s;
   const g = cv.getContext('2d'), dpr = ui.print?.dpr || window.devicePixelRatio || 1;
   const Wpx = cv.clientWidth, Hpx = cv.clientHeight;
   if (cv.width !== Wpx * dpr || cv.height !== Hpx * dpr) { cv.width = Wpx * dpr; cv.height = Hpx * dpr; }
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, Wpx, Hpx);
   const SH = !!ui.sheet && !!ui.look; SHEETMODE = SH; SHEET = SH ? sheetPalette(ui.look) : null; if (SH) SHEETF = ui.look.F; INK = SH ? SHEET.ink : '#111211';
+  if (ui.print && !SH) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, Wpx, Hpx); }
   if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); if (SHEETF.hatch > 0) paperGrain(g, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
   const W = A.W, H = A.H;
@@ -83,13 +93,13 @@ export function draw(cv, view, s, A, ui) {
 
   // tracing paper (levels): the level below, faint, so walls can be lined up with it; and the edge of the slab this
   // level stands on (it covers this level's walls and the ones below, out to their outside faces)
-  if (ui.under) {
-    const rp = (rings) => { g.beginPath(); for (const r of rings) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
-    g.save(); rp(ui.under.rings); g.fillStyle = 'rgba(17,18,17,0.13)'; g.fill('evenodd'); g.restore();
-  }
+  const rings = (L) => { for (const r of L) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
+  // a floor is not glass: on paper the level below is seen only past the edge of this one and through its openings, as the lines one looks down on
+  const paper = SH || !!ui.print, below = (fn) => { g.save(); if (paper && ui.floor?.rings.length) { g.beginPath(); g.rect(-10, -10, Wpx + 20, Hpx + 20); rings(ui.floor.rings); g.clip('evenodd'); } fn(); g.restore(); };
+  if (ui.under) below(() => { g.beginPath(); if (paper) { rings(ui.under.fp || []); g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { rings(ui.under.rings); g.fillStyle = 'rgba(17,18,17,0.13)'; g.fill('evenodd'); } });
   if (ui.slab && ui.slab.length) {
-    g.save(); g.beginPath(); for (const r of ui.slab) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); }
-    g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); g.stroke(); g.restore();
+    g.save(); g.beginPath(); rings(ui.slab);
+    if (paper) { g.strokeStyle = INK; g.lineWidth = 0.8; } else { g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([7, 3, 1.5, 3]); } g.stroke(); g.restore();
   }
 
   // shapes (carve.js), as a plan cut 4 ft above the floor: here what of them lies below the cut, the lower ones first; the cut faces and what hangs over come with the walls
@@ -100,10 +110,11 @@ export function draw(cv, view, s, A, ui) {
     RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
   }
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
-  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) { RP(p.low); g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } } }
+  for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
+  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) });
   for (const { b, p } of bodies) {
-    if (!p.low.length && !p.lines.length) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
+    if (b.ground || (!p.low.length && !p.lines.length)) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
     g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
   }
 
@@ -140,6 +151,7 @@ export function draw(cv, view, s, A, ui) {
     if (say) fixed(say, X((a[0] + c[0]) / 2), Y((a[1] + c[1]) / 2), 9, INK, 600);
     g.restore();
   };
+  const stairGrips = (pl) => { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; const F = pl.frames.filter((f) => !f.line); for (const f of F) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of F) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip && !l.flow) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } };
   // an escalator: its truss, its floor plates and combs, its steps, and the two handrails; an arrow the way it carries people. On its own level
   // the part above the cut is dashed; the level above shows what its opening shows
   const drawEsc = (pl, up, ghost) => {
@@ -155,6 +167,7 @@ export function draw(cv, view, s, A, ui) {
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
     if (pl.esc) { drawEsc(pl, up, ghost); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: INK, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
@@ -165,7 +178,7 @@ export function draw(cv, view, s, A, ui) {
     for (const st of steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
     for (const ld of lands) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
     g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; if (!open) { poly(g, pl.outline, X, Y); g.stroke(); }
-    if (!ghost && up && pl.frames && isSel(pl.id)) { g.setLineDash([]); g.lineWidth = 1.4; g.strokeStyle = HALO; g.fillStyle = '#fff'; for (const f of pl.frames) for (const at of f.k ? [f.s, f.e] : [f.e]) { g.beginPath(); g.arc(X(at[0]), Y(at[1]), 5, 0, 7); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const f of pl.frames) if (f.L > 0) { const m = runPoint(f, f.L / 2), x = X(m[0]), y = Y(m[1]); g.beginPath(); g.moveTo(x, y - 6); g.lineTo(x + 6, y); g.lineTo(x, y + 6); g.lineTo(x - 6, y); g.closePath(); g.fill(); g.strokeStyle = INK; g.stroke(); } for (const l of pl.landings) if (l.grip) { const [x, y] = [X(l.grip[0]), Y(l.grip[1])]; g.beginPath(); g.rect(x - 4.5, y - 4.5, 9, 9); g.fill(); g.strokeStyle = INK; g.stroke(); } }
+    if (!ghost && up && pl.frames && isSel(pl.id)) stairGrips(pl);
     // railings (a stair drawn run by run): a thin double line just inside each side it has one on
     for (const r of up ? pl.rails || [] : []) { g.setLineDash([]); g.lineWidth = 0.7; g.strokeStyle = INK; stairPath(r.pts); g.stroke(); }
     if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
@@ -185,7 +198,7 @@ export function draw(cv, view, s, A, ui) {
   for (const pl of ui.stairsDown || []) drawStair(pl, false);
   for (const pl of A.stairs || []) drawStair(pl, true);
   if (ui.stairGhost) drawStair(ui.stairGhost, true, true);
-  if (ui.stairTip && S > 0.5) fixed(ui.stairTip.text, X(ui.stairTip.at[0]), Y(ui.stairTip.at[1]) - 16, 11, INK, 600);
+  if (ui.stairTip && S > 0.5) { const x = X(ui.stairTip.at[0]), y = Y(ui.stairTip.at[1]) - 18 - (ui.lift || 0); if (ui.tool === 'case' || ui.stairTip.plate) { const w = textWidth(g, ui.stairTip.text, 11, 600, MONO) + 16; g.fillStyle = INK; g.beginPath(); g.roundRect(x - w / 2, y - 11, w, 20, 6); g.fill(); g.strokeStyle = '#fff'; g.lineWidth = 1.5; g.stroke(); label(g, ui.stairTip.text, x, y, 11, '#fff', 600, MONO); } else fixed(ui.stairTip.text, x, y + 2, 11, ui.stairTip.bad ? RED : INK, 600); }
 
   // daylight lens
   if (!SH && ui.lens.daylight) {
@@ -205,7 +218,7 @@ export function draw(cv, view, s, A, ui) {
 
   // grid
   g.lineWidth = 1;
-  if (!SH) {
+  if (!paper) {
   if (!A.open) {
     for (let x = 0; x <= W; x += 2) { g.strokeStyle = x % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(x), Y(0), X(x), Y(H)); }
     for (let y = 0; y <= H; y += 2) { g.strokeStyle = y % 20 === 0 ? 'rgba(0,0,0,0.07)' : 'rgba(0,0,0,0.03)'; line(g, X(0), Y(y), X(W), Y(y)); }
@@ -258,7 +271,12 @@ export function draw(cv, view, s, A, ui) {
   for (const d of A.doors) if (!SH && d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
+  for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
   for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+
+  // closets and cabinets drawn as one run, those that hang over the others last
+  for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
+  if (ui.caseGhost) { g.save(); g.globalAlpha = 0.85; drawCase(g, ui.caseGhost, X, Y, S, false, !!ui.caseGhost.Q.say); g.restore(); }
 
   // sleepers: face and the way they look when sitting up
   if (!SH && (ui.lens.sun || A.furn.some((p) => p.face && ui.sel === p.f.id))) for (const p of A.furn) {
@@ -360,12 +378,15 @@ export function draw(cv, view, s, A, ui) {
   // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
   const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
-  const solid = SH ? [] : bodies.flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
+  // on paper nobody zooms in to read a name that a guard runs through
+  const guards = paper ? [...A.geo.walls.values()].filter((q) => q.w.kind === 'guard').flatMap((q) => q.P.slice(1).map((b, i) => { const a = q.P[i], r = q.t / 2; return [(Math.min(a[0], b[0]) - r) * S, (Math.min(a[1], b[1]) - r) * S, (Math.max(a[0], b[0]) + r) * S, (Math.max(a[1], b[1]) + r) * S]; })) : [];
+  const solid = SH ? [] : bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2));      // a name steps aside for a solid, as it does for a stair
   const halo = SH ? SHEET.floor : 'rgba(250,249,247,0.88)';
+  const runs = (A.cases || []).flatMap((r) => (r.c.hide ? [] : sidesOf(r.Q)));      // closets and cabinets, side by side: a name keeps off them as it does off furniture
   if (ui.names && !SH && !ui.print) {
-    ui.names.on(A, reachIn, [...(A.stairs || []), ...(ui.stairsDown || []), ...solid.map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
+    ui.names.on(A, reachIn, [...groundsOf(A.stairs), ...(ui.stairsDown || []), ...[...solid, ...runs].map((outline) => ({ outline }))]); ui.names.lay(S); if (ui.density !== 'none') ui.names.draw(g, view, INK, Wpx, Hpx, (id, b) => (dims.some((d) => hits(d.box, [b.x, b.y, b.x + b.w, b.y + b.h])) ? 0 : 1));
     for (const q of ui.density === 'none' ? [] : ui.names.list) { const w = q.up ? 14 : q.w + 6, h = q.up || q.rows.length * 14, x = q.x * S, y = q.y * S; texts.push({ kind: 'room', id: q.id, rank: 0, text: q.rows.join(' / '), size: 11, box: [x - w / 2, y - h / 2, x + w / 2, y + h / 2] }); }
-  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: texts.map((t) => t.box), soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...(A.stairs || []), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
+  } else for (const L of layoutRooms(A, S, { mode: ui.density || 'auto', sel: at, blocks: [...texts.map((t) => t.box), ...guards], soft: checks.map((c) => [c.at.x, c.at.y]), busy: [...[...groundsOf(A.stairs), ...(ui.stairsDown || [])].map((pl) => pl.outline), ...solid, ...runs], lines: SH ? bodies.filter(({ b }) => !b.ground).flatMap(({ p }) => [...p.cut, ...p.low].filter((r) => r.length > 2)) : [], measure: (t, size, kind) => textWidth(g, t, size, kind === 'area' ? 400 : 500, kind === 'area' ? MONO : SANS), was: ui.print ? new Map() : (ui.labelWas ||= new Map()), print: ui.print })) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
@@ -373,6 +394,7 @@ export function draw(cv, view, s, A, ui) {
     texts.push({ kind: 'room', id: L.id, rank: L.rank, text: L.rows.map((r) => r.text).join(' / '), size: L.rows[0].size, box: b });
   }
   for (const d of dims) texts.push({ kind: 'dim', text: d.text, size: 10, box: org(d.box) });
+  if (Q.land && ui.density !== 'none') { const o = { X, Y, S, paper: SH || !!ui.print, boxes: [] }; const bare = (q) => !q.sh.ground.mix?.length; for (const q of Q.land.pieces) if (bare(q)) nameGround(g, q, o); tagBeds(g, plantingOf(s), nameOfKind, o); for (const q of Q.land.pieces) if (!bare(q)) nameGround(g, q, o); }
 
   // issue markers
   ui.marks = layoutMarks(checks, S, texts.map((t) => t.box), { flash: ui.flash, A, seen: org([0, 0, Wpx, Hpx]) });
@@ -402,6 +424,9 @@ export function draw(cv, view, s, A, ui) {
     }
     if (!ui.curvePts) { g.save(); g.translate(X(mid[0]), Y(mid[1])); g.rotate(Math.PI / 4); g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.fillRect(-4, -4, 8, 8); g.strokeRect(-4, -4, 8, 8); g.restore(); }
   }
+  // a picked run of closets or cabinets: its two ends, and its corners. While one is drawn: where the pointer has taken hold
+  const runNow = ui.sel && s.cases?.[ui.sel]; if (runNow && !SH && !runNow.lock) runNow.pts.forEach((q, i) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), i && i < runNow.pts.length - 1 ? 3 : 5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
+  if (ui.caseAt) { g.beginPath(); g.arc(X(ui.caseAt.p[0]), Y(ui.caseAt.p[1]), ui.caseAt.r != null ? 5 : 3, 0, Math.PI * 2); g.fillStyle = ui.caseAt.r != null ? INK : '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); }
   // construction axes: the line they follow (dash-dot), a small marker at their origin, and while picking, the line under the
   // pointer or the first of two points
   if (!SH && ui.cs && !ui.cs.plan) {
@@ -491,9 +516,9 @@ export function draw(cv, view, s, A, ui) {
   if (ui.chainPts) for (const q of ui.chainPts) { g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1.5; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 4, 0, Math.PI * 2); g.fill(); g.stroke(); }
   if (ui.chain) { const x = X(ui.chain[0]), y = Y(ui.chain[1]); g.fillStyle = INK; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
   if (ui.hover) {
-    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14; g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
+    const x = X(ui.hover.x) + 14, y = Y(ui.hover.y) - 14 - (ui.lift || 0); g.font = `400 10px ${FACE}`; g.letterSpacing = '0.08em';
     const w = g.measureText(ui.hover.text.toUpperCase()).width + 12; g.letterSpacing = '0px';
-    g.fillStyle = INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
+    g.fillStyle = ui.hover.bad ? RED : INK; g.beginPath(); g.roundRect(x, y - 9, w, 18, 5); g.fill();
     g.textAlign = 'left'; label(g, ui.hover.text.toUpperCase(), x + w / 2, y, 10, '#fff', 400, MONO);
   }
 
@@ -506,11 +531,7 @@ export function draw(cv, view, s, A, ui) {
     g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
     g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
     g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
-    // scale bar: 0, half and the whole of the shortest round length at least 70 px long
-    const full = [2, 10, 20, 50, 100, 200, 500, 1000, 2000].find((ft) => ft * 2 * S >= 70) || 5000;
-    const sx = Wpx - m - full * 2 * S, sy = bot + 4; g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, sx, sy, sx + full * 2 * S, sy);
-    g.textAlign = 'center'; g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.ink;
-    [0, full / 2, full].forEach((ft) => { const xx = sx + ft * 2 * S; line(g, xx, sy - 5, xx, sy + 5); g.fillText(ft === full ? `${full} FT` : String(ft), xx, sy + 18); });
+    scaleBar(g, S, Wpx - m, bot + 4, SHEET.ink, FACE);
     g.letterSpacing = '0px';
   }
 
@@ -523,7 +544,7 @@ export function draw(cv, view, s, A, ui) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
-  if (ui.print && !SH) { g.textAlign = 'left'; g.textBaseline = 'middle'; g.font = `400 10px ${FACE}`; g.fillStyle = INK; g.fillText(ui.print.title, 40, Hpx - 24); }
+  if (ui.print?.title && !SH) foot(g, Wpx, Hpx, S, ui.print.level || '', ui.print.title, INK, FACE);
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
@@ -584,7 +605,8 @@ let fine = false; export const setFine = (on) => { fine = on; if (on) { FACE = S
 export const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art || [k] : null))(FINE[p.f.type] || (p.f.type === 'block' ? FINE[p.f.name] : null)) : null);
 // the drawing of a piece: in the Studio the marks (marks.js), each tree grown from its own id; elsewhere the detailed symbol (symbols.js)
 const seedFor = (p) => (p.f?.id && p.f.id !== 'thumb' ? seedOf(p.f.id) : 0);
-const linesOf = (p, art) => (fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
+const grownMarks = (p) => { const M = marksOf(treeOf(p, stateNow).T, p.win, p.din); return p.flip ? M.map((q) => ({ ...q, p: q.p.map(([u, v]) => [p.win - u, v]), ...(q.dot ? { dot: [p.win - q.dot[0], q.dot[1], q.dot[2]] } : {}) })) : M; };      // a tree is never the wrong way round
+const linesOf = (p, art) => (fine && isGrown(p.f) ? grownMarks(p) : fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
 /** In the Studio, the art a placed piece is drawn and lifted from; null when it is a plain box. */
 export const furnArt = (p) => (fine ? artOf(p) : null);
 // the box a piece takes up as it is drawn, chairs and all, in cells
@@ -635,6 +657,13 @@ function drawSymbol(g, p, x, y, S, bad, art) {
   }
   g.restore();
 }
+// A run of closets or cabinets (casework.js), in the same lines as the furniture. One outline, whatever corners it turns
+function drawCase(g, p, X, Y, S, sel, bad) {
+  const L = p.marks || (p.marks = caseMarks(p.c, p.Q)), k = S / 6, z = Math.max(0.6, Math.min(1.2, (p.c.d * k) / 26)) * (SHEETMODE ? 0.8 : 1), out = bad && !SHEETMODE ? RED : INK, was = g.globalAlpha, path = (q) => { g.beginPath(); q.p.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); if (q.c) g.closePath(); };
+  g.save(); g.lineJoin = 'miter'; g.lineCap = 'butt'; if (sel && p.Q.outline.length) { path({ p: p.Q.outline, c: true }); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); }
+  for (const q of L) { if (q.k === 'h' && !q.heavy && p.c.d * k < 9) continue; path(q); if (q.f) { g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.fill(); } const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [6, 4] : []); g.strokeStyle = out; g.globalAlpha = was * (q.heavy ? 0.9 : al); g.lineWidth = lw * z * (q.thin ? 0.7 : 1) * (sel && q.k === 'o' ? 1.15 : 1); g.stroke(); }
+  g.restore();
+}
 // A piece in the Studio's language (marks.js). Lines a little heavier than the older symbols, and the same width on screen at any zoom within
 // reason: outline 1.5 px, the bold stroke 3, hairlines 1 px at half strength, dots solid, soft fills at a fifth. Hairlines go when the piece is
 // small on screen, and everything but the outline and the bold stroke when it is tiny.
@@ -671,7 +700,7 @@ export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale
 const STRIPS = new WeakMap();
 function stripsOf(cells, W) {
   let R = STRIPS.get(cells); if (R && R.W === W) return R;
-  const a = [...cells].sort((x, y) => x - y); R = []; R.W = W;
+  const a = Int32Array.from(cells).sort(); R = []; R.W = W;
   for (let i = 0; i < a.length;) { let k = i + 1; while (k < a.length && a[k] === a[k - 1] + 1 && a[k] % W !== 0) k++; R.push([a[i] % W, (a[i] / W) | 0, k - i]); i = k; }
   STRIPS.set(cells, R); return R;
 }
@@ -748,6 +777,7 @@ function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: 
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
   for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
+  for (const p of A.cases || []) { if (p.c.hide || !p.Q.n) continue; for (let i = 0; i < p.Q.n; i++) { const q = [p.Q.at(i, 0, 0), p.Q.at(i, p.Q.L[i], 0), p.Q.at(i, p.Q.L[i], p.Q.D), p.Q.at(i, 0, p.Q.D)], x = q.map((v) => v[0]), y = q.map((v) => v[1]), y0 = Math.min(...y), y1 = Math.max(...y); if (y0 >= c) continue; const hit = y1 > c; items.push({ x0: Math.min(...x), x1: Math.max(...x), y0: (p.c.z || 0) / 12, y1: p.def.h / 12, d: hit ? 0 : c - y1, cut: hit, part: 'furn' }); } }
   items.sort((a, b) => b.d - a.d || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
   const reach = Math.max(8, c);
   g.save();
@@ -803,12 +833,12 @@ function drawView(g, A, L, X, Y, S, ui, model, W, H) {
   const solid = R.faces.filter((f) => f.mat !== 'glass'), tone = hexStr(labMix(L.paper, L.deep, 0.06)), tint = rgba(L.accent, 0.16);
   const fill = (F, c) => { if (!F.length) return; g.fillStyle = c; g.strokeStyle = c; g.lineWidth = 0.7; g.beginPath(); for (const { p } of F) { g.moveTo(PX(p[0][0]), PY(p[0][1])); g.lineTo(PX(p[1][0]), PY(p[1][1])); g.lineTo(PX(p[2][0]), PY(p[2][1])); g.closePath(); } g.fill('nonzero'); g.stroke(); };
   fill(solid, tone); for (const q of R.glass) pane(g, q, PX, PY, tint);
-  const wt = { outline: 1.05, silhouette: 1.05, sharp: 0.6 }, soft = { glass: 0.5, frame: 0.8, furn: 0.6 };
+  const wt = { outline: 1.05, silhouette: 1.05, sharp: 0.6 }, soft = { glass: 0.5, frame: 0.8, furn: 0.6, leaves: 0.55 };
   for (const cls of ['sharp', 'silhouette', 'outline']) for (let b = 0; b < 4; b++) {      // four steps of distance
     const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
   }
-  for (const c of R.cut) { path(c.rings); if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
-  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') line(g, left - 5 * S, PY(0), right + 5 * S, PY(0));
+  for (const c of R.cut) { path(c.rings); if (c.mat === 'leaves') continue; if (c.mat?.startsWith('ground-')) { cutGround(g, c, PX, PY, k, (t) => hexStr(labMix(L.paper, L.deep, t)), P.ink, () => path(c.rings)); continue; } if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } const own = cutFill(c.mat); g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' || own ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass' || own === 'hatch') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' || own ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
+  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') { const zg = levelOfGround(stateNow), land = stateNow && landOf(stateNow); if (!land?.pieces.length) line(g, left - 5 * S, PY(zg), right + 5 * S, PY(zg)); else { const [a, b] = side ? [1, 1] : [0, 0], own = land.pieces.flatMap((q) => q.rings.flat()).map((p) => p[a] * 6 * V.r[b]), l = Math.min(...own.map(PX)), r = Math.max(...own.map(PX)); if (left - 5 * S < l) line(g, left - 5 * S, PY(zg), l, PY(zg)); if (right + 5 * S > r) line(g, r, PY(zg), right + 5 * S, PY(zg)); } }
   const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
   g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';
   if (R.say) { g.font = `400 10px ${MONO}`; g.fillText(`Not drawn: ${R.say[0]}`, left, PY(z1) - 1.2 * S + 6); }

@@ -1,0 +1,81 @@
+=Azadehdelia
+>brachyceras=Rhipidoglossum brachyceras
+=Azadirachta
+9awexcelsa;indica
+>integrifolia=excelsa;integrifoliola=excelsa
+=Azalea
+?laetitiae;ludoviciae;nivea;recentissima;schmittii;tricolor;vervaeneana;villosa;× duncanii;× elegantissima;× hartnellii;× kinghornii;× magnifica;× marginata;× rustica;× splendidissima;× todmanii
+>alabamensis=Rhododendron alabamense;alba=Rhododendron mucronatum;albiflora=Rhododendron albiflorum;albrechtii=Rhododendron albrechtii;amagiana=Rhododendron amagianum;anthopogonoides=Rhododendron anthopogonoides;arborea=Rhododendron arboreum;arborescens=Rhododendron arborescens;atlantica=Rhododendron atlanticum;atrovirens=Rhododendron atrovirens;aucubifolia=Rhododendron stamineum var. stamineum;augustinei=Rhododendron augustinei;aurantiaca=Rhododendron calendulaceum;auriculata=Rhododendron auriculatum;austrina=Rhododendron austrinum;baetica=Rhododendron ponticum subsp. baeticum;balsaminiflora=Rhododendron indicum;barbata=Rhododendron barbatum;bealei=Rhododendron scabrum subsp. scabrum;bicolor=Rhododendron canescens;boothii=Rhododendron boothii;brachyantha=Rhododendron brachyanthum;brachycarpa=Rhododendron brachycarpum;breynii=Rhododendron simsii;brookeana=Rhododendron javanicum subsp. brookeanum;bullata=Rhododendron edgeworthii;bureavii=Rhododendron bureavii;burgeri=Rhododendron indicum;calendulacea=Rhododendron calendulaceum;californica=Rhododendron macrophyllum;calycina=Rhododendron indicum;camelliiflora=Rhododendron camelliiflorum;campanulata=Rhododendron campanulatum;campylocarpa=Rhododendron campylocarpum;campylogyna=Rhododendron campylogynum;camtschatica=Rhododendron camtschaticum;canadensis=Rhododendron canadense;candida=Rhododendron canescens;canescens=Rhododendron canescens;capitata=Rhododendron capitatum;catawbiensis=Rhododendron catawbiense;caucasica=Rhododendron caucasicum;celebica=Rhododendron celebicum;cephalantha=Rhododendron cephalanthum;championiae=Rhododendron championiae;chapmanii=Rhododendron minus var. chapmanii;chrysantha=Rhododendron aureum subsp. aureum;ciliata=Rhododendron ciliatum;ciliicalyx=Rhododendron ciliicalyx;citrina=Rhododendron citrinum;coccinea=Rhododendron flammeum;concinna=Rhododendron concinnum;crassa=Rhododendron crassum;crispiflora=Rhododendron indicum;crocea=Rhododendron calendulaceum;cumberlandensis=Rhododendron cumberlandense;danielsiana=Rhododendron indicum;daurica=Rhododendron dauricum;decora=Rhododendron decorum;decumbens=Rhododendron indicum;degroniana=Rhododendron degronianum;delavayi=Rhododendron delavayi;dianthiflora=Rhododendron stenopetalum;dilatata=Rhododendron dilatatum;edgeworthii=Rhododendron edgeworthii;elliptica=Rhododendron latoucheae var. latoucheae;faberi=Rhododendron faberi;falconeri=Rhododendron falconeri;farrerae=Rhododendron farrerae;fastigiata=Rhododendron fastigiatum;ferruginea=Rhododendron ferrugineum;ferruginosa=Rhododendron lapponicum;fimbriata=Rhododendron simsii;flava=Rhododendron luteum;formosa=Rhododendron formosum;fortunei=Rhododendron fortunei;fragrans=Rhododendron arborescens;fulgens=Rhododendron fulgens;fulva=Rhododendron periclymenoides;glauca=Rhododendron glaucophyllum;grandis=Rhododendron grande;griffithiana=Rhododendron griffithianum;haematodes=Rhododendron haematodes;hanceana=Rhododendron hanceanum;heliolepis=Rhododendron heliolepis;henryi=Rhododendron henryi;hirsuta=Rhododendron hirsutum;hispida=Rhododendron viscosum;hodgsonii=Rhododendron hodgsonii;hookeri=Rhododendron hookeri;hypoglauca=Rhododendron hypoglaucum;indica=Rhododendron indicum;indica-alba=Rhododendron ripense;irrorata=Rhododendron irroratum;jammea=Rhododendron calendulaceum;japonica=Rhododendron japonoheptamerum;jasminiflora=Rhododendron jasminiflorum;javanica=Rhododendron javanicum;jodogawa=Rhododendron keiskei var. keiskei;kaempferi=Rhododendron kaempferi;keiskei=Rhododendron keiskei;kendrickii=Rhododendron kendrickii;keysii=Rhododendron keysii;kiyosumensis=Rhododendron kiyosumense;lactea=Rhododendron lacteum;lamponga=Rhododendron lampongum;lanata=Rhododendron lanatum;lancifolia=Rhododendron ponticum subsp. ponticum;lapponica=Rhododendron lapponicum;lateritia=Rhododendron indicum;ledifolia=Rhododendron ripense;lepidota=Rhododendron lepidotum;leptocarpa=Rhododendron leptocarpum;liliiflora=Rhododendron ripense;linearifolia=Rhododendron stenopetalum;lochiae=Rhododendron lochiae;lucida=Rhododendron camelliiflorum;lugens=Rhododendron simiarum subsp. simiarum;lutea=Rhododendron periclymenoides;macrantha=Rhododendron indicum;macrocarpa=Rhododendron dalhousieae var. dalhousieae;macrophylla=Rhododendron macrophyllum;macrosepala=Rhododendron stenopetalum;macrostemon=Rhododendron japonicum;maddenii=Rhododendron maddenii;makinoi=Rhododendron makinoi;malayana=Rhododendron malayanum;mariae=Rhododendron mariae;mariesii=Rhododendron mariesii;micrantha=Rhododendron micranthum;microphyton=Rhododendron microphyton;minor=Rhododendron minus;mollis=Rhododendron molle;moulmainensis=Rhododendron moulmainense;mucronata=Rhododendron mucronatum;multicolor=Rhododendron multicolor;multiflora=Rhododendron adamsii;myrtifolia=Rhododendron hongkongense;narcissiflora=Rhododendron mucronatum;neglecta=Rhododendron atlanticum;neriiflora=Rhododendron neriiflorum;nipponica=Rhododendron nipponicum;nitida=Rhododendron viscosum;nivalis=Rhododendron nivale;nudiflora=Rhododendron periclymenoides;nuttallii=Rhododendron nuttallii;oblongifolia=Rhododendron viscosum;obtusa=Rhododendron indicum;occidentalis=Rhododendron occidentale;oldhamii=Rhododendron oldhamii;oleifolia=Rhododendron virgatum subsp. oleifolium;ovata=Rhododendron ovatum;pallida=Rhododendron lapponicum;parvifolia=Rhododendron parvifolium;pendula=Rhododendron pendulum;pentaphylla=Rhododendron pentaphyllum;periclymena=Rhododendron periclymenoides;periclymenoides=Rhododendron periclymenoides;pilosa=Rhododendron pilosum;pittosporifolia=Rhododendron stamineum var. stamineum;polyclada=Rhododendron polycladum;pontica=Rhododendron luteum;poukhanensis=Rhododendron yedoense f. poukhanense;prinophylla=Rhododendron prinophyllum;procumbens=Kalmia procumbens;prolifera=Rhododendron mucronatum;prunifolia=Rhododendron prunifolium;przewalskii=Rhododendron przewalskii;pulchra=Rhododendron ripense;pumila=Rhododendron pumilum;punctata=Ardisia loureiroana;punicea=Rhododendron × pulchrum;purpurea=Rhododendron mucronatum;ramentacea=Rhododendron indicum;redowskiana=Rhododendron redowskianum;retusa=Rhododendron retusum;rhombica=Rhododendron reticulatum;rigida=Rhododendron rigidum;rollissonii=Rhododendron indicum;rosea=Rhododendron prinophyllum;rosiflora=Rhododendron indicum;rosmarinifolia=Rhododendron mucronatum;roylei=Rhododendron cinnabarinum subsp. cinnabarinum;rubiginosa=Rhododendron rubiginosum;rubra=Rhododendron periclymenoides;scabra=Rhododendron viscosum;scabrifolia=Rhododendron scabrifolium;schlippenbachii=Rhododendron schlippenbachii;semibarbata=Rhododendron semibarbatum;seniavinii=Rhododendron seniavinii;serpyllifolia=Rhododendron serpyllifolium;serrulata=Rhododendron serrulatum;setosa=Rhododendron setosum;shepherdii=Rhododendron kendrickii;simiarum=Rhododendron simiarum;simsii=Rhododendron simsii;sinensis=Rhododendron molle;speciosa=Rhododendron flammeum;squamata=Rhododendron farrerae;staminea=Rhododendron stamineum;stenopetala=Rhododendron stenopetalum;sublanceolata=Rhododendron scabrum subsp. scabrum;subsessilis=Rhododendron subsessile;sulfurea=Rhododendron sulfureum;taliensis=Rhododendron taliense;tashiroi=Rhododendron tashiroi;teysmannii=Rhododendron javanicum subsp. teysmannii;thomsonii=Rhododendron thomsonii;thunbergii=Rhododendron indicum;thymifolia=Rhododendron thymifolium;tomentosa=Rhododendron viscosum;trichoclada=Rhododendron trichocladum;triflora=Rhododendron triflorum;tschonoskii=Rhododendron tschonoskii;tubiflora=Rhododendron malayanum var. malayanum;vaccinioides=Rhododendron vaccinioides;vaseyi=Rhododendron vaseyi;veitchiana=Rhododendron veitchianum;verticillata=Rhododendron arborescens;virens=Rhododendron viscosum;virgata=Rhododendron virgatum;viscida=Rhododendron viscosum;viscosa=Rhododendron viscosum;vittata=Rhododendron simsii;vittata-punctata=Rhododendron simsii;westlandii=Rhododendron westlandii;weyrichii=Rhododendron weyrichii;wightii=Rhododendron wightii;yunnanensis=Rhododendron yunnanense;× albicans=Rhododendron × albicans;× altaclarensis=Rhododendron × altaclerense;× amoena=Rhododendron × amoenum;× bakeri=Rhododendron × bakeri;× daviesii=Rhododendron × viscosepalum;× fastigifolia=Rhododendron × bakeri;× furbishii=Rhododendron × furbishii;× gandavensis=Rhododendron × gandavense;× kosteriana=Rhododendron × kosterianum;× mortieri=Rhododendron × mortieri;× mortieriana=Rhododendron × gandavense;× pennsylvanica=Rhododendron × pennsylvanicum;× phaenicea=Rhododendron × pulchrum;× punicea=Rhododendron × pulchrum;× rawsonii=Rhododendron × pulchrum;× seymourii=Rhododendron × seymourii;× viscosepala=Rhododendron × viscosepalum
+=Azaleastrum
+>albiflorum=Rhododendron albiflorum;semibarbatum=Rhododendron semibarbatum;warrenii=Rhododendron albiflorum
+=Azamara
+>trifoliata=Allophylus africanus var. africanus
+=Azanza
+7xsthespesioides
+7zwlampas
++thespesioides var. flaviflora;thespesioides var. thespesioides
+>acuminata=lampas;garckeana=Thespesia garckeana;insignis=Hibiscus tiliaceus subsp. pernambucensis;zollingeri=lampas
+=Azaola
+>betis=Madhuca betis;leerii=Payena leerii
+=Azara
+7xtalpina
+7xudentata
+7ztcelastrina;integrifolia;lanceolata;microphylla;salicifolia;serrata
+7zuuruguayensis
+9atpetiolaris
++serrata var. fernandeziana;serrata var. serrata
+>bergii=serrata var. serrata;berteroniana=integrifolia;borealis=microphylla;brasiliensis=uruguayensis;browneae=integrifolia;brumalis=lanceolata;chiloensis=lanceolata;crassifolia=petiolaris;dubia=serrata var. serrata;emiliae=uruguayensis;fernandeziana=serrata var. fernandeziana;gilliesii=petiolaris;hirtella=integrifolia;intermedia=integrifolia;lechleriana=integrifolia;lilen=petiolaris;pycnophylla=integrifolia;sparsiflora=celastrina;subandina=serrata var. serrata;tomentosa=celastrina;umbellata=Casearia americana;valdiviae=microphylla
+=Azarolus
+?arbutifolia;intermedia;× heterophylla
+>alpina=Aria chamaemespilus;aria=Aria edulis;chamaemespilus=Aria chamaemespilus;crataegoides=Crataegus azarolus var. azarolus;hybrida=Aria decipiens;maroccana=Crataegus monogyna;oliveriana=Crataegus pentagyna subsp. pentagyna;pinnatifida=Hedlundia hybrida;platyphylla=Crataegus pentagyna subsp. pentagyna;pubescens=Crataegus laciniata;torminalis=Aria torminalis;× pollvilleriana=× Pyraria irregularis
+=Azedara
+>speciosa=Melia azedarach
+=Azedarach
+>commelinii=Melia azedarach;deleteria=Melia azedarach;edule=Sandoricum koetjape;elegans=Koelreuteria elegans;excelsa=Azadirachta excelsa;fraxinifolia=Melia azedarach;nigrum=Prasoxylon excelsum;odoratum=Melia azedarach;ramiflorum=Epicharis parasitica;recisum=Toona sureni;sempervirens=Melia azedarach;tomentosa=Chisocheton tomentosus;vulgaris=Melia azedarach
+=Azeredia
+>pernambucana=Cochlospermum regium
+=Azilia
+5cteryngioides
+=Azima
+--sangustifolia
+7zstetracantha
+7zwsarmentosa
+>diacantha=Canthium coromandelicum;nova=tetracantha;pubescens=Carissa spinarum;scandens=sarmentosa;spinosissima=tetracantha
+=Aziza
+>trilobata=Rangaeris trilobata
+=Azolla
+4hsnilotica
+4htfiliculoides;japonica
+4huimbricata;pinnata
+4hwafricana
+4ktcaroliniana
+4kurubra
++filiculoides subsp. cristata;filiculoides subsp. filiculoides
+>arbuscula=filiculoides subsp. filiculoides;bonariensis=filiculoides subsp. cristata;cristata=filiculoides subsp. cristata;decomposita=imbricata;densa=filiculoides subsp. cristata;guineensis=africana;magellanica=filiculoides subsp. filiculoides;mexicana=filiculoides subsp. cristata;microphylla=filiculoides subsp. cristata;portoricensis=filiculoides subsp. cristata;squamosa=filiculoides subsp. filiculoides
+=Azorella
+--tfragosea;schizeilema
+--uallanii
+5ctacaulis;andina;boelckei;burkartii;lyallii;polaris;robusta
+84acompacta;exigua;haastii;hydrocotyloides;nivalis;roughii;ruizii;triacantha;trisecta;ulicina
+84maretioides;biloba;corymbosa;crenata;cuatrecasasii;diapensioides;julianii;multifida;pedunculata;pulvinata
+84talbovaginata;ameghinoi;cockaynei;colensoi;crassipes;diversifolia;echegarayi;filamentosa;fuegiana;hallei;hookeri;lycopodioides;macquariensis;madreporica;microphylla;monantha;monteroi;nitens;pallida;patagonica;prolifera;ranunculus;selago;spinosa;trifoliolata;trifurcata;valentini
+84ucryptantha
++albovaginata var. albovaginata;albovaginata var. pauciflorum;haastii subsp. cyanopetala;haastii subsp. haastii;hookeri var. hookeri;hookeri var. tripartita;triacantha var. famatinensis;triacantha var. triacantha
+>albida=trifurcata;antipoda=selago;apoda=monantha;atacamensis=trisecta;bolacina=madreporica;bovei=Bolax bovei;bryoides=monantha;caespitosa=trifurcata;chamitis=filamentosa;cladorrhiza=crenata;clandestina=lycopodioides;columnaris=compacta;columnifer=Bolax gummifera;compressa=Platysace compressa;concolor=valentini;coriacea=Pozoa coriacea;crassifolia=trifurcata;cuneifolia=Oschatzia cuneifolia;daucoides=Chaerophyllum daucoides;depauperata=trifoliolata;dichopetala=Dichosciadium ranunculaceum;dusenii=fuegiana;echinus=prolifera;ecuadorensis=crenata;elegans=haastii subsp. haastii;gayana=trifoliolata;gilliesii=trifurcata;glabra=diapensioides;glacialis=monantha;glebaria=Bolax gummifera;gummifera=Bolax bovei;hookeriana=monantha;hydrocotylifolia=Pozoa coriacea;incisa=diversifolia;integrifolia=filamentosa;laevigata=lycopodioides;lanceolata=Platysace lanceolata;laxa=multifida;lehmanii=biloba;linearifolia=Platysace linearifolia;mesetae=fuegiana;microdonta=hookeri var. hookeri;minuta=Microsciadium minutum;morenonis=microphylla;muelleri=fragosea;muscoides=madreporica;mutisiana=crenata;nervosa=lycopodioides;nucamentacea=monantha;obtusifolia=madreporica;ovata=Platysace lanceolata;pectinata=spinosa;peduncularis=pedunculata;philippii=lycopodioides;piligera=madreporica;pinnatiloba=trifoliolata;plantaginea=patagonica;prismatoclada=compacta;radians=hookeri var. hookeri;rahmeri=trifurcata;ranunculacea=Dichosciadium ranunculaceum;reniformis=schizeilema;saxifraga=Oschatzia saxifraga;sessiliflora=monantha;transversestriata=ameghinoi;trifoliata=trifoliolata;trifuscata=trifurcata;trilobata=andina;triscuspidata=lycopodioides;utriculata=trifurcata;vaginata=lycopodioides;vareschii=crenata;volcanica=Pozoa volcanica;weberbaueri=multifida;yareta=compacta
+=Azorellopsis
+>trisecta=Azorella trisecta
+=Azorina
+>vidalii=Campanula vidalii
+=Aztecaster
+---matudae;pyramidatus
+=Aztekium
+8zdhintonii;ritteri;valdezii
+>mexicanum=Geohintonia mexicana
+=Azukia
+>angularis=Vigna angularis;heterophylla=Vigna minima;minima=Vigna minima;muogo=Vigna mungo;nakashimae=Vigna minima;radiata=Vigna radiata;reflexopilosa=Vigna reflexopilosa;riukiuensis=Vigna minima;umbellata=Vigna umbellata
+=Azureocereus
+>columnaris=Browningia columnaris;deflexispinus=Echinopsis cuzcoensis;hertlingianus=Browningia hertlingiana;nobilis=Browningia hertlingiana;viridis=Browningia hertlingiana
+=Azurinia
+>aphylla=Veronica aphylla
+=× Aztekonia
+>hintonii=Aztekium hintonii

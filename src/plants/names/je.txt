@@ -1,0 +1,62 @@
+=Jeanneretia
+>littoralis=Pandanus polycephalus
+=Jedda
+7xsmulticaulis
+=Jefea
+---brevifolia;gnaphalioides;lantanifolia;pringlei
+8cuphyllocephala
+=Jeffersonia
+65tdiphylla
+>bartonis=diphylla;binata=diphylla;dubia=Plagiorhegma dubium;lobata=diphylla;manchuriensis=Plagiorhegma dubium;odorata=diphylla;sempervirens=Gelsemium sempervirens
+=Jeffreya
+---petitiana
+--spalustris
+>decurrens=Neojeffreya decurrens;shastensis=Boechera platysperma
+=Jeffreycia
+---amaniensis;hildebrandtii;usambarensis;zeylanica
+--szanzibarensis
+=Jehlia
+>galeottii=Lopezia galeottii;grandiflora=Lopezia grandiflora subsp. macrophylla;macrophylla=Lopezia grandiflora subsp. macrophylla
+=Jeilium
+>tricolor=Alternanthera bettzickiana
+=Jejewoodia
+1xwcrockerensis
+2hwjiewhoei;jongirii;linusii;longicalcarata;rimauensis
+=Jejosephia
+>pusilla=Bulbophyllum jejosephii
+=Jenkinsia
+>assamica=Miquelia assamica;cristata=Myriopteron extensum;undulata=Bolbitis virens
+=Jenkinsonia
+>anemonefolia=Pelargonium myrrhifolium var. myrrhifolium;antidysenterica=Pelargonium antidysentericum;bullata=Pelargonium myrrhifolium var. myrrhifolium;canariensis=Pelargonium candicans;caucalifolia=Pelargonium caucalifolium subsp. caucalifolium;coriandrifolia=Pelargonium myrrhifolium var. myrrhifolium;dichotoma=Pelargonium dichotomum;lacera=Pelargonium myrrhifolium var. myrrhifolium;longicaulis=Pelargonium longicaule;multicaulis=Pelargonium multicaule subsp. multicaule;myrrhifolia=Pelargonium myrrhifolium var. myrrhifolium;pendula=Pelargonium pendulum;quinata=Pelargonium praemorsum subsp. praemorsum;synnotii=Pelargonium synnotii;tetragona=Pelargonium tetragonum;tripartita=Pelargonium trifidum
+=Jenmania
+>elata=Palmorchis pubescentis var. pubescentis
+=Jenmaniella
+>ceratophylla=Lophogyne ceratophylla;divertens=Lophogyne divertens;fimbriata=Lophogyne fimbriata;guianensis=Lophogyne varians;isoetifolia=Lophogyne isoetifolia;jenmanii=Lophogyne tridactylitifolia;tridactylitifolia=Lophogyne tridactylitifolia;varians=Lophogyne varians
+=Jennata
+--ubrachyphylla;empetrifolia;ericifolia;indira;strobilifera
+84uradiata
+8cuverruculosa
++indira subsp. indira;indira subsp. monstrosita;indira subsp. pudoides
+=Jennyella
+>clarae=Houlletia sanderi;conspersa=Houlletia conspersa;kalbreyeriana=Houlletia lowiana;lowiana=Houlletia lowiana;roraimensis=Houlletia roraimensis;sanderi=Houlletia sanderi;wallisii=Houlletia wallisii
+=Jensenobotrya
+8zdlossowiana
+>vanheerdei=Stoeberia carpii
+=Jensia
+---rammii;yosemitana
+=Jensoa
+>ensata=Cymbidium ensifolium
+=Jepsonia
+9dtheterandra
+9dumalvifolia;parryi
+>neonuttalliana=malvifolia
+=Jerdonia
+--windica
+=Jeronimoa
+8zscuicatecana
+=Jessea
+5nwcooperi;megaphylla
+7zwmultivenia
+>gunillae=megaphylla
+=Jessenia
+>amazonum=Archontophoenix cunninghamiana;bataua=Oenocarpus bataua;glazioviana=Archontophoenix alexandrae;oligocarpa=Oenocarpus bataua var. oligocarpus;polycarpa=Oenocarpus bataua var. bataua;repanda=Oenocarpus bataua var. bataua;weberbaueri=Oenocarpus bataua var. bataua

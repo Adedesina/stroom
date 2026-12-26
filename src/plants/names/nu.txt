@@ -1,0 +1,49 @@
+=Nubelaria
+--tarisanensis
+04twushanensis
+5ctdiversiflora
+=Nubigena
+>tenerifa=Cytisus supranubius
+=Nucularia
+--dperrinii
+=Nudilus
+>paradoxus=Forestiera ligustrina
+=Nuihonia
+>sclerantha=Craibiodendron scleranthum
+=Nujiangia
+>griffithii=Gennaria griffithii
+=Numaeacampa
+>kerrii=Lycianthes lysimachioides
+=Numisaureum
+>acuminatum=Reinwardtia cicanoba;petiolatum=Linum trigynum;repens=Reinwardtia indica subsp. indica
+=Nummularia
+>centimorbia=Lysimachia nummularia;ciliata=Lysimachia ciliata;hybrida=Lysimachia hybrida;lanceolata=Lysimachia lanceolata;longifolia=Lysimachia quadriflora;prostrata=Lysimachia nummularia;punctata=Lysimachia punctata;quadriflora=Lysimachia quadriflora;radicans=Lysimachia radicans;repens=Lysimachia nummularia;sylvatica=Lysimachia nemorum;thyrsiflora=Lysimachia thyrsiflora
+=Nunnezharia
+?demaniana;liboniana
+>affinis=Chamaedorea elatior;alternans=Chamaedorea alternans;amabilis=Chamaedorea amabilis;amazonica=Chamaedorea pauciflora;andreana=Chamaedorea andreana;arenbergiana=Chamaedorea arenbergiana;atrovirens=Chamaedorea atrovirens;aurantiaca=Chamaedorea sartorii;bartlingiana=Chamaedorea pinnatifrons;bifurcata=Chamaedorea pinnatifrons;biloba=Chamaedorea oblongata;brachyclada=Chamaedorea brachyclada;bracteata=Chamaedorea pinnatifrons;brevifrons=Chamaedorea pinnatifrons;casperiana=Chamaedorea tepejilote;cataractarum=Chamaedorea cataractarum;chonta=Juania australis;concolor=Chamaedorea pinnatifrons;conocarpa=Chamaedorea pinnatifrons;corallina=Chamaedorea linearis;corallocarpa=Chamaedorea oblongata;costaricana=Chamaedorea costaricana;deckeriana=Chamaedorea deckeriana;desmoncoides=Chamaedorea elatior;eburnea=Chamaedorea linearis;elatior=Chamaedorea elatior;elegans=Chamaedorea elegans;ernesti-augustii=Chamaedorea ernesti-augusti;fenestrata=Chamaedorea geonomiformis;flavovirens=Chamaedorea pinnatifrons;flexuosa=Chamaedorea cataractarum;formosa=Chamaedorea linearis;fragrans=Chamaedorea fragrans;geonomiformis=Chamaedorea geonomiformis;geonomoides=Chamaedorea pinnatifrons;glauca=Chamaedorea glauca;glaucifolia=Chamaedorea glaucifolia;graminifolia=Chamaedorea graminifolia;humilis=Chamaedorea geonomiformis;integrifolia=Chamaedorea pauciflora;karwinskyana=Chamaedorea pochutlensis;klotzschiana=Chamaedorea klotzschiana;lanceolata=Chamaedorea pinnatifrons;latifrons=Chamaedorea arenbergiana;lepidota=Chamaedorea liebmannii;liebmannii=Chamaedorea liebmannii;lindeniana=Chamaedorea linearis;linearis=Chamaedorea linearis;lunata=Chamaedorea oblongata;macrospadix=Chamaedorea macrospadix;martiana=Chamaedorea cataractarum;membranacea=Chamaedorea pinnatifrons;mexicana=Chamaedorea sartorii;microphylla=Chamaedorea microphylla;montana=Chamaedorea linearis;morenia=Chamaedorea linearis;oaxacensis=Chamaedorea elatior;oblongata=Chamaedorea oblongata;oreophila=Chamaedorea oreophila;pacaya=Chamaedorea pinnatifrons;paradoxa=Chamaedorea oblongata;pauciflora=Chamaedorea pauciflora;pinnatifrons=Chamaedorea pinnatifrons;pochutlensis=Chamaedorea pochutlensis;poeppigiana=Chamaedorea linearis;polita=Chamaedorea polita;pulchella=Chamaedorea elegans;pumila=Chamaedorea pumila;pygmaea=Chamaedorea pygmaea;radicalis=Chamaedorea radicalis;regia=Chamaedorea elatior;repens=Chamaedorea elatior;resinifera=Chamaedorea elatior;rigida=Chamaedorea rigida;robusta=Chamaedorea elatior;sartorii=Chamaedorea sartorii;schiedeana=Chamaedorea schiedeana;simplicifrons=Chamaedorea ernesti-augusti;speciosa=Chamaedorea schiedeana;tenella=Chamaedorea geonomiformis;tepejilote=Chamaedorea tepejilote;velutina=Chamaedorea liebmannii;verschaffeltii=Chamaedorea fragrans;wallisii=Chamaedorea wallisii;warscewiczii=Chamaedorea warscewiczii;wendlandiana=Chamaedorea tepejilote;wobstiana=Chamaedorea sartorii
+=Nunnezia
+>fragrans=Chamaedorea fragrans
+=Nuphar
+6atadvena;japonica;lutea;microphylla;oguraensis;orbiculata;ozarkana;polysepala;pumila;sagittifolia;saikokuensis;subintegerrima;submersa;ulvacea;variegata;× fluminalis;× porphyranthera;× rubrodisca;× saijoensis;× spenneriana
++pumila subsp. pumila;pumila subsp. sinensis
+>affinis=lutea;americana=variegata;bombycina=orbiculata;bornetii=pumila subsp. pumila;centricavata=pumila subsp. pumila;chartacea=advena;fluviatile=lutea;fluviatilis=advena;fraterna=variegata;grandiflora=lutea;grandifolia=lutea;graveolens=lutea;interfluitans=advena;jurana=pumila subsp. pumila;kalmiana=microphylla;lapponica=pumila subsp. pumila;latifolia=lutea;lekophylla=Nymphaea odorata subsp. odorata;lobata=lutea;longifolia=sagittifolia;ludoviciana=advena;microcarpa=advena;minima=microphylla;minor=pumila subsp. pumila;ovata=advena;ozeensis=pumila subsp. pumila;puberula=advena;puteorum=advena;rivularis=lutea;sericea=lutea;shimadae=pumila subsp. pumila;sinensis=pumila subsp. sinensis;spathulifera=lutea;subpumila=pumila subsp. pumila;systyla=lutea;tenella=lutea;tomentosa=advena;× hybrida=× rubrodisca;× intermedia=× spenneriana
+=Nuriaea
+--udender;engleriana
+=Nurmonia
+>pulchella=Turraea pulchella
+=Nuttallanthus
+>canadensis=Linaria canadensis;floridanus=Linaria floridana;subandinus=Linaria canadensis;texanus=Linaria texana
+=Nuttallia
+>acuminata=Mentzelia laevicaulis var. laevicaulis;albescens=Mentzelia albescens;ambigua=Callirhoe papaver;argillosa=Mentzelia argillosa;brandegeei=Mentzelia laevicaulis var. parviflora;canadensis=Ilex mucronata;cerasiformis=Oemleria cerasiformis;chrysantha=Mentzelia chrysantha;cordata=Callirhoe digitata;cordifolia=Callirhoe triangulata;cronquistii=Mentzelia cronquistii;davidiana=Oemleria cerasiformis;decapetala=Mentzelia decapetala;densa=Mentzelia densa;digitata=Callirhoe digitata;grandiflora=Callirhoe papaver;gypsea=Mentzelia humilis var. humilis;hastata=Mentzelia rusbyi;humilis=Mentzelia humilis var. humilis;integra=Mentzelia integra;involucrata=Callirhoe involucrata var. involucrata;laciniata=Mentzelia laciniata;laevicaulis=Mentzelia laevicaulis;lobata=Mentzelia integra;lutea=Mentzelia multiflora;malviflora=Sidalcea malviflora;marginata=Mentzelia marginata;multicaulis=Mentzelia multicaulis;multiflora=Mentzelia multiflora;munroana=Sphaeralcea munroana;nuda=Mentzelia nuda;papaver=Callirhoe papaver;parviflora=Mentzelia laevicaulis var. parviflora;pedata=Callirhoe pedata;procera=Mentzelia procera;pterosperma=Mentzelia pterosperma;pumila=Mentzelia pumila;reverchonii=Mentzelia reverchonii;rhizomata=Mentzelia rhizomata;rusbyi=Mentzelia rusbyi;sinuata=Mentzelia speciosa;speciosa=Mentzelia speciosa;springeri=Mentzelia springeri;stricta=Mentzelia nuda;strictissima=Mentzelia strictissima;triangulata=Callirhoe triangulata;tricuspis=Mentzelia tricuspis;villosa=Trigonia villosa;wrightii=Mentzelia albescens
+=Nux
+>cinerea=Juglans cinerea;insularis=Juglans jamaicensis
+=Nuxia
+7xsgracilis;isaloensis
+7zsallorgeorum;congesta;glomerulata;involucrata;oppositifolia;pachyphylla;sphaerocephala
+7zufloribunda
+9ascapitata;coriacea;pseudodentata
+9awambrensis;verticillata
+>angolensis=congesta;autunesii=oppositifolia;brachyscypha=Cassinopsis madagascariensis;breviflora=congesta;chapelieri=involucrata;corrugata=Buddleja loricata;decaryi=pachyphylla;dekindtiana=congesta;dentata=oppositifolia;dysophylla=Buddleja dysophylla;elata=Aegiphila elata;emarginata=congesta;gilletii=congesta;goetzeana=congesta;holstii=floribunda;humbertii=sphaerocephala;keniensis=congesta;latifolia=congesta;lobulata=Buddleja glomerata;mannii=congesta;neurophylla=pseudodentata;odorata=congesta;platyphylla=congesta;polyantha=floribunda;polycephala=pachyphylla;pubescens=congesta;rupicola=congesta;saligna=Buddleja saligna;sambesina=congesta;sambiranensis=sphaerocephala;schlechteri=oppositifolia;siebenlistii=congesta;subcoriacea=coriacea;terminalioides=sphaerocephala;tomentella=oppositifolia;tomentosa=congesta;usambarensis=floribunda;viscosa=congesta;volkensii=floribunda
+=Nuytsia
+9aufloribunda
+>ligustrina=Atkinsonia ligustrina

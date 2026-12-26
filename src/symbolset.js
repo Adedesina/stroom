@@ -2,7 +2,7 @@
 // Sizes are typical ones, recalled, to verify. base decides what the checks see: a bed is a bed, a lantern is a piece of its own name.
 // h 0 = a mark that blocks nothing: what hangs overhead, a tree's crown, a schematic sign.
 const S = (base, name, w, d, h, rooms, kind, alias, art, more) => ({ base, name, w, d, h, rooms, kind, alias, art, ...more });
-const HUNG = 'Hangs overhead: it blocks nothing on the floor and is a flat mark in 3D.', CROWN = 'The size is the spread of the crown. It blocks nothing and is a flat mark in 3D.';
+const HUNG = 'Hangs overhead: it blocks nothing on the floor and is a flat mark in 3D.', CROWN = 'The size is the spread of the crown. It blocks nothing on the floor, and stands in 3D and in sections as high as it says.';
 const LIFT = 'A schematic sign only: it has no shaft, no door and serves no level.';
 export const SYMBOLS = {
   bed_twin_made: S('bed_twin', 'Twin bed, made up', 39, 75, 24, 'Bedroom', 'Beds', 'single bed bedding duvet', ['bed', { pillows: 1 }]),
@@ -96,6 +96,7 @@ export const SYMBOLS = {
   tree_round: S('block', 'Round-crowned tree', 240, 240, 0, 'Outside', 'Trees', 'street tree deciduous crown canopy', ['tree', { kind: 'round' }], { note: CROWN }),
   tree_oak: S('block', 'Oak', 480, 480, 0, 'Outside', 'Trees', 'large deciduous shade tree crown canopy', ['tree', { kind: 'broad', seed: 31, lobes: 13 }], { note: CROWN }),
   tree_maple: S('block', 'Maple', 360, 360, 0, 'Outside', 'Trees', 'deciduous shade tree crown canopy', ['tree', { kind: 'maple' }], { note: CROWN }),
+  tree_acer: S('block', 'Japanese maple', 168, 168, 0, 'Outside,Living', 'Trees', 'acer palmatum multi stem indoor courtyard atrium crown', ['tree', { kind: 'acer' }], { note: CROWN }),
   tree_linden: S('block', 'Linden', 300, 300, 0, 'Outside', 'Trees', 'lime basswood street tree crown', ['tree', { kind: 'linden' }], { note: CROWN }),
   tree_willow: S('block', 'Weeping willow', 420, 420, 0, 'Outside', 'Trees', 'weeping tree water crown', ['tree', { kind: 'willow' }], { note: CROWN }),
   tree_cypress: S('block', 'Italian cypress', 48, 48, 0, 'Outside', 'Trees', 'columnar evergreen narrow', ['tree', { kind: 'cypress' }], { note: CROWN }),
@@ -104,6 +105,12 @@ export const SYMBOLS = {
   hedge: S('block', 'Hedge', 96, 36, 0, 'Outside', 'Planting', 'hedgerow boxwood privet screen', ['tree', { kind: 'hedge' }], { note: CROWN }),
   grass: S('block', 'Ornamental grass', 36, 36, 0, 'Outside', 'Planting', 'grasses tuft clump', ['tree', { kind: 'grass' }], { note: CROWN }),
   agave: S('block', 'Agave', 48, 48, 0, 'Outside', 'Planting', 'succulent rosette desert', ['tree', { kind: 'agave' }], { note: CROWN }),
+
+  car_hatch: S('block', 'Hatchback', 70, 160, 58, 'Outside', 'Cars and bikes', 'car small compact vehicle parking garage', ['car', { kind: 'hatch' }]),
+  car_sedan: S('block', 'Sedan', 72, 188, 57, 'Outside', 'Cars and bikes', 'car saloon vehicle parking garage', ['car', { kind: 'sedan' }]),
+  car_suv: S('block', 'SUV', 75, 184, 67, 'Outside', 'Cars and bikes', 'car crossover vehicle parking garage', ['car', { kind: 'suv' }]),
+  car_pickup: S('block', 'Pickup truck', 79, 228, 75, 'Outside', 'Cars and bikes', 'car truck vehicle parking garage', ['car', { kind: 'pickup' }]),
+  bike: S('block', 'Bicycle', 24, 68, 40, 'Outside', 'Cars and bikes', 'bike cycle parking', ['bike']),
 
   lift_mark: S('block', 'Lift sign, schematic', 80, 65, 0, 'Circulation', 'Lift signs', 'elevator', ['liftMark'], { note: LIFT, does: 'lift' }),
   lift_bank: S('block', 'Lift bank sign for 2, schematic', 160, 65, 0, 'Circulation', 'Lift signs', 'elevator elevators', ['liftMark', { kind: 'bank' }], { note: LIFT, does: 'lift' }),

@@ -31,7 +31,30 @@ const stool = (x, y, r = 7) => tag([{ ...O(ell(x, y, r, r, 0, TAU, 28)), seat: [
 const basin = (x, y, rx, ry) => [O(ell(x, y, rx, ry), false), H(ell(x, y + ry * 0.08, rx * 0.72, ry * 0.68)), D(x, y, 0.9)];
 const ring = (x, y, r) => [H(ell(x, y, r)), H(ell(x, y, r * 0.5, r * 0.5, 0, TAU, 16))];
 
+// ---------- cars and bikes ----------
+// Where a car's parts fall, as shares of its length from the nose, and its heights in shares of its height. Our own shapes, no maker's: typical proportions, recalled.
+// cowl: foot of the windscreen; r0, r1: the roof's front and back; deck: foot of the rear window; belt: the line under the windows; nose, tail: the body's height at its ends
+export const CARS = {
+  hatch: { cowl: 0.27, r0: 0.44, r1: 0.86, deck: 0.975, belt: 0.6, nose: 0.47, tail: 0.6, posts: [0.63] },
+  sedan: { cowl: 0.29, r0: 0.45, r1: 0.7, deck: 0.85, belt: 0.62, nose: 0.47, tail: 0.63, posts: [0.6] },
+  suv: { cowl: 0.27, r0: 0.4, r1: 0.92, deck: 0.98, belt: 0.6, nose: 0.52, tail: 0.6, posts: [0.57, 0.77] },
+  pickup: { cowl: 0.26, r0: 0.37, r1: 0.545, deck: 0.58, belt: 0.6, nose: 0.52, tail: 0.58, posts: [0.46], bed: true },
+};
+/** Half a car's width at t (0 the nose, 1 the tail): round at the corners, a little narrower towards the nose. */
+export const carHalf = (w, d, t) => { const e = Math.min(t * 1.15, 1 - t) * d, r = w * 0.3, k = e < r ? 1 - (1 - Math.sqrt(Math.max(0, 1 - ((r - e) / r) ** 2))) * 0.42 : 1; return (w / 2 - 1) * k * (t < 0.3 ? 0.97 + 0.1 * t : 1); };
+
 const F = {
+  // a car seen from above, its nose to the front: body, glass, roof, the lines of the bonnet, mirrors. Its nose is the bold stroke
+  car(w, d, { kind = 'sedan' } = {}) {
+    const K = CARS[kind] || CARS.sedan, v = (t) => d * (1 - t), side = (t0, t1, k, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + ((t1 - t0) * i) / n; return [carHalf(w, d, t) * k, v(t)]; }), at = (p, s) => p.map(([u, q]) => [w / 2 + s * u, q]);
+    const arc = Array.from({ length: 13 }, (_, i) => 0.13 * (1 - Math.cos((i / 12) * Math.PI / 2))), right = [...arc, 0.3, 0.5, 0.7, ...arc.map((t) => 1 - t).reverse()].map((t) => [carHalf(w, d, t), v(t)]), hull = [...at(right, 1), ...at(right, -1).reverse()], R = K.belt > 0 ? 0.78 : 1, row = (t, k) => [[w / 2 - carHalf(w, d, t) * k, v(t)], [w / 2 + carHalf(w, d, t) * k, v(t)]];
+    const pane = (a, ka, b, kb) => { const p = row(a, ka), q = row(b, kb); return [p[0], p[1], q[1], q[0]]; }, nose = side(0, 0.05, 1, 6);
+    const o = [O(hull), Q(pane(K.cowl, 0.86, K.r0, R)), Q(pane(K.r1, R, K.deck, 0.84)), H(pane(K.r0, R, K.r1, R), true), H(pane(K.cowl, 0.9, K.deck, 0.9), true), S([...at(nose, -1).reverse(), ...at(nose, 1)])];
+    for (const s of [-1, 1]) o.push(H(at([[w * 0.3, v(0.04)], [w * 0.36, v(K.cowl - 0.01)]], s)), O(at([[w / 2 - 1, v(K.cowl + 0.05)], [w / 2 + 6, v(K.cowl + 0.055)], [w / 2 + 6, v(K.cowl + 0.085)], [w / 2 - 1, v(K.cowl + 0.08)]], s)), ...K.posts.map((t) => H(at([[carHalf(w, d, t) * R, v(t)], [carHalf(w, d, t) * 0.9, v(t)]], s))));
+    if (K.bed) o.push(H(rr(5, 4, w - 10, v(K.deck) - 8, 2), true)); return o;
+  },
+  bike(w, d) { const x = w / 2, r = d * 0.2; return [O(rr(x - 1, 0, 2, 2 * r, 1)), O(rr(x - 1, d - 2 * r, 2, 2 * r, 1)), S([[x, r], [x, d - r]]), S(quad([1, d - r * 1.5], [x, d - r * 0.9], [w - 1, d - r * 1.5])), Q(ell(x, d * 0.33, 3, 5.5)), H([[x - 6, d * 0.44], [x + 6, d * 0.44]])]; },
+
   // ---------- sleep ----------
   bed(w, d, { pillows = 2, cushions = 0, fold = 'flat' } = {}) {
     const pw = Math.min(26, (w - 6) / pillows - 2), gap = (w - pillows * pw) / (pillows + 1), o = [O(rr(0, 0, w, d, [1, 1, 4, 4])), S([[0, 0.6], [w, 0.6]])];
@@ -136,6 +159,7 @@ const F = {
       linden: () => [Q(N(ell(c, c, 48))), O(N(ell(c, c, 48)), false), ...[36, 24, 12].map((r) => H(N(ell(c, c, r)), true)), dot(3.5)],
       willow: () => [Q(N(ell(c, c, 48))), ...Array.from({ length: 28 }, (_, i) => { const a = (i / 28) * TAU + g() * 0.1, r0 = 10 + g() * 8; return H(N(quad([c + r0 * Math.cos(a), c + r0 * Math.sin(a)], [c + 34 * Math.cos(a + 0.12), c + 34 * Math.sin(a + 0.12)], [c + 47 * Math.cos(a), c + 47 * Math.sin(a) + 3], 8))); }), O(N(ell(c, c, 48)), false), dot(4)],
       multi: () => [[36, 38, 28], [64, 40, 26], [50, 66, 27]].flatMap(([x, y, r], i) => [Q(N(blob(x, y, r, r, 7, 0.1, seed + i))), (i ? H : (p) => O(p, false))(N(blob(x, y, r, r, 7, 0.1, seed + i)), true)]).concat([[45, 46], [55, 47], [50, 55]].map(([x, y]) => D(x * k[0], y * k[1], Math.min(3 * m, 4)))),
+      acer: () => [...crown(blob(c, c, 47, 47, 11, 0.16, seed)), ...Array.from({ length: 7 }, (_, i) => { const a = (i * TAU) / 7 + g() * 0.5; return H(N(quad([c, c], [c + 18 * Math.cos(a + 0.3), c + 18 * Math.sin(a + 0.3)], [c + 38 * Math.cos(a), c + 38 * Math.sin(a)], 5))); }), ...[[47, 48], [54, 48], [50, 54]].map(([x, y]) => D(x * k[0], y * k[1], Math.min(2.4 * m, 3)))],
       conifer: () => { const n = 22, p = Array.from({ length: n * 2 }, (_, i) => { const a = (i / (n * 2)) * TAU, r = i % 2 ? 34 : 48 * (0.94 + g() * 0.06); return [c + r * Math.cos(a), c + r * Math.sin(a)]; }); return [...crown(p), ...Array.from({ length: n }, (_, i) => { const a = (i / n) * TAU; return H(N([[c, c], [c + 30 * Math.cos(a), c + 30 * Math.sin(a)]])); }), dot(3.5)]; },
       cypress: () => [Q(N(ell(c, c, 46))), O(N(ell(c, c, 46)), false), H(N(ell(c, c, 26)), true), dot(9)],
       palm: () => [...Array.from({ length: 9 }, (_, i) => { const a = (i / 9) * TAU + g() * 0.2; return [{ ...OL(N(quad([c, c], [c + 30 * Math.cos(a), c + 30 * Math.sin(a)], [c + 48 * Math.cos(a + 0.35), c + 48 * Math.sin(a + 0.35)]))), crown: 1 }, ...[0.45, 0.65, 0.82].map((t) => { const x = c + 48 * t * Math.cos(a + 0.2 * t), y = c + 48 * t * Math.sin(a + 0.2 * t); return H(N([[x, y], [x + 8 * Math.cos(a + 1.1), y + 8 * Math.sin(a + 1.1)]])); })]; }).flat(), Q(N(ell(c, c, 44))), dot(5)],

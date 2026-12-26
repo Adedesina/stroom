@@ -1,0 +1,11 @@
+=Ogastemma
+04tpusillum
+=Ogcodeia
+>acreana=Naucleopsis glabra;amara=Naucleopsis ulei subsp. amara;caloneura=Naucleopsis caloneura;glabra=Naucleopsis glabra;guianensis=Naucleopsis guianensis;imitans=Naucleopsis imitans;inaequalis=Naucleopsis inaequalis;naga=Naucleopsis naga;oblongifolia=Naucleopsis oblongifolia;pallescens=Naucleopsis glabra;pseudonaga=Naucleopsis pseudonaga;sandwithiana=Naucleopsis glabra;tamamuri=Naucleopsis glabra;ternstroemiiflora=Naucleopsis ternstroemiiflora;tessmannii=Naucleopsis glabra;ulei=Naucleopsis ulei;venosa=Naucleopsis macrophylla
+=Ogiera
+?portoricensis
+>eleuthranthera=Eleutheranthera ruderalis var. ruderalis;leiocarpa=Eleutheranthera ruderalis var. ruderalis;ruderalis=Eleutheranthera ruderalis;triplinervia=Podanthus mitiqui;triplinervis=Eleutheranthera ruderalis var. ruderalis
+=Oglifa
+>arizonica=Filago arizonica;arvensis=Filago arvensis;californica=Filago californica;depressa=Filago depressa;dichotoma=Logfia clementei;gallica=Logfia gallica;heterantha=Logfia heterantha;lagopus=Filago arvensis;lojaconoi=Filago lojaconoi;minima=Logfia minima;neglecta=Logfia neglecta;soyeri=Logfia neglecta
+=Ogygia
+>unguicallosa=Acianthera unguicallosa

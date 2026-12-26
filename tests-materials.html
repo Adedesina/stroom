@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom material tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
+<body><h1 style="font:600 18px sans-serif">The plan's own materials (Q01–Q07)</h1><div id="sum"></div><div id="out"></div>
+<script type="module">
+// The expected answers are written by hand here.
+import { OPEN_SITE, baseState, applyOp, describeOp } from './src/model.js';
+import * as hist from './src/history.js';
+import * as lv from './src/levels.js';
+import { analyze } from './src/analyze.js';
+import { dress, okLook, paintName, trims, WALL_LOOK } from './src/finish.js';
+import { duplicateOp } from './src/edit.js';
+import { hue, isHue, matOf, nameOf, put, list, taken, freeName, matStep, matSteps, putMats, bare, wornBy, countText, places, wear, FIRST } from './src/materials.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0, cur = ''; const results = {};
+const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
+const ok = (name, c, extra = '') => { c ? passes++ : (fails++, results[cur] = false); const d = document.createElement('div'); d.className = c ? 'p' : 'f'; d.textContent = `${c ? 'PASS' : 'FAIL'} · ${name} ${extra}`; out.append(d); };
+const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), build = (ops) => { const s = baseState(OPEN_SITE); ops.forEach((o) => applyOp(s, structuredClone(o))); return s; };
+const W = (id, x1, y1, x2, y2, o = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6, ...o }), ROOM = [W('n', 0, 0, 40, 0), W('e', 40, 0, 40, 30), W('s', 40, 30, 0, 30), W('w', 0, 30, 0, 0), W('m', 20, 0, 20, 30)];
+const M = { ma1: { name: 'Oak', color: '#c9a77c' }, mb2: { name: 'Kitchen green', color: '#8fa58b' } };
+
+sec('Q01', 'a colour, or a material: how it is said');
+wear(M);
+ok('a plain colour is itself, and names no material', hue('#8f4336') === '#8f4336' && matOf('#8f4336') === null && nameOf('#8f4336') === null);
+ok('a material says its colour as it is now, not as it was when it was put on', hue('ma1#000000') === '#c9a77c' && matOf('ma1#000000') === 'ma1' && nameOf('ma1#000000') === 'Oak');
+ok('one nobody knows keeps the colour it came with', hue('mzz#123456') === '#123456' && nameOf('mzz#123456') === null);
+ok('what is given to a thing carries both', put('ma1') === 'ma1#c9a77c' && isHue(put('ma1')));
+ok('nonsense is not a colour, and is drawn as plain grey rather than breaking the picture', !isHue('red') && !isHue('#12') && !isHue('"><b>#112233') && !isHue(null) && hue('red') === '#8f9698' && hue(undefined) === '#8f9698');
+ok('a material with a colour that is none falls back too', hue('mx#445566', { mx: { name: 'x', color: 'url(evil)' } }) === '#445566');
+ok('menus and history call it by its name', paintName('ma1#000000') === 'Oak' && paintName('#8f4336') === 'Brick red' && paintName('mzz#8f4336') === 'Brick red');
+ok('a wall may wear one outside', okLook({ ...WALL_LOOK, color: put('ma1') }));
+
+sec('Q02', 'the list');
+ok('by name, whole ones only', same(list({ ...M, a: { name: 'Ash' }, b: { color: '#ffffff' }, c: { name: 'Zinc', color: '#aaaaaa', gone: true }, '"><i>': { name: 'Bad file', color: '#ffffff' } }).map((m) => m.name), ['Kitchen green', 'Oak']));
+ok('a name is taken whatever its capitals, but not by itself', taken('oak', M) && taken(' OAK ', M) && !taken('Oak', M, 'ma1') && !taken('Walnut', M));
+ok('a free name is found', freeName('Oak', M) === 'Oak 2' && freeName('Ash', M) === 'Ash');
+ok('the ones to begin with are colours, each with its own name', FIRST.every(([n, c]) => n && isHue(c) && matOf(c) === null) && new Set(FIRST.map(([n]) => n)).size === FIRST.length);
+
+sec('Q03', 'every change is a step: made, undone, done again');
+{ const p = { materials: {} }, run = (op, back) => putMats(p, back ? op.was : op.set, back ? op.set : op.was);
+  const a = matStep(p.materials, 'm1', { name: 'Oak', color: '#c9a77c' }, 'x'); run(a); const s1 = structuredClone(p.materials); const b = matStep(p.materials, 'm1', { color: '#7a563c' }, 'y'); run(b); const s2 = structuredClone(p.materials); const c = matStep(p.materials, 'm1', { gone: true }, 'z'); run(c);
+  ok('made, changed, taken off the list', same(s1, { m1: { name: 'Oak', color: '#c9a77c' } }) && s2.m1.color === '#7a563c' && !list(p.materials).length);
+  ok('what still wears one that was taken off keeps the last colour, and is not called by its name', hue('m1#c9a77c', p.materials) === '#7a563c' && nameOf('m1#c9a77c', p.materials) === null);
+  const k = [run(c, true), run(b, true)]; ok('undone one by one', same(p.materials, s1) && same(k, [0, 0])); run(a, true); ok('undone to the start: nothing is left behind', same(p.materials, {})); run(a); run(b); ok('done again', same(p.materials, s2));
+  ok('a step that would change nothing is not a step', matStep(p.materials, 'm1', { color: '#7a563c' }) === null);
+  p.materials.m1.color = '#000000'; ok('changed by somebody else since: undo leaves it, and says so', run(b, true) === 1 && p.materials.m1.color === '#000000'); }
+
+sec('Q04', 'steps in a floor\'s history');
+{ const step = matStep({}, 'm1', { name: 'Oak', color: '#c9a77c' }, 'Made a material: Oak'), wall = { t: 'editWall', id: 'n', set: { look: { inside: 'm1#c9a77c' } }, carry: false }, both = { t: 'batch', ops: [step, wall], label: 'Oak on a wall' };
+  ok('the drawing itself does not change with it', same(build(ROOM), build([...ROOM, step])) && describeOp(step) === 'Made a material: Oak');
+  ok('found inside a batch', matSteps(both).length === 1 && matSteps(wall).length === 0);
+  ok('left out of a copy, the rest of the batch kept', bare(step) === null && bare(wall) === wall && same(bare(both).ops, [wall]) && bare({ t: 'batch', ops: [step] }) === null);
+  const p = hist.newProject(OPEN_SITE, [...ROOM, step, both]); lv.ensureLevels(p); const [id] = lv.repeatLevel(p, lv.L1, 1, false), ops = p.compartments[id].branches.main.ops;
+  ok('a floor repeated as its own brings the paint and no steps about materials', ops.length === ROOM.length + 1 && !ops.some((o) => matSteps(o).length) && hist.stateAt(p.compartments[id]).walls.n.look.inside === 'm1#c9a77c' && p.compartments[id].head === ops.length, `${ops.length} steps`);
+  ok('saved and opened again it is the same', same(JSON.parse(JSON.stringify(p)), p)); }
+
+const BOX = (id, mat) => ({ t: 'addShape', id, shape: { make: 'extrude', as: 'mass', mat, at: { o: [600, 0, 0], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[0, 0], [60, 0], [60, 40], [0, 40]].map((p) => ({ p })) }, h: 30 } });
+sec('Q05', 'what wears it, and where it can go');
+{ const s = build([...ROOM, W('g', 0, 40, 20, 40, { kind: 'glass' }), { t: 'addDoor', id: 'd', wall: 's', s: 5, width: 6 }, { t: 'addCase', id: 'c', run: { kind: 'base', pts: [[0.5, 0.5], [19.5, 0.5]], side: 1, d: 24, h: 36, z: 0, front: 'doors' } }, { t: 'addCase', id: 'u', run: { kind: 'upper', pts: [[0.5, 0.5], [19.5, 0.5]], side: 1, d: 13, h: 30, z: 54, front: 'doors' } }, { t: 'addShape', id: 'r', shape: { make: 'extrude', as: 'roof', at: { o: [0, 0, 96], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[0, 0], [240, 0], [240, 180], [0, 180]].map((p) => ({ p })) }, slope: { pitch: 8, over: 12, thick: 10 } } }, BOX('b', 'stone'), BOX('gb', 'glass')]);
+  const look = () => places(s, ['n', 'm', 'g', 'd', 'c', 'u', 'r', 'b', 'gb'], ['n', 'e', 's', 'w'], WALL_LOOK, (c) => c.kind === 'base'), spots = look(), T = Object.fromEntries(spots.map((q) => [q.k, q]));
+  ok('each place is said before it is done; glass is not painted', same(spots.map((q) => [q.k, q.n]), [['inside', 2], ['outside', 1], ['doors', 1], ['cases', 2], ['tops', 1], ['roofs', 1], ['edges', 1], ['shapes', 1]]), spots.map((q) => q.t).join(' · '));
+  ok('a wall between two rooms says that both sides are painted', places(s, ['m'], ['n'], WALL_LOOK)[0].t === 'the wall, both sides' && places(s, ['m'], ['n'], WALL_LOOK).length === 1);
+  for (const { k } of spots) for (const o of look().find((q) => q.k === k).ops(put('ma1'))) applyOp(s, structuredClone(o));
+  ok('and put there', s.walls.n.look.inside === put('ma1') && s.walls.n.look.color === put('ma1') && s.walls.m.look.inside === put('ma1') && !s.walls.m.look.color && s.doors.d.look.color === put('ma1') && s.cases.c.look.top === put('ma1') && !s.cases.u.look.top && s.shapes.r.look.color === put('ma1') && s.shapes.r.look.trim === put('ma1') && s.shapes.b.look.color === put('ma1') && !s.shapes.gb.look);
+  const n = wornBy(s, 'ma1'); ok('counted once each, however much of them it covers', same([n.walls.length, n.doors.length, n.cases.length, n.shapes.length], [2, 1, 2, 2]) && countText({ walls: 2, doors: 1, cases: 0, shapes: 0 }) === '2 walls, 1 door' && !Object.values(wornBy(s, 'mb2')).some((x) => x.length));
+  applyOp(s, { t: 'setFlags', ids: ['d'], set: { lock: true } }); ok('a locked thing is left alone', places(s, ['d'], [], WALL_LOOK).length === 0);
+  const siding = build([...ROOM.slice(1), W('n', 0, 0, 40, 0, { look: { ...WALL_LOOK, face: 'brick' } })]), o = places(siding, ['n'], ['n'], WALL_LOOK).find((q) => q.k === 'outside').ops(put('mb2'))[0]; ok('on a wall with siding only the colour changes', o.set.look.face === 'brick' && o.set.look.color === put('mb2') && o.set.look.trim === WALL_LOOK.trim);
+  const dup = duplicateOp(s, ['c']); applyOp(s, dup.op || dup); ok('a duplicate wears it too', wornBy(s, 'ma1').cases.length === 3); }
+
+sec('Q06', 'on the faces of a wall');
+{ const area = (m) => m.t.reduce((a, T) => { const [p, q, r] = T.map((i) => m.v[i]), u = q.map((x, i) => x - p[i]), v = r.map((x, i) => x - p[i]); return a + Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2; }, 0) / 144;
+  const worn = (looks) => { const s = build(ROOM.map((o) => (looks[o.id] ? { ...o, look: looks[o.id] } : o))), A = analyze(s, {}), by = {}; for (const q of dress(solidOf(A), A.geo, lv.footprint(A.geo))) by[q.look ? q.look.color : 'plain'] = (by[q.look ? q.look.color : 'plain'] || 0) + area(q.mesh); return { by, A }; };
+  // a box round every wall, made here: four upright faces each, 8 ft high, in inches
+  const solidOf = (A) => { const v = [], t = []; for (const R of [...A.geo.plan]) for (let i = 0; i < R.length; i++) { const a = R[i], b = R[(i + 1) % R.length], k = v.length; v.push([a[0] * 6, a[1] * 6, 0], [b[0] * 6, b[1] * 6, 0], [b[0] * 6, b[1] * 6, 96], [a[0] * 6, a[1] * 6, 96]); for (const T of [[k, k + 1, k + 2], [k, k + 2, k + 3]]) { T.s = i; t.push(T); } } return { v, t }; };
+  const a = worn({ m: { inside: put('ma1') } }), b = worn({ n: { inside: put('mb2') } }), c = worn({ n: { ...WALL_LOOK, color: put('ma1'), inside: put('mb2') } });
+  // the middle wall: 15 ft long less half a wall at each end (14.5 ft), 8 ft high, both sides: 232 sf
+  ok('a wall between two rooms is painted on both sides and nowhere else', Math.abs(a.by[put('ma1')] - 232) < 1 && Object.keys(a.by).length === 2, `${a.by[put('ma1')]?.toFixed(1)} sf, by hand 232`);
+  // the top wall: 20 ft less half a wall at each end and the middle wall's 6 in (19 ft), 8 ft high: 152 sf
+  ok('an outside wall painted inside stays plain outside', Math.abs(b.by[put('mb2')] - 152) < 1, `${b.by[put('mb2')]?.toFixed(1)} sf, by hand 152`);
+  ok('and the two are kept apart: one colour outdoors, the other in the rooms', Math.abs(c.by[put('mb2')] - 152) < 1 && Math.abs(c.by[put('ma1')] - 20.5 * 8) < 1, `${c.by[put('ma1')]?.toFixed(1)} sf outside, by hand 164`);
+  ok('paint inside brings no boards round the openings', trims(b.A.geo, lv.footprint(b.A.geo), [], 96).length === 0);
+  ok('the solved plan is the same with and without paint', same(analyze(build(ROOM), {}).rooms.map((r) => [r.name, r.area]), a.A.rooms.map((r) => [r.name, r.area])) && same(analyze(build(ROOM), {}).checks.map((x) => x.key), a.A.checks.map((x) => x.key))); }
+
+sec('Q07', 'plans from before');
+{ const s = build([...ROOM.slice(1), W('n', 0, 0, 40, 0, { look: { ...WALL_LOOK } })]); wear(undefined); ok('no list of materials: plain colours as ever', okLook(s.walls.n.look) && hue(s.walls.n.look.color) === WALL_LOOK.color && list().length === 0 && paintName(WALL_LOOK.color) === 'Blue'); }
+
+const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__matTests = { passes, fails, results };
+</script></body></html>

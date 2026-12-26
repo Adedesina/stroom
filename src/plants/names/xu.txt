@@ -1,0 +1,4 @@
+=Xuarezia
+>biflora=Capraria biflora subsp. biflora;frutescens=Capraria frutescens;hirsuta=Capraria biflora subsp. biflora;semiserrata=Capraria biflora subsp. biflora
+=Xuris
+>fistulosa=Xyris baldwiniana

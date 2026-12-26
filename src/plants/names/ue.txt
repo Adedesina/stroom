@@ -1,0 +1,9 @@
+=Uebelinia
+>abyssinica=Silene abyssinica;crassifolia=Silene kenyana;erlangeriana=Silene kiwuensis subsp. erlangeriana;hispida=Silene abyssinica;kigesiensis=Silene kigesiensis;kiwuensis=Silene kiwuensis;nigerica=Silene abyssinica;rotundifolia=Silene afromontana;scottii=Silene scottii;spathulifolia=Silene abyssinica
+=Uebelmannia
+8xspectinifera
+8zsbuiningii;gummifera;nuda
++gummifera subsp. gummifera;gummifera subsp. meninensis;pectinifera subsp. flavispina;pectinifera subsp. horrida;pectinifera subsp. pectinifera
+>centeteria=Gymnocalycium mostii;flavispina=pectinifera subsp. flavispina;horrida=pectinifera subsp. horrida;meninensis=gummifera subsp. meninensis
+=Uechtritzia
+>armena=Oreoseris armena;kokanica=Oreoseris kokanica;lacei=Oreoseris lacei

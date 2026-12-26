@@ -1,10 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stroom site tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
-<body><h1 style="font:600 18px sans-serif">Site tests (S01–S10)</h1><div id="sum"></div><div id="out"></div>
+<body><h1 style="font:600 18px sans-serif">Site tests (S01–S11)</h1><div id="sum"></div><div id="out"></div>
 <script type="module">
 // LABELLED TEST DATA: the sites below are drawn by hand to pin down each rule; none of them is a real place.
 import { compartments, siteState, siteCommit, siteUndo, siteRedo, toPlan, siteGeometry, inTheWay, M_PER_CELL } from './src/site.js';
+import { doubted } from './src/heights.js';
 import { TEST_SHELL, OPEN_SITE, sampleOps } from './src/model.js';
 import * as hist from './src/history.js';
 import { analyze, frameOf } from './src/analyze.js';
@@ -130,6 +131,21 @@ sec('S10', 'the lot line');
   ok('walls past the lot line are each a problem', L.length === 3 && L.every((c) => c.level === 'hard'), `${L.length} walls`);
   const edge = [[X0 + 0.2, Y0 - 20], [X0 + 80, Y0 - 20], [X0 + 80, Y0 + 80], [X0 + 0.2, Y0 + 80]];
   ok('a wall centred on the lot line sticks out by half its thickness: told', analyze(openState(ops), { lot: edge }).checks.some((c) => c.key === 'lot:w')); }
+
+sec('S11', 'mapped heights that no such building can have');
+{ let n = 0; const ft = 0.3048, B = (h, o = {}, r = 5, basis = 'measured') => ({ id: `b${++n}`, outline: sq(30 * n, 100, r), area_m2: 4 * r * r, height_m: h * ft, height: { basis, note: 'test' }, osm: o }), house = (h, k = 2, r) => B(h, { building: 'house', ...(k ? { 'building:levels': String(k) } : {}) }, r);
+  const five = [30, 32, 33, 34, 36].map((h) => house(h)), at = (L, more = {}) => { const d = site({ buildings: L, ...more }); return { d, D: doubted(d), q: (b) => doubted(d).get(b.id) }; };
+  const big = house(88), r = at([...five, big]); ok('a two-storey house 88 ft high is not believed; the five round it are', r.D.size === 1 && r.D.has(big.id)); ok('it is drawn as high as the middle one of them, 33 ft, as an assumed height', near(r.q(big).height_m / ft, 33, 0.05) && r.q(big).height.basis === 'assumed');
+  ok('what the map says is kept and said', near(r.q(big).height.said / ft, 88, 0.01) && /88 ft/.test(r.q(big).height.note) && /33 ft/.test(r.q(big).height.note)); ok('the site’s own data is not changed', big.height_m === 88 * ft && big.height.basis === 'measured');
+  // by hand: 2 storeys x 3.5 m + 5 m for the roof = 12 m = 39.4 ft; 3 storeys 15.5 m = 50.9 ft
+  const e1 = house(39), e2 = house(40), e3 = house(50, 0), e4 = house(52, 0), e = at([...five, e1, e2, e3, e4]); ok('the limit is 12 m for two storeys, 15.5 m where no storeys are on record', !e.q(e1) && !!e.q(e2) && !e.q(e3) && !!e.q(e4));
+  const one = house(70), alone = at([one]); ok('with nothing like it nearby: 3.5 m a storey', near(alone.q(one).height_m, 7));
+  const g1 = B(12, { building: 'garage' }, 3), g2 = B(30, { building: 'garage' }, 3), g = at([...five, g1, g2]); ok('a garage 30 ft high is drawn one storey high, not as high as a house', !g.q(g1) && near(g.q(g2).height_m, 3.5));
+  const flat = B(88, { building: 'apartments', 'building:levels': '2' }), off = B(120, { building: 'yes' }, 20); ok('flats and large buildings are left as the map has them', at([...five, flat, off]).D.size === 0);
+  const town = [60, 62, 65, 70, 75].map((h) => B(h, { building: 'yes' })); ok('small and tall in a town centre: believed', at(town).D.size === 0); const odd = B(75, { building: 'yes' }), low = [30, 32, 33, 34, 36].map((h) => B(h, { building: 'yes' })); ok('the same building among low ones: not', at([...low, odd]).D.has(odd.id));
+  const lot = B(74, {}, 5), P = [{ id: 'P', outline: lot.outline.map(([x, y]) => [x, y]), use: '510 Single Family Dwelling, Platted Lot' }]; ok('no kind on the map, but on a single-family lot: a house', /a house/.test(at([lot], { parcels: P }).q(lot)?.height.note || ''));
+  ok('a height nobody measured (from storeys, or assumed) is not looked at again', at([B(88, { building: 'house' }, 5, 'storeys'), B(88, { building: 'house' }, 5, 'assumed')]).D.size === 0);
+  const G = siteGeometry(r.d, TEST_SHELL, { x: 0, y: 0 }, 0), gb = G.buildings.find((b) => b.id === big.id); ok('the plan, 3D and the shadows take the drawn height, and a note says so', near(gb.height_m / ft, 33, 0.05) && G.notes.some((t) => /88 ft/.test(t))); }
 
 const ids = Object.keys(results);
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`;

@@ -34,3 +34,7 @@ export const common = (a, b) => run([a, b], (S) => S[0].intersect(S[1]));
 export const trimmed = (m, n, c) => { const l = Math.hypot(...n); return run([m], (S) => S[0].trimByPlane(n.map((x) => x / l), c / l)); };
 // what it covers seen from above: rings of [x, y]
 export function shadow(m) { let r = []; run([m], (S, keep) => { r = keep(S[0].project()).toPolygons().map((p) => p.map(([x, y]) => [x, y])); return S[0].translate(0, 0, 0); }); return r; }
+// an outline (one ring, anticlockwise) a distance d further out, or in (d < 0): the rings that leaves, holes the other way round. round: its outer corners are, else they stay sharp. null: no solver
+export function further(ring, d, round) { if (!M) return null; let C = null, D = null; try { C = new M.CrossSection([ring], 'Positive'); D = C.offset(d, round ? 'Round' : 'Miter', 12, 96); return D.toPolygons().map((p) => p.map(([x, y]) => [x, y])); } finally { C?.delete(); D?.delete(); } }
+// the closed surface where fn(p) is 0, solid where it is above, inside a box, in faces about e long
+export function blobOf(fn, box, e) { if (!M) return null; let s = null; try { s = M.Manifold.levelSet(fn, box, e, 0); return out(s); } catch { return null; } finally { s?.delete(); } }

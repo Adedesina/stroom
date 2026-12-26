@@ -1,0 +1,261 @@
+=Pubilaria
+>bicolor=Simethis mattiazzi;mattiazzii=Simethis mattiazzi;planifolia=Simethis mattiazzi
+=Pubistylus
+7xwandamanensis
+=Pucara
+>leucantha=Stenomesson leucanthum
+=Puccinellia
+--tgabrieljanae
+04asimplex
+04tfoucaudii;harcusiana;parishii;vitalii
+06trupestris;× krusemaniana;× pannonica
+09afrigida
+09ddecumbens
+09tperlaxa
+09ulongior;vassica
+0jtchoresmica
+5c-convoluta
+5caandersonii;angustata;arctica;argentinensis;banksiensis;bruggemannii;groenlandica;himalaica;kamtschatica;kashmiriana;ladakhensis;ladyginii;micranthera;minuta;multiflora;nuttalliana;parvula;phryganodes;porsildii;pumila;qinghaica;roborovskyi;roshevitsiana;sibirica;stapfiana;strictura;sublaevis;tenella;thomsonii;vaginata;vahliana;wrightii;× beringensis
+5ctaltaica;arjinshanensis;biflora;bulbosa;byrrangensis;candida;chathamica;chinampoensis;ciliata;clavata;coreensis;degeensis;diffusa;dolicholepis;fasciculata;fastigiata;festuciformis;filifolia;florida;gigantea;glaucescens;gorodkovii;grossheimiana;hackeliana;hauptiana;hispanica;howellii;iberica;jeholensis;jenisseiensis;koeieana;kuenlunica;leiolepis;lemmonii;lenensis;lepida;macquariensis;macranthera;macropus;magellanica;manchuriensis;maritima;mendozina;micrandra;nipponica;nudiflora;nutkaensis;pamirica;pauciramea;poecilantha;preslii;przewalskii;pusilla;raroflorens;schischkinii;sereginii;shuanghuensis;skottsbergii;subspicata;tenuiflora;tenuifolia;tenuissima;tianschanica;tzvelevii;walkeri;× beckii;× feekesiana;× kattegatensis
+5cuacroxantha;angusta;intermedia;poiformis
+5dtdistans;fontana;stricta
+5itcapillaris
++capillaris subsp. capillaris;capillaris subsp. pulvinata
+?fauriei;holmbergii;kanashiroi
+>adpressa=nipponica;agrostidea=arctica;airoides=nuttalliana;akbaitalensis=pamirica;alaskana=pumila;alticola=hackeliana;ambigua=phryganodes;americana=maritima;anisoclada=gigantea;antarctica=magellanica;antipoda=walkeri;asiatica=phryganodes;asperifolia=coreensis;atacamensis=Poa laetevirens;baltica=maritima;battandieri=tenuifolia;bilykiana=convoluta;blomii=mendozina;borealis=nuttalliana;borreri=fasciculata;brachylepis=gigantea;caespitosa=festuciformis;californica=Torreyochloa erecta;canbyi=Poa secunda subsp. secunda;carinata=Diplachne fusca subsp. uninervia;chilochloa=poecilantha;coarctata=distans;colpodioides=wrightii;conferta=fasciculata;contracta=angustata;cusickii=nuttalliana;deschampsioides=nuttalliana;dusenii=maritima;elata=distans;embergeri=distans;erecta=Torreyochloa erecta;expansa=festuciformis;fendleriana=Poa fendleriana;fernaldii=Torreyochloa pallida var. fernaldii;filiformis=distans;flahaultii=fasciculata;fominii=dolicholepis;fontqueri=distans;fragiliflora=angustata;geniculata=phryganodes;glabra=andersonii;glauca=distans;grandis=nutkaensis;gussonei=festuciformis;gyirongensis=tianschanica;hultenii=pumila;humilis=hackeliana;hypsophila=frigida;iliensis=hauptiana;interior=nuttalliana;intricata=distans;jacutica=manchuriensis;johnstonii=glaucescens;kalininiae=tenuiflora;kengiana=Sclerochloa kengiana;kjellmannii=vahliana;kobayashii=hauptiana;korshinskyana=tenuissima;kreczetoviczii=tenuiflora;kulundensis=manchuriensis;kurilensis=pumila;laevis=Poa secunda subsp. secunda;laeviuscula=tenella;langeana=tenella;laurentiana=nutkaensis;laxa=magellanica;lettermanii=Poa lettermanii;limosa=distans;longiglumis=pumila;lucida=nutkaensis;macra=nutkaensis;mongolica=tenuiflora;neglecta=nuttalliana;nevadensis=Poa secunda var. nevadensis;novae-zealandiae=walkeri;oresigena=frigida;osteniana=glaucescens;palibinii=angustata;pallida=Torreyochloa pallida;palustris=festuciformis;parlatorei=distans;parodii=preslii;parviflora=pusilla;pauciflora=Torreyochloa pallida var. pauciflora;paupercula=pumila;peisonis=intermedia;permixta=fasciculata;picbaueri=distans;platyglumis=Poa pseudamoena;poacea=arctica;pooides=macranthera;pringlei=Poa pringlei;procumbens=rupestris;pseudobulbosa=dolicholepis;pseudoconvoluta=distans;pseudodistans=fasciculata;pseudomaritima=maritima;pulchella=Poa leibergii;pulvinata=capillaris subsp. pulvinata;pungens=fasciculata;retroflexa=distans;rosenkrantzii=vaginata;rubida=lemmonii;sachalinensis=vaginata;salinaria=intermedia;scabrella=Poa secunda var. scabrella;sclerodes=gigantea;scott-thomsonii=fasciculata;sevangensis=distans;stenophylla=tenuifolia;suecica=capillaris;suksdorfii=distans;svalbardensis=tenella;syvaschica=convoluta;taimyrensis=angustata;teyberi=festuciformis;thalassica=maritima;torejensis=tenuiflora;transsilvanica=intermedia;triflora=andersonii;uchikawae=coreensis;unilateralis=Poa unilateralis;vachanica=pamirica;vilfoidea=phryganodes;waginiae=gigantea;× harmseniana=× feekesiana;× hybrida=× kattegatensis;× mixta=× kattegatensis;× pseudoprocumbens=fasciculata;× vacillans=× Pucciphippsia vacillans
+=Puccionia
+>macradenia=Cleome puccionia
+=Puchiumazus
+5ctlanceifolius
+=Puebloa
+>bradyi=Pediocactus bradyi
+=Puelia
+5cwciliata;dewevrei;schumanniana
+5mwolyriformis
+5qwcoriacea
+>acuminata=ciliata;guluensis=Guaduella macrostachys;occidentalis=ciliata;subsessilis=ciliata
+=Pueraria
+--tgrandiflora;omeiensis
+--wneocaledonica
+0ytedulis
+0yubouffordii;calycina;xyzhui
+0zugarhwalensis
+1gsmaesenii
+1jwpulcherrima;tuberosa
+1mslacei;mirifica
+1muimbricata;sikkimensis
+1mwalopecuroides;candollei
+4oubella
+76umontana
++montana var. lobata;montana var. montana;montana var. thomsonii
+>anabaptista=Harashuteria hirsuta;argyi=montana var. lobata;barbata=Teyleria barbata;bicalcarata=edulis;bodinieri=montana var. lobata;brachycarpa=Teyleria stricta;caerulea=montana var. lobata;chanetii=Vigna radiata var. radiata;chinensis=montana var. lobata;collettii=Teyleria stricta;composita=Haymondia wallichii;ferruginea=Amphicarpaea ferruginea;ficifolia=Neorautanenia ficifolia;forrestii=calycina;harmsii=montana var. lobata;hirsuta=Teyleria stricta;hochstetteri=Neorautanenia mitis;javanica=Neustanthus phaseoloides var. javanicus;koten=montana var. lobata;lobata=montana var. lobata;longicarpa=Teyleria stricta;maclurei=Sinodolichos lagopus;novoguineensis=montana var. lobata;peduncularis=Toxicopueraria peduncularis;phaseoloides=Neustanthus phaseoloides;pilosissima=pulcherrima;pseudohirsuta=montana var. lobata;quadristipellata=edulis;rigens=Millettia rigens;rogersii=Neorautanenia mitis;seguinii=Cajanus grandiflorus;sericans=pulcherrima;siamica=Teyleria stricta;stracheyi=Apios carnea;stricta=Teyleria stricta;subspicata=Neustanthus phaseoloides var. subspicatus;tetragona=Teyleria tetragona;textilis=pulcherrima;thomsonii=montana var. thomsonii;thunbergiana=montana var. lobata;tonkinensis=montana var. montana;triloba=montana var. lobata;volkensii=montana var. lobata;wallichii=Haymondia wallichii;warburgii=pulcherrima;yunnanensis=Toxicopueraria yunnanensis
+=Puffia
+84wgerrardii
+=Pugetia
+?acanthochlamys;glandulifolia;globularis;leptoclada;magnieri;oligocephala
+>cuspidata=Rosa tomentosa;dimorpha=Rosa tomentosa;incana=Rosa caesia;pomifera=Rosa villosa;pulverulenta=Rosa pulverulenta;resinosa=Rosa villosa;subglobosa=Rosa tomentosa;tomentosa=Rosa tomentosa;× andrzeiowskii=Rosa × andrzeiowskii
+=Pugionella
+>angustifolia=Strumaria truncata
+=Pugionium
+04tcornutum;dolabratum
+84tpterocarpum
+>calcaratum=dolabratum;cristatum=dolabratum
+=Pugiopappus
+>bigelovii=Leptosyne bigelovii;breweri=Leptosyne bigelovii;calliopsideus=Leptosyne calliopsidea
+=Puhuaea
+7xwmegaphylla;sequax
+=Pukanthus
+>odoratus=Lycium boerhaviifolium
+=Pukateria
+>littoralis=Griselinia littoralis
+=Pulassarium
+>affine=Alyxia tisserantii;alyxia=Alyxia gynopogon;breviflorum=Alyxia reinwardtii;brevifolium=Alyxia tisserantii;buxifolium=Alyxia buxifolia;ceylanicum=Petchia ceylanica;coriaceum=Melodinus orientalis;daphnodes=Alyxia gynopogon;disphaerocarpum=Alyxia tisserantii;fasciculare=Alyxia fascicularis;flavescens=Alyxia reinwardtii;glaucophyllum=Alyxia glaucophylla;gracile=Alyxia gracilis;halmaheirae=Alyxia halmaheirae;ilicifolium=Alyxia ilicifolia;laurinum=Alyxia laurina;leucogyne=Alyxia leucogyne;lindii=Alyxia squamulosa;madagascariense=Petchia madagascariensis;obtusifolium=Alyxia stellata;odoratum=Alyxia reinwardtii;oliviformis=Alyxia stellata;pilosum=Alyxia pilosa;pisiforme=Alyxia reinwardtii;podocarpum=Alyxia podocarpa;pumilum=Alyxia reinwardtii;quinatum=Alyxia reinwardtii;ruscifolium=Alyxia ruscifolia;scandens=Alyxia stellata;sinense=Alyxia sinensis;spanogheanum=Alyxia spicata;spicatum=Alyxia spicata;squamulosum=Alyxia squamulosa;stellatum=Alyxia stellata;sulcatum=Alyxia stellata;thozetii=Alyxia stellata;thyrsiflorum=Alyxia spicata;torresianum=Alyxia stellata
+=Pulchranthus
+--wadenostachyus;congestus;surinamensis
+84wvariegatus
+=Pulegium
+?benearnense;vasconicum
+>aromaticum=Mentha pulegium;cervinum=Mentha cervina;daghestanicum=Mentha pulegium;erectum=Mentha pulegium;heterophyllum=Mentha pulegium;micranthum=Mentha pulegium;parviflorum=Mentha requienii;pubescens=Mentha pulegium;pulegium=Mentha pulegium;tomentellum=Mentha pulegium;vulgare=Mentha pulegium
+=Pulicaria
+---adenophora;albida;alveolosa;argyrophylla;armena;aromatica;attentuata;aualites;aylmeri;burchardii;clausonis;collenettei;confusa;dioscorides;discoidea;diversifolia;dumulosa;elegans;filaginoides;gabrielii;glandulosa;grandidentata;grantii;hadramautica;hildebrandtii;insignis;jaubertii;kurtziana;lanata;lanceifolia;lhotei;migiurtinorum;monocephala;nivea;nobilis;pulvinata;rauhii;renschiana;samhanensis;schimperi;sericea;steinbergii;stephanocarpa;uniseriata;vieraeoides;volkonskyana
+--dedmondsonii;gamal-eldiniae;incisa;mauritanica;somalensis
+--srajputanae;scabra;wightiana
+--tchrysantha
+--uaucheri;canariensis;diffusa;laciniata;mucronifolia;velutina
+04sfoliolosa
+04tvulgaris
+04upaludosa;sicula
+09uarabica
+0csangustifolia
+5cdguestii
+5cspetiolaris
+5ctauranitica;baluchistanica;odora;salviifolia
+5mtdysenterica
+5otgnaphalodes
+7xdglutinosa
+84dboissieri;carnosa
+84somanensis
+84uglaucescens;undulata
++argyrophylla subsp. argyrophylla;argyrophylla subsp. oligophylla;burchardii subsp. burchardii;burchardii subsp. longifolia;dysenterica subsp. dysenterica;dysenterica subsp. uliginosa;glutinosa subsp. glutinosa;glutinosa subsp. somalensis;somalensis subsp. schweinfurthii;somalensis subsp. somalensis;undulata subsp. argyrophylla;undulata subsp. candidissima;undulata subsp. fogensis;undulata subsp. tomentosa;undulata subsp. undulata;vulgaris subsp. pomeliana;vulgaris subsp. vulgaris
+?adenensis;balansae;fetida;iphionoides;menachensis;paradoxa;sakhiana;sarnellii;tanganyikensis
+>afghanica=salviifolia;alata=Pentatrichia alata;annamica=Pulicarioidea annamica;annua=Erigeron annuus;antiatlantica=glandulosa;antidysenterica=dysenterica subsp. dysenterica;areysiana=argyrophylla subsp. argyrophylla;aspera=arabica;atlantica=odora;bellidiflora=Erigeron annuus;c=vulgaris subsp. vulgaris;calycina=Pentanema montanum;capensis=scabra;chrysopsidoides=petiolaris;chudaei=alveolosa;congesta=odora;crispa=undulata subsp. undulata;cylindrica=glutinosa subsp. glutinosa;decumbens=vulgaris subsp. vulgaris;demissa=arabica;dentata=clausonis;desertorum=incisa;dumetorum=odora;ehrenbergiana=schimperi;elata=arabica;erigeroides=scabra;germanica=vulgaris subsp. vulgaris;gracilis=dysenterica subsp. dysenterica;graeca=vulgaris subsp. vulgaris;graveolens=Dittrichia graveolens;hesperia=glandulosa;hirta=Pentanema hirtum;hispanica=paludosa;hookeri=carnosa;hydrabadensis=wightiana;indica=angustifolia;inuloides=arabica;involucrata=schimperi;kotschyi=dysenterica subsp. dysenterica;kouyangensis=Synotis nagensium;laniceps=arabica;longifolia=burchardii subsp. longifolia;lozanoi=burchardii subsp. burchardii;majoricensis=odora;marsahitensis=somalensis subsp. somalensis;microcephala=paludosa;minor=vulgaris subsp. vulgaris;olivascens=salviifolia;orientalis=jaubertii;palustris=arabica;persica=aucheri;phillipsiae=Iphiona phillipsiae;planifolia=arabica;pomeliana=vulgaris subsp. pomeliana;pratensis=vulgaris subsp. vulgaris;prostrata=vulgaris;pulicaria=vulgaris subsp. vulgaris;revoluta=Dittrichia viscosa subsp. revoluta;rufescens=Erigeron bonariensis;ruppellii=schimperi;salicina=Pentanema salicinum;saxicola=angustifolia;shoabensis=diversifolia;stevenii=dysenterica subsp. uliginosa;stocksii=angustifolia;sublanata=glaucescens;sublepidota=salviifolia;trichocephala=arabica;uliginosa=vulgaris subsp. vulgaris;villosa=boissieri;viscida=Felicia abyssinica subsp. abyssinica;viscosa=Dittrichia viscosa;zimbabwensis=Anisopappus schinzii
+=Pulicarioidea
+5cuannamica
+=Puliculum
+>articulatum=Pseudopogonatherum contortum
+=Pullea
+9awglabra;mollis;stutzeri
++glabra var. glabra;glabra var. verticillata
+>decipiens=glabra var. glabra;papuana=glabra var. glabra;perryana=glabra var. glabra;versteeghii=glabra var. glabra
+=Pullenia
+0gsgunnii
+=Pullipes
+>leptophylla=Torilis leptophylla
+=Pulmonaria
+--tcollina
+5ctaffinis;angustifolia;australis;carnica;cesatiana;helvetica;hirta;kerneri;longifolia;mollis;montana;obscura;officinalis;rubra;saccharata;stiriaca;visianii;× digenea;× heinrichii;× hybrida;× intermedia;× landoziana;× norica;× notha;× ovalis;× vosagica
++mollis subsp. alpigena;mollis subsp. mollis;mollis subsp. mollissima;montana subsp. jurana;montana subsp. montana;officinalis subsp. marzolae;officinalis subsp. officinalis;rubra subsp. filarszkyana;rubra subsp. rubra
+?anuua;chrysoblephara;fissa;longistyla;pendula;undulata;× javorkae
+>alpestris=affinis;alpigena=mollis subsp. alpigena;alpina=Mertensia tweedyi;amoena=Mertensia davurica;angustata=angustifolia;apennina=hirta;armena=Mertensia davurica;auriculata=mollis subsp. mollis;azurea=angustifolia;bracteata=Mertensia bracteata;cevennensis=longifolia;ciliata=Mertensia ciliata;clusii=angustifolia;confusa=saccharata;cordatofolia=officinalis subsp. officinalis;dacica=mollis subsp. mollissima;davurica=Mertensia davurica;delphinensis=longifolia;denticulata=Mertensia sibirica var. sibirica;elegans=Mertensia paniculata var. paniculata;elliptica=Hackelia virginiana;filarszkyana=rubra subsp. filarszkyana;gallorum=Hieracium murorum subsp. murorum;glabra=Mertensia virginica;gracilis=Mertensia davurica;grandiflora=saccharata;iodocalyx=mollis subsp. mollis;lanceolata=Mertensia lanceolata;maculata=angustifolia;maculosa=mollis subsp. mollis;marginata=Mertensia lanceolata var. lanceolata;maritima=Mertensia maritima;media=mollis subsp. mollis;mollissima=mollis subsp. mollissima;murinii=mollis subsp. mollissima;oblongata=angustifolia;oblongifolia=Mertensia oblongifolia;orientalis=Nonea rosea;paniculata=Mertensia paniculata;parviflora=mollis subsp. mollissima;pauciflora=officinalis subsp. officinalis;picta=hirta;pilosa=Mertensia paniculata var. paniculata;primuliflora=mollis subsp. mollis;procumbens=Mertensia maritima subsp. maritima;pubescens=Mertensia kamczatica;pumila=Mertensia paniculata var. paniculata;sibirica=Mertensia sibirica;simplicissima=Mertensia simplicissima;stylosa=Mertensia stylosa;suffruticosa=Moltkia suffruticosa;tenella=Mertensia virginica;transsilvanica=rubra;tridentina=officinalis subsp. officinalis;tuberosa=angustifolia;vallarsae=hirta;variabilis=angustifolia;villosula=Lithospermum villosulum;virginica=Mertensia virginica;vulgaris=saccharata;× czywczynensis=× landoziana;× kochii=× heinrichii;× longifolioides=× ovalis;× mollis=× ovalis;× ovalifolia=× ovalis
+=Pulsatilla
+5caalpina;aurea;integrifolia;magadanensis;millefolia;multiceps;nipponica;scherfelii;tatewakii;wallichiana;× bolzanensis;× girodii;× wilczekii
+5ctajanensis;albana;ambigua;armena;astragalifolia;bungeana;campanella;cernua;chinensis;dahurica;georgica;grandis;halleri;herba-somnii;herbertii;hulunensis;kostyczewii;montana;neobungeana;nivalis;nuttalliana;occidentalis;orientali-sibirica;patens;pratensis;reverdattoi;rubra;sachalinensis;saxatilis;sukaczewii;taraoi;tenuiloba;tongkangensis;turczaninovii;usensis;vernalis;violacea;vulgaris;zimmermannii;× celakovskyana;× chemalensis;× emiliana;× gayeri;× hackelii;× hargitaiana;× knappii;× mixta;× weberi;× yanbianensis
++alpina subsp. alpina;alpina subsp. apiifolia;alpina subsp. austroalpina;alpina subsp. cantabrica;alpina subsp. cottianaea;alpina subsp. font-queri;alpina subsp. millefoliata;alpina subsp. schneebergensis;cernua var. cernua;cernua var. koreana;grandis subsp. gotlandica;grandis subsp. grandis;halleri subsp. halleri;halleri subsp. rhodopaea;halleri subsp. slavica;halleri subsp. styriaca;halleri subsp. taurica;patens subsp. angustifolia;patens subsp. flavescens;patens subsp. multifida;patens subsp. patens;patens subsp. teklae;pratensis subsp. hungarica;pratensis subsp. pratensis;pratensis subsp. ucrainica;scherfelii subsp. cyrnea;scherfelii subsp. scherfelii
+?intermedia;nuda;× borosiana;× christii;× holubyana;× intermedia;× jolanthae;× magyarica;× mathildae;× ochroleuca;× refulgens;× tarnoviensis;× valemiana;× vispensis;× wolfgangiana
+>affinis=pratensis subsp. pratensis;afra=Knowltonia afra;africana=Knowltonia tenuifolia;alba=alpina;amoena=vulgaris;andina=albana;angustifolia=patens subsp. angustifolia;aperta=vulgaris;apiifolia=alpina subsp. apiifolia;archarensis=turczaninovii;australis=montana;austriaca=scherfelii subsp. scherfelii;austroalpina=alpina subsp. austroalpina;balcana=montana;baldensis=Anemone baldensis;balkana=montana;bauhini=patens subsp. patens;bogenhardiana=vulgaris;bohemica=pratensis subsp. hungarica;breynii=pratensis subsp. pratensis;burseriana=alpina subsp. alpina;coronaria=Anemone coronaria;cottianaea=alpina subsp. cottianaea;dacica=montana;donetzica=grandis subsp. grandis;duthiei=wallichiana;flavescens=pratensis subsp. hungarica;germanica=vulgaris;glauciifolia=Anemoclema glaucifolium;grandiflora=alpina subsp. alpina;hirsutissima=Clematis hirsutissima;hungarica=pratensis subsp. hungarica;hybrida=halleri subsp. halleri;jankae=montana;jarmilae=kostyczewii;kioviensis=patens subsp. patens;kissii=chinensis;koreana=cernua var. koreana;latifolia=halleri subsp. rhodopaea;lithophila=halleri subsp. taurica;ludoviciana=Clematis hirsutissima;lutea=alpina subsp. apiifolia;media=vulgaris;micrantha=alpina subsp. alpina;millefoliata=alpina subsp. millefoliata;multifida=patens subsp. multifida;myrrhidifolia=alpina subsp. alpina;narcissiflora=Anemonastrum narcissiflorum;nemorosa=Anemone nemorosa;nigella=montana;nigricans=pratensis subsp. pratensis;obsoleta=pratensis subsp. pratensis;oenipontana=vulgaris;ovczinnikovii=patens subsp. multifida;polyscapa=halleri subsp. halleri;propera=rubra;propinqua=vernalis;pseudopatens=patens subsp. patens;pulsatilla=vulgaris;ranunculoides=Anemone ranunculoides;recta=vulgaris;reflexa=pratensis subsp. pratensis;regeliana=ambigua;rhodopaea=halleri subsp. rhodopaea;schneebergensis=alpina subsp. schneebergensis;slaviankae=halleri subsp. rhodopaea;slavica=halleri subsp. slavica;styriaca=halleri subsp. styriaca;subslavica=halleri subsp. styriaca;sugawarae=tatewakii;sulphurea=vernalis;taurica=halleri subsp. taurica;teklae=patens subsp. teklae;tenuifolia=Knowltonia tenuifolia;transsilvanica=vulgaris;ucrainica=pratensis subsp. ucrainica;uralensis=patens subsp. patens;velezensis=halleri subsp. rhodopaea;versicolor=Anemone hortensis var. hortensis;× devinensis=× mixta;× janczewskii=× tarnoviensis;× juzepczukii=× wolfgangiana;× petteri=× mixta;× zichyi=pratensis nothosubsp. zichyi
+=Pulsatilloides
+>begoniifolia=Anemone begoniifolia;capensis=Knowltonia tenuifolia;gelida=Anemonastrum rupestre subsp. gelidum;glaucifolia=Anemoclema glaucifolium;obtusiloba=Anemonastrum obtusilobum;trullifolia=Anemonastrum trullifolium
+=Pultenaea
+--dvestita
+--smillarii;rariflora
+--tgunnii;humilis;mollis;patellifolia;prolifera;prostrata;reflexifolia;victoriensis;williamsonii
+--uacanthocalyx;acerosa;aculeata;adunca;alea;altissima;aristata;baeuerlenii;barbata;benthamii;blakelyi;boormanii;borea;bracteamajor;bracteaminor;campbellii;canaliculata;canescens;capitellata;cinerascens;corrickiae;costata;cuneata;daltonii;dargilensis;densifolia;dentata;divaricata;echinula;estelleae;euchila;farmeriana;fasciculata;ferruginea;flexilis;foliolosa;furcata;graveolens;hartmannii;hispidula;hoskingii;imminuta;insularis;involucrata;juniperina;kraehenbuehlii;lapidosa;largiflorens;laxiflora;linophylla;luehmannii;maritima;microphylla;muelleri;murrayi;mutabilis;myrtoides;paleacea;palssoniae;parrisiae;parviflora;pedunculata;penna;percussa;petiolaris;platyphylla;polifolia;praecipua;praetermissa;procumbens;purdieae;pycnocephala;renneri;retusa;rigida;robusta;rodwayi;rosmarinifolia;rostrata;rubescens;scabra;sericea;setulosa;spinosa;stipularis;stricta;subalpina;subspicata;subternata;tarik;tenebrosa;tenella;tenuifolia;trichophylla;trifida;trinervis;tuberculata;venusta;villifera;villosa;viscidula;viscosa;vrolandii;weindorferi;westonii;whiteana;williamsii;williamsoniana;woolcockiorum;wudjariensis
+7xudaphnoides;glabra;maidenii;mucronata
+8cuelusa
++gunnii subsp. gunnii;gunnii subsp. tuberculata;millarii var. angustifolia;millarii var. millarii;mutabilis var. angusta;mutabilis var. mutabilis;praecipua subsp. praecipua;praecipua subsp. temperata;villifera var. glabrescens;villifera var. villifera
+?candida;formosa;laxa;lindleyana;paxtonii
+>aciphylla=Loricobbia reticulata;acuminata=Oxylobium pulteneae;amoena=linophylla;andrewsii=barbata;angustifolia=mollis;argentea=dentata;arida=Euchilus aridus;aspalathoides=Loricobbia aspalathoides;aspera=Phyllota phylicoides;astipulea=Phyllota luehmannii;ausfeldii=pedunculata;baeckeoides=gunnii subsp. gunnii;biloba=scabra;brachyphylla=Jennata brachyphylla;brachytropis=Grievea brachytropis;bracteata=linophylla;brunioides=Dillwynia brunioides;brunonis=Latrobea brunonis;calycina=Euchilus calycinus;cambagei=Almaleea cambagei;capitata=Urodon capitatus;clutiifolia=altissima;comosa=Phyllota phylicoides;conferta=Euchilus purpureus;cordata=juniperina;craigiana=Grievea craigiana;cunninghamii=spinosa;cymbifolia=Euchilus elachistus;daena=Euchilus daena;deanei=ferruginea;deltoidea=scabra;diemenica=pedunculata;diffusa=Phyllota diffusa;drummondii=Grievea brachytropis;elachista=Euchilus elachistus;elliptica=tuberculata;empetrifolia=Jennata empetrifolia;epacridea=procumbens;ericifolia=Jennata ericifolia;ericoides=Aotus ericoides;filifolia=laxiflora;forsythiana=juniperina;fuscata=involucrata;genistoides=Latrobea genistoides;georgii=Phyllota luehmannii;glaucescens=linophylla;heterochila=Euchilus obcordatus;hibbertioides=mollis;hypolampra=tuberculata;ilicifolia=Podolobium ilicifolium;incurvata=Almaleea incurvata;indira=Jennata indira;juncea=Viminaria juncea;kennyi=cuneata;lanata=villosa;lanceolata=Callistachys lanceolata;linearifolia=adunca;lycopodioides=Urodon dasyphyllus;montana=scabra;nana=Chorizema nanum;neurocalyx=Eutaxia neurocalyx;obcordata=daphnoides;obovata=altissima;ochreata=Loricobbia ochreata;ottonis=prostrata;oxalidifolia=spinosa;paludosa=Almaleea paludosa;pauciflora=Loricobbia pauciflora;phylicoides=Phyllota phylicoides;pimeleoides=dentata;pinifolia=Loricobbia pinifolia;plumosa=canescens;polygalifolia=flexilis;proteaeoides=stipularis;psoraleoides=stipularis;pteronioides=Jennata strobilifera;pubescens=hispidula;purpurea=Euchilus purpureus;quadricolor=laxiflora;quaerita=Euchilus obcordatus;racemulosa=villosa;radiata=Jennata radiata;readeriana=hispidula;recurvifolia=daltonii;reticulata=Loricobbia reticulata;retorta=Dillwynia retorta;rosea=subalpina;rosmarinacea=Aotus ericoides;rotundifolia=Euchilus rotundifolius;rubiifolia=Mirbelia rubiifolia;selaginoides=Stonesiella selaginoides;setigera=procumbens;skinneri=Loricobbia skinneri;spinulosa=Euchilus spinulosus;squarrosa=Phyllota squarrosa;staphyleoides=procumbens;stenophylla=microphylla;strobilifera=Jennata strobilifera;stuartiana=foliolosa;subumbellata=Almaleea subumbellata;sweetii=flexilis;sylvatica=Oxylobium pulteneae;tasmanica=gunnii subsp. gunnii;teretifolia=tenuifolia;ternata=spinosa;thymifolia=tuberculata;trinervia=blakelyi;uncinata=microphylla;urodon=Urodon capitatus;verruculosa=Jennata verruculosa;verticillata=Jennata empetrifolia;virgata=Aotus ericoides
+=Pulvinaria
+>lhotzkyana=Matelea lhotzkyana;stenoloba=Gonolobus rostratus
+=Pulvinatusia
+--txuegulaensis
+=Pulviniella
+>algida=Selaginella algida;bryopteris=Selaginella bryopteris;convoluta=Selaginella convoluta;digitata=Selaginella digitata;graniticola=Selaginella graniticola;gypsophila=Selaginella gypsophila;helicoclada=Selaginella helicoclada;imbricata=Selaginella imbricata;iridescens=Selaginella iridescens;nubigena=Selaginella nubigena;orientalichinensis=Selaginella orientalichinensis;pilifera=Selaginella pilifera;pseudotamariscina=Selaginella pseudotamariscina;pulvinata=Selaginella pulvinata;qinbashanica=Selaginella pulvinata subsp. qinbashanica;stauntoniana=Selaginella stauntoniana;tamariscina=Selaginella tamariscina
+=Pumilo
+>argyrolepis=Siloxerus multiflorus;preissii=Siloxerus multiflorus
+=Puna
+>bonnieae=Tephrocactus bonnieae;clavarioides=Maihueniopsis clavarioides;subterranea=Cumulopuntia subterranea
+=Punctillaria
+>cana=Pleiospilos compactus subsp. canus;compacta=Pleiospilos compactus;dekenahii=Pleiospilos compactus subsp. canus;magnipunctata=Pleiospilos compactus subsp. canus;optata=Pleiospilos compactus subsp. compactus;roodiae=Tanquana prismatica;sesquiuncialis=Pleiospilos compactus subsp. canus;sororia=Pleiospilos compactus subsp. sororius;× purpusii=Pleiospilos × purpusii
+=Punduana
+>volkameriifolia=Monosis volkameriifolia;vulgaris=Monosis volkameriifolia
+=Puneeria
+>coagulans=Withania coagulans
+=Punica
+7zdprotopunica
+9atgranatum
+>florida=granatum;grandiflora=granatum;legrellei=granatum;multiflora=granatum;nana=granatum;spinosa=granatum
+=Punicella
+>carinata=Balaustion pulcherrimum
+=Punjuba
+7zwracemiflora
+9awcallejasii;centiflora;foreroana;killipii;lehmannii
+>dependens=Zygia coccinea var. coccinea;josephi=lehmannii
+=Punotia
+>lagopus=Austrocylindropuntia lagopus
+=Puntia
+>stenocaulis=Endostemon stenocaulis
+=Pupalia
+1qsgrandiflora
+5cslappacea
+74drobecchii
+84smicrantha
++lappacea var. argyrophylla;lappacea var. glabrescens;lappacea var. lappacea;lappacea var. orbiculata;lappacea var. velutina
+?figarei
+>alopecurus=Cyathula cylindrica;atropurpurea=lappacea var. lappacea;brachystachys=lappacea var. velutina;braunii=Cyathula braunii;densiflora=Cyathula achyranthoides;distantiflora=lappacea var. velutina;echinata=lappacea var. lappacea;erecta=Sebsebea orthacantha;globosa=Cyathula uncinulata;holosericea=Cyathula uncinulata;huillensis=Cyathula cylindrica;mollis=lappacea var. velutina;natalensis=Cyathula natalensis;orbiculata=lappacea var. orbiculata;orthacantha=Sebsebea orthacantha;patula=lappacea var. lappacea;polycephala=Cyathula polycephala;prostrata=Cyathula prostrata;psilotrichoides=micrantha;remotiflora=Sericorema remotiflora;scandens=grandiflora;schimperiana=Cyathula cylindrica;sericea=lappacea var. velutina;sordida=Alternanthera pungens;styracifolia=lappacea var. lappacea;subfusca=Centema subfusca;thonningii=lappacea var. velutina;tomentosa=lappacea var. velutina;velutina=lappacea var. velutina
+=Pupilla
+>heterophylla=Justicia parahyba;lucida=Justicia luschnathii
+=Pupulinia
+1xwshuarii
+=Purdiaea
+--wbelizensis;bissei;cubensis;ekmanii;microphylla;moaensis;nipensis;ophiticola;parvifolia;shaferi;stenopetala;velutina
+7zwnutans
++cubensis var. albosepala;cubensis var. cubensis;nipensis subsp. maestrensis;nipensis subsp. nipensis;nipensis var. alainii;ophiticola var. oblongisepala;ophiticola var. ophiticola;stenopetala var. stenopetala;stenopetala var. stereosepala
+>angustifolia=stenopetala var. stenopetala;maestrensis=nipensis subsp. maestrensis;monodynama=cubensis var. cubensis;stereosepala=stenopetala var. stereosepala;weberbaueri=nutans
+=Purdieanthus
+74wpulcher
+>splendens=Lehmanniella splendens
+=Purgobulea
+>× serpentaria=Crassula × serpentaria
+=Purgosea
+>alooides=Crassula hemisphaerica;alpestris=Crassula alpestris;barbata=Crassula barbata;capitellata=Crassula capitella subsp. capitella;cephalophora=Crassula nudicaulis var. nudicaulis;ciliata=Crassula ciliata;concinna=Crassula ciliata;concinnella=Crassula ciliata;conspicua=Crassula tomentosa var. tomentosa;corymbosula=Crassula capitella subsp. thyrsiflora;corymbulosa=Crassula capitella subsp. thyrsiflora;cotyledonis=Crassula cotyledonis;crenulata=Crassula crenulata;debilis=Crassula thunbergiana subsp. thunbergiana;dentata=Crassula dentata;hemisphaerica=Crassula hemisphaerica;hirta=Crassula nudicaulis var. nudicaulis;ligulifolia=Crassula ciliata;linguifolia=Crassula tomentosa var. tomentosa;minima=Crassula dentata;montana=Crassula montana;obovata=Crassula obovata;orbicularis=Crassula orbicularis;pertusa=Crassula capitella subsp. thyrsiflora;pertusula=Crassula capitella subsp. thyrsiflora;punctata=Crassula capitella subsp. thyrsiflora;pyramidalis=Crassula pyramidalis;ramuliflora=Crassula obovata var. obovata;rupestris=Crassula rupestris;sediflora=Crassula sediflora;spicata=Crassula capitella subsp. capitella;tecta=Crassula tecta;thyrsiflora=Crassula capitella subsp. thyrsiflora;tomentosa=Crassula tomentosa;turrita=Crassula capitella subsp. thyrsiflora
+=Puria
+>trilobata=Cyphostemma trilobatum
+=Purkayasthaea
+>pseudomicropora=Beilschmiedia roxburghiana
+=Purkinjia
+>nodosa=Cordia gerascanthus
+=Purpurella
+?cleistopetala;hygrophila
+>albiflora=Pleroma hospitum;cleistoflora=Pleroma cleistoflorum;grossa=Chaetogastra grossa;hospita=Pleroma hospitum;itatiaiae=Pleroma itatiaiae;minutiflora=Pleroma minutiflorum;muricata=Chaetogastra grossa;reticulata=Chaetogastra grossa
+=Purpureostemon
+7xwciliatus
+=Purpusia
+>arizonica=Potentilla osterhoutii var. osterhoutii;osterhoutii=Potentilla osterhoutii;saxosa=Potentilla osterhoutii var. saxosa
+=Pursegloveia
+--waegis
+5cwburttii;imbakensis;minima;orientalis
+84washtonii;kazuyae
+=Purshia
+--uplicata
+7xdericifolia;subintegra
+7zdglandulosa
+7zttridentata
+9atstansburyana
+9aumexicana
+>alba=stansburyana;ciliata=Centranthera indica;hispida=Lithospermum virginianum;mollis=Lithospermum molle;pinkavae=subintegra;tigarea=tridentata
+=Pusaetha
+>abyssinica=Entada abyssinica;acaciifolia=Entada polystachia;africana=Entada africana;duparquetiana=Newtonia duparquetiana;entada=Entada polystachia;kirkii=Entada chrysostachys;polyphylla=Entada polyphylla;scandens=Entada phaseoloides;spicata=Adenopodia spicata;stuhlmannii=Entada stuhlmannii;sudanica=Entada africana;wahlbergii=Entada wahlbergii
+=Puschkinia
+0ntadvayana;avromanica;bilgineri;kurdistanica;latifolia;parvula;scilloides
++scilloides subsp. peshmenii;scilloides subsp. scilloides
+>dubia=Bellevalia spicata;hyacinthoides=scilloides subsp. scilloides;kurdica=bilgineri;libanotica=scilloides subsp. scilloides;peshmenii=scilloides subsp. peshmenii;sicula=scilloides subsp. scilloides
+=Pusillanthus
+--wpubescens;trichodes
+=Putoria
+>balearica=Plocama calabrica;brevifolia=Plocama brevifolia;calabrica=Plocama calabrica;cymosa=Plocama calabrica;foetida=Plocama calabrica;hispanica=Plocama calabrica;indica=Neanotis indica;microphylla=Plocama brevifolia subsp. brevifolia;tenella=Plocama brevifolia subsp. brevifolia
+=Putranjiva
+9asroxburghii
+9aumatsumurae
+9awformosana;zeylanica
+>amblyocarpa=roxburghii;integerrima=Drypetes integerrima;sphaerocarpa=roxburghii
+=Putterlickia
+--uneglecta
+1muretrospinosa
+7xdsaxatilis
+7xupyracantha;verrucosa
+=Putzeysia
+>gemmipara=Begonia gemmipara;rosea=Billia rosea
+=Puya
+--mguaramacalana;pendula
+--scolcaensis
+--uvallis-colcaensis
+4tmvenezuelana
+59mraimondii
+59uweddelliana
+5caalpicola;angulonis;angusta;araneosa;argentea;boyacana;cardenasii;cerrateana;clava-herculis;commixta;coriacea;ctenorhyncha;cuatrecasasii;exigua;fastuosa;ferox;fosteriana;gerd-muelleri;gutteana;herrerae;herzogii;hofstenii;humilis;laccata;leptostachya;lineata;lutheri;macbridei;medica;membranacea;meziana;mitis;nivalis;nutans;occidentalis;ponderosa;pratensis;pygmaea;ramonii;ramosissima;rauhii;reflexiflora;retrorsa;santanderensis;santosii;simulans;tovariana;tristis;volcanensis;werneriana;yakespala
+5cdalata;boliviensis;cahuachensis;glareosa;hoxeyi;laxa;potosina
+5cmantioquensis;cryptantha;farallonensis;goudotiana;hamata;harry-lutheri;loca;ochroleuca;roldanii;vestita
+5csdonneriana;elviragrossiae;hortensis;mucronata;pizarroana
+5ctalpestris
+5cuadscendens;alba;angelensis;aristeguietae;asplundii;assurgens;barkleyana;bermejana;bicolor;boopiensis;brachystachya;bravoi;brittoniana;cardonae;casmichensis;castellanosii;chilensis;claudiae;cochabambensis;coerulea;compacta;cristata;cylindrica;dasylirioides;densiflora;depauperata;dolichostrobila;dyckioides;entre-riosensis;erlenbachiana;eryngioides;ferreyrae;ferruginea;fiebrigii;fulgens;gargantae;gerdae;gilmartiniae;glabrescens;glandulosa;glaucovirens;glomerifera;gracilis;grandidens;grantii;grubbii;harmsii;hromadnikii;huancavelicae;hutchisonii;ibischii;iltisiana;isabellina;killipii;kuntzeana;lanata;lanuginosa;larae;lasiopoda;lilloi;llatensis;lokischmidtiae;longisepala;longistyla;lopezii;macropoda;macrura;maculata;mariae;micrantha;mima;minima;mirabilis;mollis;nana;nigrescens;nitida;novarae;obconica;olivacea;oxyantha;pachyphylla;parviflora;paupera;pearcei;penduliflora;pichinchae;pitcairnioides;prosanae;pseudoeryngioides;pusilla;pyramidata;reducta;riparia;robin-fosteri;roezlii;roseana;rusbyi;sagasteguii;sanctae-crucis;sanctae-martae;secunda;sehuencasensis;serranoensis;silvae-baccae;smithii;sodiroana;solomonii;spathacea;stenothyrsa;stipitata;strobilantha;textoragicolae;thomasiana;trollii;tunarensis;tyleriana;ugentiana;valida;vallo-grandensis;vargasiana;vasquezii;venusta;vervoorstii;weberbaueri;weberiana;westii;wurdackii;× berteroniana;× loxensis
+5cwaequatorialis;atra;brackeana;cajasensis;cleefii;cuevae;dichroa;dodsonii;exuta;floccosa;furfuracea;gigas;hirtzii;horrida;joergensenii;lehmanniana;longispina;navarroana;pattersoniae;tillii;ultima;wrightii
+5jmtrianae
+5jwgrafii
+9dutuberosa
++alpestris subsp. alpestris;alpestris subsp. zoellneri;coerulea var. coerulea;coerulea var. intermedia;coerulea var. monteroana;coerulea var. violacea;macbridei subsp. macbridei;macbridei subsp. yungayensis;santosii var. santosii;santosii var. verdensis
+?edulis;pastoensis;ramosa;× ventnorensis*
+>altensteinii=Pitcairnia altensteinii;augustae=Connellia augustae;bonplandiana=furfuracea;butcheriana=humilis;carnea=Pitcairnia carnea;coarctata=chilensis;copiapina=boliviensis;coquimbensis=venusta;echinotricha=ferruginea;flora=weberiana;formosa=spathacea;gaudichaudii=venusta;gigantea=gigas;grandiflora=ferruginea;guianensis=floccosa;gummifera=sodiroana;hauthalii=hofstenii;heterophylla=Pitcairnia heterophylla;lepidota=lineata;longifolia=Pitcairnia heterophylla;macrostachya=Pitcairnia altensteinii;maidifolia=Pitcairnia maidifolia;meridensis=floccosa;paniculata=coerulea var. intermedia;pectinata=roezlii;phelpsiae=Pitcairnia phelpsiae;pumila=alpestris subsp. alpestris;quelchii=Connellia quelchii;quetameensis=floccosa;quillotana=chilensis;recurvata=Pitcairnia recurvata;roraimae=Connellia quelchii;ruiziana=Pitcairnia lanuginosa;saxatilis=Encholirium spectabile;stenostele=reflexiflora;suberosa=chilensis;sulphurea=Pitcairnia wendlandii;violacea=coerulea var. violacea;virescens=Guzmania virescens;warszewiczii=Pitcairnia atrorubens;werdermannii=humilis;whytei=alpestris subsp. alpestris;woronowii=nitida
+=× Pucciphippsia
+---vacillans
+5caczukczorum

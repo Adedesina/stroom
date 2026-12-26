@@ -149,12 +149,6 @@ body.lensDown {
 .insp .row.opts button { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px var(--line); }
 .insp .row button.on, .insp .row.opts button.on { box-shadow: 0 0 0 1.5px var(--ink); }
 
-.pcOnly { display: none; }
-@media (max-width: 820px), (pointer: coarse) and (max-width: 1100px) {
-  .pcOnly { display: flex; position: fixed; inset: 0; z-index: 50; background: var(--bg); align-items: center; justify-content: center; padding: 28px; text-align: center; }
-  .pcOnly p { color: var(--mut); max-width: 300px; } .pcOnly a { text-decoration: underline; }
-}
-
 /* arriving from the Stroom front page: the wordmark lands here (cross-document view transition) */
 @view-transition { navigation: auto; }
 .vt-word { view-transition-name: rg-word; }
@@ -366,6 +360,9 @@ body.elev-on .tray, body.elev-on .tools, body.elev-on .levels, body.elev-on .tim
 .elev .ev-list #evRep { position: sticky; left: 0; z-index: 1; width: 118px; text-align: left; border-color: var(--ink); } #evRep b { font-weight: 600; } .elev .ev-list button.wide { width: 214px; height: auto; min-height: 56px; justify-content: flex-start; } .ev-list button.wide span { display: grid; gap: 1px; text-align: left; } .ev-list button.wide em { font-style: normal; color: #6b6c67; } .ev-list button.wide em.bad { color: var(--red); }
 #evCap.ev-went { margin-left: 0; }
 .ev-went { margin-left: auto; color: var(--red); } .ev-went button { padding: 3px 9px; margin-left: 4px; }
+/* The offer to put an entrance back stays in the row it is in: with wide letters it went to a line of its own and the drawing above lost that much height, just when it is looked at. The words before it give way. */
+body:not(.studio-on) .ev-o { container-type: inline-size; }
+@container (min-width: 880px) { .ev-h:has(> .ev-went) { flex-wrap: nowrap; white-space: nowrap; column-gap: 12px; } .ev-h:has(> .ev-went) > :is(label, .ev-went) { flex: none; } .ev-h:has(> .ev-went) > :is(span:first-child, .mut) { min-width: 0; overflow: hidden; text-overflow: ellipsis; } }
 .ev-note { padding: 5px 10px; margin-bottom: 6px; border-radius: 8px; background: rgba(17,18,17,.05); font-size: 12px; } .ev-up { font-size: 12px; display: flex; align-items: center; gap: 5px; } .ev-up[hidden] { display: none; }
 .ev-clash { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; margin-bottom: 6px; border-radius: 8px; background: #fbeae7; font-size: 12px; } .ev-clash b { font-weight: 500; color: var(--red); }
 

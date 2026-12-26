@@ -15,7 +15,7 @@ void main(){ px = rect.xy - pad + q * (rect.zw + 2. * pad); vec2 c = px / view *
 const FS = `#version 300 es
 precision highp float;
 in vec2 px; out vec4 o;
-uniform sampler2D src; uniform vec2 atlas, off, ptr, sun; uniform vec4 rect, lim;
+uniform sampler2D src; uniform vec2 atlas, off, ptr, sun; uniform vec4 rect, lim, page;
 uniform float dpr, rad, band, depth, bevel, index, mag, shift, disp, frost, efrost, sat, amb, spec, refl, absorb, glow, shadow, caustic, lo, hi, night, live, press, form, busy;
 const vec3 Y = vec3(.2126, .7152, .0722);
 float box(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return min(max(q.x, q.y), 0.) + length(max(q, 0.)) - r; }
@@ -69,7 +69,9 @@ void main(){
   if (night > .5) {      // white ink: the glass is tinted, like a lens for the sun, and only as much as the light behind it asks for. Over something dark it is quite clear.
     float T = min(1., L1 / max(la * 1.04, 1e-3)); even = c * T; float y = dot(even, Y) / L1, k = y > .8 ? .8 + .2 * (1. - exp((.8 - y) * 5.)) : y; even = L1 > .99 ? c : even * k / max(y, 1e-4);      // at no tint the body is the drawing itself
     float top = max(max(even.r, even.g), even.b); even = mix(even, vec3(dot(even, Y)), clamp((top - 1.) * 4., 0., 1.)) ;
-  } else even = mix(c, vec3(1.), L0);
+  } else even = mix(c, vec3(1.), page.a > 0. ? 0. : L0);
+  // a panel in the colour of the page (the shelf): what is drawn behind it goes faint, bare paper stays the paper it is. Still never darker than the ink can stand
+  if (page.a > 0.) { even = mix(even, page.rgb, page.a); if (night < .5) { float y0 = dot(even, Y); even = mix(even, vec3(1.), clamp((L0 - y0) / max(1. - y0, 1e-3), 0., 1.)); } }
   c = mix(c, even, mix(night > .5 ? .86 : .1, 1., ink));
   // light. A window to the upper left, its fainter echo where the light leaves the glass, and whatever the pointer lights up
   float key = dot(n, sun), lobe = pow(max(key, 0.), 2.6) + .62 * pow(max(-key, 0.), 4.) + .2, w1 = 1.05 * dpr, rim = smoothstep(w1, w1 * .25, abs(d - .75 * dpr)), in2 = smoothstep(E * .3, 0., abs(d - E * .6)) * pow(max(-key, 0.), 2.) * refl;
@@ -79,6 +81,7 @@ void main(){
   c -= (night > .5 ? 1.25 * smoothstep(.06, .5, la) : 1.) * spec * .13 * smoothstep(1.3 * dpr, 0., abs(d - 2.1 * dpr)) * (1. - .55 * pow(max(key, 0.), 2.));      // the hairline just inside the light, which is what shows on white
   o = vec4(enc(clamp(c, 0., 1.)), 1.) * cover * form + under * (1. - cover * form);
 }`;
+const lin = (v) => { v /= 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; };
 export class OpticShader {
   constructor(canvas) {
     this.cv = canvas; const gl = (this.gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })); this.ok = false; if (!gl) return;
@@ -94,19 +97,20 @@ export class OpticShader {
     canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); this.ok = false; this.onlost?.(); }); canvas.addEventListener('webglcontextrestored', () => { this.make(); this.onback?.(); });
   }
   // The parts of the drawing that lie behind glass, side by side in one small texture, each with a margin of what is around it
-  pack(list, cv, dpr) {
-    const M = Math.ceil(44 * dpr), W = 2048; let x = 0, y = 0, row = 0, w0 = 0; for (const q of list) {
-      const a = Math.max(0, Math.floor(q.r.x * dpr) - M), b = Math.max(0, Math.floor(q.r.y * dpr) - M), w = Math.max(1, Math.min(cv.width, Math.ceil((q.r.x + q.r.w) * dpr) + M) - a), h = Math.max(1, Math.min(cv.height, Math.ceil((q.r.y + q.r.h) * dpr) + M) - b);
+  // (the 3D view is drawn with fewer points while it moves: k says how many of its points go to one of ours)
+  pack(list, cv, dpr, k = 1) {
+    const cw = Math.round(cv.width / k), ch = Math.round(cv.height / k), M = Math.ceil(44 * dpr), W = 2048; let x = 0, y = 0, row = 0, w0 = 0; for (const q of list) {
+      const a = Math.max(0, Math.floor(q.r.x * dpr) - M), b = Math.max(0, Math.floor(q.r.y * dpr) - M), w = Math.max(1, Math.min(cw, Math.ceil((q.r.x + q.r.w) * dpr) + M) - a), h = Math.max(1, Math.min(ch, Math.ceil((q.r.y + q.r.h) * dpr) + M) - b);
       if (x && x + w > W) { x = 0; y += row; row = 0; } q.s = { a, b, w, h, x, y }; x += w; row = Math.max(row, h); w0 = Math.max(w0, x);
     }
     const up = (v) => Math.ceil(v / 256) * 256; return [up(w0), up(y + row)];
   }
-  source(list, cv, dpr) {
-    const gl = this.gl, [w, h] = this.pack(list, cv, dpr), A = this.atlas, g = this.ag; if (A.width < w || A.height < h || A.width * A.height > 3 * w * h) { A.width = w; A.height = h; }
-    g.globalCompositeOperation = 'copy'; g.globalCompositeOperation = 'source-over'; for (const { s } of list) g.drawImage(cv, s.a, s.b, s.w, s.h, s.x, s.y, s.w, s.h);
+  source(list, cv, dpr, wide = 0) {
+    const k = wide ? cv.width / Math.round(wide * dpr) : 1, gl = this.gl, [w, h] = this.pack(list, cv, dpr, k), A = this.atlas, g = this.ag; if (A.width < w || A.height < h || A.width * A.height > 3 * w * h) { A.width = w; A.height = h; }
+    g.globalCompositeOperation = 'copy'; g.globalCompositeOperation = 'source-over'; for (const { s } of list) g.drawImage(cv, s.a * k, s.b * k, s.w * k, s.h * k, s.x, s.y, s.w, s.h);
     const size = `${A.width}x${A.height}`; if (size !== this.size) { this.size = size; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, A); } else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, A); gl.generateMipmap(gl.TEXTURE_2D);
   }
-  draw(list, w, h, dpr, ptr, sun) {
+  draw(list, w, h, dpr, ptr, sun, paper = [255, 255, 255]) {
     const gl = this.gl, u = this.u, W = Math.round(w * dpr), H = Math.round(h * dpr); if (!this.ok) return; if (this.cv.width !== W || this.cv.height !== H) { this.cv.width = W; this.cv.height = H; }
     let q = null; if (this.timer && this.measure) { q = gl.createQuery(); gl.beginQuery(this.timer.TIME_ELAPSED_EXT, q); }
     gl.viewport(0, 0, W, H); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.view, W, H); gl.uniform1f(u.dpr, dpr); gl.uniform2f(u.ptr, ptr.x * dpr, ptr.y * dpr); gl.uniform2f(u.sun, sun[0], sun[1]); gl.uniform2f(u.atlas, this.atlas.width, this.atlas.height);
@@ -114,7 +118,7 @@ export class OpticShader {
       if (!s) continue; const F = (k, v) => gl.uniform1f(u[k], v), P = (k) => p[k] / 100;
       gl.uniform4f(u.rect, r.x * dpr, r.y * dpr, r.w * dpr, r.h * dpr); gl.uniform2f(u.off, s.x - s.a, s.y - s.b); gl.uniform4f(u.lim, s.x + 1, s.y + 1, s.x + s.w - 1, s.y + s.h - 1); F('pad', 34 * dpr);
       F('rad', radius * dpr); F('band', band * dpr); F('depth', p.depth * dpr); F('bevel', p.bevel * dpr); F('index', p.index); F('mag', P('magnify')); F('shift', p.shift); F('disp', P('dispersion')); F('frost', p.frost * dpr); F('efrost', Math.min(p.edgeFrost, p.frost) * dpr); F('sat', P('saturation')); F('amb', P('ambient'));
-      F('spec', P('specular')); F('refl', P('reflection')); F('absorb', P('absorb')); F('glow', P('glow')); F('shadow', P('shadow')); F('caustic', P('caustic')); F('lo', look.lo); F('hi', look.hi); F('night', look.mode === 'light' ? 1 : 0); F('live', live); F('press', press); F('form', form); F('busy', look.busy); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+      F('spec', P('specular')); F('refl', P('reflection')); F('absorb', P('absorb')); F('glow', P('glow')); F('shadow', P('shadow')); F('caustic', P('caustic')); F('lo', look.lo); F('hi', look.hi); F('night', look.mode === 'light' ? 1 : 0); F('live', live); F('press', press); F('form', form); F('busy', look.busy); gl.uniform4f(u.page, ...(p.page ? paper.map(lin) : [0, 0, 0]), p.page || 0); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     }
     if (q) { gl.endQuery(this.timer.TIME_ELAPSED_EXT); this.wait.push(q); while (this.wait.length && gl.getQueryParameter(this.wait[0], gl.QUERY_RESULT_AVAILABLE)) { const z = this.wait.shift(); if (!gl.getParameter(this.timer.GPU_DISJOINT_EXT)) this.gpu.push(gl.getQueryParameter(z, gl.QUERY_RESULT) / 1e6); gl.deleteQuery(z); } }
   }

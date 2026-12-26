@@ -116,9 +116,24 @@ Cut in poché in plan. IfcColumn with LoadBearing, profile, material and quantit
 - One table of numbers per shape, `numbersOf(sh, sec)`, feeds the tray, the card and the 3D drag. Add a number there and it shows in all of them.
 - Every change goes through `S.tryOp(op)` while it is dragged (nothing saved, the reason comes back if it cannot be) and `S.commit(op)` once at the end.
 - In 3D, Space held or two fingers turns the view. A drag that starts on nothing turns it too, when no way of drawing is on.
-- Below 820 px wide, and on a tablet up to 1100 px, the planner shows its own "needs a computer" notice, so the tool is not reachable on a phone.
+- Shapes are drawn by finger too, on a tablet and a phone (since 24 December 2026; `src/finger.js`).
 - The Column is built, with beams: `STRUCTURE.md`.
 - Tests: `SH21` to `SH69` in `tests/studio/run.py`, by real pointer and keys.
+
+## Built 24 December 2026: what it is made of, what it holds, floors that fit, trees
+- **Made of** (`mat` on a shape; the words are in the tray under *What it is*): plain, marble, dark stone, concrete, wood, steel, brass, glass. The look is the one a stair of that material has (`src/stairlook.js`).
+- **It holds** (`fill: { mat: 'soil' | 'gravel' | 'water', down }` on a cut): the hollow is filled up to `down` inches below its rim (1 in when nothing is typed). It is a solid of its own (`as: 'fill'`), in every view and in IFC. Deeper than the hollow is refused, with the reason.
+- **A floor that fits** (`fit: true`, `src/fitted.js`; what a new floor starts with): drawn right over everything, it is laid up to the foot of a stair, to walls (not across a doorway) and round a planter, and follows them when they are moved. *Right through* turns it off. A drawing from before has no `fit` and is as it was.
+- **Trees** (`src/treeform.js`, `trees.js`, `treelook.js`): a tree from the shelf is grown from its kind, height, crown and a seed: trunk, limbs and single leaves. It stands on what is under its trunk, so on the soil of its bed, and grows round the floors, walls, roof and stairs near it. Plan, 3D, section, elevation and IFC (`IfcGeographicElement`, VEGETATION) are of the one tree. In a section and in IFC its leaves are one closed crown. Trees placed before this keep their old look.
+- **A soft edge** for an opening in a ceiling (`soft`, inches, on a room that is open to below; `src/softedge.js`): the underside turns up into the opening in a quarter round. It is cut from the slab, stays square where a stair arrives, and runs out softly beside it.
+- Tests: `SR85` to `SR88`.
+
+## Built 23 December 2026: Offset
+The same outline, a set distance further in or out: `src/shapeoffset.js`, wrapped round the shape tool (`withOffset`), so that `shapetool.js` is as it was. One button in the tray and one key, **O**.
+- Pick a shape (or point at a flat face in 3D: the top of a solid, the side of a wall), O, then point or type how far, then how high. Further in, over a solid, it is a hollow in that solid alone; further out it stands by itself. `4in` Enter `3in` Enter is a planter with its bed.
+- What comes out is an outline like any other: circles stay circles, straight sides stay straight, a curve drawn through points stays a smooth curve through few points, never more than 1/16 in from the true distance. It is measured from the outline the solid has, not from a rougher picture of it.
+- Too far in for the shape to have an inside is said, with how far one can go, and nothing is made.
+- Clipper's own offset (`InflatePaths` of the port used here) gives wrong outlines on tight curves and is not used.
 
 ## Built 22 December 2026: what belongs together goes together
 - **What hangs on a solid** (a hole made for it alone, a piece joined to it; `hangsOn` in `shapes.js`) is moved, turned, copied and deleted with it. What was drawn on a face goes along when that face moves, by the arrow, a knob or a typed number (`carried`). A hole made for a wall goes with the wall.

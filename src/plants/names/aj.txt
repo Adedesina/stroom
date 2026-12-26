@@ -1,0 +1,39 @@
+=Ajania
+---abolinii;amphiseriacea;brachyantha;grubovii;hypoleuca;korovinii;latifolia;nitida;purpurea;semnanensis;sericea;tripinnatisecta;truncata
+--agracilis
+--tadenantha;breviloba;elegantula;fastigiata;flavida;junnanica;myriantha;pacifica;pallasiana;parviflora;potaninii;przewalskii;quercifolia;ramosa;remotipinna;rupestris;salicifolia;shiwogiku;trilobata
+5cakhartensis;nubigena;tenuifolia
+5mtvariifolia
+5ottrifida
+84ascharnhorstii;tibetica
+84tachilleoides;alabasica;fruticulosa;nematoloba
++shiwogiku var. kinokuniensis;shiwogiku var. shiwogiku
+?qiraica
+>aureoglobosa=fruticulosa;dentata=potaninii;furcata=Artemisia furcata;globularia=Artemisia globularia;glomerata=Artemisia glomerata;insulana=Artemisia furcata subsp. insulana;kokanica=Poljakanthema kokanica;leontopodioides=Artemisia glomerata;manshurica=variifolia;mutellina=khartensis;nana=potaninii;oresbia=myriantha;roborowskii=tenuifolia;senjavinensis=Artemisia senjavinensis
+=Ajaniopsis
+>penicilliformis=Artemisia penicilliformis
+=Ajax
+>abscissus=Narcissus abscissus;albicans=Narcissus pallidiflorus;albus=Narcissus moschatus;asturiensis=Narcissus cuneiflorus;bicolor=Narcissus bicolor;breviflos=Narcissus pseudonarcissus;cambricus=Narcissus pseudonarcissus;capax=Narcissus pseudonarcissus;cernuus=Narcissus moschatus;concolor=Narcissus hispanicus subsp. hispanicus;cuneiflorus=Narcissus cuneiflorus;cuneifolius=Narcissus pseudonarcissus;cyclamineus=Narcissus cyclamineus;fenestralis=Narcissus pseudonarcissus;festalis=Narcissus bicolor;festinus=Narcissus pseudonarcissus;gayi=Narcissus pseudonarcissus;glaucus=Narcissus hispanicus subsp. hispanicus;grandiflorus=Narcissus hispanicus subsp. hispanicus;hexangularis=Narcissus pseudonarcissus;hispanicus=Narcissus hispanicus;incomparabilis=Narcissus × incomparabilis;lacinularis=Narcissus hispanicus;lobularis=Narcissus pseudonarcissus;longiflorus=Narcissus moschatus;lorifolius=Narcissus bicolor;lusitanicus=Narcissus triandrus subsp. triandrus;luteus=Narcissus hispanicus subsp. hispanicus;macrolobus=Narcissus macrolobus;major=Narcissus hispanicus subsp. hispanicus;maximus=Narcissus bicolor;minimus=Narcissus minor;minor=Narcissus minor;montinus=Narcissus pseudonarcissus;moschatus=Narcissus moschatus;multicus=Narcissus pseudonarcissus;nanus=Narcissus minor;nobilis=Narcissus nobilis;obvallaris=Narcissus hispanicus subsp. hispanicus;parviflorus=Narcissus minor;patulus=Narcissus moschatus;platylobus=Narcissus pseudonarcissus;porrigens=Narcissus pseudonarcissus;praelongus=Narcissus pseudonarcissus;propinquus=Narcissus hispanicus;pseudonarcissus=Narcissus pseudonarcissus;pumilus=Narcissus minor;pygmaeus=Narcissus minor;radians=Narcissus pseudonarcissus;reflexa=Narcissus triandrus subsp. triandrus;rudbeckii=Narcissus pseudonarcissus;rugilobus=Narcissus bicolor;sabiniamus=Narcissus pseudonarcissus;serotinus=Narcissus abscissus;serratus=Narcissus pseudonarcissus;sexangularis=Narcissus pseudonarcissus;spurius=Narcissus hispanicus subsp. hispanicus;telamonius=Narcissus pseudonarcissus;tortuosus=Narcissus moschatus;tubaeflorus=Narcissus bicolor;tubulosus=Narcissus abscissus;× odorus=Narcissus × odorus
+=Ajuga
+--dophrydis
+--tmollis;rubrobracteosa;saxicola;spectabilis;× bastarda
+--uchasmophila;davisiana;sinuata
+04tovalifolia
+06tdecumbens;nipponensis;parviflora
+0cdarabica
+0ctchamaepitys
+0cuiva
+5cdgrandiflora
+5cmleucantha;novoguineensis
+5ctcampylantha;campylanthoides;ciliata;forrestii;genevensis;incisa;japonica;laxmannii;linearifolia;lobata;lupulina;makinoi;multiflora;nubigena;oblongata;orientalis;pantantha;piskoi;postii;pygmaea;pyramidalis;relicta;reptans;salicifolia;sciaphila;shikotanensis;tenorei;tsukubana;xylorrhiza;yesoensis;× adulterina;× hybrida;× mixta;× pseudopyramidalis
+5cuaustralis;bombycina;boninsimae;dictyocarpa;integrifolia;macrosperma;taiwanensis
+5odrobusta
+5otvestita
+84ddecaryana;oocephala
+84sflaccida
+84taustroiranica;chamaecistus;turkestanica;zakhoensis
++chamaecistus subsp. bamianica;chamaecistus subsp. chamaecistus;chamaecistus subsp. euphrasioides;chamaecistus subsp. multisecta;chamaecistus subsp. scoparia;chamaecistus subsp. tomentella;chamaecistus var. bachtiarica;chamaecistus var. heterophylla;chamaepitys subsp. chamaepitys;chamaepitys subsp. chia;chamaepitys subsp. cuneatifolia;chamaepitys subsp. cypria;chamaepitys subsp. euphratica;chamaepitys subsp. glareosa;chamaepitys subsp. laevigata;chamaepitys subsp. libanotica;chamaepitys subsp. mardinensis;chamaepitys subsp. mesogitana;chamaepitys subsp. palaestina;chamaepitys subsp. rechingeri;chamaepitys subsp. suffrutescens;chamaepitys subsp. tridactylites;ciliata var. chanetii;ciliata var. ciliata;ciliata var. glabrescens;ciliata var. hirta;ciliata var. villosior;decumbens var. decumbens;decumbens var. oblancifolia;macrosperma var. breviflora;macrosperma var. macrosperma;macrosperma var. thomsonii;multiflora var. multiflora;multiflora var. serotina;pyramidalis subsp. meonantha;pyramidalis subsp. pyramidalis
+?controversa;halacsyana;lucida;lycopsiformis;microphylla
+>abnormis=reptans;acaulis=tenorei;africana=Teucrium africanum;alba=integrifolia;alpestris=genevensis;alpicola=genevensis;alpina=pyramidalis subsp. pyramidalis;amurica=multiflora var. multiflora;arenosa=oblongata;argyrea=bombycina;astolonosa=pyramidalis subsp. pyramidalis;barrelieri=reptans;brachystemon=parviflora;bracteosa=integrifolia;breviproles=reptans;caespitosa=pyramidalis subsp. pyramidalis;calantha=ovalifolia;candolleana=reptans;capensis=Teucrium trifidum;chanetii=ciliata var. chanetii;chia=chamaepitys subsp. chia;comata=chamaepitys subsp. chia;crenata=integrifolia;cryptostylon=genevensis;cuneatifolia=chamaepitys subsp. cuneatifolia;densiflora=reptans;depressa=parviflora;devestita=decumbens var. decumbens;diemenica=australis;disticha=Anisomeles indica;elatior=dictyocarpa;euphrasioides=chamaecistus subsp. euphrasioides;fauriei=decumbens var. decumbens;foliosa=genevensis;formosana=Paraphlomis formosana;fruticosa=Anisomeles malabarica;furcata=Craniotome furcata;geniculata=macrosperma var. macrosperma;glabra=chamaepitys subsp. chia;glabrata=Anisomeles indica;glabrescens=decumbens var. decumbens;glabrifolia=genevensis;grosseserrata=japonica;grossidentata=japonica;hildebrandtii=robusta;humilis=Paraphlomis humilis;hyosciami=integrifolia;intermedia=chamaepitys subsp. chia;interrupta=genevensis;labordei=nipponensis;laevigata=chamaepitys subsp. laevigata;lanata=genevensis;lanosa=multiflora var. multiflora;latifolia=genevensis;laxa=Teucrium laxum;lycia=chamaepitys subsp. palaestina;mairei=forrestii;matsumurana=nipponensis;mesogitana=chamaepitys subsp. mesogitana;mollissima=Anisomeles indica;montana=genevensis;moschata=iva;multisecta=chamaecistus subsp. multisecta;nana=pyramidalis subsp. pyramidalis;nanti=reptans;occidentalis=pyramidalis subsp. meonantha;pachyrrhiza=linearifolia;palaestina=chamaepitys subsp. palaestina;pallescens=shikotanensis;pseudochia=chamaepitys subsp. chia;pseudoiva=iva;pumila=reptans;rechingeri=chamaepitys subsp. rechingeri;remota=integrifolia;repens=macrosperma var. macrosperma;rhodopea=salicifolia;rugosa=genevensis;rupestris=pyramidalis subsp. pyramidalis;scoparia=chamaecistus subsp. scoparia;sikkimensis=macrosperma var. macrosperma;stoloniflora=reptans;suffrutescens=chamaepitys subsp. suffrutescens;thomsonii=macrosperma var. thomsonii;tomentella=chamaecistus subsp. tomentella;tridactylites=chamaepitys subsp. tridactylites;tridentata=australis;trifida=chamaepitys subsp. chamaepitys;trifidifolia=chamaepitys subsp. chamaepitys;typica=nipponensis;vesiculifera=Bungea vesiculifera;virgata=australis;vulgaris=reptans;× borbasiana=× pseudopyramidalis;× fallax=× pseudopyramidalis;× hampeana=× pseudopyramidalis;× humilis=× pseudopyramidalis;× kerneri=× hybrida;× knafii=× adulterina;× perbracteata=× adulterina;× rotundifolia=× pseudopyramidalis
+=Ajugoides
+>humilis=Paraphlomis humilis

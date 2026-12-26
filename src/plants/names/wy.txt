@@ -1,0 +1,15 @@
+=Wycliffea
+?obovata
+>rotundifolia=Glinus oppositifolius var. keenanii
+=Wydleria
+>chilensis=Apium australe;humilis=Apium prostratum subsp. prostratum;portoricensis=Petroselinum crispum subsp. crispum
+=Wyethia
+---angustifolia;arizonica;glabra;helenioides;helianthoides;longicaulis;mollis
+--tamplexicaulis;sagittata
+5ct× cusickii
+?californica;× magna
+>bolanderi=Agnorhiza bolanderi;coriacea=Agnorhiza ovata;elata=Agnorhiza elata;foliosa=angustifolia;invenusta=Agnorhiza invenusta;lanceolata=amplexicaulis;major=amplexicaulis;mexicana=Vigethia mexicana;ovata=Agnorhiza ovata;reticulata=Agnorhiza reticulata;robusta=angustifolia;scabra=Scabrethia scabra;subresinosa=amplexicaulis
+=Wylia
+>australis=Scandix australis;grandiflora=Scandix australis subsp. grandiflora;hispanica=Scandix pecten-veneris subsp. hispanica;iberica=Scandix iberica;pecten-veneris=Scandix pecten-veneris;radians=Scandix australis subsp. grandiflora
+=Wyomingia
+>argentata=Erigeron argentatus;cana=Erigeron canus;cinerea=Erigeron pulcherrimus;pulcherrima=Erigeron pulcherrimus;tweedyana=Erigeron ochroleucus;vivax=Erigeron sparsifolius

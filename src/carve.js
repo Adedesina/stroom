@@ -15,6 +15,11 @@ import { shapeFoot } from './shapes.js';
 import { union, intersect, thickenSq, ringArea, CELL_IN } from './walls.js';
 import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
+import { stairCuts } from './stairwalls.js';
+import { askedOf, answered } from './fitted.js';
+import { softCuts } from './softedge.js';
+import { landOf } from './ground.js';
+import { grounded } from './groundbody.js';
 import { frame } from './openings.js';
 import { outline, facets } from './profile.js';
 import { framingOf } from './framing.js';
@@ -28,14 +33,14 @@ const box = (m) => by(m, 'box', () => boxOf(m)), meet = (a, b, e = 1e-3) => a.lo
 // All of a level's shapes: what shapesOn gives, and drawn: the bodies that are not hidden. Kept as long as every shape in it is the same object
 const seen = new WeakMap();
 export function shapesOf(state) {
-  const S = state?.shapes; if (!S) return NONE; const L = Object.values(S); if (!L.length) return NONE; const had = seen.get(S); if (had && had.L.length === L.length && had.L.every((x, i) => x === L[i]) && (!had.rough || (had.at === turn() && !isExact()))) return had.r;
-  const r = shapesOn(state); for (const b of r.bodies) if (b.mesh.rough) b.mesh.foot = b.ids.flatMap((id) => shapeFoot(S[id]).rings);      // not joined yet: its plan is only its outline
-  r.drawn = r.bodies.filter((b) => !b.hide).map((b) => ({ ...b, look: lookOf(b) })); seen.set(S, { L, r, at: turn(), rough: [...r.bodies, ...r.cuts].some((b) => b.mesh.rough) }); return r;
+  const S = state?.shapes; if (!S) return NONE; const L = Object.values(S); if (!L.length) return NONE; const had = seen.get(S), asked = askedOf(state), land = landOf(state); if (had && had.asked === asked && had.land === land && had.L.length === L.length && had.L.every((x, i) => x === L[i]) && (!had.rough || (had.at === turn() && !isExact()))) return had.r;
+  let r = asked ? answered(state, shapesOn(state)) : shapesOn(state); if (land || L.some((sh) => sh.ground)) r = grounded(state, r); for (const b of r.bodies) if (b.mesh.rough && !b.ground) b.mesh.foot = b.ids.flatMap((id) => shapeFoot(S[id]).rings);      // not joined yet: its plan is only its outline
+  r.drawn = r.bodies.filter((b) => !b.hide).map((b) => ({ ...b, look: lookOf(b) })); seen.set(S, { L, r, asked, land, at: turn(), rough: [...r.bodies, ...r.cuts].some((b) => b.mesh.rough) }); return r;
 }
 export const bodiesOf = (state) => shapesOf(state).drawn;
 // how a drawing treats it: a floor and a roof as slabs, what stands about in a room as furniture, glass as glass, a plain mass hatched
 // where it is cut and not solid ink: it can be as big as a building
-const lookOf = (b) => (b.mat === 'glass' ? 'glass' : b.as === 'floor' || b.as === 'roof' ? 'slab' : b.as === 'planter' || b.as === 'bench' ? 'furn' : b.as === 'mass' ? 'mass' : 'shape');
+const lookOf = (b) => (b.as === 'ground' ? `ground-${b.mat}` : b.as === 'fill' ? (b.mat === 'water' ? 'stair-paper' : 'stair-hatch') : b.mat === 'glass' ? 'glass' : b.as === 'floor' || b.as === 'roof' ? 'slab' : b.as === 'planter' || b.as === 'bench' ? 'furn' : b.as === 'mass' ? 'mass' : 'shape');
 
 // ---------- cutting ----------
 // A mesh less these cuts: [{ id, mesh }]. The same mesh if none touches it. faces[s].id says which cut made a surface. If it cannot be done it stays whole
@@ -128,7 +133,7 @@ export function roomOver(K, g, o) {
 const limited = new Map();
 // a beam that ends in a wall sits in a pocket of its own shape, cut in that wall alone (framing.js)
 export function cutLevel(state, geo, clearIn = null, { all = false } = {}) {
-  const { pockets } = framingOf(state), { cuts: own } = shapesOf(state), cuts = pockets.length ? [...own, ...pockets] : own, roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
+  const { pockets } = framingOf(state), own = [...shapesOf(state).cuts, ...stairCuts(state)], cuts = pockets.length ? [...own, ...pockets] : own, roofs = roofsOn(state); if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
     const W = [...geo.walls.values()], height = (g) => (g.w?.height != null ? Math.min(g.w.height, clearIn ?? Infinity) : clearIn ?? g.h), fit = fitOf(state, geo, height, all), top = (g) => fit?.top(g.id) ?? height(g), C = [], hit = new Map();
     for (const c of cuts) {
       const B = box(c.mesh), at = W.filter((g) => (!c.only || c.only.includes(g.id)) && B.lo[2] < top(g) && B.hi[2] > 0 && near(ringBox(whole(g)), B)); if (!at.length) continue; for (const g of at) hit.set(g.id, [...(hit.get(g.id) || []), c.id]);
@@ -150,8 +155,8 @@ export function piecesOf(geo, id, clearIn = null, fit = null) {      // fit: as 
 // A slab or a roof with its level's cuts taken out: its solids, or null if no cut touches it. what: 'slab' or 'roof'
 export const slabCuts = (state, what) => shapesOf(state).cuts.filter((c) => !c.only || c.only.includes(what));
 export function slabParts(state, rings, z0, z1, what = 'slab', smooth) {
-  if (!rings?.length || !READY) return null; const C = slabCuts(state, what).filter((c) => { const b = box(c.mesh); return b.lo[2] < z1 - 1e-3 && b.hi[2] > z0 + 1e-3; }); if (!C.length) return null;
-  const whole = slabMesh(rings, z0, z1, smooth), cut = whole.map((m) => carved(m, C)); return cut.every((m, i) => m === whole[i]) ? null : cut.filter((m) => m.t.length);
+  if (!rings?.length || !READY) return null; const soft = what === 'slab' ? softCuts(state, rings, z0, z1) : [], C = [...slabCuts(state, what), ...soft].filter((c) => { const b = box(c.mesh); return b.lo[2] < z1 - 1e-3 && b.hi[2] > z0 + 1e-3; }); if (!C.length) return null;
+  const whole = soft.length && !smooth ? by(rings, `soft${z0},${z1}`, () => raised(rings, z0, z1, (p, turn) => turn < 20).filter((m) => !m.say)) : slabMesh(rings, z0, z1, smooth), cut = whole.map((m) => carved(m, C)); return cut.every((m, i) => m === whole[i]) ? null : cut.filter((m) => m.t.length);
 }
 // the cuts that really take something out of it
 export const slabHits = (state, rings, z0, z1, what = 'slab') => { const W = rings?.length && READY ? slabMesh(rings, z0, z1) : []; return slabCuts(state, what).filter((c) => W.some((m) => carved(m, [c]) !== m && Math.abs(volume(carved(m, [c])) - volume(m)) > 1)); };

@@ -31,13 +31,12 @@ export const INKS = { sage: 0x80998a, teal: 0x1d4452, cobalt: 0x2a47c0, crimson:
 export const STYLES = {
   ink:       { label: 'Ink on Paper', ink: 0x111211, paper: 0xecebe8, surface: 'ink', fr: { lit: 0.0, shade: 0.13 }, furn: 'ink', lineScale: 0.9, detail: 'editorial' },      // the plan's own black on the plan's own paper
   editorial: { label: 'Editorial Monochrome', ink: 0x3a3b38, paper: 0xebe7e1, surface: 'ink', fr: { lit: 0.05, shade: 0.30 }, furn: 'accent', lineScale: 1.0, detail: 'editorial' },
-  blueprint: { label: 'Technical Blueprint', ink: 0xeef3ff, paper: 0x1f3f95, surface: 'ink', fr: { lit: 0.26, shade: 0.06 }, furn: 'ink', lineScale: 0.9, detail: 'editorial', dark: true },
   engraved:  { label: 'Engraved Illustration', ink: 0x2c3252, paper: 0xece8e0, surface: 'ink', fr: { lit: 0.03, shade: 0.26 }, furn: 'accent', lineScale: 0.85, detail: 'illustration' },
   chromatic: { label: 'Chromatic Massing', ink: 0x2a47c0, paper: 0xf2f1ee, surface: 'accent', fr: { lit: 0.18, shade: 0.62 }, furn: 'accent', lineScale: 1.0, detail: 'editorial' },
   graphite:  { label: 'Technical Graphite', ink: 0x3a3b38, paper: 0xe6e7e8, surface: 'ink', fr: { lit: 0.04, shade: 0.34 }, furn: 'ink', lineScale: 1.15, detail: 'working' },
   collage:   { label: 'Sectional Collage', ink: 0x4a4f86, paper: 0xe9e7ee, surface: 'ink', fr: { lit: 0.02, shade: 0.2 }, furn: 'accent', lineScale: 1.0, detail: 'illustration' },
 };
-export const STYLE_ORDER = ['ink', 'editorial', 'engraved', 'collage', 'chromatic', 'graphite', 'blueprint'];
+export const STYLE_ORDER = ['ink', 'editorial', 'engraved', 'collage', 'chromatic', 'graphite'];
 
 // ---- detail levels: what is drawn. Working stays light and fast; Illustration adds engraving. ----
 export const DETAILS = {

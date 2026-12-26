@@ -1,0 +1,12 @@
+=Gmelina
+--saustralis
+--wparnellii;tholicola
+1owuniflora
+6xsasiatica
+6zwphilippensis
+7zwchinensis;dalrympleana;elliptica;evoluta;racemosa
+8ctdelavayana
+9asarborea;leichhardtii
+9awbasifilum;fasciculiflora;hollrungii;lecomtei;ledermannii;lepidota;lignum-vitreum;magnifica;moluccana;neocaledonica;palawensis;papuana;peltata;salomonensis;schlechteri;sessilis;smithii;vitiensis
++palawensis subsp. celebica;palawensis subsp. palawensis;palawensis var. dinagatensis
+>annamensis=racemosa;attenuata=asiatica;balansae=chinensis;bracteata=philippensis;brassii=papuana;coromandelina=Canthium coromandelicum;finlaysoniana=philippensis;glandulosa=moluccana;hainanensis=racemosa;hystrix=philippensis;indica=Flacourtia indica;inermis=philippensis;integrifolia=elliptica;javanica=Flacourtia indica;lobata=asiatica;macrophylla=hollrungii;misoolensis=lepidota;montana=delavayana;oblongifolia=arborea;paniculata=asiatica;parvifolia=asiatica;rheedei=arborea;siamica=Wightia speciosissima;sinuata=arborea;speciosa=chinensis;speciosissima=Wightia speciosissima;szechwanensis=philippensis;tacabushia=Wightia speciosissima;thothathriana=philippensis;tomentosa=elliptica;tonkinensis=elliptica;villosa=elliptica
