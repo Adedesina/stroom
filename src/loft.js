@@ -159,8 +159,13 @@ export function triangulate(outer, holes = []) {
     const b = tries.find(([, i, j]) => inward(h[i], j) && !walls.some((w) => w.some((q, k) => hits(h[i], L[j], q, w[(k + 1) % w.length])))); if (!b) return null;
     const [, i, j] = b; L = [...L.slice(0, j + 1), ...h.slice(i), ...h.slice(0, i + 1), ...L.slice(j)];
   }
+  // A corner that lies on a slanting edge lands a hair past it once it is rounded, and an ear is then cut straight across what it belongs to. If the exact way ends so, once more: what is that close to an edge is on it
+  const T = ears(L, 0) || ears(L, HAIR); return T && Math.abs(T.got - want) <= 1e-6 * Math.max(1, Math.abs(want)) ? T.out : null;
+}
+const HAIR = 1e-3;      // inches
+function ears(from, hair) {
   // Each corner keeps what was worked out about it: a cut changes only the two corners beside it, and a corner that is free stays free
-  const out = []; let got = 0; const K = [], Q = [], free = L.map(() => false);
+  const L = from.slice(), out = [], K = [], Q = [], free = L.map(() => false), len = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]), same = (a, b) => Math.abs(a[0] - b[0]) < (hair || 1e-9) && Math.abs(a[1] - b[1]) < (hair || 1e-9); let got = 0;
   const know = (i) => { const n = L.length, a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], k = cross(a, b, c), l = Math.max((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2, (c[0] - b[0]) ** 2 + (c[1] - b[1]) ** 2, (a[0] - c[0]) ** 2 + (a[1] - c[1]) ** 2); K[i] = k; Q[i] = l ? k / l : 0; free[i] = false; };
   L.forEach((_, i) => know(i));
   while (L.length > 2) {
@@ -168,16 +173,18 @@ export function triangulate(outer, holes = []) {
     for (let i = 0; i < n; i++) {
       if (K[i] < -1e-9 || (at >= 0 && Q[i] <= Q[at])) continue;
       if (!free[i]) {
-        const a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], x0 = Math.min(a[0], b[0], c[0]), x1 = Math.max(a[0], b[0], c[0]), y0 = Math.min(a[1], b[1], c[1]), y1 = Math.max(a[1], b[1], c[1]); let ok = true;
-        for (const p of L) if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 && !same(p, a) && !same(p, b) && !same(p, c) && cross(a, b, p) >= -1e-9 && cross(b, c, p) >= -1e-9 && cross(c, a, p) >= -1e-9) { ok = false; break; }
+        const a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], x0 = Math.min(a[0], b[0], c[0]) - hair, x1 = Math.max(a[0], b[0], c[0]) + hair, y0 = Math.min(a[1], b[1], c[1]) - hair, y1 = Math.max(a[1], b[1], c[1]) + hair, [u, v, w] = hair ? [len(a, b) * hair, len(b, c) * hair, len(c, a) * hair] : [1e-9, 1e-9, 1e-9]; let ok = true;
+        for (const p of L) if (p[0] >= x0 && p[0] <= x1 && p[1] >= y0 && p[1] <= y1 && !same(p, a) && !same(p, b) && !same(p, c) && cross(a, b, p) >= -u && cross(b, c, p) >= -v && cross(c, a, p) >= -w) { ok = false; break; }
         if (!ok) continue; free[i] = true;
       }
       at = i; if (Q[i] > 0.3) break;
     }
+    // nothing left to cut but a sliver: the thinnest one, if it is no thicker than a hair, is closed as flat
+    if (at < 0 && hair) { let thin = hair; for (let i = 0; i < n; i++) { const a = L[(i + n - 1) % n], b = L[i], c = L[(i + 1) % n], d = Math.abs(K[i]) / (Math.max(len(a, b), len(b, c), len(c, a)) || 1); if (d < thin) { thin = d; at = i; } } }
     if (at < 0) return null; out.push([L[(at + n - 1) % n][2], L[at][2], L[(at + 1) % n][2]]); got += K[at] / 2;
     for (const q of [L, K, Q, free]) q.splice(at, 1); if (L.length > 2) { know(at % L.length); know((at + L.length - 1) % L.length); }
   }
-  return Math.abs(got - want) <= 1e-6 * Math.max(1, Math.abs(want)) ? out : null;
+  return { out, got };
 }
 
 // ---------- meshes ----------
