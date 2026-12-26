@@ -24,6 +24,7 @@ import { doubted } from './heights.js';
 import { openLotMap } from './lotmap.js';
 import * as ax from './axes.js';
 import { GARAGE, bowAt, tooBent } from './garage.js';
+import { bestWay } from './sidedoor.js';
 import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
 import { aimAt, canHost, hostAt, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
@@ -884,7 +885,7 @@ function placeOpening(kind, id, p) {
   for (const w of Object.values(state.walls)) { const c = closest(centerline(w), q), d = c.d - (w.id === o.wall ? 0.5 : 0); if (c.d < reach && d < bd) { bd = d; target = w; } }
   if (!target) return null;
   const F = frame(target), pl = placeOn(state, target.id, F.along(q), o.width, { skip: id, tol: 8 / view.scale });
-  if (!pl) return { none: target.id }; if (o.up && target.id !== o.wall && bentIn(target.id, pl.s, o.width)) return { none: target.id, why: BENT };
+  if (!pl) return { none: target.id }; if (o.up && o.up !== 'slider' && target.id !== o.wall && bentIn(target.id, pl.s, o.width)) return { none: target.id, why: BENT };
   const set = { wall: target.id, s: Math.round(pl.s * 1e6) / 1e6 };
   return { op: { t: kind === 'door' ? 'setDoor' : 'setWin', id, set, label: `Moved a ${kind}` }, dims: dimsFor(F, pl, o.width) };
 }
@@ -901,20 +902,20 @@ function headMost(o, s = state) {
   const w = s.walls[o.wall], H = w ? Math.min(wallHs(s, w), s.clearH ?? 1e4) : 96; if (!w) return H; const K = cutLevel(s, A.geo, s.clearH ?? null, { all: true }), r = K?.fit ? roomOver(K, A.geo.walls.get(w.id), o) : null; return r == null ? H : Math.floor((o.head + r) * 8 + 1e-3) / 8;
 }
 // what the Opening tray holds, as the edit that puts it at sc along a wall. null: no room there
-const bentIn = (wallId, s, width) => { const w = state.walls[wallId]; return isCurved(w) && tooBent(bowAt(frame(w), s, width)); }, BENT = 'A garage door is straight and this wall curves. Put it on a straight wall';
+const bentIn = (wallId, s, width) => { const w = state.walls[wallId]; return isCurved(w) && tooBent(bowAt(frame(w), s, width)); }, BENT = 'This garage door is straight and the wall curves. Pick Side-sliding, which follows the wall';
 function inOp(kind, wallId, sc, id, tol = 8 / view.scale) {
-  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol }); if (!pl || (kind === 'garage' && bentIn(wallId, pl.s, width))) return null;
+  const w = state.walls[wallId], n = ui.openNext?.[kind]; if (!w || !n) return null; const width = n.width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol }); if (!pl || (kind === 'garage' && n.up !== 'slider' && bentIn(wallId, pl.s, width))) return null;
   if (kind === 'door') return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: 1, hinge: 0 };
   if (kind === 'garage') {      // it opens into the room: the side of the wall that has one, when only one side does
     const F = frame(w), f = F.at(pl.s + width / 2), k = wallT(w) / 2 + 2, has = [1, -1].map((e) => { const r = roomUnder({ x: f.p[0] + f.n[0] * k * e, y: f.p[1] + f.n[1] * k * e }); return !!r && !r.out; });
-    return { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: has[1] && !has[0] ? -1 : 1, hinge: 0, up: n.up, head: Math.min(n.head, Math.max(60, headMost({ wall: wallId, s: pl.s, width, sill: 0, head: n.head }))) };
+    const d = { t: 'addDoor', id, wall: wallId, s: pl.s, width, swing: has[1] && !has[0] ? -1 : 1, hinge: 0, up: n.up, head: Math.min(n.head, Math.max(60, headMost({ wall: wallId, s: pl.s, width, sill: 0, head: n.head }))) }; if (n.up === 'slider') d.hinge = bestWay(state, d); return d;
   }
   // an opening in a guard or another wall lower than a person is a gap: there is no wall over it for an arch to spring in
   const head = Math.max(n.sill + 6, Math.min(n.head, headMost({ wall: wallId, s: pl.s, width, sill: n.sill, head: n.head }))), gap = w.kind === 'guard' || wallHs(state, w) < lv.COVER_MIN;
   return { t: 'addWin', id, wall: wallId, s: pl.s, width, sill: n.sill, head, glaze: 'curved', ...(kind === 'arch' ? { fill: 'none', ...(gap ? {} : { shape: { k: 'arch', rise: Math.min(n.width / 2, head - n.sill) } }) } : {}) };
 }
 // why there is none
-function noIn(kind, wallId, sc) { const width = ui.openNext[kind].width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 0 }); return kind === 'garage' && pl && bentIn(wallId, pl.s, width) ? BENT : `No room for ${kind === 'arch' ? 'an arch' : kind === 'garage' ? 'a garage door' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`; }
+function noIn(kind, wallId, sc) { const width = ui.openNext[kind].width / CELL_IN, pl = placeOn(state, wallId, sc, width, { tol: 0 }); return kind === 'garage' && ui.openNext.garage.up !== 'slider' && pl && bentIn(wallId, pl.s, width) ? BENT : `No room for ${kind === 'arch' ? 'an arch' : kind === 'garage' ? 'a garage door' : `a ${kind}`} ${fmtIn(ui.openNext[kind].width)} wide on this wall`; }
 const noLift = () => `No room for a lift door ${fmtIn(ui.liftLast?.door || liftDefaults().door)} wide on this wall`;
 // The same two, square on (elevation.js): from is the side one looks from, 1 for the wall's own normal. A lift opens to whoever looks, so its shaft stands behind the wall
 function putIn(kind, wallId, sc, id, from, tol) {
@@ -2852,6 +2853,7 @@ const api = {
   turnBad: (id, v) => { if (ui.slow > 40) return false; const m = turnWhy; if (m.rev !== ui.rev || m.id !== id) Object.assign(m, { rev: ui.rev, id, by: {} }); const f = state.furn[id], q = (((Math.round(v / 90) % 4) + 4) % 4); if (!f || q === f.rot) return false; if (m.by[q] === undefined) { const op = turned([id], (q - f.rot) * 90), s = cloneState(state); if (op) applyOp(s, stamp(op)); const old = new Set(A.checks.map((c) => c.key)), c = op && analyze(s, aopts(s)).checks.find((x) => x.level === 'hard' && x.furn === id && !old.has(x.key)); m.by[q] = c ? 'does not fit' : false; } return m.by[q]; },
   axes: () => ax.axesPref(project), chooseMode, setAxes, pickAxes: (k) => { ui.axesPick = !k || ui.axesPick === k ? null : k; ui.axesPts = null; ui.axesHover = null; if (k) setTool('select'); paint(); },
   wallGaps: (id) => { const P = centerline(state.walls[id]), near = (a, b, n = 6) => Math.min(...Array.from({ length: n + 1 }, (_, i) => closest(P, [a[0] + ((b[0] - a[0]) * i) / n, a[1] + ((b[1] - a[1]) * i) / n]).d)); return A.furn.map((f) => { const R = rectOf(f.draw); return { name: names[f.f.sym] || f.def.name, d: Math.min(...R.map((a, i) => near(a, R[(i + 1) % 4]))) * CELL_IN }; }); },
+  bestWay: (o) => bestWay(state, o),
   openOp: (id, k, v) => { const door = !!state.doors[id], o = state.doors[id] || state.wins[id]; if (k !== 'width') { if (door) return o.up && k === 'head' && v >= 60 ? { t: 'setDoor', id, set: { head: v }, label: `Garage door height ${fmtIn(v)}` } : null; const n = { sill: o.sill, head: o.head, [k]: v }; if (n.head - n.sill < 6) return null; return { t: 'setWin', id, set: { [k]: v, ...(o.shape?.rise > n.head - n.sill ? { shape: { ...o.shape, rise: n.head - n.sill } } : {}) }, label: `Changed a ${k}` }; } const w = v / CELL_IN, pl = placeOn(state, o.wall, o.s + o.width / 2, w, { skip: id, tol: 0, free: true }); return pl && { t: door ? 'setDoor' : 'setWin', id, set: { width: w, s: pl.s, ...(o.shape?.rise ? { shape: { ...o.shape, rise: Math.min(o.head - o.sill, (o.shape.rise * w) / o.width) } } : {}) }, label: `${door ? 'Door' : 'Opening'} width ${fmtIn(v)}` }; },
   headMost: (o) => headMost(o),
   openBad: (id, v) => { const o = state.doors[id] || state.wins[id]; return o && !placeOn(state, o.wall, o.s + o.width / 2, v / CELL_IN, { skip: id, tol: 0, free: true }) ? 'does not fit on this wall' : false; },

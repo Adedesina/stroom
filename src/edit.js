@@ -93,7 +93,7 @@ export function mirrorOp(s, ids, axis = 'x') {
   const P = parts(s, ids);
   // a door alone mirrors in place: it swaps the hinge to the other jamb (the same as flipping its hinge)
   const only = !P.walls.length && !P.furn.length && !P.stairs.length && !P.shapes.length && !P.members.length && !P.cases.length;
-  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up)) return { error: 'A garage door is the same either way round' };
+  if (only && P.doors.length && P.doors.every((id) => s.doors[id].up && s.doors[id].up !== 'slider')) return { error: 'A garage door is the same either way round' };
   if (only && P.doors.length) return { op: { t: 'batch', ops: P.doors.map((id) => ({ t: 'setDoor', id, set: { hinge: 1 - s.doors[id].hinge } })), label: 'Mirrored a door' } };
   if (only) return { error: 'A window is the same either way round' };
   const cx = Math.round(b.cx * 2) / 2, cy = Math.round(b.cy * 2) / 2;
