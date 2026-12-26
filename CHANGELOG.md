@@ -1,5 +1,9 @@
 # Changelog
 
+## 26 Dec 2026 · No lawn goes missing
+- **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
+- **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
+
 ## Not released yet · a garage door that slides to the side
 
 - **Side-sliding** is a fourth way for a garage door to open. Upright laths run on a track along the inside of the wall, so nothing hangs under the ceiling.
