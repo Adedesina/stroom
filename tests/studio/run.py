@@ -4792,6 +4792,18 @@ def _(a):
     u = a.ev("""(async () => { const K = await import('/src/skin.js'), out = [[0, 0], [40, 0], [40, 40], [0, 40]], sq = [[[0, 0], [40, 0], [40, 30], [0, 30]]], e = (a, b, more) => ({ a, b, out: 1, worn: true, low: false, high: true, look: { color: '#b5654a' }, ...more }), r = (E) => K.soffit([out], sq, E), n = (q) => q && [q.look.color, Math.round(Math.abs(q.rings.reduce((s, R) => s + R.reduce((m, p, i) => { const b = R[(i + 1) % R.length]; return m + p[0] * b[1] - b[0] * p[1]; }, 0) / 2, 0)))];
       return [n(r([e([0, 40], [40, 40]), e([0, 0], [40, 0], { low: true, look: { color: '#111111' } })])), n(r([e([0, 40], [40, 40], { look: { frame: null } })])), n(r([e([0, 40], [40, 40], { high: false })])), n(K.soffit([out], [out], [e([0, 40], [40, 40])]))]; })()"""); o['underneath'] = u == [['#b5654a', 400], None, None, None] or u; o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+@test('BW12', 'In the picture itself: bricks, siding and tiles show their joints and a smooth wall has none; a painted wall is seen through a glass guard before it')
+def _(a):
+    import base64; two_up(a); o = {}; a.key('Escape'); a.ev("(__rg.switchLevel(__rg.project.levelOrder[0]), __rg.commit({ t: 'addWall', id: 'gd', x1: 24, y1: 44, x2: 52, y2: 44, height: 42, thick: 1, kind: 'glass' }), 0)"); a.w(600); a.key('3'); a.w(1200)
+    a.p.locator('.tac [data-k=inside]').click(); a.w(700); a.p.click('#sOutside'); a.w(900); s_ = a.st('walls')['s']['y1'] * 6 + 4
+    def line(x, z0, z1):      # the picture along a slanting line on the south face
+        at = a.ev('([x, y, z, q]) => [[x, z], [x + q - z, q]].map(([u, h]) => __rg.v3d.toClient([u, y, h]))', [x, s_, z0, z1]); s = base64.b64encode(a.p.screenshot(timeout=20000)).decode()
+        return a.ev("""async ([s, [p, q]]) => { const m = await createImageBitmap(await (await fetch('data:image/png;base64,' + s)).blob()), c = new OffscreenCanvas(m.width, m.height).getContext('2d'); c.drawImage(m, 0, 0); return Array.from({ length: 60 }, (_, i) => [...c.getImageData(Math.round(p[0] + (q[0] - p[0]) * i / 59), Math.round(p[1] + (q[1] - p[1]) * i / 59), 1, 1).data].slice(0, 3)); }""", [s, at])
+    rough = lambda L: sum(abs(L[i][1] - L[i - 1][1]) for i in range(1, len(L)))
+    def face(k, course): a.ev("([k, c]) => (__rg.commit({ t: 'editWall', id: 's', set: { look: { ...__rg.state.walls.s.look, face: k, course: c } }, carry: false }), 0)", [k, course]); a.w(1000); return rough(line(200, 70, 90))
+    n = {k: face(k, c) for k, c in (('plain', 0), ('brick', 2.67), ('lap', 6), ('tile', 10))}; a.shot('BW12'); o['smooth has none'] = n['plain'] < 40 or n; o['the others do'] = all(n[k] > n['plain'] + 40 for k in ('brick', 'lap', 'tile')) or n
+    q = line(200, 12, 24); o['seen through the guard'] = all(p[0] > p[2] + 12 for p in q) or q[::12]; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 @test('BW11', 'Seen from the street, the floor of a storey that stands out over the one below is painted underneath, and white again when its walls have no paint')
 def _(a):
     two_up(a); o = {}; a.key('Escape'); a.ev("""(() => { __rg.switchLevel(__rg.project.levelOrder[1]); const ops = Object.values(__rg.state.walls).map((w) => ({ t: 'editWall', id: w.id, carry: false, set: { ...(w.y1 === 32 ? { y1: 56 } : {}), ...(w.y2 === 32 ? { y2: 56 } : {}) } })).filter((q) => Object.keys(q.set).length); __rg.commit({ t: 'batch', ops, label: 'x' }); return ops.length; })()"""); a.w(600); a.key('3'); a.w(1200)

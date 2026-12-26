@@ -13,6 +13,7 @@
 - A floor that stands out over the storey below wears the paint of its walls underneath too, so no white floor shows from the street.
 - The sides of a hole cut in a painted roof or shape wear its paint.
 - **Go outside.** In 3D, Stand inside has a button that puts you on the ground before a corner of the building. Press again to go round it, then walk and look as you do indoors.
+- **Fixed: bricks, siding and shingles had lost their joints in 3D**, and painted walls looked flat. A wall of glass in a painted house can be seen through again.
 - Known gaps: the paint over a floor's edge is in 3D only. In a section and in an IFC file the floor still reaches the outside, unless the wall runs past it. What rests on a column above the first floor it passes is not counted yet. Edges can be made round on shapes you draw, not yet on the floor that comes with a level.
 
 ## 26 Dec 2026 · carved windows, and your own streets
