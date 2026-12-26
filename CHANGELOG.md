@@ -1,5 +1,12 @@
 # Changelog
 
+## 26 Dec 2026 · Phones: more room to draw
+- **A phone on its side has room to draw.** The settings of a tool stand at the left and slide up and down, the tools lie in one row, and the drawing has the rest. The card of what you pick stands at the other end, off the tools.
+- **A card that opens under your finger no longer takes the same tap.** It used to open the keyboard, or change a size you did not mean to touch.
+- **Two fingers zoom the drawing, never the page.** The tools used to leave the screen when the fingers were on a panel.
+- **Repeat this floor**: type 4 and you get 4. It used to put the 4 behind the 1.
+- By finger, opening Furniture or Garden no longer brings up the keyboard. It comes when you tap the search field.
+
 ## 26 Dec 2026 · Furniture that looks drawn by hand, floors, and walls you cannot push through
 
 - **Furniture has real bodies in 3D.** It used to be grey blocks. Beds have a headboard, pillows and a folded duvet, sofas have cushions on legs, desks have a screen and a lamp, tables stand on legs with a vase on top, shelves hold books, and basins have taps. They are light: a house with 47 pieces comes to about 85,000 triangles.

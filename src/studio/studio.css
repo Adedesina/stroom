@@ -525,7 +525,8 @@ body.mist:has(#elev) #plan { visibility: hidden; }
 .studio .fing .go { height: 44px; min-width: 96px; margin: 0; border: 0; border-radius: 22px; padding: 0 22px; background: #111211; color: #fff !important; font: 600 15px/44px var(--sans); box-shadow: 0 2px 10px rgba(17, 18, 17, .22); } .night .studio .fing .go, .studio.dark .fing .go { background: #fff; color: #111211 !important; }
 .studio .fing .fi { width: 190px; height: 44px; margin: 0; padding: 0 16px; border-radius: 22px; text-align: left; font: 500 16px/44px var(--sans); background: #fff; color: #111211; box-shadow: 0 2px 10px rgba(17, 18, 17, .22); }
 .studio .kn-v { cursor: text; }
-@media (pointer: coarse) { .studio .fi, .studio .kn-in, .studio .find { font-size: 16px; } }      /* below 16 px an iPad zooms the page when a field is tapped */
+html, body { touch-action: pan-x pan-y; }      /* two fingers zoom the drawing, not the page */
+@media (pointer: coarse) { .studio .fi, .studio .kn-in, .studio .find, .studio .sheet-b :is(input:not([type=range], [type=checkbox], [type=color]), select, textarea) { font-size: 16px !important; } }      /* below 16 px an iPad zooms the page when a field is tapped */
 @media (max-width: 1100px) { .studio .home .lvl .quiet { display: inline; } }
 @media (max-width: 860px) {
   .studio .tac { left: 8px !important; right: 8px; max-width: none; width: auto; } .studio .tray-r { justify-content: safe center; padding: 9px 0 3px; margin-top: -7px; } .studio .tac-view .day-r { overflow-x: auto; scrollbar-width: none; justify-content: safe center; } .studio .tac-view .day-r > * { flex: none; } .studio .tr-in { min-width: 0; grid-template-columns: minmax(0, 1fr); } .studio .tray-r > *, .studio .tac .mid > * { flex: none; }
@@ -539,6 +540,19 @@ body.mist:has(#elev) #plan { visibility: hidden; }
   body .studio.tactile ~ .say { top: 60px; width: max-content; max-width: calc(100vw - 24px); } .studio .tac { bottom: 116px; } .studio .shelf-p { bottom: 116px; }
   .studio .ctx, .studio .ctx.more { width: calc(100vw - 16px); padding: 11px 14px 9px; } .studio .ctx .fs { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 22px; } .studio .ctx.more .fs { grid-template-columns: minmax(0, 1fr); } .studio:has(.tac) .ctx:not(.more) .fs { display: none; } .studio .ctx .fi { width: 84px; }
 }
+
+/* a phone on its side (Studio.low): the tray stands at the left and slides up and down, so the drawing keeps the height of the window */
+.studio.low .home, .studio.low .views { top: 8px; } .studio.low .home { left: 8px; } .studio.low .views { right: 8px; }
+.studio.low .dock { bottom: 6px; width: calc(100vw - 16px); height: 50px; padding: 2px 5px; } .studio.low .dock .ti { flex: 1 1 0; width: auto; min-width: 0; } .studio.low .dock .ti > span { font-size: 9px; letter-spacing: -.02em; }
+.studio.low :is(.tac, .shelf-p) { top: 58px; bottom: 64px; left: 8px !important; right: auto; translate: none; width: 244px; max-width: none; padding: 0; overflow: hidden; }
+.studio.low .tac > .tr-in { height: 100%; box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 10px 8px; display: flex; flex-direction: column; flex-wrap: nowrap; align-items: stretch; } .studio.low .tac > .tr-in > * { flex: none; } .studio.low .start-p { top: 56px; }
+.studio.low .tac .tray-r { flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 12px 10px; min-height: 0; margin: 0; padding: 0; overflow: visible; } .studio.low .tac .tray-r > * { max-width: 100%; } .studio.low .tac .tr-f { white-space: normal; order: -1; }
+.studio.low .tac :is(.mid, .tls) { flex-wrap: wrap; justify-content: center; min-width: 0; } .studio.low .tac .mid { gap: 10px 6px; } .studio.low .tac .kn { min-width: 0; } .studio.low .tac-wall .tls:not(.three-r) .tile { width: 54px; } .studio.low .tac > .tr-in { padding-bottom: 18px; }
+.studio.low .tac-view .day-r { flex-wrap: wrap; overflow: visible; } .studio.low .tac-view .day-cv { width: 216px !important; } .studio.low:has(.tac) .rd { display: none; }
+.studio.low .tac-light canvas.sh { zoom: .8; } .studio.low .tac-view .wds { flex-wrap: wrap; grid-template-columns: repeat(3, auto) !important; }
+.studio.low .ctx, .studio.low .ctx.more, .studio.low .ctx.full { width: 226px; max-height: calc(100vh - 122px); box-sizing: border-box; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: none; padding: 11px 14px; } .studio.low .ctx.more .more-b { max-height: none; } .studio.low .ctx .ins > h3 { order: -2; } .studio.low .ctx .ins > .acts { order: -1; }
+.studio.low .shelf-p .shelf { height: 100%; box-sizing: border-box; padding: 8px 10px; } .studio.low .shelf-p .shelf-top .search { flex: 1; width: auto; margin: 0; } .studio.low .shelf-p .shelf:not(.low) .shelf-top .sp, .studio.low .shelf-p .shelf:not(.low) .shelf-top .sp ~ .b:not(:last-child) { display: none; } .studio.low .shelf-p .shelf > .now { display: none; } .studio.low .shelf-p .shelf:not(.low) .pc canvas { zoom: .62; } .studio.low .shelf.grid .pieces { grid-template-columns: repeat(2, minmax(0, 1fr)); } .studio.low .shelf-p .grounds { overflow-x: auto; scrollbar-width: none; }
+.studio.low .shelf-p:has(.shelf.low) { bottom: auto; width: 244px !important; } .studio.low .shelf-p .shelf.low { height: auto; flex-wrap: wrap; }
 
 /* the plants on the shelf (flora.js) */
 :where(.studio) .pc.pl canvas { width: auto; }
