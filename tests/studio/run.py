@@ -4467,6 +4467,20 @@ def _(a):
     garage_room(a); put_ops(a, D('sectional', s=20), G_('g2', 'e', 'sectional', s=10), G_('g3', 'w', 'sectional', s=10)); two = [a.ev(WAY, 'g')['hits']]; a.ev("(__rg.studio.api.openDoor('g2', 1), __rg.studio.api.openDoor('g3', 1), 0)"); two.append(a.ev(WAY, 'g')['hits']); pair = not two[0] and [h[0] for h in two[1]][:1] == ['Another garage door']; ok = ok and pair
     a.reset([W('g', (0, 0), (30, 0))]); put_ops(a, G_('g1', 'g', 'slider', s=6)); a.click(12, 0.4); far = open_to(a, 100); end = a.p.inner_text('.gdo-s'); short = far.endswith('%') and 'Its wall ends at' in end; return ok and short and not a.errors, f'{got} | card {card} {at} {say!r} marks {marks} picked in 3D {picked} red {red} | two doors {pair} {two} | short wall {short} {far} {end!r} {a.errors}'
 
+@test('LG22', 'A column on an upper level of a house with no columns below: the plan stays drawn and every edit goes on; over a wall below it stands on that wall, away from one it is said that nothing is under it')
+def _(a):
+    house_(a); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(700); a.key('Escape'); under = lambda: [m for m in a.ev('__rg.A.checks.map(c => c.msg)') if 'under it on the level below' in m]
+    frame_(a, 'Column'); a.click(40, 30); away(a, 3); free = under(); drawn = ink(a, 40 * 6, 0, 3); frame_(a, 'Column'); a.click(20, 0); away(a, 3); n = a.n('columns'); both = under(); a.tool('shape'); rect(a, (50, 20), (60, 30)); typed(a, "1'"); made = a.n('shapes'); a.shot('FR40')
+    o = {'in the plan': drawn > 0, 'both stand': n == 2, 'said of the one with nothing under it': len(free) == 1, 'not of the one over a wall': both == free, 'and the next edit works': made == 1, 'no error': not a.errors}; return all(o.values()), f'{o}; {both}; {a.errors[:1]}'
+
+@test('LG23', 'Round the corner of a low wall, of glass and of a painted wall by pulling its grip: the round piece is the same kind and wears the same paint')
+def _(a):
+    o = {}; look = {'face': 'brick', 'color': '#b5654a', 'course': 2.67, 'trim': None, 'casing': 4}
+    for k, more in (('guard', {'kind': 'guard', 'height': 42}), ('glass', {'kind': 'glass'}), ('painted', {'look': look})):
+        a.reset([W('p', (0, 0), (40, 0), **more), W('q', (40, 0), (40, 30), **more)]); a.click(20, 0); a.w(300); r = a.ev('(__rg.ui.rounds || []).map(r => [r.at, r.corner, r.d])'); at, c, d = r[0]; a.drag(at, (c[0] + d[0] * 3, c[1] + d[1] * 3)); a.w(200); L = [w for i, w in a.st('walls').items() if i not in 'pq']; a.shot(f'SP100-{k}')
+        o[k] = len(L) == 1 and bool(L[0].get('bulge')) and all(L[0].get(q) == v for q, v in more.items()) and (k != 'painted' or 'kind' not in L[0])
+    return all(o.values()), f'{o}'
+
 @test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
 def t(a):
     o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); names = lambda: a.p.locator('.ag').evaluate_all('L => L.map((e) => e.dataset.tip)')

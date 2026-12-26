@@ -27,6 +27,10 @@
 - Repaired: seen from inside, a wall could show the windows of the wall across the room as stray black boxes.
 - Known gaps: the floors are drawn in plan and not yet in 3D. Bunk beds, cribs, corner desks and a few chairs still have their simple 3D shape. Pieces already inside a wall in an older drawing stay there until you move them. A wall drawn through a piece is marked red, as before.
 
+## 26 Dec 2026 · columns upstairs, and rounded low walls
+- **Fixed: a column on an upper floor could leave the plan blank.** It happened when the floor below had no columns or beams. The plan now stays, and a column over a wall below counts as standing on that wall.
+- **Fixed: rounding the corner of a low wall or a glass wall** made the round piece an ordinary full-height wall. It is now the same kind, and it keeps the paint.
+
 ## 26 Dec 2026 · open and shut a garage door
 
 - Pick a garage door, in plan or in 3D, and its card has a **slider that opens and shuts it**. Drag it, or press *Open it* and watch. All four kinds move their own way: up and back under the ceiling, rolled up, swung out and in, or along the wall and round the corner.
