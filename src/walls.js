@@ -10,7 +10,7 @@
 // Units: plan cells (1 cell = 6 in). Clipper2 (vendor/clipper2.js) does every boolean and offset in integers,
 // SCALE units per cell.
 import { isSpline, isCurved, splinePath } from './curve.js';
-import { Clipper, Path64, Paths64, Point64, FillRule, JoinType, EndType } from '../vendor/clipper2.js';
+import { Clipper, Path64, Paths64, Point64, FillRule } from '../vendor/clipper2.js';
 
 export const CELL_IN = 6;
 export const SNAP_PX = 10;          // the cursor's snapping tolerance, in screen pixels (the app turns it into cells)
@@ -98,6 +98,10 @@ export function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { co
 export const area = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);     // outers and holes come with opposite signs
 // Union for the plan's poché: the walls' own exact outlines merged; shared faces and mitre edges vanish.
 export const union = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));
+// The walls with every opening shut and every join filled: what they close in is a room, what they stand on is floor. An opening is shut with the wall's own outline
+// from before it was cut: pieces laid beside each other leave a crack a ten-thousandth of a cell wide on a curved wall, and a floor runs out through it.
+export const shutOf = (g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || []), ...(g.openings?.length ? g.whole || [] : [])];
+export const shutRings = (geo, skip = null) => [...[...geo.walls.values()].flatMap((g) => (skip?.has(g.id) ? [] : shutOf(g))), ...(geo.joins || []).flatMap((j) => (j.seal && !(skip?.has(j.a) || skip?.has(j.b)) ? [j.seal] : []))];
 // drop repeated points and points on a straight run (Clipper can leave both after a cut)
 export function tidyRing(r) {
   let o = r.filter((q, i) => { const p = r[(i - 1 + r.length) % r.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6; });
@@ -185,10 +189,22 @@ export function shellWalls(shell) {
 export const boxOf = (P) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of P) { if (x < a) a = x; if (x > c) c = x; if (y < b) b = y; if (y > d) d = y; } return [a, b, c, d]; };
 const inBox = (p, b, k) => p[0] >= b[0] - k && p[0] <= b[2] + k && p[1] >= b[1] - k && p[1] <= b[3] + k;
 
+// ---------- walls that stand on a roof ----------
+// The front and the cheeks of a dormer (dormer.js) are walls like any other, but they stand on a roof and not on the floor: wall.stands = the id of that roof. They bound no room of this
+// level, and a wall of the floor that happens to be under them has nothing to do with them.
+// floorOf: the same state with only what stands on the floor. The very same object where there is nothing else, so nothing is worked out twice
+const floors = new WeakMap();
+export function floorOf(s) {
+  const W = Object.values(s.walls); if (!W.some((w) => w.stands)) return s; const n = [s.walls, s.wins, s.doors].map((o) => Object.keys(o || {}).join()).join('|'); let r = floors.get(s); if (r && r.n === n && r.W === s.walls) return r.q;
+  const on = (L) => Object.fromEntries(Object.entries(L || {}).filter(([, o]) => !s.walls[o.wall]?.stands)); r = { n, W: s.walls, q: { ...s, walls: Object.fromEntries(W.filter((w) => !w.stands).map((w) => [w.id, w])), doors: on(s.doors), wins: on(s.wins) } }; floors.set(s, r); return r.q;
+}
+// the walls this one can touch: those that stand on the same roof, or those on the floor
+export const peers = (s, w) => Object.values(s.walls).filter((o) => (o.stands || null) === (w?.stands || null));
+
 // ---------- solve ----------
 // Returns { walls: Map(id -> { w, P, t, h, rings, raw, ends: [junction|null, junction|null], openings }), joins: [...], plan: rings }
 export function solveWalls(s, doorGeoms = []) {
-  const items = [...shellWalls(s.shell), ...Object.values(s.walls)].map((w, order) => {
+  const items = [...shellWalls(s.shell), ...Object.values(s.up ? s.walls : floorOf(s).walls)].map((w, order) => {
     const P = centerline(w);
     return { w, id: w.id, P, t: wallT(w), h: wallH(w), up: pastBy(s, w), shell: !!w.shell, order, ext: [0, 0], cuts: [], ends: [null, null], cutBy: new Set() };
   }).filter((it) => pathLength(it.P) > GEO_EPS);
@@ -344,7 +360,7 @@ export function solveWalls(s, doorGeoms = []) {
   // 3. openings come out of their host first (doors and the entry cut their wall; windows cut the shell), so a door
   //    that sits right at a junction never leaves a notch in the joined wall's corner
   const opens = [];
-  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, virtual: d.virtual, ...(d.up ? { up: d.up, garage: d } : {}), ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), also: d.also?.map((x) => x.id) || [], ...(!d.up && (!d.kind || d.kind !== 'window') && !d.inside && (d.hingeP || d.lift) ? { leaf: { hingeP: d.hingeP, otherP: d.otherP, tip: d.tip, twin: d.twin, lift: d.lift, P: d.P, glazed: d.glazed, look: d.look, bare: d.bare } } : {}) });
+  for (const d of doorGeoms) if (d.valid && d.kind !== 'solid') opens.push({ of: d, host: d.entry ? 'shell:' + s.shell.entry.side : d.wall, kind: d.kind || (d.entry ? 'entry' : 'door'), id: d.id, cut: d.cut || null, v: d.v, c: d.c, lo: d.lo, hi: d.hi, panes: d.panes, sill: d.sill, head: d.head, glaze: d.glaze, mullions: d.mullions, mullT: d.mullT, mullW: d.mullW, transoms: d.transoms, infill: d.infill, low: d.low, virtual: d.virtual, ...(d.up ? { up: d.up, garage: d } : {}), ...(d.shape ? { shape: d.shape, s0: d.s0, width: d.width } : {}), ...(d.fill ? { fill: d.fill } : {}), ...(d.door ? { door: d.door } : {}), ...(d.form ? { form: d.form, jamb: d.jamb, bars: d.bars, s0: d.s0, width: d.width } : {}), ...(d.kind !== 'window' && !d.inside && (d.hingeP || d.lift) ? { leaf: { hingeP: d.hingeP, otherP: d.otherP, tip: d.tip, twin: d.twin, lift: d.lift, P: d.P, glazed: d.glazed, look: d.look, bare: d.bare, head: d.head, make: d.make, how: d.how, top: d.top } } : {}), also: d.also?.map((x) => x.id) || [], ...(!d.kind || d.kind === 'door' ? { hung: { far: !!d.hinge, side: (d.swing ?? 1) >= 0 ? 1 : -1, glass: !!(s.doors[d.id]?.glass) } } : {}) });
   for (const wn of s.shell.windows) {
     const W = s.shell.w, H = s.shell.h, c = { N: 0, S: H, W: 0, E: W }[wn.side], v = wn.side === 'W' || wn.side === 'E';
     opens.push({ host: 'shell:' + wn.side, kind: 'window', v, c, lo: wn.a, hi: wn.b, panes: [v ? [[c, wn.a], [c, wn.b]] : [[wn.a, c], [wn.b, c]]] });
@@ -362,7 +378,7 @@ export function solveWalls(s, doorGeoms = []) {
     const cut = met.length ? difference([R], met.flatMap(([m, on]) => (on ? thicken(m.P, m.t) : inLine(m) ? m.whole : thickenSq(m.P, m.t)))) : [R];
     const rings = intersect(it.primary, cut);
     // the glass (3D): a thin pane along each glazing line, inside the opening
-    const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, 0.25))).flat()), cut) : null;
+    const glass = o.kind === 'window' && o.panes ? intersect(union(o.panes.map((pn) => wallOutline(pn, Math.min(it.t * 0.3, o.virtual || !(o.sill > 1) || o.of?.from ? 0.25 : 0.5 / 6))).flat()), cut) : null;
     it.openings.push({ ...o, rings, glass });
     if (o.jamb) it.jambs = [...(it.jambs || []), ...(met.length ? intersect(o.jamb, cut) : o.jamb)];      // the wall that stands within a splayed opening, as the plan cuts it
     it.primary = difference(it.primary, cut);
@@ -389,12 +405,12 @@ export function solveWalls(s, doorGeoms = []) {
     const others = items.filter((x) => x !== it && nearBox(o.rings, x)).flatMap((x) => x.solid);
     if (others.length) o.rings = difference(o.rings, others);
   }
-  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, up: it.up, shell: it.shell, rings: it.solid, primary: it.primary, ends: it.ends, openings: it.openings, off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
+  const walls = new Map(items.map((it) => [it.id, { w: it.w, id: it.id, P: it.P, t: it.t, h: it.h, up: it.up, shell: it.shell, rings: it.solid, primary: it.primary, whole: it.whole, ends: it.ends, openings: it.openings, ...(it.jambs ? { jambs: it.jambs } : {}), off: [joinMode(it.w, 0) === 'off', joinMode(it.w, 1) === 'off'] }]));
   // the plan's poché: walls that join are one continuous solid on paper (no line between them).
   // A wall with an end set to "off" is kept apart, so its seam stays visible.
   const joined = [...walls.values()].filter((x) => !x.off[0] && !x.off[1]);
   const bare = union(joined.flatMap((x) => x.rings)), jambs = items.flatMap((it) => it.jambs || []);
-  return { walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
+  return { roofs: Object.values(s.roofs || {}).filter((r) => !r.hide), walls, joins, plan: jambs.length ? union([...joined.flatMap((x) => x.rings), ...jambs.map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))]) : bare, bare, solids: doorGeoms.filter((d) => d.kind === 'solid'), apart: [...walls.values()].filter((x) => x.off[0] || x.off[1]) };
 }
 
 // Each wall is cut on its own, so at an angle two neighbours can land a rounding step (1e-4 cell) apart along the
@@ -428,7 +444,7 @@ function weld(items) {
 export function attachments(s, id) {
   const w = s.walls[id]; if (!w) return [];
   const P = centerline(w), out = [];
-  const others = [...Object.values(s.walls)];
+  const others = peers(s, w);
   for (const o of others) {
     if (o.id === id) continue;
     for (const e of [0, 1]) {

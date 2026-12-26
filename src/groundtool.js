@@ -5,6 +5,8 @@
 import { shapeFoot } from './shapes.js';
 import { GROUNDS, landOf, lotOf, houseOf, waysOut, depthOf, within, offEdge, sizeOf } from './ground.js';
 import { heldBy, rulerOf, walkOf } from './groundfollow.js';
+import { STREETS, crossOf, outlineOf, eased, offLine, middleOf } from './street.js';
+import { RULES } from './rules.js';
 import { difference, intersect, ringArea, boxOf, CELL_IN } from './walls.js';
 import { sfSay } from './groundplan.js';
 
@@ -14,6 +16,13 @@ const upper = (t) => t[0].toUpperCase() + t.slice(1);
 export const pieceOfGround = (id, is, P, g = {}, more = {}) => ({ t: 'addShape', id, label: is === 'site' ? 'Drew the edge of the site' : `Laid ${is === 'bed' ? 'a bed' : is}`, shape: { make: 'extrude', as: 'floor', h: -r2(depthOf(is)), profile: pts(P), ground: { is, ...g }, ...more } });
 // the top of the heap: newest in front, a poured one under all
 const nextZ = (state) => 1 + Object.values(state.shapes || {}).reduce((m, sh) => Math.max(m, sh.ground?.z ?? 0), 0);
+
+// a street round a line (cells): its outline is worked out from its own numbers
+export const streetOp = (id, L, g, z = 1) => { const { half } = crossOf(g); return { t: 'addShape', id, label: `Drew a street`, shape: { make: 'extrude', as: 'floor', h: -r2(depthOf('street')), profile: { pts: outlineOf(L, half).map((p) => ({ p })) }, ground: { is: 'street', lanes: g.lanes, lane: g.lane, park: [...g.park], strip: [...g.strip], walk: [...g.walk], ...(g.oneway ? { oneway: true } : {}), z } } }; };
+// the same street with other numbers: the line down its middle stays
+export function streetSet(sh, set, label) { const L = middleOf(sh), g = { ...sh.ground, ...set }; if (!L) return null; const op = streetOp(sh.id, L, { ...crossOf(sh.ground), ...g }); return { t: 'setShape', id: sh.id, set: { profile: op.shape.profile, at: null, ground: { ...g } }, label }; }
+// along the side of the house a wall belongs to, its sidewalk up to the wall, and on past both corners
+function streetAt(state, { w, side }, g) { const R = rulerOf(w, side), H = houseOf(state).rings.flat().map((p) => R.of(p)[0]), past = RULES.street.value.past / CELL_IN, half = crossOf(g).half[0] / CELL_IN; return [R.to(Math.min(0, ...H) - past, half), R.to(Math.max(R.L, ...H) + past, half)].map((p) => p.map((x) => Math.round(x * 1e4) / 1e4)); }
 
 // a bed along the whole of a straight wall, on the side the pointer is
 export function bedAt(state, wid, side, deep = DEEP) { const w = state.walls[wid], R = w && rulerOf(w, side); if (!R) return null; const H = houseOf(state), all = [...H.rings, ...H.walls], reach = (a, d) => { let x = a, i = 0; for (; i < 40; i++) { const q = R.to(x + d * 0.05, -0.05); if (!within(all, q)) break; x += d * 0.05; } if (i > 38) return a; let lo = 0, hi = 0.05; for (let k = 0; k < 14; k++) { const m = (lo + hi) / 2; if (within(all, R.to(x + d * m, -0.05))) lo = m; else hi = m; } return Math.round((x + d * lo) * 1e3) / 1e3; };
@@ -25,11 +34,12 @@ export function bedAt(state, wid, side, deep = DEEP) { const w = state.walls[wid
 const canBeGround = (sh) => !sh.ground && !sh.hide && !sh.cut && !sh.join && !sh.slope && !sh.repeat && sh.make === 'extrude' && Math.abs(sh.h) <= 24 && Math.abs(sh.at?.o?.[2] || 0) <= 24 && !(Math.abs(sh.at?.u?.[2] || 0) + Math.abs(sh.at?.v?.[2] || 0) > 1e-6);
 
 // what lies under the pointer, for what is in the hand: { op, ids, say } or { no: why not }
-export function offer(state, is, p, id, { px = 0.05 } = {}) {
+export function offer(state, is, p, id, { px = 0.05, road = STREETS.quiet } = {}) {
   const q = [p.x, p.y], land = landOf(state), H = houseOf(state), lot = lotOf(state), z = nextZ(state), near = Math.max(3, 14 * px); if (is === 'site') return { no: 'Press and drag to draw the edge of your site' };
   if (is === 'paving') { const w = waysOut(state).map((d) => ({ d, off: Math.hypot(q[0] - d.at[0] - d.n[0] * 0.6, q[1] - d.at[1] - d.n[1] * 0.6) })).filter((o) => o.off < o.d.width / 2 + near).sort((a, b) => a.off - b.off)[0]?.d;
     if (w) { const had = land?.pieces.find((x) => x.sh.ground.on?.door === w.door); if (had) return { no: 'A walk starts at this door already', ids: [had.id] }; const on = { door: w.door, side: w.side, wide: WIDE, len: LEN }; if (lot) { const [f] = [walkOf(state, { ...on, len: 2400 })], far = Math.max(0, ...intersect([f], lot.rings).filter((r) => within([r], [w.at[0] + w.n[0] * 0.05, w.at[1] + w.n[1] * 0.05])).flat().map((c) => (c[0] - w.at[0]) * w.n[0] + (c[1] - w.at[1]) * w.n[1])); if (far > 1) on.len = Math.round(far * CELL_IN); } const P = walkOf(state, on); return { op: pieceOfGround(id, is, P, { on, z, ...(lot ? { to: 'lot' } : {}) }), what: 'a walk from the door' }; } }
   const walls = Object.values(state.walls).filter((w) => !w.hide).map((w) => { for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R) return null; const [a, o] = R.of(q); if (a > -0.5 && a < R.L + 0.5 && o > -0.9 && o < near && !within(H.rings, R.to(Math.max(0.6, Math.min(R.L - 0.6, a)), 0.6))) return { w, side, o }; } return null; }).filter(Boolean).sort((a, b) => a.o - b.o);
+  if (is === 'street') return walls[0] ? { op: streetOp(id, streetAt(state, walls[0], road), road, z), what: 'a street along the house' } : within(H.rings, q) ? { no: 'Point outside the house' } : { no: 'Click where the street begins, or drag it' };
   if (is === 'bed' && walls[0]) { const { w, side } = walls[0], had = land?.pieces.find((x) => x.sh.ground.on?.wall === w.id && x.sh.ground.on.side === side); if (had) return { no: 'A bed lies along this wall already', ids: [had.id] }; const P = bedAt(state, w.id, side); if (P) return { op: pieceOfGround(id, is, P, { z, on: { wall: w.id, side, pts: [] } }), what: 'a bed along the wall' }; }
   if (within(H.rings, q)) return { no: 'This room has a roof. On its card, open it to the sky first' };
   const drawn = Object.values(state.shapes || {}).filter((sh) => canBeGround(sh) && within(shapeFoot(sh).rings, q)).pop(); if (drawn) return { op: { t: 'setShape', id: drawn.id, set: { ground: { is, z }, as: 'floor', h: -r2(depthOf(is)), mat: null, ...(drawn.at ? { at: { ...drawn.at, o: [drawn.at.o[0], drawn.at.o[1], 0] } } : {}) }, label: `The drawn shape becomes ${is === 'bed' ? 'a bed' : is}` }, id: drawn.id, what: `this shape becomes ${is === 'bed' ? 'a bed' : is}` };
@@ -53,15 +63,30 @@ export function part(state, is, a, b, id) {
 
 export class GroundTool {
   // S: { state, commit, preview, clear, tip, toast, px, ftIn, rid, changed }
-  constructor(S) { this.S = S; this.is = null; this.a = null; }
-  take(is) { const went = this.S.ready() || ''; this.is = this.is === is ? null : is; this.a = this.o = null; this.id = this.S.rid(); this.S.clear(); this.S.changed(); if (this.is) this.S.toast(went + (is === 'site' ? 'Drag from one corner of your site to the other' : `${GROUNDS[is].name}: click where it goes, or drag just a part. Esc puts it down`)); }
-  drop() { if (!this.is) return false; this.is = this.a = this.o = null; this.S.clear(); this.S.changed(); return true; }
+  constructor(S) { this.S = S; this.is = null; this.a = null; this.L = []; this.road = { ...STREETS.quiet }; this.ended = 0; }
+  take(is) { const went = this.S.ready() || ''; this.is = this.is === is ? null : is; this.a = this.o = null; this.L = []; this.id = this.S.rid(); this.S.clear(); this.S.changed(); if (this.is) this.S.toast(went + (is === 'site' ? 'Drag from one corner of your site to the other' : is === 'street' ? 'Street: click a wall for one along it, or click where it goes, point by point. Click the last point again, or press Enter, to end it' : `${GROUNDS[is].name}: click where it goes, or drag just a part. Esc puts it down`)); }
+  drop() { if (!this.is) return false; if (this.L.length) { this.back(); return true; } this.is = this.a = this.o = null; this.S.clear(); this.S.changed(); return true; }
+  // ---- a street: point by point, or dragged straight ----
+  // where a corner of it goes: onto the middle of a street that is there, else the 6-inch grid; close to square with what was drawn before, square
+  spot(p, from) {
+    const st = this.S.state(), reach = Math.max(2, 12 * this.S.px()); for (const sh of Object.values(st.shapes || {})) if (sh.ground?.is === 'street' && !sh.hide) { const L = middleOf(sh), z = L && offLine(L, [p.x, p.y]); if (z && z.d < reach) return z.p; } let q = [Math.round(p.x), Math.round(p.y)]; if (!from) return q;
+    const d = [q[0] - from[0], q[1] - from[1]], l = Math.hypot(...d), b = this.L[this.L.length - 2], a0 = b ? Math.atan2(from[1] - b[1], from[0] - b[0]) : 0; if (l < 1) return q; for (const base of [0, a0]) { const a = Math.atan2(d[1], d[0]) - base, k = Math.round(a / (Math.PI / 4)) * (Math.PI / 4); if (Math.abs(a - k) < 0.06) { q = [from[0] + Math.cos(base + k) * l, from[1] + Math.sin(base + k) * l]; break; } } return q.map((x) => Math.round(x * 1e4) / 1e4);
+  }
+  way(L) { const P = L.filter((p, i) => !i || Math.hypot(p[0] - L[i - 1][0], p[1] - L[i - 1][1]) > 0.5), len = P.reduce((s, p, i) => s + (i ? Math.hypot(p[0] - P[i - 1][0], p[1] - P[i - 1][1]) : 0), 0); return P.length < 2 || len < 16 ? { no: 'A little further' } : { op: streetOp(this.id, eased(P), this.road, nextZ(this.S.state())), what: `a street, ${this.S.ftIn(len * CELL_IN)} long` }; }
+  end() { if (!this.L.length) return false; const o = this.way(this.L); if (o.no) { this.back(); return true; } this.put(o); return true; }
+  less() { if (!this.L.length) return false; this.L.pop(); this.key = null; if (this.at) this.hover(this.at); return true; }
+  put(o, again) { const { S } = this, id = o.id || this.id; this.id = S.rid(); this.o = null; this.L = []; this.ended = Date.now(); if (!again) this.is = null; S.clear(true); S.commit(o.op, id); S.changed(); }
   // the piece as it would come to lie, in words: its name and what is really its own of it
   words(o) { if (o.no) return o.no; const s = o.after, q = s && landOf(s)?.by.get(o.id || this.id), n = o.size ? `${this.S.ftIn(o.size[0] * CELL_IN)} by ${this.S.ftIn(o.size[1] * CELL_IN)}` : ''; return [upper(o.what), n, q && this.is !== 'site' ? sfSay(q.sf) : ''].filter(Boolean).join(' · '); }
   show(o, p) { this.o = o; if (o.op) o.after = this.S.preview(o.op); else this.S.clear(true); this.S.tip(p, this.words(o), o); }
-  hover(p) { this.at = p; const { S } = this, st = S.state(), o = offer(st, this.is, p, this.id, { px: S.px() }), key = o.op ? JSON.stringify(o.op) : `no ${o.no}`; if (key === this.key && this.o) { S.tip(p, this.words(this.o), this.o); return; } this.key = key; this.show(o, p); }
-  down(p, e) { this.a = stick(this.S.state(), p, Math.max(0.75, 9 * this.S.px())); this.from = p; this.moved = false; if (e.pointerType === 'touch') { this.key = null; this.hover(p); } }
-  move(p, far) { if (!far && !this.moved) return; this.moved = true; const st = this.S.state(), b = stick(st, p, Math.max(0.75, 9 * this.S.px())); this.key = null; this.show(part(st, this.is, this.a, b, this.id), p); }
-  up(p, again) { const { S } = this; if (!this.moved) { this.key = null; this.hover(p); } const o = this.o; this.a = null; this.moved = false; this.key = null; if (!o?.op) { S.clear(); if (o?.no) S.toast(o.no); return; } const id = o.id || this.id; this.id = S.rid(); this.o = null; if (!again) this.is = null; S.clear(true); S.commit(o.op, id); S.changed(); }
-  back() { this.a = null; this.moved = false; this.key = null; this.o = null; this.S.clear(); }
+  hover(p) { this.at = p; if (this.L.length) { this.key = null; return this.show(this.way([...this.L, this.spot(p, this.L[this.L.length - 1])]), p); } const { S } = this, st = S.state(), o = offer(st, this.is, p, this.id, { px: S.px(), road: this.road }), key = o.op ? JSON.stringify(o.op) : `no ${o.no}`; if (key === this.key && this.o) { S.tip(p, this.words(this.o), this.o); return; } this.key = key; this.show(o, p); }
+  down(p, e) { if (this.is === 'street') { this.a = this.spot(p, this.L[this.L.length - 1]); this.moved = false; if (e.pointerType === 'touch') { this.key = null; this.hover(p); } return; } this.a = stick(this.S.state(), p, Math.max(0.75, 9 * this.S.px())); this.from = p; this.moved = false; if (e.pointerType === 'touch') { this.key = null; this.hover(p); } }
+  move(p, far) { if (!far && !this.moved) return; if (this.is === 'street') { if (this.L.length) { this.a = this.spot(p, this.L[this.L.length - 1]); return this.hover(p); } this.moved = true; this.key = null; return this.show(this.way([this.a, this.spot(p, this.a)]), p); } this.moved = true; const st = this.S.state(), b = stick(st, p, Math.max(0.75, 9 * this.S.px())); this.key = null; this.show(part(st, this.is, this.a, b, this.id), p); }
+  up(p, again) {
+    const { S } = this; if (this.is === 'street' && !this.moved) {
+      const l = this.L[this.L.length - 1], q = this.a || this.spot(p, l); this.a = null; if (l) { if (Math.hypot(q[0] - l[0], q[1] - l[1]) < Math.max(1, 6 * S.px())) return void this.end(); this.L.push(q); this.hover(p); return; }
+      const o = offer(S.state(), 'street', p, this.id, { px: S.px(), road: this.road }); if (o.op) return this.put(o, again); if (within(houseOf(S.state()).rings, [p.x, p.y])) return S.toast(o.no); this.L = [q]; this.key = null; this.hover(p); return;
+    }
+    if (!this.moved) { this.key = null; this.hover(p); } const o = this.o; this.a = null; this.moved = false; this.key = null; if (!o?.op) { S.clear(); if (o?.no) S.toast(o.no); return; } const id = o.id || this.id; this.id = S.rid(); this.o = null; if (!again) this.is = null; S.clear(true); S.commit(o.op, id); S.changed(); }
+  back() { this.a = null; this.L = []; this.moved = false; this.key = null; this.o = null; this.S.clear(); }
 }

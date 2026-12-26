@@ -7,6 +7,7 @@
 //   m = 'frame' | 'leaf' | 'glass' | 'metal'; bare = drawn without its edges; lines = the panels on its two faces, [[x, y, z], [x, y, z]]
 import { RULES, CELL_IN } from './rules.js';
 import { DOOR_H, CUT } from './prisms.js';
+import { designOf } from './joinery.js';
 
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
@@ -15,11 +16,11 @@ export function doorPieces(geo, { open = false, cut = false, clearIn = null } = 
   return out;
 }
 export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {}) {
-  const R = RULES.doorLeaf, wall = Math.min(g.w?.height ?? clearIn ?? g.h, clearIn ?? Infinity), H = Math.min(DOOR_H * 12, wall), top = cut ? Math.min(H, CUT * 12) : H, T = g.t * CELL_IN, out = [];
+  const R = RULES.doorLeaf, wall = Math.min(g.w?.height ?? clearIn ?? g.h, clearIn ?? Infinity), H = Math.min(o.top ?? o.head ?? DOOR_H * 12, wall), top = cut ? Math.min(H, CUT * 12) : H, T = g.t * CELL_IN, out = [];
   if (H < 12) return out;
   // u along the way from hinge to handle, d the way it opens, both in inches from the hinge on the wall's middle line
   const side = (hinge, other, way) => { const L = Math.hypot(other[0] - hinge[0], other[1] - hinge[1]), c = [(other[0] - hinge[0]) / L, (other[1] - hinge[1]) / L]; let n = [-c[1], c[0]]; if (n[0] * way[0] + n[1] * way[1] < 0) n = [-n[0], -n[1]]; return { L: L * CELL_IN, at: (u, d) => [hinge[0] + (c[0] * u + n[0] * d) / CELL_IN, hinge[1] + (c[1] * u + n[1] * d) / CELL_IN] }; };
-  const put = (m, ring, z0, z1, x = {}) => { z1 = Math.min(z1, top); if (z1 - z0 > 0.01) out.push({ id: o.id, wall: g.id, m, ring, z0, z1, ...(o.look?.color && m === 'leaf' ? { color: o.look.color } : {}), ...x }); };
+  const put = (m, ring, z0, z1, x = {}) => { z1 = Math.min(z1, x.high && !cut ? wall : top); if (z1 - z0 > 0.01) out.push({ id: o.id, m, ring, z0, z1, ...(o.look?.color && m === 'leaf' ? { color: o.look.color } : {}), ...x }); };
   const box = (F, m, u0, u1, d0, d1, z0, z1, x) => put(m, [F.at(u0, d0), F.at(u1, d0), F.at(u1, d1), F.at(u0, d1)], z0, z1, x), f = R.lining, half = T / 2;
   if (o.lift) {      // two panels that slide apart, in the middle of the wall
     const [a, b] = [o.P[0], o.P[o.P.length - 1]], F = side(a, b, [0, 1]), k = R.value / 2; box(F, 'metal', 0, F.L / 2, -k, k, 0, H); box(F, 'metal', F.L / 2, F.L, -k, k, 0, H); return out;
@@ -27,18 +28,32 @@ export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {})
   const way = [o.tip[0] - o.hingeP[0], o.tip[1] - o.hingeP[1]], pair = o.twin, A = side(o.hingeP, pair ? pair.hingeP : o.otherP, way);
   if (A.L < 4 * f + 6) return out;
   box(A, 'frame', 0, f, -half, half, 0, H); box(A, 'frame', A.L - f, A.L, -half, half, 0, H); if (!cut || top >= H) box(A, 'frame', f, A.L - f, -half, half, H - f, H);
-  const leaf = (F, end) => {      // end: how far from the hinge the leaf reaches
-    const w = end - f - 0.125, h = H - f - 0.125, t = R.value, d1 = Math.max(half - 0.25, t / 2), at = open ? (u, d) => F.at(f + (d1 - d), u) : (u, d) => F.at(f + u, d), L = { at }, d0 = d1 - t, glass = o.glazed;
+  // where the leaf is that slides: from: its start along the opening, deep: the middle of it across the wall
+  const how = o.how && o.how !== 'swing' ? o.how : null, leaf = (F, end, { from = f, deep = null, start = 0, bent = null, plain = false } = {}) => {      // end: how far from the hinge the leaf reaches
+    const w = end - f - 0.125 - start, h = H - f - 0.125, t = R.value, d1 = deep != null ? deep + t / 2 : Math.max(half - 0.25, t / 2), at = bent || (how ? (u, d) => F.at(from + u, d) : open ? (u, d) => F.at(f + (d1 - d), u) : (u, d) => F.at(f + u, d)), L = { at }, d0 = d1 - t, glass = o.glazed, D = glass ? null : designOf(o.make?.style, w, h);
     if (glass) {
       const s = Math.min(4, w / 4); box(L, 'leaf', 0, s, d0, d1, 0, h); box(L, 'leaf', w - s, w, d0, d1, 0, h); box(L, 'leaf', s, w - s, d0, d1, 0, Math.min(9, h / 4)); box(L, 'leaf', s, w - s, d0, d1, h - 4, h); box(L, 'glass', s, w - s, (d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25, Math.min(9, h / 4), h - 4, { bare: true });
     } else {
-      const lines = [], s = Math.min(4.5, w / 5); if (h > 60 && w > 15) for (const [z0, z1] of [[8, 34], [41, h - 5]]) for (const d of [d0 - 0.06, d1 + 0.06]) {
-        const P = (u, z) => [...at(u, d), Math.min(z, top)], c = [P(s, z0), P(w - s, z0), P(w - s, z1), P(s, z1)]; for (let i = 0; i < 4; i++) if (!(i === 2 && z1 > top)) lines.push([c[i], c[(i + 1) % 4]]);
+      const lines = []; for (const [s, z0, e, z1] of [...D.lines, ...D.panes]) for (const d of [d0 - 0.06, d1 + 0.06]) {
+        const P = (u, z) => [...at(u, d), Math.min(z, top)], c = [P(s, z0), P(e, z0), P(e, z1), P(s, z1)]; for (let i = 0; i < 4; i++) if (!(i === 2 && z1 > top)) lines.push([c[i], c[(i + 1) % 4]]);
       }
-      box(L, 'leaf', 0, w, d0, d1, 0, h, { lines });
+      if (!D.panes.length) box(L, 'leaf', 0, w, d0, d1, 0, h, { lines });
+      else {      // solid all round its glass, in bands from pane to pane
+        const Z = [...new Set([0, h, ...D.panes.flatMap((p) => [p[1], p[3]])])].sort((a, b) => a - b); let first = true; for (let i = 0; i + 1 < Z.length; i++) { const m = (Z[i] + Z[i + 1]) / 2, row = D.panes.filter((p) => p[1] < m && p[3] > m).sort((a, b) => a[0] - b[0]); let u = 0; for (const p of [...row, [w]]) { if (p[0] - u > 0.02) { box(L, 'leaf', u, p[0], d0, d1, Z[i], Z[i + 1], first ? { lines, bare: true } : { bare: true }); first = false; } u = p[2]; } }
+        for (const p of D.panes) box(L, 'glass', p[0], p[2], (d0 + d1) / 2 - 0.25, (d0 + d1) / 2 + 0.25, p[1], p[3], { bare: true });
+      }
     }
+    if (plain) return; if (how === 'slide' || how === 'pocket') { box(L, 'metal', w - 3, w - 2, d0 - 0.08, d1 + 0.08, R.handle - 3, R.handle + 3, { bare: true }); return; }
     for (const [a, b, c] of [[d1, d1 + 1.6, d1 + 2.2], [d0, d0 - 1.6, d0 - 2.2]]) { box(L, 'metal', w - 3.2, w - 2.3, Math.min(a, b), Math.max(a, b), R.handle - 0.45, R.handle + 0.45, { bare: true }); box(L, 'metal', w - 7, w - 2.3, Math.min(b, c), Math.max(b, c), R.handle - 0.45, R.handle + 0.45, { bare: true }); }
   };
+  if (how) {      // it does not swing. open: as the plan draws it
+    const both = pair ? [[A, A.L / 2], [side(pair.hingeP, mid(o.hingeP, pair.hingeP), way), A.L / 2]] : [[A, A.L - f]];
+    if (how === 'slide') { const w = (A.L - 2 * f) / 2 + 1; leaf(A, w + f, { deep: 1.1 }); leaf(A, w + f, { from: A.L - f - w + 0.125, deep: -1.1, plain: true }); return out; }
+    for (const [F, end] of both) { const w = end - f - 0.125;
+      if (how === 'pocket') leaf(F, end, { from: open ? f - w + 4 : f, deep: 0 });
+      if (how === 'barn') { leaf(F, end + 2, { from: open ? f - w - 2 : f - 1, deep: half + 1.9 }); box(F, 'metal', -w - 1, end + 1, half + 0.85, half + 1.25, H + 1.5, H + 3.5, { bare: true, high: true }); }
+      if (how === 'fold') { const m = w / 2, c = Math.max(half - 1.2, 1), S = Math.sin(open ? 1.35 : 0), C = Math.cos(open ? 1.35 : 0); leaf(F, m + f, { plain: true, bent: (u, d) => F.at(f + 1 * S + u * C - (d - c) * S, c + u * S + (d - c) * C) }); leaf(F, m + f, { bent: (u, d) => F.at(f + 1 * S + m * C + u * C + (d - c) * S + 2 * S, c + (m - u) * S + (d - c) * C) }); } } return out;
+  }
   if (pair) { leaf(A, A.L / 2); leaf(side(pair.hingeP, mid(o.hingeP, pair.hingeP), way), A.L / 2); } else leaf(A, A.L - f);
   return out;
 }

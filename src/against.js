@@ -11,7 +11,7 @@ import { isCurved } from './curve.js';
 import { place } from './catalog.js';
 import { footOfMember } from './framing.js';
 
-const EPS = 1e-3, r4 = (v) => Math.round(v * 1e4) / 1e4, cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+const EPS = 1e-3, r6 = (v) => Math.round(v * 1e6) / 1e6, cross = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
 function hull(P) {
   const p = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (q) => { const o = []; for (const v of q) { while (o.length > 1 && cross(o[o.length - 2], o[o.length - 1], v) <= 1e-9) o.pop(); o.push(v); } o.pop(); return o; };
   return [...half(p), ...half([...p].reverse())];
@@ -39,8 +39,8 @@ export function boxFor(f, reach = null) {
 // the shape a piece's own point may not be in. boxes: one piece, or several that move as one. skip: walls that move along with them
 const KEPT = new WeakMap();
 function shut(s, boxes, skip) {
-  let M = KEPT.get(s); if (!M) KEPT.set(s, (M = new Map())); const key = `${boxes.map((b) => b.map(r4).join()).join('|')}/${skip ? [...skip].sort().join() : ''}`; let R = M.get(key);
-  if (!R) { if (M.size > 200) M.clear(); R = union(parts(s).filter((q) => !skip?.has(q.id)).flatMap((q) => boxes.map(([a, b, c, d]) => hull(q.p.flatMap(([x, y]) => [[x - a, y - b], [x - c, y - b], [x - c, y - d], [x - a, y - d]]))))); M.set(key, R); }
+  let M = KEPT.get(s); if (!M) KEPT.set(s, (M = new Map())); const key = `${boxes.map((b) => b.map(r6).join()).join('|')}/${skip ? [...skip].sort().join() : ''}`; let R = M.get(key);
+  if (!R) { if (M.size > 200) M.clear(); const H = parts(s).filter((q) => !skip?.has(q.id)).flatMap((q) => boxes.map(([a, b, c, d]) => hull(q.p.flatMap(([x, y]) => [[x - a, y - b], [x - c, y - b], [x - c, y - d], [x - a, y - d]])))), k4 = (v) => Math.round(v * 1e4), T = [0, 1].map((k) => new Map(H.flat().map((c) => [k4(c[k]), c[k]]))); R = union(H).map((r) => r.map((c) => c.map((v, k) => T[k].get(k4(v)) ?? v))); M.set(key, R); }      // joined on a grid of a ten-thousandth: the numbers that were there before are put back exactly
   return R;
 }
 const within = (R, x, y) => { let k = false; for (const r of R) for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [c, d] = r[j]; if (b > y !== d > y && x < ((c - a) * (y - b)) / (d - b) + a) k = !k; } return k; };
@@ -68,7 +68,7 @@ function edge(R, x, y) {
  */
 export function against(s, boxes, x, y, { pull = 0, skip = null, hold = null, from = null } = {}) {
   const R = shut(s, boxes, skip); if (!R.length) return { x, y, moved: false, on: false };
-  const go = (q) => ({ x: r4(q.x), y: r4(q.y), moved: Math.abs(q.x - x) > EPS || Math.abs(q.y - y) > EPS, on: true });
+  const go = (q) => ({ x: r6(q.x), y: r6(q.y), moved: Math.abs(q.x - x) > EPS || Math.abs(q.y - y) > EPS, on: true });
   const b0 = boxes[0], h = hold || [x + (b0[0] + b0[2]) / 2, y + (b0[1] + b0[3]) / 2], g = [h[0] - x, h[1] - y], L = parts(s).filter((q) => !skip?.has(q.id)), past = (u, v) => blocked(L, from || h, [u + g[0], v + g[1]]), shutOut = within(R, x, y) || (from && past(x, y));
   if (pull > 0 && !shutOut) {
     let c = null; for (const r of R) for (let i = 0; i < r.length; i++) { const p = r[i], d = Math.max(Math.abs(p[0] - x), Math.abs(p[1] - y)); if (d > pull || (c && d >= c.d)) continue; const a = r[(i + r.length - 1) % r.length], b = r[(i + 1) % r.length], u = [p[0] - a[0], p[1] - a[1]], v = [b[0] - p[0], b[1] - p[1]], k = Math.abs(u[0] * v[1] - u[1] * v[0]) / (Math.hypot(...u) * Math.hypot(...v) || 1); if (k > 0.3) c = { d, x: p[0], y: p[1] }; }

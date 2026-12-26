@@ -7,6 +7,7 @@ import { closed, volume, named } from './loft.js';
 let M = null;
 try { M = await Promise.race([Module({ locateFile: () => new URL('../vendor/manifold/manifold.wasm', import.meta.url).href }), new Promise((_, no) => setTimeout(() => no(new Error('timed out')), 15000))]); M.setup(); } catch (e) { M = null; console.warn('Joining and cutting solids is not available:', e?.message || e); }
 export const READY = !!M;
+export { M };      // for flat.js: the same library, flat
 
 // solids of the library, made from meshes of ours, for as long as fn runs. fn(solids, lib) gives one back, which is read out as a mesh: closed, or { say }
 function run(meshes, fn) {

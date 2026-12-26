@@ -3,11 +3,14 @@
 // Everything else about it is worked out here and never stored: which part of its outline is really its own when pieces, the house and what stands there overlap; how big that is; what lies
 // along every edge; what it is laid of and how much; what grows on it and what only reaches over it. carve.js asks here for its solids, so plan, 3D, section and IFC show the same ground.
 import { shapeFoot } from './shapes.js';
-import { union, difference, intersect, ringArea, solveWalls, centerline, pathLength, pointAt, wallT, CELL_IN } from './walls.js';
+import { union, shutOf, difference, intersect, ringArea, solveWalls, centerline, pathLength, pointAt, wallT, CELL_IN } from './walls.js';
 import { useOf } from './spaces.js';
+import { streetsOf } from './street.js';
+import * as flat from './flat.js';
 import { midOf, rulerOf, walkOf } from './groundfollow.js';
 import { stackNow, siteNow } from './standing.js';
 
+const joinFlat = union, lessFlat = difference, bothFlat = intersect;
 const FT = CELL_IN / 12, SF = FT * FT;
 // what each is laid of, from the top down, in inches. Typical numbers with where they were read, each to verify on the page itself before it is relied on
 //   lawn    6 topsoil: Iowa DOT SP-155030            bed     3 mulch: University of Michigan MD 329300; 24 soil: Prince George's County 329110
@@ -15,9 +18,10 @@ const FT = CELL_IN / 12, SF = FT * FT;
 export const GROUNDS = {
   lawn: { name: 'Lawn', mat: 'grass', layers: [['grass', 'Topsoil and grass', 6]] }, bed: { name: 'Bed', mat: 'mulch', layers: [['mulch', 'Mulch', 3], ['soil', 'Planting soil', 24]] },
   paving: { name: 'Paving', mat: 'paver', layers: [['paver', 'Pavers', 2.375], ['sand', 'Sand', 1], ['base', 'Crushed stone', 4]] }, gravel: { name: 'Gravel', mat: 'gravel', layers: [['gravel', 'Gravel', 3], ['base', 'Crushed stone', 4]] },
-  site: { name: 'Site edge', layers: [] },
+  asphalt: { name: 'Asphalt', mat: 'asphalt', layers: [['asphalt', 'Asphalt', 3], ['base', 'Crushed stone', 6]] }, concrete: { name: 'Concrete', mat: 'walk', layers: [['walk', 'Concrete', 4], ['base', 'Crushed stone', 4]] },      // both recalled, to verify
+  street: { name: 'Street', layers: [['asphalt', 'Asphalt', 4], ['base', 'Crushed stone', 8]] }, site: { name: 'Site edge', layers: [] },
 };
-export const KINDS_OF_GROUND = ['lawn', 'bed', 'paving', 'gravel'], isGround = (sh) => !!(sh?.ground && GROUNDS[sh.ground.is]);
+export const KINDS_OF_GROUND = ['lawn', 'bed', 'paving', 'gravel', 'asphalt', 'concrete'], isGround = (sh) => !!(sh?.ground && GROUNDS[sh.ground.is]);
 export const layersOf = (sh) => { const g = sh.ground, L = GROUNDS[g.is].layers.map((q) => [...q]); if (g.is === 'bed' && g.deep > 0) L[1][2] = g.deep; return L; };
 export const depthOf = (is) => GROUNDS[is].layers.reduce((a, q) => a + q[2], 0) || 1;
 export const levelOfGround = (state) => +state?.site?.ground || 0;      // inches, where the ground lies: below the floor it is less than nothing
@@ -35,7 +39,7 @@ export function houseOf(state) {
   const k = `${wallSig(state)}|${state.shell?.open ? 1 : 0}`; let r = homes.get(k); if (r) return r; try { r = homeOf(state); } catch { r = { rings: [], walls: [], courts: [] }; } if (homes.size > 30) homes.delete(homes.keys().next().value); homes.set(k, r); return r;
 }
 function homeOf(state) {
-  const W = Object.fromEntries(Object.entries(state.walls || {}).filter(([, w]) => !w.hide)), geo = solveWalls({ ...state, walls: W }), of = new Map(), rings = []; for (const g of geo.walls.values()) { const L = [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || [])]; of.set(g.id, L); rings.push(...L); }
+  const W = Object.fromEntries(Object.entries(state.walls || {}).filter(([, w]) => !w.hide)), geo = solveWalls({ ...state, walls: W }), of = new Map(), rings = []; for (const g of geo.walls.values()) { const L = shutOf(g); of.set(g.id, L); rings.push(...L); }
   if (!rings.length) return { rings: [], walls: [], courts: [] }; const solid = union([...rings, ...(geo.joins || []).flatMap((q) => (q.seal ? [q.seal] : []))]).filter(solidRing), big = solid.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a)), way = Math.sign(ringArea(big));
   const rooms = solid.filter((r) => Math.sign(ringArea(r)) !== way && Math.abs(ringArea(r)) * SF > 4), at = (q) => { let best = -1; rooms.forEach((r, i) => { if (inside([r], q) && (best < 0 || Math.abs(ringArea(r)) < Math.abs(ringArea(rooms[best])))) best = i; }); return best; };
   // which room lies on either side of each wall; -1 is the open air
@@ -61,9 +65,11 @@ const toEdge = (state, g, lot) => { const far = walkOf(state, g.on, 2400); if (!
 const outline = (state, sh, lot) => { const g = sh.ground; return ((g.to === 'lot' && lot ? (g.on?.door ? toEdge(state, g, lot) : lot.rings) : null) || shapeFoot(sh).rings).filter(solidRing); }, kept = new WeakMap();
 const swallowed = (a, b) => { const A = sizeOf(a); return A < sizeOf(b) * 0.98 && sizeOf(difference(a, b)) < Math.max(0.05, A * 0.01); };
 export function landOf(state) {
+  // with streets everything here is cut by the engine they are made by (flat.js)
+  const { union, difference, intersect } = Object.values(state?.shapes || {}).some((sh) => sh.ground?.is === 'street') && flat.READY ? flat : { union: joinFlat, difference: lessFlat, intersect: bothFlat };
   const S = state?.shapes; if (!S) return null; const L = Object.values(S).filter((sh) => isGround(sh) && !sh.hide); if (!L.length) return null;
   const site = siteNow(), sig = `${wallSig(state)}|${Object.values(state.doors || {}).map((d) => [d.id, d.wall, d.s, d.width].map(few).join()).join(';')}|${site?.key ?? ''}`, all = Object.values(S), had = kept.get(S); if (had && had.sig === sig && had.site === site && had.all.length === all.length && had.all.every((x, i) => x === all[i])) return had.r;
-  const { rings: house, walls } = houseOf(state), lot = lotOf(state), pieces = L.filter((sh) => sh.ground.is !== 'site').map((sh, i) => ({ id: sh.id, sh, is: sh.ground.is, i, z: (sh.ground.z ?? 1) + (sh.ground.on?.door ? 1e4 : 0), out: outline(state, sh, lot) })).filter((q) => q.out.length);
+  const { rings: house, walls } = houseOf(state), lot = lotOf(state), streets = L.filter((sh) => sh.ground.is === 'street'), roads = streets.length ? streetsOf(streets) : new Map(), pieces = L.filter((sh) => sh.ground.is !== 'site').map((sh, i) => ({ id: sh.id, sh, is: sh.ground.is, i, z: (sh.ground.z ?? 1) + (sh.ground.on?.door ? 1e4 : 0), out: sh.ground.is === 'street' ? roads.get(sh.id)?.rings || [] : outline(state, sh, lot) })).filter((q) => q.out.length);
   // the higher z lies on top, of two alike the one drawn last; but a piece that lies wholly within another is seen on it, unless the larger was put on top by hand
   pieces.sort((a, b) => a.z - b.z || a.i - b.i); for (let n = 0, again = true; again && n < pieces.length; n++) { again = false; for (let i = 0; i < pieces.length; i++) for (let j = i + 1; j < pieces.length; j++) if (!pieces[j].sh.ground.top && swallowed(pieces[i].out, pieces[j].out)) { const [q] = pieces.splice(i, 1); pieces.splice(j, 0, q); again = true; } }
   // what stands on the ground and is no ground: a planter, a bench, a drawn wall. Its foot
@@ -71,11 +77,11 @@ export function landOf(state) {
   let over = union([...house, ...walls, ...stands]); const ways = waysOut(state);
   for (let i = pieces.length - 1; i >= 0; i--) { const q = pieces[i]; let own = over.length ? difference(q.out, over) : union(q.out);
     if (q.is === 'bed' && q.sh.ground.on) for (const w of ways) if (w.wall === q.sh.ground.on.wall && w.side === q.sh.ground.on.side) { const h = w.width / 2 + 1, far = 400, P = [[-h, -1], [h, -1], [h, far], [-h, far]].map(([a, o]) => [w.at[0] + w.u[0] * a + w.n[0] * o, w.at[1] + w.u[1] * a + w.n[1] * o]); own = difference(own, [P]); }
-    q.rings = own.filter((r) => Math.abs(ringArea(r)) * SF > 0.1); over = union([...over, ...q.rings]); q.sf = sizeOf(q.rings); }
+    q.rings = own.filter((r) => Math.abs(ringArea(r)) * SF > 0.1); over = union([...over, ...q.rings]); q.sf = sizeOf(q.rings); if (q.is === 'street') { const r = roads.get(q.id), whole = Math.abs(sizeOf(r.rings) - q.sf) < 1e-3, mine = (R) => (whole ? R : intersect(R, q.rings).filter((x) => Math.abs(ringArea(x)) > 0.02)); q.cross = r.x; q.middle = r.middle; q.parts = r.parts.map((p) => ({ ...p, rings: mine(p.rings) })).filter((p) => p.rings.length); q.marks = r.marks.map((m) => ({ ...m, rings: mine(m.rings) })).filter((m) => m.rings.length); } }
   const seen = pieces.filter((q) => q.sf > 0.1), hid = pieces.filter((q) => !(q.sf > 0.1)).map((q) => q.id); name(seen, state, ways);
   const near = [{ what: 'house', name: 'house', rings: house }, ...(walls.length ? [{ what: 'wall', name: 'garden wall', rings: walls }] : []), ...(stands.length ? [{ what: 'thing', name: 'what stands on it', rings: union(stands) }] : []), ...seen.map((q) => ({ what: 'ground', id: q.id, name: q.name, rings: q.rings }))];
-  for (const q of seen) { q.edges = edgesOf(q, near, lot, site); q.layers = layersOf(q.sh).map(([mat, say, inches]) => ({ mat, say, in: inches, cuyd: (q.sf * inches) / 12 / 27 })); }
-  const sum = (is) => seen.filter((q) => q.is === is).reduce((a, q) => a + q.sf, 0), lotR = lot ? lot.rings : null, r = { pieces: seen, hid, house, lot, by: new Map(seen.map((q) => [q.id, q])), sums: { site: lotR ? sizeOf(lotR) : 0, house: lotR ? sizeOf(intersect(house, lotR)) : sizeOf(house), walls: sizeOf(lotR ? intersect([...walls, ...stands], lotR) : [...walls, ...stands]), ...Object.fromEntries(KINDS_OF_GROUND.map((k) => [k, sum(k)])) } };
+  for (const q of seen) { q.edges = edgesOf(q, near, lot, site); q.layers = q.parts ? q.parts.flatMap((p) => p.layers.map(([mat, say, inches]) => ({ mat, say: p.k === 'walk' && mat === 'base' ? 'Stone under the walk' : say, in: inches, cuyd: (sizeOf(p.rings) * inches) / 12 / 27 }))) : layersOf(q.sh).map(([mat, say, inches]) => ({ mat, say, in: inches, cuyd: (q.sf * inches) / 12 / 27 })); }
+  const lotR = lot ? lot.rings : null, sum = (is) => seen.filter((q) => q.is === is).reduce((a, q) => a + (is === 'street' && lotR ? sizeOf(intersect(q.rings, lotR)) : q.sf), 0), r = { pieces: seen, hid, house, lot, by: new Map(seen.map((q) => [q.id, q])), sums: { site: lotR ? sizeOf(lotR) : 0, house: lotR ? sizeOf(intersect(house, lotR)) : sizeOf(house), walls: sizeOf(lotR ? intersect([...walls, ...stands], lotR) : [...walls, ...stands]), ...Object.fromEntries([...KINDS_OF_GROUND, 'street'].map((k) => [k, sum(k)])) } };
   if (lotR) { const cover = union([...house, ...walls, ...stands, ...seen.flatMap((q) => q.rings)]); r.left = difference(lotR, cover).filter((q) => Math.abs(ringArea(q)) * SF > 0.5); r.sums.left = sizeOf(r.left); } else { r.left = null; r.sums.left = 0; }
   kept.set(S, { all, sig, site, r }); return r;
 }

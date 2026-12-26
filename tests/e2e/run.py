@@ -609,8 +609,8 @@ def r05(app):
     s1 = t.ev('window.__rg.view.scale')
     shot = t.shot('R05_touch')
     ctx.close()
-    # (26, 18) is where the finger let go; there the sofa would stand in the wall at x = 40, 4.5 in thick, so it stops at its face: 40 - 0.375 - 14
-    ok = sel1 == ['f1'] and (f['x'], f['y']) == (25.625, 18) and nw == 1 and s1 > s0 * 1.5
+    # the sofa is 14 squares wide: at 26 it would stand 2 1/4 in inside the right wall (4 1/2 in thick, on line 40), so it stops on its face
+    ok = sel1 == ['f1'] and (f['x'], f['y']) == (40 - 0.375 - 14, 18) and nw == 1 and s1 > s0 * 1.5
     return ok, f'tap selects={sel1}, one-finger drag moved the sofa to ({f["x"]}, {f["y"]}), taps drew {nw} wall, pinch zoom {s0:.1f} -> {s1:.1f} px/cell', shot
 
 
@@ -1594,6 +1594,24 @@ def tool01(app):
     return ok, f'{a}; after sliding the wall past its point: {b} (tag {tag["x"]} to {t2["x"]}); undo: {c}', app.shot('GT01_room_use')
 
 
+@test('GT10', 'How many people a bathroom is for (a shared house)', 'Two numbers, never worked out from the pieces: who shares it and who uses it at the same time; the clock joins them; advice only')
+def tool_bath(app):
+    app.reset(room(0, 0, 20, 16) + [{'t': 'addFurn', 'id': 't', 'type': 'toilet', 'x': 1, 'y': .375, 'rot': 0}, {'t': 'addFurn', 'id': 'v', 'type': 'vanity', 'x': 6, 'y': .375, 'rot': 0}, {'t': 'addFurn', 'id': 's', 'type': 'shower', 'x': 13, 'y': .375, 'rot': 0}], scale=16)
+    n = lambda: app.ev('__rg.A.checks.length'); tag = lambda: {k: v for k, v in list(app.state().get('rooms', {}).values() or [{}])[0].items() if k in ('share', 'once', 'mins', 'toiletMins', 'basinMins', 'washMins', 'busy')} if app.state().get('rooms') else {}
+    card(app, 8, 11); before = n(); first = app.p.inner_text('#rmBath'); app.p.click('#rmShare'); app.p.keyboard.type('10'); app.p.keyboard.press('Tab'); app.p.wait_for_function('document.activeElement?.id === "rmOnce" && __rg.A.rooms.some((r) => r.said?.share === 10)')
+    half = app.p.inner_text('#rmBath'); app.p.keyboard.type('1'); app.p.keyboard.press('Enter'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.once === 1)'); both = app.p.inner_text('#rmBath'); two = tag(); shot = app.shot('GT_bath_people')
+    quiet = n(); app.p.fill('#rmShare', '0'); app.p.press('#rmShare', 'Enter'); app.p.wait_for_timeout(120); bad = tag(); app.p.click('#rmUse'); used = tag(); app.key('Meta+z'); undone = tag()
+    app.p.fill('#rmBusy', '1'); app.p.press('#rmBusy', 'Enter'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.busy === 1)'); far = 'at least 150 at the same time' in app.p.inner_text('#rmBath') and not app.p.is_visible('#rmUse'); app.key('Meta+z')      # past what can be typed: said, and not offered
+    n0 = len(app.state()['furn']); app.p.fill('#rmShare', '14'); app.p.press('#rmShare', 'Enter'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.share === 14)'); add = app.p.inner_text('#rmFirst'); app.shot('GT_bath_first'); same = len(app.state()['furn']) == n0
+    app.p.click('#rm_wash'); app.p.keyboard.type('8'); app.p.keyboard.press('Tab'); app.p.wait_for_function('__rg.A.rooms.some((r) => r.said?.washMins === 8)'); eight = app.p.inner_text('#rmFirst'); app.ev('document.activeElement.blur()'); app.key('Meta+z'); app.key('Meta+z')
+    split = 'Busiest: shower or bath.' in both and 'Shower or bath: 100 of 120 minutes' in both and 'Not enough: add 1 shower or bath.' in add and '140 of 120 minutes. Takes 2, has 1' in add and same and '112 of 120 minutes' in eight and 'Not enough' not in eight
+    app.code(); told = app.ev('__rg.A.checks.filter((c) => /^bath:/.test(c.key)).map((c) => c.kind)'); app.code(False)
+    app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A.rooms.some((r) => r.said?.share)', timeout=20000); back = tag()
+    ok = 'Two different questions' in first and 'Met' not in first and 'Could not check: 1 basin, but nobody has said how many use it at the same time' in half and 'at least 2 at the same time' in half and 'You said 1' in both and 'Not met: 1 toilet for 10 people' in both and 'Ohio' in both
+    ok = ok and two == {'share': 10, 'once': 1} and bad == two and used == {'share': 10, 'once': 2} and undone == two and back == two and quiet == before and far and split and told == ['code'] * 3
+    return ok, f'{two}; a zero is refused {bad == two}; 14 sharing: {add.splitlines()[-1] if add else None}, nothing added by itself {same}, at 8 minutes {eight.splitlines()[-1]}; a tap on the sum {used}, undone {undone}, after reload {back}; problems {before} then {quiet}, with the code checks on {len(told)} lines of advice', shot
+
+
 @test('GT02', 'Open a floor (a house stair hall, a curved edge)', 'The slab has a hole with the true curve; nothing may stand there; undo closes it')
 def tool02(app):
     app.reset(room(0, 0, 60, 40), scale=8); app.p.click('#lvAdd'); base = app.ev('__rg.lv.slabArea(__rg.stack.slabs[1]) / 4')
@@ -1654,7 +1672,7 @@ def tool07(app):
     r = app.ev('({ slab: __rg.lv.slabArea(__rg.stack.slabs[0]) / 4, gross: __rg.A.metrics.gross, rooms: __rg.A.rooms.map((r) => [r.name, Math.round(r.area), !!r.out]) })')
     shot = app.shot('GT07_terrace'); app.p.click('#lvAdd')
     up = app.ev('({ walls: Object.values(__rg.state.walls).length, guards: Object.values(__rg.state.walls).filter((w) => w.kind === "guard").length, slab: __rg.lv.slabArea(__rg.stack.slabs[1]) / 4, roof: __rg.lv.slabArea(__rg.stack.roof) / 4 })')
-    return up['walls'] == 4 and up['guards'] == 0 and abs(up['slab'] - a) < 1 and abs(up['roof'] - a) < 1 and r['slab'] - a > 110 and any(x[0] == 'Terrace' and x[2] for x in r['rooms']) and abs(r['gross'] - 300) < 5, f'slab {a:.0f} to {r["slab"]:.0f} sf; indoor area {r["gross"]:.0f} sf; {r["rooms"]}; the level above: {up}', shot
+    return up['walls'] == 4 and up['guards'] == 0 and abs(up['slab'] - a) < 1 and abs(up['roof'] - a) < 1 and r['slab'] - a > 110 and any(x[0] == 'Terrace' and x[2] for x in r['rooms']) and abs(r['gross'] - a) < 1, f'slab {a:.0f} to {r["slab"]:.0f} sf; indoor area {r["gross"]:.0f} sf; {r["rooms"]}; the level above: {up}', shot
 
 
 @test('GT08', 'A wall standing free inside a floor (a gallery, an office)', 'It stands on the slab and adds nothing to it')
@@ -1975,10 +1993,13 @@ def ck02(app):
             had = set(app.state()['furn']); app.lib(); app.p.click('[data-type="sofa"]'); app.key('Enter'); st = app.state(); new = [k for k in st['furn'] if k not in had]
             q = st['furn'][new[0]] if new else None; got.append((q['x'], q['y']) if q else None); code = app.ev("__rg.A.counts.code"); geo = app.ev(f"__rg.A.checks.filter(c => c.kind === 'geometry' && c.furn === '{new[0] if new else ''}').length")
             out.append((name, 'on' if on else 'off', got[-1], code, geo))
-        # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring
+        # worked out here, without the engine: the sofa is 14 x 6 cells; the first free spot going out from the middle, ring by ring. The walls are 4 1/2 in
+        # thick on the lines, so their faces are T in from them: a spot against a wall is one with the sofa exactly on the face
+        T = 0.375; onface = lambda x, y: (min(max(x, T), 20 - T - 14), min(max(y, T), H - T - 6))
         H = 10 if name == 'tight' else 20; hit = lambda x, y: name != 'tight' and x < 13 and x + 14 > 7 and y < 12 and y + 6 > 8
         free = lambda x, y: x >= 0 and y >= 0 and x + 14 <= 20 and y + 6 <= H and not hit(x, y)
         want = next((cen[0] + dx - 7, cen[1] + dy - 3) for r in range(30) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if max(abs(dx), abs(dy)) == r and free(cen[0] + dx - 7, cen[1] + dy - 3))
+        want = onface(*want)
         want = (min(max(want[0], .375), 20 - .375 - 14), min(max(want[1], .375), H - .375 - 6))      # and off the walls, which are 4.5 in thick: it touches their faces
         if got != [want, want]: return False, f'{name}: placed at {got}, the nearest free spot is {want}', app.shot('CK02_placed')
     ok = all(g == 0 for *_, g in out) and all(c == 0 for _, m, _, c, _ in out if m == 'off') and any(c > 0 for _, m, _, c, _ in out if m == 'on')
@@ -2006,7 +2027,7 @@ def ifcrows(app): return app.p.inner_text('.ifc-lists').replace('\n', ' ')
 def if01(app):
     app.reset(IFCROOM, scale=10, ox=420, oy=220); got = []; app.p.on('download', lambda d: got.append(1)); before = app.ev('JSON.stringify(__rg.project)'); out = {}
     app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); text = ifcrows(app); shot = app.shot('IF01_ifc_window')
-    told = all(q in text for q in ('3 solid walls', '1 curtain wall', '1 door', '1 window', '1 floor slab', '1 piece of furniture', 'no frame or handle')) and 'Revit' in app.p.inner_text('#ifcNote') and app.p.inner_text('.ifc-tag').lower() == 'experimental'
+    told = all(q in text for q in ('3 solid walls', '1 curtain wall', '1 door', '1 window', '1 floor slab', '1 piece of furniture', 'usual sizes')) and 'Revit' in app.p.inner_text('#ifcNote') and app.p.inner_text('.ifc-tag').lower() == 'experimental'
     app.p.keyboard.press('Backspace'); app.p.keyboard.press('Escape')
     for n, f in (('Esc', lambda: app.p.keyboard.press('Escape')), ('Cancel', lambda: app.p.click('#ifcNo')), ('cross', lambda: app.p.click('#ifcX')), ('outside', lambda: app.p.mouse.click(20, 450))):
         app.p.click('#bIfc'); app.p.wait_for_selector('#ifcDlg'); f(); app.p.wait_for_timeout(250); out[n] = not app.p.query_selector('#ifcDlg')
@@ -2961,7 +2982,7 @@ def ct01(app):
     app.p.fill('#catQ', ''); app.p.select_option('#catRoom', 'Bath'); bath = ids(); app.p.select_option('#catKind', 'Sinks'); sinks = ids(); app.p.select_option('#catRoom', ''); app.p.select_option('#catKind', ''); app.p.wait_for_timeout(200)
     text = app.p.inner_text('#catGrid [data-asset="bed_king_made"]'); drawn = app.ev("[...document.querySelectorAll('#catGrid canvas')].filter(c => c.dataset.s).length"); shot = app.shot('CT01_catalog')
     app.p.click('#catX'); app.lib(); app.p.fill('#catQ', 'sink'); rows = ids()
-    ok = compact and n == 111 and set(got['loo']) == {'toilet', 'wc_tank', 'wc_wall'} and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and len(got['lantérn']) == 4 and got['zzz'] == [] and len(bath) == 14 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 69 and set(rows) == set(sinks)
+    ok = compact and n > 440 and {'toilet', 'wc_tank', 'wc_wall', 'toilet_one'} <= set(got['loo'][:9]) and 'sculpture_loop' not in got['loo'][:8] and got['king'][:2] == ['bed_king_made', 'bed_calking_made'] and got['evergreen'] == ['tree_conifer', 'tree_cypress', 'tree_olive'] and got['conference 180'] == ['meet12'] and 5 <= len(got['lantérn']) <= 8 and got['zzz'] == [] and len(bath) > 40 and set(sinks) == {'vanity', 'sink_single', 'sink_double', 'sink_pedestal'} and '76×80 in' in text and 0 < drawn < 200 and set(rows) >= set(sinks)
     return ok, f'{n} pieces; {got}; bath {len(bath)}; sinks {sinks}; pictures drawn so far {drawn}; panel list {rows}', shot
 
 

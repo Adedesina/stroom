@@ -83,7 +83,7 @@ body.lensDown .cat { top: var(--tcb, 130px); }
 .insp li.hard::before, .insp li.soft::before, .insp li.code::before, .insp li.fix::before { content: ""; position: absolute; left: 0; top: 14px; width: 7px; height: 7px; border-radius: 50%; }
 .insp li.hard::before { background: var(--red); } .insp li.soft::before { background: var(--sun); } .insp li.code::before { background: #fff; box-shadow: inset 0 0 0 1.5px var(--sun); } .insp li.fix::before { background: var(--green); }
 .issues li { cursor: pointer; border-radius: 6px; } .issues li:hover { background: #fff; }
-.rooms li { display: flex; justify-content: space-between; padding-left: 0; } .rooms li b { font: 400 12px var(--mono); }
+#rmFirst li { padding: 4px 0; } .rooms li { display: flex; justify-content: space-between; padding-left: 0; } .rooms li b { font: 400 12px var(--mono); }
 .row { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; margin: 10px 0; }
 .insp button, .sunbar .ghostbtn { height: 30px; padding: 0 11px; border-radius: 8px; border: 0; background: #fff; box-shadow: 0 0 0 1px var(--line); font-size: 12px; }
 .insp button:hover { box-shadow: 0 0 0 1px var(--faint); }
@@ -392,3 +392,7 @@ body:not(.studio-on) .ev-o { container-type: inline-size; }
 .insp[data-mode=draw] :is(#sel, #forks, #more), .insp[data-mode=room] :is(#proj, #forks, #more), .insp[data-mode=sel] #forks { display: none; }
 .more { margin-top: 16px; } .more summary { cursor: pointer; font: 400 10px/1.4 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--mut); }
 :is(.frost, .tools) :is(button, input, select, summary):focus-visible, .projbtn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+/* while a clip is filmed the tools stand aside, and only a way to stop is left */
+body.filming #studio, body.filming #view3d > div { visibility: hidden; } body.filming #view3d { pointer-events: none; background: #26282a !important; } body.filming #view3d canvas { filter: none !important; }      /* what is seen is what is saved */
+.film-bar { position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%); z-index: 95; display: flex; align-items: center; gap: 14px; padding: 7px 7px 7px 16px; border-radius: 12px; background: #111211; color: #fff; font: 500 14px "Helvetica Neue", Helvetica, Arial, sans-serif; }
+.film-bar button { border: 0; border-radius: 8px; padding: 7px 14px; background: #fff; color: #111211; font: inherit; cursor: pointer; }

@@ -26,6 +26,7 @@ export const LOOKS = {
   soil: { cut: 'hatch', color: 0x4a4038, rough: 1, grit: 0.75, fine: 5 }, gravel: { cut: 'hatch', color: 0xa39d92, rough: 1, grit: 0.6, fine: 9 }, water: { cut: 'paper', color: 0x7f9aa0, rough: 0.12 },
   // what the ground is laid of (ground.js)
   grass: { cut: 'hatch', color: 0x66824a, rough: 1, turf: 0.8 }, mulch: { cut: 'hatch', color: 0x5d4334, rough: 1, grit: 0.95, fine: 7 }, paver: { cut: 'paper', color: 0xb9b4a9, rough: 0.9, slabs: 1 }, sand: { cut: 'hatch', color: 0xc9b78f, rough: 1, grit: 0.3, fine: 14 }, base: { cut: 'hatch', color: 0x8f8b84, rough: 1, grit: 0.6, fine: 7 },
+  asphalt: { cut: 'hatch', color: 0x55565a, rough: 1, grit: 0.28, fine: 16 }, curb: { cut: 'hatch', color: 0xb4b1a9, rough: 0.95, grit: 0.08, fine: 9 }, walk: { cut: 'hatch', color: 0xc6c3bb, rough: 0.95, scored: 0.5 }, linewhite: { cut: 'paper', color: 0xeeeeea, rough: 0.8 }, lineyellow: { cut: 'paper', color: 0xd9a520, rough: 0.8 },
 };
 const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', bronze: 'brass' };
 export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete;

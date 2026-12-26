@@ -4,9 +4,12 @@ import { frame, FRAME, LEAF_MAX } from './openings.js';
 import { outline, facets, slices, widthIn, shaped } from './profile.js';
 import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped, sliceAt } from './form.js';
 import { creases } from './loft.js';
+import { topOver } from './roof.js';
+import { infillOf } from './infill.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 // how high a door is, in feet: a garage door has its own height, every other door is as high as doors are
-export const doorTop = (o) => (o.up ? o.head / 12 : DOOR_H);
+export const PANE = (o) => (o.virtual || !(o.sill > 1) || o.from ? 0.25 : 0.5 / 6);      // how thick glass is drawn, cells: half an inch in a window; what stands on the floor meets the edge of the slab as before (through.js)
+export const doorTop = (o) => (o.kind !== 'window' && o.head != null ? o.head / 12 : DOOR_H);      // a door with no height of its own is 6 ft 8 in high
 
 // Group rings into outlines with holes: a ring is a hole of the smallest ring of the other sign that contains it.
 export function shapesOf(rings) {
@@ -35,7 +38,7 @@ function shapedPieces(g, o, top) {
   // its edges: the jambs, as high as the hole is at each end, and the line along the top of the hole where wall stands over it
   const L0 = (cut[0]?.open.at(-1)?.[1] ?? lo) / 12, L1 = (cut.at(-1)?.open.at(-1)?.[3] ?? lo) / 12, runs = [];
   for (const c of cut) { const q = c.open.at(-1); if (!q || Math.min(q[1], q[3]) > top * 12 - 1e-6) continue; const last = runs.at(-1), p = last?.at(-1); if (p && Math.abs(p[0] - c.u0) + Math.abs(p[1] - q[1]) < 1e-6) last.push([c.u1, q[3]]); else runs.push([[c.u0, q[1]], [c.u1, q[3]]]); }
-  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, 0.25) / 2);
+  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, PANE(o)) / 2);
   return out;
 }
 // ---- pieces that are not upright extrusions: solid meshes, in plan cells and feet up (form.js) ----
@@ -88,7 +91,8 @@ export const allGlass = (o) => !!o.virtual && String(o.id).startsWith('gl:');
 export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
   const out = [];
   for (const g0 of geo.walls.values()) {
-    const plain = clearIn == null ? g0 : { ...g0, h: builtTo(g0, clearIn) }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
+    // under a pitched roof it rises to the roof, and what fills its openings goes up as far. These separate pieces are flat on top: the gable itself is in the joined solid (built.js)
+    const free = geo.roofs?.length ? topOver(geo.roofs, g0.P, clearIn ?? g0.h) : null, plain = free == null ? (clearIn == null ? g0 : { ...g0, h: builtTo(g0, clearIn) }) : { ...g0, h: Math.min(g0.w?.height ?? Infinity, free) }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
@@ -96,7 +100,8 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
       if (o.form && g.w) { out.push(...formedPieces(g, o, top)); continue; }
       if (o.door && g.w) out.push(...doorFrame(g, o, top));
       if (o.shape && g.w) { out.push(...shapedPieces(g, o, top)); continue; }
-      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], [sill, head, 'glass']] : [[doorTop(o), g.h / 12, 'head']];
+      const fill = o.infill && o.panes ? infillOf(o.infill, o.panes, o.transoms, g.h / 12, g.t) : null; if (fill) for (const q of fill.pieces) { const y1 = Math.min(q.y1, top); if (y1 > q.y0) out.push({ id: g.id, part: 'mull', rings: q.rings, y0: q.y0, y1, kind: 'mull', fill: q.fill, color: q.color }); }
+      const pieces = o.kind === 'window' ? [[0, sill, 'sill'], [head, g.h / 12, 'head'], ...(fill ? fill.glass : [[sill, head]]).map((q) => [...q, 'glass'])] : [[doorTop(o), g.h / 12, 'head']];
       for (const [a, b, part] of pieces) { if (part === 'glass' && o.fill === 'none') continue; const y1 = Math.min(b, top); if (y1 > a) out.push({ id: g.id, part, rings: part === 'glass' && o.glass ? o.glass : o.rings, y0: a, y1, kind: o.kind }); }
       // curtain wall mullions and frames (full height, square to the wall), and transoms along each pane
       const quad = (p, t, along, across) => { const n = [-t[1], t[0]]; return [[p[0] - t[0] * along - n[0] * across, p[1] - t[1] * along - n[1] * across], [p[0] + t[0] * along - n[0] * across, p[1] + t[1] * along - n[1] * across], [p[0] + t[0] * along + n[0] * across, p[1] + t[1] * along + n[1] * across], [p[0] - t[0] * along + n[0] * across, p[1] - t[1] * along + n[1] * across]]; };
@@ -108,6 +113,6 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
       }
     }
   }
-  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4));
+  for (const b of geo.solids || []) if (geo.walls.get(b.wall)?.w) out.push(...bodyPiece(b, cut ? CUT : 1e4).map((q) => (b.look ? Object.assign(q, { look: b.look }) : q)));
   return out;
 }

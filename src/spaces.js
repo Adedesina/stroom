@@ -4,7 +4,7 @@
 // its use, "open to below") hangs on a tag: a point on the floor. The tag belongs to the room it stands in, so it
 // survives the walls moving around it. One idea covers every kind of building: an atrium, a stair hall, a double-height
 // living room, a light well, a shaft and the edge of a mezzanine are all "a room with no floor".
-import { union, difference, ringArea } from './walls.js';
+import { union, difference, shutRings, ringArea } from './walls.js';
 
 const T = 'IBC Table 1004.5, read in Washington State\'s adoption (WAC 51-54A-1004); compare with your own code';
 const N = 'Not in IBC Table 1004.5: the nearest listed function is used; the authority decides';
@@ -37,7 +37,7 @@ const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1;
 // closed, less anything standing free inside it. Points not enclosed give nothing.
 export function enclosure(geo, points) {
   if (!points.length) return [];
-  const solid = []; for (const g of geo.walls.values()) { solid.push(...g.rings); for (const o of g.openings || []) if (o.rings) solid.push(...o.rings); }
+  const solid = shutRings(geo);
   if (!solid.length) return [];
   const U2 = union(solid), big = U2.reduce((a, r) => (Math.abs(ringArea(r)) > Math.abs(ringArea(a)) ? r : a)), sg = Math.sign(ringArea(big)), out = [];
   for (const p of points) {

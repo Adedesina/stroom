@@ -4,6 +4,7 @@
 // from rules.js. reach: 'each' = that side must be reachable, 'any' = one of them, 'none'.
 import { RULES, cellsFor } from './rules.js';
 import { SYMBOLS } from './symbolset.js';
+import { goodOf } from './goods.js';
 
 export const CATALOG = {
   bed_queen: { name: 'Queen bed', group: 'Sleep', w: 60, d: 80, h: 24, tag: 'bed',
@@ -46,19 +47,21 @@ const bedName = (w) => (w >= 72 ? 'King bed' : w >= 57 ? 'Queen bed' : 'Full bed
 
 // Footprint and zones of a placed piece, in grid cells.
 export function place(f) {
-  const base = CATALOG[f.type], art = SYMBOLS[f.sym]?.base === f.type ? SYMBOLS[f.sym] : null, W0 = f.w ?? base.w;      // sym: its detailed symbol, if this Stroom knows it
-  const size = art && W0 === art.w ? art.name : f.type === 'bed_queen' && f.w != null ? bedName(f.w) : base.name;
-  const def = f.name || f.h != null || size !== base.name ? { ...base, name: f.name || size, h: f.h ?? base.h } : base;
+  const base = CATALOG[f.type], good = goodOf(f.sym), art = SYMBOLS[f.sym]?.base === f.type ? SYMBOLS[f.sym] : null, W0 = f.w ?? base.w;      // sym: its detailed symbol, if this Stroom knows it
+  const size = good ? good.n : art && W0 === art.w ? art.name : f.type === 'bed_queen' && f.w != null ? bedName(f.w) : base.name;
+  const def = f.name || f.h != null || size !== base.name ? { ...base, name: f.name || size, h: f.h ?? (good ? good.sizes[0][3] : base.h) } : base;
   // a piece can be resized (f.w, f.d in inches) and mirrored (f.flip: its own left and right swap)
   const Win = f.w ?? def.w, Din = f.d ?? def.d;
   const Wc = cellsFor(Win), Dc = cellsFor(Din), r = ((f.rot % 4) + 4) % 4;
   const T0 = (px, py) => r === 0 ? [px, py] : r === 1 ? [Dc - py, px] : r === 2 ? [Wc - px, Dc - py] : [py, Wc - px];
   const T = f.flip ? (px, py) => T0(Wc - px, py) : T0;
-  // a piece may stand anywhere (f.x, f.y); the checks work on 6 in cells, so they take the cells nearest to it (within 3 in)
-  const gx0 = Math.round(f.x), gy0 = Math.round(f.y);
+  // a piece may stand anywhere (f.x, f.y); the checks work on 6 in cells, so they take the cells its true size lies best on (within 3 in). On whole
+  // cells those are the cells it always had, and a piece standing on a wall's face never gets one from beyond the wall's middle.
+  const tw = Win / 6, td = Din / 6, [ax, ay, nx, ny] = r % 2 ? [td, tw, Dc, Wc] : [tw, td, Wc, Dc];
+  const gx0 = Math.round(f.x + (ax - nx) / 2), gy0 = Math.round(f.y + (ay - ny) / 2);
   const toWorld = (x, y, w, h) => {
-    const [ax, ay] = T(x, y), [bx, by] = T(x + w, y + h);
-    return { x: gx0 + Math.min(ax, bx), y: gy0 + Math.min(ay, by), w: Math.abs(bx - ax), h: Math.abs(by - ay) };
+    const [px, py] = T(x, y), [qx, qy] = T(x + w, y + h);
+    return { x: gx0 + Math.min(px, qx), y: gy0 + Math.min(py, qy), w: Math.abs(qx - px), h: Math.abs(qy - py) };
   };
   const local = (side, dep) => side === 'front' ? [0, Dc, Wc, dep] : side === 'back' ? [0, -dep, Wc, dep]
     : side === 'left' ? [-dep, 0, dep, Dc] : [Wc, 0, dep, Dc];
@@ -72,13 +75,13 @@ export function place(f) {
   // a grown tree stands on its trunk: what it may not stand on, or in, is judged there, not under its crown
   const foot = f.grown ? { x: Math.floor(fp.x + fp.w / 2 - 0.5), y: Math.floor(fp.y + fp.h / 2 - 0.5), w: 2, h: 2 } : null;
   // true-size drawing rectangle (inches -> cells), anchored like the footprint
-  const tw = Win / 6, td = Din / 6;
-  const draw = r % 2 ? { x: f.x, y: f.y, w: td, h: tw } : { x: f.x, y: f.y, w: tw, h: td };
+  const draw = { x: f.x, y: f.y, w: ax, h: ay };
+  const stands = f.grown ? { x: f.x + ax / 2 - 1, y: f.y + ay / 2 - 1, w: 2, h: 2 } : draw;      // what of it stands on the floor, in true size: walls are solid to this
   // a bed knows where the sleeper's face is when sitting up, and which way they look
   let face = null;
   if (def.tag === 'bed') {
     const [fx, fy] = T(Wc / 2, 3), [ox, oy] = T(0, 0), [gx, gy] = T(0, 1);
     face = { x: f.x + fx, y: f.y + fy, gx: gx - ox, gy: gy - oy };
   }
-  return { def, art: art ? art.art : null, fp, foot, zones, flat: def.h === 0, draw, rot: r, face, win: Win, din: Din, flip: !!f.flip, cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
+  return { def, art: good ? ['good', { id: f.sym, h: def.h, look: f.look }] : art ? art.art : null, fp, foot, zones, flat: def.h === 0 || (!!good && def.h <= 1), draw, stands, rot: r, face, win: Win, din: Din, flip: !!f.flip, whole: Number.isInteger(f.x) && Number.isInteger(f.y), cx: fp.x + fp.w / 2, cy: fp.y + fp.h / 2 };
 }

@@ -70,6 +70,6 @@ const r9 = (v) => Math.round(v * 1e9) / 1e9;
 function bow(w, q) { const a = end(w, 0), b = end(w, 1), d = sub(b, a), l = Math.hypot(...d), y = cross(d, sub(q, [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2])) / l; if (Math.abs(y) > 0.02) w.bulge = r6(y); else delete w.bulge; }
 // an end taken a little further, with as much curve for its length as it had
 function reach(w, e, p) { const l = dist(end(w, 0), end(w, 1)), o = end(w, e); put(w, e, p); const n = dist(end(w, 0), end(w, 1)); if (n < 1) return put(w, e, o); if (w.bulge && !isSpline(w)) w.bulge = r6((w.bulge * n * n) / (l * l)); }
-// a level that stands on a grid from below: its walls were drawn, or moved, when that grid had the shape written with the step (op.under). shift takes them on to another
+// a level that stands on a grid from below: its walls were drawn, or moved, when that grid had the shape written with the step (op.grids). shift takes them on to another
 export function shift(s, shapes) { for (const [id, q] of Object.entries(shapes || {})) { const g = s.grids?.[id]; if (!g?.from) continue; const now = { ...g }; for (const k of SHAPE) if (q[k] == null) delete now[k]; else now[k] = q[k]; s.grids[id] = now; followGrid(s, g, now); } }
 export const shapesUnder = (s) => { const G = Object.values(s.grids || {}).filter((g) => g.from && (followers(s, g).length || floorsOn(s, g).length)); return G.length ? Object.fromEntries(G.map((g) => [g.id, shapeOf(g)])) : null; };

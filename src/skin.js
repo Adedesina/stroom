@@ -7,7 +7,7 @@ import { builtTo, ringArea, difference, area } from './walls.js';
 
 const NEAR = 0.06;      // cells: a third of an inch, for the flat pieces a curve is made of
 const own = new WeakMap(); let made = 0; export const uid = (o) => { if (!o) return 0; let n = own.get(o); if (!n) own.set(o, (n = ++made)); return n; };
-const framed = new WeakMap(), walls = (geo) => { let L = framed.get(geo); if (!L) framed.set(geo, (L = [...geo.walls.values()].filter((g) => g.w && (!g.w.kind || glazed(g.w))).map((g) => ({ g, F: frame(g.w), t: g.t, look: glazed(g.w) ? frameLook(g.w) : g.w.look || null })))); return L; };
+const framed = new WeakMap(), walls = (geo) => { let L = framed.get(geo); if (!L) framed.set(geo, (L = [...geo.walls.values()].filter((g) => g.w && !g.w.stands && (!g.w.kind || glazed(g.w))).map((g) => ({ g, F: frame(g.w), t: g.t, look: glazed(g.w) ? frameLook(g.w) : g.w.look || null })))); return L; };
 const tall = (geo, clear) => walls(geo).filter(({ g }) => builtTo(g, clear) > clear - 0.1);
 // the wall of L that a stretch from a to b is the face of, or null. Beyond its end, as round a corner, only a wall that runs the same way
 function faceOf(L, a, b) {

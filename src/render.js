@@ -1,6 +1,7 @@
 import { drawGround, nameGround, drawSiteEdge, tagBeds, cutGround } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
+import { readOf } from './units.js';
 import { runPoint } from './stairs.js';
 import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 import { DRIVES } from './lifts.js';
@@ -10,12 +11,15 @@ import { drawSite, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
+import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
+import { joineryOf, planOf as planOfParts } from './joinery.js';
 import { openOf, mostOpen, leafRoom, touching } from './doormove.js';
 import { slideLine } from './sidedoor.js';
+import { union, intersect, CELL_IN } from './walls.js';
+import { frame } from './openings.js';
 import { RULES } from './rules.js';
-import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
@@ -135,6 +139,9 @@ export function draw(cv, view, s, A, ui) {
   // columns and beams (framing.js): the same solids as in 3D, cut at the same height. A column is solid where it is cut, a beam overhead is dashed, a joist is one line
   const posts = framed(s).map((b) => ({ b, p: planOf(b.mesh) })); for (const id of [...Object.keys(s.columns || {}), ...Object.keys(s.beams || {})]) if (isSel(id)) { RP(footOfMember(s, id)); g.strokeStyle = HALO; g.lineWidth = 8; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
   for (const { p } of posts) if (p.low.length) { RP(p.low); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); for (const [u, v] of p.lines) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); }
+  // a pitched roof is overhead: its eaves dashed, and its ridges, hips and valleys in light lines, so that the room under it stays readable
+  for (const r of ui.roofLines || []) { g.save(); g.strokeStyle = MUT; g.lineWidth = r.k === 'edge' ? 1.1 : 0.9; g.setLineDash(r.k === 'edge' ? [9, 5] : r.k === 'valley' ? [2, 3] : []); g.globalAlpha = r.k === 'edge' ? 0.9 : 0.55; line(g, X(r.a[0]), Y(r.a[1]), X(r.b[0]), Y(r.b[1])); g.restore(); }
+  for (const r of ui.roofPicked || []) { g.save(); g.setLineDash([]); g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.strokeStyle = INK; g.lineWidth = 1.6; g.strokeRect(X(r.x), Y(r.y), r.w * S, r.d * S); g.restore(); }
 
   // stairs (stairs.js), drawn as a plan cut 4 ft above the floor: this level's own climb UP (treads above the cut dashed,
   // a break line where the cut crosses), the stairs arriving from the level below are seen DN through their well
@@ -180,8 +187,8 @@ export function draw(cv, view, s, A, ui) {
   };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
-    if (pl.esc) { drawEsc(pl, up, ghost); return; }
     if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
+    if (pl.esc) { drawEsc(pl, up, ghost); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
@@ -285,8 +292,9 @@ export function draw(cv, view, s, A, ui) {
   for (const d of A.doors) if (!SH && d.valid && !s.doors[d.id]?.hide) { g.fillStyle = 'rgba(0,0,0,0.025)'; poly(g, d.swingPoly, X, Y); g.fill(); }
 
   // furniture
-  for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
-  for (const p of [...A.furn].sort((a, b) => (b.flat && !isHung(b)) - (a.flat && !isHung(a)))) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+  const soft = ui.look?.treeA ?? 1, faint = (p, f) => { if (soft > 0.995 || !isGrown(p.f)) return f(); const was = g.globalAlpha; g.save(); g.globalAlpha = was * soft; f(); g.restore(); };
+  for (const p of bedPieces(s)) faint(p, () => drawFurn(g, p, X, Y, S, false, false));
+  for (const p of [...byHeight(A.furn)].sort((a, b) => (b.flat && !isHung(b)) - (a.flat && !isHung(a)))) if (!p.f.hide) faint(p, () => drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap')));
 
   // closets and cabinets drawn as one run, those that hang over the others last
   for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
@@ -323,10 +331,24 @@ export function draw(cv, view, s, A, ui) {
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = WI; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
-  // windows: two glazing lines along each pane (following a curved wall, or straight panes)
-  for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
-    g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
-    for (const pn of o.panes) for (const side of [-1, 1]) { g.beginPath(); offsetLine(pn, k * side).forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); }
+  // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
+  for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }
+  // windows and doors, from what they are made of (joinery.js): the faces of the wall under and over them, frame and sash where they are big enough to see, one line for the glass
+  const inch = S / 6, white = SH ? SHEET.paper : '#ffffff', stroke = (P, w, dash = null) => { g.lineWidth = w; if (dash) g.setLineDash(dash); g.beginPath(); P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); if (dash) g.setLineDash([]); };
+  for (const wg of geo.walls.values()) for (const o of wg.openings) {
+    const J = o.of && wg.w && !(s.doors[o.id]?.hide || s.wins?.[o.id]?.hide) ? joineryOf(geo, wg, o.of, frame(wg.w)) : null; g.strokeStyle = INK;
+    if (J && J.sort !== 'own') {
+      const P = planOfParts(J, frame(wg.w)), door = J.sort === 'door'; if (J.sort === 'hole') { for (const r of P.over) stroke([...r, r[0]], 0.7, [4, 3]); continue; }
+      if (inch >= 1.2) for (const r of P.below) { ringPath([r]); g.fillStyle = white; g.fill(); stroke([...r, r[0]], 0.8); }
+      // over a door the wall runs on: its two faces, dashed as all that is overhead. Under a window it is seen, and drawn full
+      for (const f of P.faces) stroke(f, door ? 0.7 : 0.8, door ? [4, 3] : null);
+      if (inch >= 1.6) for (const { kind, ring } of P.cut) if (kind !== 'trim' || inch >= 3.2) { ringPath([ring]); g.fillStyle = white; g.fill(); stroke([...ring, ring[0]], kind === 'trim' ? 0.6 : 0.9); }
+      for (const l of P.glass) stroke(l, inch >= 1.6 ? 1.1 : 1);
+      if (!door) continue;
+    }
+    if (o.kind !== 'window' || !o.panes) continue;
+    g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
+    for (const pn of o.panes) for (const side of [-1, 1]) stroke(offsetLine(pn, k * side), 1);
     if (o.bars) { g.fillStyle = INK; for (const r of o.bars) { ringPath([r]); g.fill(); } }
     if (o.panes.length > 1 && !o.form) for (let i = 1; i < o.panes.length; i++) { const q = o.panes[i][0], was = o.panes[i - 1], d = norm2(o.panes[i][1], was[was.length - 2]); line(g, X(q[0] - d[1] * wg.t / 2), Y(q[1] + d[0] * wg.t / 2), X(q[0] + d[1] * wg.t / 2), Y(q[1] - d[0] * wg.t / 2)); }
   }
@@ -488,7 +510,7 @@ export function draw(cv, view, s, A, ui) {
   }
   // a number being typed: the field next to the cursor (Enter applies, Esc clears)
   if (ui.numeric != null && ui.numAt) {
-    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏';
+    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏' + (ui.numPrompt === 'Turn' ? '' : `  ${readOf(ui.numeric, 'ft')}`);
     g.font = `400 11px ${FACE}`; const w = g.measureText(t).width + 14;
     g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y - 10, w, 20, 5); g.fill(); g.stroke();
     g.textAlign = 'left'; g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText(t, x + 7, y); g.textAlign = 'center';
@@ -543,7 +565,7 @@ export function draw(cv, view, s, A, ui) {
     const m = 40, top = 88, bot = Hpx - 44;
     g.strokeStyle = SHEET.ink; g.lineWidth = 1; line(g, m, top + 14, Wpx - m, top + 14); line(g, m, bot - 14, Wpx - m, bot - 14);
     g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillStyle = SHEET.ink; g.font = `500 13px ${SANS}`; g.letterSpacing = '0.04em';
-    g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.gross)} SF`, Wpx - m, top);
+    g.fillText((ui.siteData ? (ui.siteData.lot?.address || ui.siteData.query.matched) : 'NO SITE YET').toUpperCase().slice(0, 48), m, top); g.textAlign = 'right'; g.fillText(`INT ${Math.round(A.metrics.inside)} SF`, Wpx - m, top);
     g.font = `500 17px ${SANS}`; g.textAlign = 'left'; g.fillText(`${A.metrics.br} BED, ${A.metrics.ba} BATH`, m, bot + 6);
     g.font = `400 10px ${FACE}`; g.fillStyle = SHEET.soft; g.fillText((ui.siteData ? 'REAL SITE · SOURCES ON THE PLAN' : 'NO SITE YET · 6 IN GRID') + (ui.print ? ` · ${ui.print.title}` : ''), m, bot + 24);
     scaleBar(g, S, Wpx - m, bot + 4, SHEET.ink, FACE);
@@ -563,6 +585,11 @@ export function draw(cv, view, s, A, ui) {
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
 
+// lines at 45 degrees within an outline: a solid cut through that is too big to be filled with ink
+function hatched(g, path, R, X, Y, ink, step = 7) {
+  const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), x0 = Math.max(-50, Math.min(...x)), x1 = Math.min(6000, Math.max(...x)), y0 = Math.max(-3000, Math.min(...y)), y1 = Math.min(6000, Math.max(...y)); if (!(x1 > x0 && y1 > y0)) return;
+  g.save(); path(); g.clip('evenodd'); g.strokeStyle = ink; g.globalAlpha = 0.55; g.lineWidth = 0.8; g.beginPath(); for (let c = Math.floor((x0 + y0) / step) * step; c < x1 + y1; c += step) { g.moveTo(c - y0, y0); g.lineTo(c - y1, y1); } g.stroke(); g.restore();
+}
 // a garage door: closed on its line, its tracks, and dashed the place it takes overhead when it is open; a swing-up one also comes out in front
 // a garage door part way open: what still stands at the plan's height is inked, what hangs over the floor is an outline; what it touches is ringed in red
 function drawOpened(g, d, t, X, Y, S, sel, hits) {
@@ -581,19 +608,27 @@ function drawGarage(g, d, X, Y, S, sel, hits = []) {
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = Math.max(2, (S * 2) / 6); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.setLineDash([6, 4]); g.lineWidth = 1; ring(d.open); g.stroke(); if (d.up !== 'rollup') { g.lineWidth = 0.7; for (const r of d.guides) { const p = [(r[0][0] + r[1][0]) / 2, (r[0][1] + r[1][1]) / 2], q = [(r[2][0] + r[3][0]) / 2, (r[2][1] + r[3][1]) / 2]; line(g, X(p[0]), Y(p[1]), X(q[0]), Y(q[1])); } }
   if (d.outward) { g.setLineDash([2, 3]); ring(d.outward); g.stroke(); } g.restore();
 }
-// lines at 45 degrees within an outline: a solid cut through that is too big to be filled with ink
-function hatched(g, path, R, X, Y, ink, step = 7) {
-  const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), x0 = Math.max(-50, Math.min(...x)), x1 = Math.min(6000, Math.max(...x)), y0 = Math.max(-3000, Math.min(...y)), y1 = Math.min(6000, Math.max(...y)); if (!(x1 > x0 && y1 > y0)) return;
-  g.save(); path(); g.clip('evenodd'); g.strokeStyle = ink; g.globalAlpha = 0.55; g.lineWidth = 0.8; g.beginPath(); for (let c = Math.floor((x0 + y0) / step) * step; c < x1 + y1; c += step) { g.moveTo(c - y0, y0); g.lineTo(c - y1, y1); } g.stroke(); g.restore();
+// a door that does not swing: past itself, into its wall (dashed there), along its face on a rail, or folded
+function drawStill(g, d, X, Y, S, sel) {
+  const t = RULES.doorLeaf.value / CELL_IN, deep = d.t || 1, one = (q) => { const L = Math.hypot(q.otherP[0] - q.hingeP[0], q.otherP[1] - q.hingeP[1]) || 1, c = [(q.otherP[0] - q.hingeP[0]) / L, (q.otherP[1] - q.hingeP[1]) / L], m = Math.hypot(q.tip[0] - q.hingeP[0], q.tip[1] - q.hingeP[1]) || 1, n = [(q.tip[0] - q.hingeP[0]) / m, (q.tip[1] - q.hingeP[1]) / m]; return { L, P: (u, v) => [q.hingeP[0] + c[0] * u + n[0] * v, q.hingeP[1] + c[1] * u + n[1] * v] }; }, ink = !d.valid ? RED : INK;
+  const bar = (F, a, b, v, dash = false) => { const R = [F.P(a, v - t / 2), F.P(b, v - t / 2), F.P(b, v + t / 2), F.P(a, v + t / 2)]; g.save(); if (sel) { g.strokeStyle = HALO; g.lineWidth = 6; poly(g, R, X, Y); g.stroke(); } g.strokeStyle = ink; g.lineWidth = 1; if (dash) g.setLineDash([3, 3]); poly(g, R, X, Y); if (!dash) { g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; g.fill(); } g.stroke(); g.restore(); };
+  if (d.how === 'slide') { const F = one(d), k = t * 0.65; bar(F, 0, F.L / 2 + 0.17, k); bar(F, F.L / 2 - 0.17, F.L, -k); return; }
+  for (const q of [d, d.twin]) { if (!q) continue; const F = one(q), L = F.L;
+    if (d.how === 'pocket') { g.save(); g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; const w = t * 0.95; poly(g, [F.P(-L, -w), F.P(0, -w), F.P(0, w), F.P(-L, w)], X, Y); g.fill(); g.restore(); bar(F, -L + 0.6, 0, 0, true); bar(F, 0, 0.6, 0); g.save(); g.strokeStyle = ink; g.lineWidth = 0.7; g.setLineDash([3, 3]); for (const v of [-t / 2, t / 2]) { const a = F.P(0.6, v), b = F.P(L, v); line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); } g.restore(); }
+    if (d.how === 'barn') { const v = deep / 2 + t; bar(F, 0, L, v); bar(F, -L, 0, v, true); }
+    if (d.how === 'fold') { const h = L / 2, a = F.P(0, 0), b = F.P(h * 0.25, h * 0.92), c = F.P(h * 0.5, 0); g.save(); for (const [w, s] of sel ? [[7, HALO], [Math.max(1.5, t * S * 0.8), ink]] : [[Math.max(1.5, t * S * 0.8), ink]]) { g.lineWidth = w; g.strokeStyle = s; g.lineJoin = 'round'; g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.lineTo(X(c[0]), Y(c[1])); g.stroke(); } g.setLineDash([3, 3]); g.lineWidth = 0.7; const e = F.P(L, 0); line(g, X(c[0]), Y(c[1]), X(e[0]), Y(e[1])); g.restore(); } }
 }
 function drawDoor(g, d, X, Y, S, sel, glass, hits) {
   if (d.up) return drawGarage(g, d, X, Y, S, sel, hits);
+  if (d.how && d.how !== 'swing') return drawStill(g, d, X, Y, S, sel);
   if (d.twin) drawDoor(g, { ...d, ...d.twin, twin: null }, X, Y, S, sel, glass);
   const h = d.hingeP, tip = d.tip;
   if (sel) { g.save(); g.fillStyle = 'rgba(17,18,17,0.07)'; g.beginPath(); g.moveTo(X(h[0]), Y(h[1])); d.arc.forEach(([x, y]) => g.lineTo(X(x), Y(y))); g.closePath(); g.fill(); g.restore(); g.strokeStyle = HALO; g.lineWidth = 8; g.lineCap = 'round'; line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); g.lineCap = 'butt'; }
   g.strokeStyle = !d.valid ? RED : INK; g.lineWidth = glass ? 1 : 1.5;
   if (glass) { const dx = tip[0] - h[0], dy = tip[1] - h[1], L = Math.hypot(dx, dy) || 1, o = 1.2 / S; for (const k of [-o, o]) line(g, X(h[0] - dy / L * k), Y(h[1] + dx / L * k), X(tip[0] - dy / L * k), Y(tip[1] + dx / L * k)); }
-  else line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1]));
+  else {      // the leaf as thick as it is, where that can be seen
+    const k = RULES.doorLeaf.value * S / 6, o = d.otherP, L = o && Math.hypot(o[0] - h[0], o[1] - h[1]); if (k < 2.6 || !L) line(g, X(h[0]), Y(h[1]), X(tip[0]), Y(tip[1])); else { const t = RULES.doorLeaf.value / CELL_IN, u = [((o[0] - h[0]) / L), ((o[1] - h[1]) / L)], j = RULES.doorLeaf.lining / CELL_IN, at = (p, k) => [p[0] + u[0] * k, p[1] + u[1] * k]; poly(g, [at(h, j), at(tip, j), at(tip, j + t), at(h, j + t)], X, Y); g.fillStyle = SHEETMODE ? SHEET.paper : '#ffffff'; g.fill(); g.lineWidth = 1; g.stroke(); }
+  }
   g.save(); g.setLineDash([3, 3]); g.lineWidth = 1; g.beginPath(); d.arc.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.restore();
 }
 const norm2 = (a, b) => { const v = [a[0] - b[0], a[1] - b[1]], l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -697,6 +732,8 @@ function drawCase(g, p, X, Y, S, sel, bad) {
 // What a body leans on or opens (marks.js: 's') is a slab with two sides, at its true thickness, not a black bar; cushions and pillows ('q') have an edge and
 // the faintest tone; the crown of a tree keeps its soft fill. The 3D view reads the same marks and is not changed by any of this.
 // [width in px, strength]: o outline, s a slab too small to show its two sides, h detail, q a cushion's edge
+// what stands on something is drawn over it
+const byHeight = (L) => (L.some((p) => p.z) ? L.map((p, i) => [p, i]).sort((a, b) => (a[0].z || 0) - (b[0].z || 0) || a[1] - b[1]).map((x) => x[0]) : L);
 const MK = { o: [0.95, 1], s: [1.1, 1], h: [0.7, 0.55], q: [0.7, 0.62] }, SOFT = new Set(['tree']);
 const isHung = (p) => p.art?.[0] === 'lantern', isRug = (art) => art[0] === 'rug';
 function drawMark(g, p, x, y, S, bad, art) {
@@ -714,8 +751,8 @@ function drawMark(g, p, x, y, S, bad, art) {
     path(q);
     if (q.k === 'q') { if (soft) { g.fillStyle = out; g.globalAlpha = 0.09; g.fill(); } else { g.fillStyle = paper; g.fill(); g.fillStyle = out; g.globalAlpha = 0.03; g.fill(); if (detail) { pen('q'); g.stroke(); } } g.globalAlpha = 1; continue; }
     if (q.k === 's' && !q.c) { const w = (q.ch || /seat|armchair|lounge/.test(art[0]) ? 1.9 : 1.2) * k; g.setLineDash([]); g.lineCap = 'butt'; g.strokeStyle = out; const rim = !q.ch && (q.p.every((c) => c[1] > p.din - 0.7) || q.p.every((c) => c[1] < 0.7) || q.p.every((c) => c[0] < 0.7) || q.p.every((c) => c[0] > p.win - 0.7)); if (w < 3 * MK.o[0] * z) { if (!rim) { pen('s'); g.stroke(); } } else { g.lineCap = 'butt'; g.lineWidth = w; g.stroke(); g.strokeStyle = paper; g.lineWidth = w - 2 * MK.o[0] * z; slabCore(g, q, P, MK.o[0] * z); } g.lineCap = 'round'; g.globalAlpha = 1; continue; }
-    if (q.f) { g.fillStyle = paper; g.fill(); }
-    pen(q.k, q.dash); g.stroke(); g.globalAlpha = 1;
+    if (q.f && !(p.z >= 48)) { g.fillStyle = paper; g.fill(); }      // overhead: dashed, and it hides nothing (the plan is cut 4 ft up)
+    pen(q.k, q.dash || p.z >= 48); g.stroke(); g.globalAlpha = 1;
   }
   g.restore();
 }
@@ -823,7 +860,7 @@ function drawSection(g, A, L, X, Y, S, c, W, clearIn = null) {      // clearIn: 
     for (const pr of whole) if (xm > pr.box[0] && xm < pr.box[1]) { const z = upThrough(pr.mesh, xm, c); for (let k = 0; k + 1 < z.length; k += 2) { items.push({ x0: x, x1: x + dx, y0: z[k], y1: z[k + 1], d: 0, cut: true, part: pr.part }); if (pr.part !== 'glass') best = { d: 0, y1: Math.max(best?.d === 0 ? best.y1 : 0, z[k + 1]) }; } }
     near.push({ x, ...(best || { d: -1, y1: 0 }) });
   }
-  for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: 0, y1: p.def.h / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
+  for (const p of A.furn) { const R = p.draw; if (R.y >= c) continue; const hit = R.y + R.h > c; items.push({ x0: R.x, x1: R.x + R.w, y0: (p.z || 0) / 12, y1: ((p.z || 0) + p.def.h) / 12, d: hit ? 0 : c - (R.y + R.h), cut: hit, part: 'furn' }); }
   for (const p of A.cases || []) { if (p.c.hide || !p.Q.n) continue; for (let i = 0; i < p.Q.n; i++) { const q = [p.Q.at(i, 0, 0), p.Q.at(i, p.Q.L[i], 0), p.Q.at(i, p.Q.L[i], p.Q.D), p.Q.at(i, 0, p.Q.D)], x = q.map((v) => v[0]), y = q.map((v) => v[1]), y0 = Math.min(...y), y1 = Math.max(...y); if (y0 >= c) continue; const hit = y1 > c; items.push({ x0: Math.min(...x), x1: Math.max(...x), y0: (p.c.z || 0) / 12, y1: p.def.h / 12, d: hit ? 0 : c - y1, cut: hit, part: 'furn' }); } }
   items.sort((a, b) => b.d - a.d || (a.cut ? 1 : 0) - (b.cut ? 1 : 0));
   const reach = Math.max(8, c);

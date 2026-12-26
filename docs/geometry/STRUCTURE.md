@@ -29,7 +29,7 @@ Edits are the ops `addMember`, `setMember`, `delMember` and `editWall { bears }`
 ## What it knows
 - **What holds it.** For each beam, every place it rests: a column under it, a wall under it, another beam under it or beside it (then it hangs there), a lintel. Read afresh from where things are, never stored.
 - **What rests on it**, and so what it hands on: joists to a beam, a beam to a column, a column to the column of the level below.
-- **A column's top.** Without a typed height it reaches the underside of the lowest beam over it, else the ceiling.
+- **A column's top.** Without a typed height it reaches the underside of the lowest beam over it, else the slope of the roof over it, by the wall and out under the eaves, also where that is lower than the ceiling (cut to the slope), else the ceiling. It is worked out anew when the roof changes or goes (test FR40).
 - **Beams that share a column.** Two that run on in one line meet at its middle, and each rests on half of it. One that comes from the side rests on what is left beside the other; with less than 1½ in left it hangs on the other beam. Where the beams have different depths the column carries on up to the shallower one with the part of its section that is free: a stepped top. Nothing stands in anything else.
 - **Following.** Move a column, wall or beam and the ends that are `on` it go along, in the same step. Take it away and the beam stays where it was and says: *Beam 2 has nothing under its left end: what held it was taken away*.
 - A lintel goes where its opening goes, takes its width, and is deleted with it.

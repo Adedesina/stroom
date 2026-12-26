@@ -7,6 +7,7 @@
 //   width, depth   the car's inside size (inches)      door   its clear opening (inches)
 //   to      the id of the last level it serves, null = the top of the building, however many levels are added
 //   skip    ids of levels it passes without a door
+import { floorOf } from './walls.js';
 //   drive   how it is driven: 'mrl', 'traction' or 'hydraulic' (rules.js). Older drawings have none: those are drawn as they always
 //           were, the shaft being the car's own size, until a kind is picked. With a kind the shaft is as much bigger as its maker asks
 //   host    the wall it is on, { wall, s, face } (liftwall.js): x, y and a then follow from it. None: it stands free
@@ -69,7 +70,7 @@ export function liftDoor(s, pl) {
   // on a wall: that wall, on every level that has it in the same place, straight or bent
   const own = pl.host && s.walls[pl.host.wall]; if (own && own.kind !== 'guard') { const F = frame(own), m = [pl.doorLine[0][0] / 2 + pl.doorLine[1][0] / 2, pl.doorLine[0][1] / 2 + pl.doorLine[1][1] / 2], a = F.along(m), h = pl.door / CELL / 2, q = F.at(a); if (a - h > -1e-6 && a + h < F.L + 1e-6 && Math.hypot(m[0] - q.p[0], m[1] - q.p[1]) < 6 && Math.abs(q.n[0] * pl.u[0] + q.n[1] * pl.u[1]) > 0.9) return cutFor(s, pl, own.id, Math.max(0, a - h)); }
   const [a, b] = pl.doorLine, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], w2 = pl.door / CELL / 2; let best = null;
-  for (const w of Object.values(s.walls)) {
+  for (const w of Object.values(floorOf(s).walls)) {
     const F = frame(w), d = [w.x2 - w.x1, w.y2 - w.y1], L = Math.hypot(...d); if (!L || w.bulge || w.via || w.kind === 'guard') continue;
     const t = [d[0] / L, d[1] / L]; if (Math.abs(t[0] * pl.u[0] + t[1] * pl.u[1]) > 0.05) continue;
     const r = [m[0] - w.x1, m[1] - w.y1], along = r[0] * t[0] + r[1] * t[1], off = r[0] * t[1] - r[1] * t[0];
@@ -80,7 +81,7 @@ export function liftDoor(s, pl) {
   if (!best) return null;
   return cutFor(s, pl, best.w.id, best.s);
 }
-const cutFor = (s, pl, wall, at) => ({ ...openingGeom(s, { id: 'lift:' + pl.id, wall, s: at, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door'), kind: 'lift', virtual: true, lift: true, ...(pl.drive ? { bare: true } : {}) });      // bare: a lift with a drive brings its own doors (liftparts.js)
+const cutFor = (s, pl, wall, at) => ({ ...openingGeom(s, { id: 'lift:' + pl.id, wall, s: at, width: pl.door / CELL, swing: 1, hinge: 0 }, 'door'), kind: 'lift', virtual: true });
 // does an l × w stretcher lie flat in the car, turned any way?
 export function holds(W, D, l, w) {
   for (let k = 0; k <= 90; k++) { const a = (k * Math.PI) / 180, c = Math.cos(a), s = Math.sin(a); if (l * c + w * s <= W + 1e-6 && l * s + w * c <= D + 1e-6) return true; }

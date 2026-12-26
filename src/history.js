@@ -5,6 +5,7 @@ import { settled, settleLifts } from './liftwall.js';
 import { baseState, applyOp, rid } from './model.js';
 import { settleGrids } from './colgrid.js';
 import { shapeSentences } from './shapes.js';
+import { partSentences, isSame } from './compare.js';
 
 // v2: projects on a real site. A v1 project (the made-up test shell) is left where it is in storage, untouched;
 // only its site lookup is carried over, so a site you found is not lost.
@@ -18,10 +19,10 @@ export function newProject(shell, ops = []) {
 export const branch = (p) => p.branches[p.current];
 
 // up: the grids that come up from the level below (colgrid.js), there before this level's own first step
-// A step says which shape those grids had when it was made (under), if walls follow them: each step is done on the grid as it was, and at the end all goes on to the grid as it is
+// A step says which shape those grids had when it was made (grids; under, in drawings of 25 and 26 December 2026), if walls follow them: each step is done on the grid as it was, and at the end all goes on to the grid as it is
 export function stateAt(p, n = p.head, up = null) {
   const take = (q) => { shift(s, q); settleGrids(s); settleFrame(s); if (settled(s)) settleLifts(s); }, s = baseState(p.shell), ops = branch(p).ops; if (up && Object.keys(up).length) { s.grids = structuredClone(up); settleGrids(s); }
-  for (let i = 0; i < Math.min(n, ops.length); i++) { if (up && ops[i].under) take(ops[i].under); applyOp(s, ops[i]); }
+  for (let i = 0; i < Math.min(n, ops.length); i++) { const g = ops[i].grids || (typeof ops[i].under === 'object' && ops[i].under); if (up && g) take(g); applyOp(s, ops[i]); }
   if (up) take(Object.fromEntries(Object.entries(up).map(([id, g]) => [id, shapeOf(g)])));
   return s;
 }
@@ -171,6 +172,7 @@ export function diffSentences(A, B, sa = null, sb = null) {
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);
-  out.push(...shapeSentences(sa?.shapes, sb?.shapes));
-  return out.length ? out : ['No difference in rooms, checks or metrics.'];
+  out.push(...partSentences(sa, sb), ...shapeSentences(sa?.shapes, sb?.shapes)); if (out.length) return out;
+  if (!sa || !sb) return ['No difference in rooms, checks or metrics.'];
+  return [isSame(sa, sb) ? 'No difference: the two are drawn the same.' : 'Something small is different that this list has no words for yet.'];      // never "the same" of two that are not
 }

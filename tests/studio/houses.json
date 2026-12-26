@@ -454,5 +454,126 @@
   "eavesFrom": "scaled, about 1.9 ft",
   "porchPlate": 84,
   "porchPlateFrom": "test choice"
+ },
+ "H5": {
+  "name": "Gordon-Van Tine Home No. 562 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n57/mode/1up",
+  "page": 52,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    288,
+    0
+   ],
+   [
+    288,
+    312
+   ],
+   [
+    0,
+    312
+   ]
+  ],
+  "sizes": {
+   "24 ft 0 in x 26 ft 0 in": "printed (the 6 of the depth is faint; measured off the plan it is 26.1 ft)"
+  },
+  "roof": "Slopes on all four sides over the upper floor. In the middle of the front slope a dormer whose own roof slopes on its three free sides, with two windows in its front.",
+  "left out": "the porch across the front, the chimney",
+  "pitch": 7,
+  "pitchFrom": "test choice",
+  "eaves": 24,
+  "eavesFrom": "test choice: the text only says a wide cornice",
+  "dormer": {
+   "wide": 96
+  },
+  "dormerFrom": "estimated from the picture; its height, its pitch, how far in it stands and the size of the window are test choices"
+ },
+ "H13": {
+  "name": "Gordon-Van Tine Home No. 542 (1921)",
+  "source": "https://archive.org/details/GordonVanTineCoGordonvantinehomes19210001/page/n110/mode/1up",
+  "page": 101,
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    336,
+    0
+   ],
+   [
+    336,
+    240
+   ],
+   [
+    0,
+    240
+   ]
+  ],
+  "sizes": {
+   "28 ft 0 in x 20 ft 0 in, porch 28 ft 0 in x 7 ft 0 in": "printed"
+  },
+  "roof": "One ridge along the house, upright ends. The front slope goes on over the porch. On it a long dormer in one flat slope, its front over the front wall of the house.",
+  "left out": "the porch itself and its columns: its roof is the eave of the front slope, 84 in past the wall and 12 in more",
+  "pitch": 9,
+  "pitchFrom": "test choice",
+  "storey": 168,
+  "storeyFrom": "test choice: the walls go up to the roof in one height, where the house has a floor and a low storey",
+  "dormer": {
+   "wide": 249,
+   "from": 43
+  },
+  "dormerFrom": "scaled off the second floor plan; its height and its pitch are test choices"
+ },
+ "H18": {
+  "name": "USDA Plan 6534 (1935)",
+  "source": "https://archive.org/details/CAT85826150/page/n48/mode/1up",
+  "page": "Farmers' Bulletin 1738, p. 46",
+  "outline": [
+   [
+    0,
+    0
+   ],
+   [
+    396,
+    0
+   ],
+   [
+    396,
+    102
+   ],
+   [
+    625,
+    102
+   ],
+   [
+    625,
+    282
+   ],
+   [
+    0,
+    282
+   ]
+  ],
+  "sizes": {
+   "33 ft 0 in x 23 ft 6 in": "printed",
+   "living room addition, a room of 19 ft 0 in x 14 ft 0 in": "printed for the room; 19.1 x 15 ft over its walls is scaled"
+  },
+  "roof": "One ridge along the house, upright ends, two narrow gabled dormers in the front slope and three at the back. The addition has a lower ridge.",
+  "left out": "the porch across the front, the back entry, the dormers at the back",
+  "pitch": 10,
+  "pitchFrom": "test choice",
+  "dormers": {
+   "wide": 41,
+   "middles": [
+    100,
+    294
+   ],
+   "in": 15
+  },
+  "dormersFrom": "scaled off the second floor plan; their height and pitch are test choices"
  }
 }
