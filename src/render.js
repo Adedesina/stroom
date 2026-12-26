@@ -19,6 +19,8 @@ import { union, intersect } from './walls.js';
 import { symbolOf, reachOf } from './symbols.js';
 import { SYMBOLS } from './symbolset.js';
 import { markOf, seedOf } from './marks.js';
+import { planArt } from './planart.js';
+import { layFloor, okFloor } from './floors.js';
 import { marksOf as caseMarks, sidesOf } from './casework.js';
 import { layoutRooms, layoutMarks, hits } from './labels.js';
 import { scaleBar, foot } from './paper.js';
@@ -30,6 +32,12 @@ export const midOf = (wg) => pointAt(wg.P, 0.5);
 const TINT = { Bath: '#f1f1ef', 'Half bath': '#f1f1ef', Hall: '#efeeeb', Closet: '#e9e8e4' };
 const tintFor = (tag) => TINT[tag] || '#f8f7f5';
 let INK = '#111211';
+// how strong the lines are (2026-12-26). The owner: "all the furniture and the walls kind of read as the same plane". Walls are the darkest thing; what is built in
+// (closets, counters, stairs) is lighter; what can be moved is lighter still; a floor is only a whisper. Each is a share of full ink, 0 to 100, and the person can set it
+export const WEIGHTS = { walls: 100, furniture: 40, floors: 100 };
+let LW = WEIGHTS, WI = INK, FI = INK, BI = INK;
+const faded = (ink, paper, k) => hexStr(labMix(parseInt(ink.slice(1), 16), parseInt(paper.slice(1), 16), Math.max(0, Math.min(0.9, k))));
+const setWeights = (w, SH) => { LW = { ...WEIGHTS, ...(w || {}) }; const p = SH ? SHEET.paper : '#f8f7f5', f = LW.furniture / 100; WI = faded(INK, p, 0.75 * (1 - LW.walls / 100)); FI = faded(INK, p, 0.68 * (1 - f)); BI = faded(INK, p, 0.42 * (1 - f)); };
 const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
 // Sheet mode (presentation drawing, like a printed floor-plan sheet): warm paper, ONE ink colour (looks.js) for poché and
 // monoline drawing, hatched living floors, tiled wet rooms. The ink is a choice; the method is the style.
@@ -47,6 +55,7 @@ export function draw(cv, view, s, A, ui) {
   g.setTransform(dpr, 0, 0, dpr, 0, 0);
   g.clearRect(0, 0, Wpx, Hpx);
   const SH = !!ui.sheet && !!ui.look; SHEETMODE = SH; SHEET = SH ? sheetPalette(ui.look) : null; if (SH) SHEETF = ui.look.F; INK = SH ? SHEET.ink : '#111211';
+  setWeights(ui.weights, SH);
   if (ui.print && !SH) { g.fillStyle = '#ffffff'; g.fillRect(0, 0, Wpx, Hpx); }
   if (SH) { g.fillStyle = SHEET.paper; g.fillRect(0, 0, Wpx, Hpx); if (SHEETF.hatch > 0) paperGrain(g, Wpx, Hpx); }
   const S = view.scale, X = (x) => view.ox + x * S, Y = (y) => view.oy + y * S;
@@ -85,7 +94,9 @@ export function draw(cv, view, s, A, ui) {
     }
     g.fillStyle = SH ? (/Bath/.test(rm.tag) ? SHEET.wet : SHEET.floor) : tintFor(rm.tag);
     fillCells(g, rm.cells, W, Xg, Yg, S);
-    if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
+    const laid = okFloor(rm.said?.floor); if (laid) {      // what the person laid here (floors.js), from the inside of the walls
+      g.save(); g.beginPath(); eachStrip(g, rm.cells, W, Xg, Yg, S, (x, y, w) => g.rect(x, y, w + 0.4, S + 0.4)); g.clip(); g.globalAlpha = 1; layFloor(g, laid, [Xg(rm.minI), Yg(rm.minJ), Xg(rm.maxI + 1), Yg(rm.maxJ + 1)], S / 6, [g.canvas.clientWidth || Wpx, g.canvas.clientHeight || Hpx], faded(INK, SH ? SHEET.paper : '#f8f7f5', 0.9 * (1 - LW.floors / 100)), !!rm.said.turn); g.restore();
+    } else if (SH && !/Bedroom|Closet/.test(rm.tag)) {   // wood boards in living areas, a tile grid in wet rooms
       g.save(); g.beginPath(); eachStrip(g, rm.cells, W, Xg, Yg, S, (x, y, w) => g.rect(x, y, w + 0.4, S + 0.4)); g.clip();
       g.strokeStyle = SHEET.rule; g.lineWidth = 0.8; const x0 = Xg(rm.minI), x1 = Xg(rm.maxI + 1), y0 = Yg(rm.minJ), y1 = Yg(rm.maxJ + 1);
       if (/Bath/.test(rm.tag)) { const st = Math.max(5, S); for (let x = x0; x <= x1; x += st) line(g, x, y0, x, y1); for (let y = y0; y <= y1; y += st) line(g, x0, y, x1, y); }
@@ -161,7 +172,7 @@ export function draw(cv, view, s, A, ui) {
     const CUT = 48, ring = (r) => poly(g, r, X, Y), seg = ([a, b]) => { g.beginPath(); g.moveTo(X(a[0]), Y(a[1])); g.lineTo(X(b[0]), Y(b[1])); g.stroke(); }; g.save(); g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; const clip = up ? pl.outline : pl.wells[0]; ring(clip); g.fill();
     if (!ghost && isSel(pl.id)) { ring(clip); g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); } g.save(); if (!up) { ring(clip); g.clip(); } g.strokeStyle = INK;
     g.lineWidth = 0.7; for (const st of pl.steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); ring(st.poly); g.stroke(); } g.setLineDash([]); g.lineWidth = 0.8; for (const r of pl.rails2) { ring(r); g.stroke(); } g.lineWidth = 1.8; for (const c of pl.combs) seg(c); g.restore();
-    g.strokeStyle = INK; g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.4; ring(clip); g.stroke(); g.setLineDash([]);
+    g.strokeStyle = INK; g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.1; ring(clip); g.stroke(); g.setLineDash([]);
     const cut = up && pl.steps.find((st) => st.top > CUT); if (cut) { const [a, b, c, d] = [pl.outline[0], pl.outline[3], cut.poly[0], cut.poly[1]], k = (q, w, m) => [q[0] + pl.u[0] * w + (m[0] - pl.o[0]), q[1] + pl.u[1] * w + (m[1] - pl.o[1])], at = (c[0] - pl.o[0]) * pl.u[0] + (c[1] - pl.o[1]) * pl.u[1]; void d; g.lineWidth = 1.3; seg([k(pl.o, at - 1.5, a), k(pl.o, at + 1.5, b)]); }
     // the arrow: on the steps this level sees, pointing the way it runs
     const [p, q] = up ? [pl.path[0], pl.path[1]] : [pl.wells[0][0].map((_, i) => (pl.wells[0][0][i] + pl.wells[0][3][i]) / 2), pl.path[1]], L = up ? 0.42 : 0.92, s = [p[0] + (q[0] - p[0]) * 0.06, p[1] + (q[1] - p[1]) * 0.06], e = [p[0] + (q[0] - p[0]) * L, p[1] + (q[1] - p[1]) * L], [f, t] = pl.run === 'down' ? [e, s] : [s, e], an = Math.atan2(t[1] - f[1], t[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
@@ -170,28 +181,28 @@ export function draw(cv, view, s, A, ui) {
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
     if (pl.esc) { drawEsc(pl, up, ghost); return; }
-    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: INK, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
     const many = pl.turns > 1, open = many && !up, steps = many ? pl.steps.filter((st) => (up ? st.turn === 1 : pl.wells.includes(st.poly))) : pl.steps, lands = many ? pl.landings.filter((l) => (up ? l.turn === 1 : pl.wells.includes(l.poly))) : pl.landings;
     g.fillStyle = ghost ? 'rgba(255,255,255,0.55)' : SH ? SHEET.paper : '#fbfbf9'; for (const r of open ? pl.wells : [pl.outline]) { poly(g, r, X, Y); g.fill(); }
     if (!ghost && isSel(pl.id)) { g.strokeStyle = HALO; g.lineWidth = 9; g.stroke(); }
     const CUT = 48, cutStep = up ? steps.find((st) => st.top > CUT) : null;
-    g.lineWidth = 0.9; g.strokeStyle = INK;
+    g.lineWidth = 0.9; g.strokeStyle = BI;
     for (const st of steps) { g.setLineDash(up && st.top > CUT ? [3, 3] : []); poly(g, st.poly, X, Y); g.stroke(); }
     for (const ld of lands) { g.setLineDash(up && ld.top > CUT ? [3, 3] : []); poly(g, ld.poly, X, Y); g.stroke(); }
     g.setLineDash(ghost ? [6, 4] : []); g.lineWidth = 1.6; if (!open) { poly(g, pl.outline, X, Y); g.stroke(); }
     if (!ghost && up && pl.frames && isSel(pl.id)) stairGrips(pl);
     // railings (a stair drawn run by run): a thin double line just inside each side it has one on
-    for (const r of up ? pl.rails || [] : []) { g.setLineDash([]); g.lineWidth = 0.7; g.strokeStyle = INK; stairPath(r.pts); g.stroke(); }
+    for (const r of up ? pl.rails || [] : []) { g.setLineDash([]); g.lineWidth = 0.7; g.strokeStyle = BI; stairPath(r.pts); g.stroke(); }
     if (cutStep) {   // the break line, slanted across the stair where the cut plane meets it
       const [a, b, c, d] = cutStep.poly, m1 = [(a[0] + d[0]) / 2, (a[1] + d[1]) / 2], k = 0.35;
       const p0 = [d[0] + (a[0] - d[0]) * -0.05, d[1] + (a[1] - d[1]) * -0.05], p1 = [b[0] + (c[0] - b[0]) * k + (b[0] - a[0]) * 0.6, b[1] + (c[1] - b[1]) * k + (b[1] - a[1]) * 0.6];
-      g.setLineDash([]); g.lineWidth = 1.3; g.strokeStyle = INK; g.beginPath(); g.moveTo(X(p0[0]), Y(p0[1])); g.lineTo(X(p1[0]), Y(p1[1])); g.stroke(); void m1;
+      g.setLineDash([]); g.lineWidth = 1.3; g.strokeStyle = BI; g.beginPath(); g.moveTo(X(p0[0]), Y(p0[1])); g.lineTo(X(p1[0]), Y(p1[1])); g.stroke(); void m1;
     }
     // the walking line: from the foot UP, or from the top DN
     const P = !many ? (up ? pl.path : [...pl.path].reverse()) : up ? [...pl.path.slice(0, 3), pl.arrive.mid] : pl.path.slice(-3).reverse();
-    g.setLineDash([]); g.lineWidth = 1.1; g.strokeStyle = INK; g.fillStyle = INK; stairPath(P); g.stroke();
+    g.setLineDash([]); g.lineWidth = 1.1; g.strokeStyle = BI; g.fillStyle = BI; stairPath(P); g.stroke();
     const e = P[P.length - 1], f = P[P.length - 2], an = Math.atan2(e[1] - f[1], e[0] - f[0]), h = Math.max(6, Math.min(11, S * 1.4));
     g.beginPath(); g.moveTo(X(e[0]), Y(e[1])); g.lineTo(X(e[0]) - h * Math.cos(an - 0.4), Y(e[1]) - h * Math.sin(an - 0.4)); g.lineTo(X(e[0]) - h * Math.cos(an + 0.4), Y(e[1]) - h * Math.sin(an + 0.4)); g.closePath(); g.fill();
     g.beginPath(); g.arc(X(P[0][0]), Y(P[0][1]), 2.4, 0, 7); g.fill();
@@ -275,10 +286,11 @@ export function draw(cv, view, s, A, ui) {
 
   // furniture
   for (const p of bedPieces(s)) drawFurn(g, p, X, Y, S, false, false);
-  for (const p of A.furn) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
+  for (const p of [...A.furn].sort((a, b) => (b.flat && !isHung(b)) - (a.flat && !isHung(a)))) if (!p.f.hide) drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap'));
 
   // closets and cabinets drawn as one run, those that hang over the others last
   for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
+  if (ui.touch?.length && !paper) { g.save(); g.strokeStyle = GREEN; g.lineWidth = 2.5; g.lineCap = 'round'; for (const [a, b] of ui.touch) line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); g.restore(); }      // the sides of the piece in hand that touch a wall
   if (ui.caseGhost) { g.save(); g.globalAlpha = 0.85; drawCase(g, ui.caseGhost, X, Y, S, false, !!ui.caseGhost.Q.say); g.restore(); }
 
   // sleepers: face and the way they look when sitting up
@@ -307,10 +319,10 @@ export function draw(cv, view, s, A, ui) {
   // what a cut takes out of the walls at this height is left out of all that is drawn of them, their glass too
   const carve = cutLevel(s, geo, s.clearH ?? null), gap = carve ? union(carve.cuts.flatMap((c) => sliceAt(c.mesh, PLAN_CUT))) : []; if (gap.length) { g.save(); RP(gap); g.rect(-1e4, -1e4, Wpx + 2e4, Hpx + 2e4); g.clip('evenodd'); }
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
-  g.fillStyle = INK; ringPath(geo.plan); g.fill('evenodd');
+  g.fillStyle = WI; ringPath(geo.plan); g.fill('evenodd');
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
-  for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = INK; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
+  for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = WI; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
   // windows: two glazing lines along each pane (following a curved wall, or straight panes)
   for (const wg of geo.walls.values()) for (const o of wg.openings) if (o.kind === 'window' && o.panes) {
     g.strokeStyle = INK; g.lineWidth = 1; const k = Math.min(wg.t * 0.22, o.form ? 0.17 : 9);
@@ -621,18 +633,19 @@ export const artOf = (p) => p.art || (fine && p.f ? ((k) => (k ? SYMBOLS[k]?.art
 // the drawing of a piece: in the Studio the marks (marks.js), each tree grown from its own id; elsewhere the detailed symbol (symbols.js)
 const seedFor = (p) => (p.f?.id && p.f.id !== 'thumb' ? seedOf(p.f.id) : 0);
 const grownMarks = (p) => { const M = marksOf(treeOf(p, stateNow).T, p.win, p.din); return p.flip ? M.map((q) => ({ ...q, p: q.p.map(([u, v]) => [p.win - u, v]), ...(q.dot ? { dot: [p.win - q.dot[0], q.dot[1], q.dot[2]] } : {}) })) : M; };      // a tree is never the wrong way round
-const linesOf = (p, art) => (fine && isGrown(p.f) ? grownMarks(p) : fine ? markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
+const linesOf = (p, art) => (fine && isGrown(p.f) ? grownMarks(p) : fine ? planArt(art, p.win, p.din, seedFor(p)) || markOf(art, p.win, p.din, seedFor(p)) : symbolOf(art, p.win, p.din));
 /** In the Studio, the art a placed piece is drawn and lifted from; null when it is a plain box. */
 export const furnArt = (p) => (fine ? artOf(p) : null);
 // the box a piece takes up as it is drawn, chairs and all, in cells
-function reachIn(p) {
+export function reachIn(p) {
   const art = artOf(p), R = p.draw; if (!art) return [R.x, R.y, R.x + R.w, R.y + R.h]; const [a, b, c, d] = reachOf(linesOf(p, art)).map((v) => v / 6), W = p.win / 6, D = p.din / 6, r = p.rot;
   const Q = [[a, b], [c, d]].map(([u0, v]) => { const u = p.flip ? W - u0 : u0; return r === 0 ? [u, v] : r === 1 ? [D - v, u] : r === 2 ? [W - u, D - v] : [v, W - u]; }), x = Q.map((q) => q[0]), y = Q.map((q) => q[1]); return [R.x + Math.min(...x), R.y + Math.min(...y), R.x + Math.max(...x), R.y + Math.max(...y)];
 }
 function drawFurn(g, p, X, Y, S, sel, bad) {
   const R = p.draw, x = X(R.x), y = Y(R.y), w = R.w * S, h = R.h * S;
   if (sel) { g.strokeStyle = HALO; g.lineWidth = 8; g.strokeRect(x, y, w, h); }
-  g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
+  // a piece is as bright as the floor it stands on, never brighter: its lines say what it is (the owner, 2026-12-26)
+  g.fillStyle = SHEETMODE ? SHEET.furn : fine ? tintFor(p.room?.tag) : '#fff'; g.strokeStyle = bad && !SHEETMODE ? RED : INK; g.lineWidth = sel ? 1.6 : 1;
   const art = artOf(p); if (art) { (fine ? drawMark : drawSymbol)(g, p, x, y, S, bad, art); return; }
   g.fillRect(x, y, w, h);
   if (SHEETMODE && SHEETF.hatch > 0 && w > 8 && h > 8) { g.save(); g.beginPath(); g.rect(x, y, w, h); g.clip(); g.strokeStyle = SHEET.rule; g.lineWidth = 0.7; for (let t = -h; t < w; t += 3.4) line(g, x + t, y + h, x + t + h, y); g.restore(); g.strokeStyle = bad && !SHEETMODE ? RED : INK; }
@@ -674,41 +687,60 @@ function drawSymbol(g, p, x, y, S, bad, art) {
 }
 // A run of closets or cabinets (casework.js), in the same lines as the furniture. One outline, whatever corners it turns
 function drawCase(g, p, X, Y, S, sel, bad) {
-  const L = p.marks || (p.marks = caseMarks(p.c, p.Q)), k = S / 6, z = Math.max(0.6, Math.min(1.2, (p.c.d * k) / 26)) * (SHEETMODE ? 0.8 : 1), out = bad && !SHEETMODE ? RED : INK, was = g.globalAlpha, path = (q) => { g.beginPath(); q.p.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); if (q.c) g.closePath(); };
+  const L = p.marks || (p.marks = caseMarks(p.c, p.Q)), k = S / 6, z = Math.max(0.6, Math.min(1.2, (p.c.d * k) / 26)) * (SHEETMODE ? 0.8 : 1), out = bad && !SHEETMODE ? RED : BI, was = g.globalAlpha, path = (q) => { g.beginPath(); q.p.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); if (q.c) g.closePath(); };
   g.save(); g.lineJoin = 'miter'; g.lineCap = 'butt'; if (sel && p.Q.outline.length) { path({ p: p.Q.outline, c: true }); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); }
-  for (const q of L) { if (q.k === 'h' && !q.heavy && p.c.d * k < 9) continue; path(q); if (q.f) { g.fillStyle = SHEETMODE ? SHEET.furn : '#fff'; g.fill(); } const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [6, 4] : []); g.strokeStyle = out; g.globalAlpha = was * (q.heavy ? 0.9 : al); g.lineWidth = lw * z * (q.thin ? 0.7 : 1) * (sel && q.k === 'o' ? 1.15 : 1); g.stroke(); }
+  for (const q of L) { if (q.k === 'h' && !q.heavy && p.c.d * k < 9) continue; path(q); if (q.f) { g.fillStyle = SHEETMODE ? SHEET.furn : fine ? tintFor() : '#fff'; g.fill(); } const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [6, 4] : []); g.strokeStyle = out; g.globalAlpha = was * (q.heavy ? 0.9 : al); g.lineWidth = lw * z * (q.thin ? 0.7 : 1) * (sel && q.k === 'o' ? 1.15 : 1); g.stroke(); }
   g.restore();
 }
-// A piece in the Studio's language (marks.js). Lines a little heavier than the older symbols, and the same width on screen at any zoom within
-// reason: outline 1.5 px, the bold stroke 3, hairlines 1 px at half strength, dots solid, soft fills at a fifth. Hairlines go when the piece is
-// small on screen, and everything but the outline and the bold stroke when it is tiny.
-const MK = { o: [1.5, 1], s: [3, 1], h: [1.05, 0.55] };
+// A piece in the Studio's language (marks.js), drawn thin (2026-12-26, after the owner's two reference plans: "pretty thick on the edges and ugly").
+// The walls are the only heavy thing in a plan. A piece is one fine even line, the same width on screen at any zoom within reason; detail is finer still.
+// What a body leans on or opens (marks.js: 's') is a slab with two sides, at its true thickness, not a black bar; cushions and pillows ('q') have an edge and
+// the faintest tone; the crown of a tree keeps its soft fill. The 3D view reads the same marks and is not changed by any of this.
+// [width in px, strength]: o outline, s a slab too small to show its two sides, h detail, q a cushion's edge
+const MK = { o: [0.95, 1], s: [1.1, 1], h: [0.7, 0.55], q: [0.7, 0.62] }, SOFT = new Set(['tree']);
+const isHung = (p) => p.art?.[0] === 'lantern', isRug = (art) => art[0] === 'rug';
 function drawMark(g, p, x, y, S, bad, art) {
-  const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, out = bad && !SHEETMODE ? RED : INK, paper = g.fillStyle;
-  const z = Math.max(0.6, Math.min(1.2, big / 64)) * (SHEETMODE ? 0.8 : 1), detail = big > 30, tiny = big < 14;
+  const r = p.rot, Wd = p.win / 6, Dd = p.din / 6, k = S / 6, big = Math.max(p.win, p.din) * k, out = bad && !SHEETMODE ? RED : FI, paper = g.fillStyle, soft = SOFT.has(art[0]);
+  const z = Math.max(0.65, Math.min(1.15, big / 70)) * (SHEETMODE ? 0.85 : 1) * (0.74 + 0.56 * (LW.furniture / 100)), detail = big > 30, tiny = big < 14;
   const P = (u0, v0) => { const u = (p.flip ? p.win - u0 : u0) / 6, v = v0 / 6, [a, b] = r === 0 ? [u, v] : r === 1 ? [Dd - v, u] : r === 2 ? [Wd - u, Dd - v] : [v, Wd - u]; return [x + a * S, y + b * S]; };
   const path = (q) => { g.beginPath(); q.p.forEach(([u, v], i) => { const [a, b] = P(u, v); i ? g.lineTo(a, b) : g.moveTo(a, b); }); if (q.c) g.closePath(); };
+  const pen = (kind, dash) => { const [lw, al] = MK[kind] || MK.o; g.setLineDash(dash ? [4, 3] : []); g.strokeStyle = out; g.globalAlpha = al; g.lineWidth = lw * z; };
   g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
+  if (isRug(art)) { rugOf(g, p, P, k, paper, big); g.restore(); g.save(); g.lineJoin = 'miter'; g.lineCap = 'butt'; }
   for (const q of linesOf(p, art)) {
     if (q.t) { const size = Math.max(8, Math.min(13, 9 * k)), say = q.t.find((t) => textWidth(g, t, size, 600, MONO) < (r % 2 ? p.din - 6 : q.wide) * k); if (say) label(g, say, ...P(...q.at), size, out, 600, MONO); continue; }
     if (q.k === 'h' && !detail) continue; if (tiny && q.k !== 'o' && q.k !== 's') continue;
-    if (q.k === 'd') { const [a, b] = P(q.dot[0], q.dot[1]); g.beginPath(); g.arc(a, b, Math.max(0.9, q.dot[2] * k), 0, 7); g.fillStyle = out; g.fill(); continue; }
+    if (q.k === 'd') { const [a, b] = P(q.dot[0], q.dot[1]); g.beginPath(); g.arc(a, b, Math.max(0.8, Math.min(q.dot[2], soft ? 99 : 0.9) * k), 0, 7); g.fillStyle = out; g.fill(); continue; }
     path(q);
-    if (q.k === 'q') { g.fillStyle = out; g.globalAlpha = 0.2; g.fill(); g.globalAlpha = 1; continue; }
+    if (q.k === 'q') { if (soft) { g.fillStyle = out; g.globalAlpha = 0.09; g.fill(); } else { g.fillStyle = paper; g.fill(); g.fillStyle = out; g.globalAlpha = 0.03; g.fill(); if (detail) { pen('q'); g.stroke(); } } g.globalAlpha = 1; continue; }
+    if (q.k === 's' && !q.c) { const w = (q.ch || /seat|armchair|lounge/.test(art[0]) ? 1.9 : 1.2) * k; g.setLineDash([]); g.lineCap = 'butt'; g.strokeStyle = out; const rim = !q.ch && (q.p.every((c) => c[1] > p.din - 0.7) || q.p.every((c) => c[1] < 0.7) || q.p.every((c) => c[0] < 0.7) || q.p.every((c) => c[0] > p.win - 0.7)); if (w < 3 * MK.o[0] * z) { if (!rim) { pen('s'); g.stroke(); } } else { g.lineCap = 'butt'; g.lineWidth = w; g.stroke(); g.strokeStyle = paper; g.lineWidth = w - 2 * MK.o[0] * z; slabCore(g, q, P, MK.o[0] * z); } g.lineCap = 'round'; g.globalAlpha = 1; continue; }
     if (q.f) { g.fillStyle = paper; g.fill(); }
-    const [lw, al] = MK[q.k] || MK.o; g.setLineDash(q.dash ? [5, 3] : []); g.strokeStyle = out; g.globalAlpha = al; g.lineWidth = lw * z; g.stroke(); g.globalAlpha = 1;
+    pen(q.k, q.dash); g.stroke(); g.globalAlpha = 1;
   }
   g.restore();
+}
+// the inside of a slab: the same stroke, narrower and shorter by one line at each end, so its two ends are closed
+function slabCore(g, q, P, lw) {
+  const L = q.p.map(([u, v]) => P(u, v)), n = L.length - 1, cut = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, t = Math.min(0.45, lw / l); return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t]; }, e = [cut(L[0], L[1]), cut(L[n], L[n - 1])]; L[0] = e[0]; L[n] = e[1];
+  g.beginPath(); L.forEach(([a, b], i) => (i ? g.lineTo(a, b) : g.moveTo(a, b))); g.stroke();
+}
+// a rug lies on the floor: it hides the boards or tiles under it, and is stippled, denser to its edge
+const STIPPLE = new Map();
+function rugOf(g, p, P, k, paper, big) {
+  const w = p.win, d = p.din, round = !!p.art?.[1]?.round, box = round ? Array.from({ length: 48 }, (_, i) => [w / 2 + (w / 2) * Math.cos((i / 48) * 2 * Math.PI), d / 2 + (d / 2) * Math.sin((i / 48) * 2 * Math.PI)]) : [[0, 2], [w, 2], [w, d - 2], [0, d - 2]];
+  g.beginPath(); box.forEach(([u, v], i) => { const [a, b] = P(u, v); i ? g.lineTo(a, b) : g.moveTo(a, b); }); g.closePath(); g.fillStyle = paper; g.fill(); if (big < 40) return;
+  const key = `${w}|${d}|${round}`; let D = STIPPLE.get(key); if (!D) { D = []; let s = 7; const rnd = () => (s = (s * 16807) % 2147483647) / 2147483647, n = Math.min(4200, (w * d) / 7); for (let i = 0; i < n; i++) { const u = rnd() * w, v = 2 + rnd() * (d - 4), e = round ? 1 - Math.hypot((u / w - 0.5) * 2, (v / d - 0.5) * 2) : Math.min(u, w - u, v - 2, d - 2 - v) / (Math.min(w, d) / 2); if (e > 0.02 && rnd() > e * 0.75) D.push([u, v]); } if (STIPPLE.size > 60) STIPPLE.clear(); STIPPLE.set(key, D); }
+  const q = Math.max(0.7, Math.min(1.3, 0.32 * k)), step = k < 0.7 ? 3 : k < 1.4 ? 2 : 1; g.fillStyle = INK; g.globalAlpha = 0.34; g.beginPath(); for (let i = 0; i < D.length; i += step) { const [a, b] = P(D[i][0], D[i][1]); g.rect(a - q / 2, b - q / 2, q, q); } g.fill(); g.globalAlpha = 1;
 }
 // What a plain piece draws outside its own rectangle, in cells: the chairs at a table and at a desk
 const OVER = { dining: [0, -2.6, 0, 2.6], desk: [0, 0, 0, 2.9] };
 // A catalogue card's picture: the same drawing the plan makes, at the largest scale that fits. Returns that scale (pixels to a cell)
 export function drawThumb(cv, p, w, h, dpr = window.devicePixelRatio || 1, scale = 0) {
-  const keep = [INK, SHEETMODE]; INK = '#111211'; SHEETMODE = false;
+  const keep = [INK, SHEETMODE, WI, FI, BI, LW]; INK = '#111211'; SHEETMODE = false; setWeights(null, false);
   cv.width = w * dpr; cv.height = h * dpr; const g = cv.getContext('2d'); g.setTransform(dpr, 0, 0, dpr, 0, 0);
   const o = OVER[p.def.tag] || [0, 0, 0, 0], W = p.win / 6, D = p.din / 6, art = artOf(p), B = art ? reachOf(linesOf(p, art)).map((a) => a / 6) : [o[0], o[1], W + o[2], D + o[3]];
   const S = scale || Math.min((w - 10) / (B[2] - B[0]), (h - 10) / (B[3] - B[1])), ox = w / 2 - ((B[0] + B[2]) / 2) * S, oy = h / 2 - ((B[1] + B[3]) / 2) * S;
-  drawFurn(g, p, (a) => ox + a * S, (b) => oy + b * S, S, false, false); [INK, SHEETMODE] = keep; return S;
+  drawFurn(g, p, (a) => ox + a * S, (b) => oy + b * S, S, false, false); [INK, SHEETMODE, WI, FI, BI, LW] = keep; return S;
 }
 
 // A room's cells as horizontal strips [column, row, length], worked out once for each room

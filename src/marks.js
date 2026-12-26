@@ -14,6 +14,8 @@ function rr(x, y, w, h, r = 0) {
 }
 const quad = (a, b, c, n = 12) => Array.from({ length: n + 1 }, (_, i) => { const t = i / n, s = 1 - t; return [s * s * a[0] + 2 * s * t * b[0] + t * t * c[0], s * s * a[1] + 2 * s * t * b[1] + t * t * c[1]]; });
 const spin = (pts, x, y, a) => { const c = Math.cos(a), s = Math.sin(a); return pts.map(([u, v]) => [x + u * c - v * s, y + u * s + v * c]); };
+// a closed line with its corners rounded, each by its own radius
+const soft = (P, R) => P.flatMap((p, i) => { const r = R[i]; if (!r) return [p]; const e = [P[(i + P.length - 1) % P.length], P[(i + 1) % P.length]].map((q) => { const l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [p[0] + ((q[0] - p[0]) * r) / l, p[1] + ((q[1] - p[1]) * r) / l]; }); return quad(e[0], p, e[1], 5); });
 const dice = (seed) => { let s = Math.max(1, Math.floor(seed) % 2147483646); return () => (s = (s * 16807) % 2147483647) / 2147483647; };
 // a closed outline with a soft wave, for crowns and shrubs
 const blob = (cx, cy, rx, ry, n, deep, seed) => { const g = dice(seed), m = Math.max(24, n * 6); return Array.from({ length: m }, (_, i) => { const a = (i / m) * TAU, k = 1 - deep + deep * Math.abs(Math.sin((a * n) / 2)) * (0.85 + g() * 0.3); return [cx + rx * k * Math.cos(a), cy + ry * k * Math.sin(a)]; }); };
@@ -98,7 +100,7 @@ const F = {
   // ---------- seating ----------
   sofa(w, d, { seats = 3, chaise = 0 } = {}) {
     const arm = Math.min(7, w * 0.1), D0 = chaise ? 36 : d, back = Math.min(9, D0 * 0.27), q = (w - 2 * arm) / seats, o = [];
-    if (chaise) { const x = w - arm - q - 1; o.push(O([[4, 0], [w - 4, 0], [w, 4], [w, d - 4], [w - 4, d], [x + 4, d], [x, d - 4], [x, D0], [3, D0], [0, D0 - 3], [0, 4]])); } else o.push(O(rr(0, 0, w, d, [5, 5, 4, 4])));
+    if (chaise) { const x = w - arm - q - 1; o.push(O(soft([[0, 0], [w, 0], [w, d], [x, d], [x, D0], [0, D0]], [5, 5, 4, 4, 0, 4]))); } else o.push(O(rr(0, 0, w, d, [5, 5, 4, 4])));
     o.push(S([[arm * 0.5, back * 0.55], [w - arm * 0.5, back * 0.55]]), H([[arm, back], [arm, D0 - 1]]), H([[w - arm, back], [w - arm, d - 1]]));
     for (let i = 0; i < seats; i++) { const x = arm + q * i, deep = chaise && i === seats - 1 ? d : D0; o.push(Q(rr(x + 1, back + 0.5, q - 2, deep - back - 2, [2, 2, 3, 3]))); }
     return o;

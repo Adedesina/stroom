@@ -609,7 +609,8 @@ def r05(app):
     s1 = t.ev('window.__rg.view.scale')
     shot = t.shot('R05_touch')
     ctx.close()
-    ok = sel1 == ['f1'] and (f['x'], f['y']) == (26, 18) and nw == 1 and s1 > s0 * 1.5
+    # (26, 18) is where the finger let go; there the sofa would stand in the wall at x = 40, 4.5 in thick, so it stops at its face: 40 - 0.375 - 14
+    ok = sel1 == ['f1'] and (f['x'], f['y']) == (25.625, 18) and nw == 1 and s1 > s0 * 1.5
     return ok, f'tap selects={sel1}, one-finger drag moved the sofa to ({f["x"]}, {f["y"]}), taps drew {nw} wall, pinch zoom {s0:.1f} -> {s1:.1f} px/cell', shot
 
 
@@ -1978,6 +1979,7 @@ def ck02(app):
         H = 10 if name == 'tight' else 20; hit = lambda x, y: name != 'tight' and x < 13 and x + 14 > 7 and y < 12 and y + 6 > 8
         free = lambda x, y: x >= 0 and y >= 0 and x + 14 <= 20 and y + 6 <= H and not hit(x, y)
         want = next((cen[0] + dx - 7, cen[1] + dy - 3) for r in range(30) for dy in range(-r, r + 1) for dx in range(-r, r + 1) if max(abs(dx), abs(dy)) == r and free(cen[0] + dx - 7, cen[1] + dy - 3))
+        want = (min(max(want[0], .375), 20 - .375 - 14), min(max(want[1], .375), H - .375 - 6))      # and off the walls, which are 4.5 in thick: it touches their faces
         if got != [want, want]: return False, f'{name}: placed at {got}, the nearest free spot is {want}', app.shot('CK02_placed')
     ok = all(g == 0 for *_, g in out) and all(c == 0 for _, m, _, c, _ in out if m == 'off') and any(c > 0 for _, m, _, c, _ in out if m == 'on')
     return ok, 'room, code checks, placed at, code notes, geometry issues: ' + '; '.join(map(str, out)), app.shot('CK02_placed')

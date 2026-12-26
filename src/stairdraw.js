@@ -153,7 +153,7 @@ export function planOf(pl, { up = true, exact = true } = {}) {
 }
 const placedPlan = new WeakMap();
 
-// draws it. T: { g, X, Y, S, ink, halo, paper, hatched, fixed, sheet, sel, floor: the floor this level stands on, for what its opening shows }
+// draws it. T: { g, X, Y, S, ink, cutInk: of what is cut solid, as dark as the walls, halo, paper, hatched, fixed, sheet, sel, floor: the floor this level stands on, for what its opening shows }
 export function drawPlan(T, pl, up) {
   const { g, X, Y, S, ink } = T, D = planOf(pl, { up, exact: !!T.sheet }), path = (R) => { g.beginPath(); for (const r of R) { r.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.closePath(); } }, w = T.lw || 1;
   const put = (L, width, dash = []) => { if (!L.length) return; g.setLineDash(dash); g.lineWidth = width * w; g.beginPath(); for (const l of L) { g.moveTo(X(l.a[0]), Y(l.a[1])); g.lineTo(X(l.b[0]), Y(l.b[1])); } g.stroke(); g.setLineDash([]); };
@@ -162,7 +162,7 @@ export function drawPlan(T, pl, up) {
   if (!up && T.floor?.length) { path(T.floor); const e = 1e5; g.rect(-e, -e, 2 * e, 2 * e); g.clip('evenodd'); }      // through the opening only
   g.fillStyle = T.paper; for (const r of D.ground) { path([r]); g.fill(); }
   g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = 'butt'; g.lineWidth = 0.7 * w; g.setLineDash([5, 3.5]); for (const l of D.over) { g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); } g.setLineDash([]); g.lineCap = 'round'; put(D.low.filter((l) => !l.heavy), 0.6); put(D.low.filter((l) => l.heavy), 1);
-  for (const c of D.cut) { path(c.rings); g.fillStyle = c.fill === 'ink' ? ink : T.paper; g.fill('evenodd'); if (c.fill === 'hatch') T.hatched(g, () => path(c.rings), c.rings, X, Y, ink, 5); path(c.rings); g.strokeStyle = ink; g.lineWidth = (c.fill === 'paper' ? 0.9 : 1.4) * w; g.stroke(); }
+  for (const c of D.cut) { path(c.rings); g.fillStyle = c.fill === 'ink' ? T.cutInk || ink : T.paper; g.fill('evenodd'); if (c.fill === 'hatch') T.hatched(g, () => path(c.rings), c.rings, X, Y, ink, 5); path(c.rings); g.strokeStyle = c.fill === 'ink' ? T.cutInk || ink : ink; g.lineWidth = (c.fill === 'paper' ? 0.9 : 1.4) * w; g.stroke(); }
   if (up && D.brk) breakLine(T, D.brk);
   // the walking line: from the foot up to the break, or from the top down
   let say = null; const P = (up ? D.way : [...D.walk].reverse()).map((p) => [X(p[0]), Y(p[1])]); if (P.length > 1) {

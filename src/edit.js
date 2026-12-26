@@ -67,7 +67,7 @@ function tagsWithin(s, ids) {
 export function xformOp(s, ids, m, label) {
   const bad = refuseLocked(s, ids); if (bad) return bad;
   const P = parts(s, [...ids, ...hangsOn(s, ids)]), ops = [];      // with the holes and the pieces that belong to them
-  if (P.walls.length || P.furn.length || P.stairs.length || P.shapes.length || P.members.length || P.cases.length) { if (P.members.length === 1 && ids.length === 1 && s.beams?.[P.members[0]]?.role === 'lintel') return { error: 'A lintel stands over its opening. Move the door or window and it goes along' }; const rooms = tagsWithin(s, P.walls); ops.push({ t: 'xform', walls: P.walls, furn: P.furn, stairs: P.stairs, ...(rooms.length ? { rooms } : {}), ...(P.shapes.length ? { shapes: P.shapes } : {}), ...(P.members.length ? { members: P.members } : {}), ...(P.cases.length ? { cases: P.cases } : {}), m }); }
+  if (P.walls.length || P.furn.length || P.stairs.length || P.shapes.length || P.members.length || P.cases.length) { if (P.members.length === 1 && ids.length === 1 && s.beams?.[P.members[0]]?.role === 'lintel') return { error: 'A lintel stands over its opening. Move the door or window and it goes along' }; const rooms = tagsWithin(s, P.walls); ops.push({ t: 'xform', ...(P.furn.length ? { true: 1 } : {}), walls: P.walls, furn: P.furn, stairs: P.stairs, ...(rooms.length ? { rooms } : {}), ...(P.shapes.length ? { shapes: P.shapes } : {}), ...(P.members.length ? { members: P.members } : {}), ...(P.cases.length ? { cases: P.cases } : {}), m }); }
   const hosted = new Set(P.walls);
   for (const id of [...P.doors, ...P.wins]) {
     const o = s.doors[id] || s.wins[id]; if (hosted.has(o.wall)) continue;
@@ -361,12 +361,11 @@ export function alignToWallOp(s, A, id) {
   if (!best) return { error: 'No square wall near enough to back onto' };
   const side = Math.sign(cross(best.dir, sub(c, best.q))) || 1, n = [-best.dir[1] * side, best.dir[0] * side];   // from the wall into the room
   const rot = [[0, 1], [-1, 0], [0, -1], [1, 0]].findIndex((v) => Math.abs(v[0] - n[0]) < 1e-6 && Math.abs(v[1] - n[1]) < 1e-6);
-  // the analysis reads walls as grid lines (their thickness is drawn over the floor), so a piece backs onto the line
-  const Q = place({ ...f, rot, x: 0, y: 0 }), fw = Q.fp.w, fh = Q.fp.h;
-  let x, y;
-  if (Math.abs(n[0]) > 0.5) { x = n[0] > 0 ? best.q[0] : best.q[0] - fw; y = P.cy - fh / 2; }
-  else { y = n[1] > 0 ? best.q[1] : best.q[1] - fh; x = P.cx - fw / 2; }
-  return { op: { t: 'moveFurn', id, type: f.type, x: Math.round(x - Q.fp.x), y: Math.round(y - Q.fp.y), rot, label: 'Backed onto the wall' } };
+  // the true size against the true face of the wall (2026-12-26): it touches, and nothing of it is in the wall
+  const D = place({ ...f, rot, x: 0, y: 0 }).draw, half = wallT(best.w) / 2;
+  let x = P.draw.x + (P.draw.w - D.w) / 2, y = P.draw.y + (P.draw.h - D.h) / 2;
+  if (Math.abs(n[0]) > 0.5) x = n[0] > 0 ? best.q[0] + half : best.q[0] - half - D.w; else y = n[1] > 0 ? best.q[1] + half : best.q[1] - half - D.h;
+  return { op: { t: 'moveFurn', id, type: f.type, x: tidy(x), y: tidy(y), rot, label: 'Backed onto the wall' } };
 }
 
 export function what(s, ids) {

@@ -1,5 +1,22 @@
 # Changelog
 
+## 26 Dec 2026 · Furniture that looks drawn by hand, floors, and walls you cannot push through
+
+- **Furniture has real bodies in 3D.** It used to be grey blocks. Beds have a headboard, pillows and a folded duvet, sofas have cushions on legs, desks have a screen and a lamp, tables stand on legs with a vase on top, shelves hold books, and basins have taps. They are light: a house with 47 pieces comes to about 85,000 triangles.
+- **Line weights.** Walls are the darkest thing on a plan now, closets, counters and stairs come second, furniture third. Set each yourself: the three dots, then Line weights.
+- Closets and counters without a colour of their own are a warm white with a stone top in 3D. They used to be grey.
+- Plan furniture is drawn again: one thin, even line instead of thick black edges. Beds have pillows and a duvet with folds, sofas have cushions, chairs stand a little askew, desks have a lamp and a book on them. Two beds of the same kind are never quite the same, and each stays as it is.
+- A piece is now as bright as the floor it stands on. It used to be white and glowed.
+- Floors: tap a room and pick timber boards, herringbone, small tiles, large tiles or carpet. "Floors in every room" gives each room its usual one in a single step, and leaves alone what you chose.
+- Rugs lie under the furniture, not over it, and have a soft dotted pile.
+- Walls are solid. Furniture, rugs too, can no longer be dragged, nudged, turned, typed or resized into a wall. It stops at the wall and stays on its side until you clearly take it to the next room. Slanted walls, curved walls and columns count too.
+- Furniture goes to the nearest wall or corner by itself when you bring it close, and the touching sides light up green. Hold Alt to keep it off.
+- A new bed, sofa, cupboard or toilet turns its back to the wall you bring it to. Press R to turn it your own way.
+- "Back onto wall" now puts a piece exactly against the wall. It used to stand a couple of inches inside it.
+- One wall seen square on now shows what stands against it from inside: the bed, the desk, the closet, in pale lines. So a headboard, a console or a shelf can be drawn round what is there.
+- Repaired: seen from inside, a wall could show the windows of the wall across the room as stray black boxes.
+- Known gaps: the floors are drawn in plan and not yet in 3D. Bunk beds, cribs, corner desks and a few chairs still have their simple 3D shape. Pieces already inside a wall in an older drawing stay there until you move them. A wall drawn through a piece is marked red, as before.
+
 ## Not released yet · column grids, and the walls under beams
 - In **Structure**, a new thing to draw: **Grid**. Drag across the plan, corner to corner. Columns stand where the lines cross, and beams run between them: along, across, both ways or none.
 - **Beams rest on your walls.** A new grid puts no column inside a wall that can carry, and no beam along the top of one. Columns stand only where there is no wall. Choose **Walls only** for no columns at all, or **Columns** for one at every crossing. With no columns, click a crossing to put one just there. Glass, curtain walls, guards and low walls carry nothing. Take a wall away and columns stand in its place. Grids in older drawings stay as they were until you choose.

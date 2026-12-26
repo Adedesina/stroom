@@ -22,6 +22,7 @@ import { isGrown, treeOf } from './trees.js';
 import { treeMeshes, bedMeshes } from './treelook.js';
 import { bedPieces } from './planting.js';
 import { liftPiece } from './lift3d.js';
+import { STUFF } from './furn3d.js';
 import { builtSoon, edgesOf, fillOf, fittings, boxOn } from './built.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
 import { framed as members, framingOf, sagged } from './framing.js';
@@ -335,6 +336,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     const mullM = mk(L.lines.crease), sashM = toned(labMixHex(L.surfLit, L.lines.crease, 0.38), labMixHex(L.surfShade, L.lines.crease, 0.5), X_), roofM = toned(labMixHex(L.surfLit, L.lines.crease, 0.06), labMixHex(L.surfShade, L.lines.crease, 0.16), X_, null, 0.42);
     // paint (finish.js): the colour a person chose, in the light and the ink of the drawing style
     const worn = (v, on) => { const own = parseInt(hue(v).slice(1), 16); return on ? labMixHex(own, L.accent, 0.22) : own; }, paints = new Map(), paint = (v, lines = null, o = X_, on = false) => { const c = hue(v), k = `${c}|${lines ? `${lines.way},${lines.step}` : ''}|${o === X_ ? '' : 'whole'}|${on ? 'on' : ''}`; if (!paints.has(k)) { const h = worn(c, on), m = toned(labMixHex(h, 0xffffff, 0.12), labMixHex(h, L.deep, 0.42), o, lines); m.userData.paint = [c, lines]; if (on) m.polygonOffsetFactor = m.polygonOffsetUnits = 0.4; paints.set(k, m); } return paints.get(k); };
+    for (const [k, c] of Object.entries(STUFF)) liftM[k] = paint(c); liftM.glass = glassM;      // what furniture is made of (furn3d.js)
     const LM = {}; for (const c of ['section', 'silhouette', 'crease', 'opening', 'furniture']) LM[c] = lineMat(L.lines[c], c);
     const wallCls = { section: [], silhouette: [], crease: [], opening: [] }, furnSegs = [], doorSegs = [];
     const me = ST ? ST.levels[ST.cur] : null, meY = me ? me.elev / 12 : 0;
@@ -404,7 +406,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       // closets and cabinets drawn as one run: all the pieces of one colour are one mesh. They are built in, so they are cut where the walls are: nothing hangs in the air above a cut wall
       for (const p of LA.cases || []) {
         if (p.c.hide || p.Q.say) continue; const sel = one && active3dSel(p.id), look = p.c.look || {}, o = keepMade(p, `case${y},${!!cutHere}`, () => merged(cutHere ? cutParts(p.c, CUT * 12, p.Q) : caseParts(p.c, p.Q), y, (q) => q.m));
-        for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, tint ? toned(worn(tint, sel), labMixHex(worn(tint, sel), 0x000000, 0.25)) : sel && !['metal', 'dark', 'cut'].includes(m) ? selM : { body: furnM, front: liftM.paint, top: liftM.soft, metal: liftM.bold, dark: liftM.bold, cloth: liftM.soft, cut: caseCutM }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
+        for (const [m, g] of o.by) { const tint = m === 'top' ? look.top : m === 'body' || m === 'front' ? look.color : null, mesh = new THREE.Mesh(g, tint ? toned(worn(tint, sel), labMixHex(worn(tint, sel), 0x000000, 0.25)) : sel && !['metal', 'dark', 'cut'].includes(m) ? selM : { body: liftM.cabinet, front: liftM.cabinet, top: liftM.stone, metal: liftM.steel, dark: liftM.black, cloth: liftM.linen, cut: caseCutM }[m] || furnM); mesh.castShadow = m !== 'cloth'; mesh.receiveShadow = true; mesh.userData.run = p.id; gFurn.add(mesh); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]);
       }
       for (const p of LA.furn) {
         if (p.f.hide) continue;
