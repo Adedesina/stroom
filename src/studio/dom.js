@@ -24,3 +24,9 @@ export function roving(box, sel, { both = true, onto = null } = {}) {
   box.addEventListener('focusin', reset); reset(); return reset;
 }
 export const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+
+// a number in a panel that is pressed is typed over, not added to: 4 in a field that says 1 is 4, not 14
+{
+  let fresh = null; addEventListener('focusin', (e) => { fresh = e.target.matches?.('.sheet-b input:is([type=number], [type=text], :not([type]))') ? e.target : null; }, true);
+  addEventListener('click', (e) => { const i = fresh; fresh = null; if (i && i === e.target && /^[\d\s'"′″¼½¾.,-]+$/.test(i.value) && (i.type === 'number' || i.selectionStart === i.selectionEnd)) i.select(); }, true);
+}
