@@ -2574,7 +2574,12 @@ function roofSet(id, set, label) { const r = state.roofs?.[id]; if (!r) return; 
 const roofText = (id) => { const r = state.roofs[id], n = roofNumbers(r, state.clearH ?? 96); return `${pitchName(r.pitch)}, ${Math.round(slopeDeg(r.pitch))}° · ${fmtIn(Math.round(n.peak))} high inside at the top`; };
 // A paint menu, the same one everywhere: the plan's own materials, then plain colours, then a way to make a new material from the colour that is on it now
 const paintPick = (id, now, none = null) => { const o = (v, t, on) => `<option value="${esc(v)}" ${on ? 'selected' : ''}>${esc(t)}</option>`, L = mt.list(), m = mt.matOf(now); return `<select id="${id}">${none ? o('', none, !now) : ''}${L.length ? `<optgroup label="Your materials">${L.map((q) => o(mt.put(q.id), q.name, q.id === m)).join('')}</optgroup>` : ''}<optgroup label="Colours">${PAINTS.map(([t, c]) => o(c, t, c === now)).join('')}</optgroup>${!now || L.some((q) => q.id === m) || PAINTS.some(([, c]) => c === now) ? '' : o(now, paintName(now), true)}${o('+', 'New material…')}</select>`; };
-function onPaint(id, now, f) { const el = $(id); if (el) el.onchange = () => { if (el.value !== '+') return f(el.value); const m = newMaterial(now ? mt.hue(now) : mt.NEW_COLOR); f(mt.put(m)); openMaterials(true); }; }
+// the same menu as an element, for the card
+function paintMenu(now, none, f) { const d = document.createElement('span'); d.innerHTML = paintPick('', now, none); const el = d.firstElementChild; el.removeAttribute('id'); wirePaint(el, now, f); return el; }
+function onPaint(id, now, f) { const el = $(id); if (el) wirePaint(el, now, f); }
+function wirePaint(el, now, f) { el.onchange = () => { if (el.value !== '+') return f(el.value); const m = newMaterial(now ? mt.hue(now) : mt.NEW_COLOR); f(mt.put(m)); openMaterials(true); }; }
+// the paint of a shape, or of a roof: k 'color' (a roof's shingles) or 'trim' (a roof's edges and underside). No value takes it off
+function shapeLook(id, k, v) { const sh = state.shapes[id], roof = !!sh.slope, n = { ...(sh.look || {}), [k]: v }; if (!v) delete n[k]; if (roof && k === 'trim' && v && !n.color) n.color = ROOF_LOOK.color; commit({ t: 'setShape', id, set: { look: n.color ? n : null }, label: v ? `${paintName(v)} ${roof ? (k === 'trim' ? 'roof edges' : 'shingles') : 'on a shape'}` : `Took the paint off ${roof ? 'a roof' : 'a shape'}` }); }
 function roofPanel(el, id) {
   const r = state.roofs[id], look = { ...ROOF_LOOK, ...(r.look || {}) }, mine = A.checks.filter((c) => c.roof === id), dirs = ROOF_DIRS[r.kind], n = roofNumbers(r, state.clearH ?? 96);
   el.innerHTML = `<h3>${ROOFS[r.kind]}</h3><p class="muted">${roofText(id)}</p><div class="props">
@@ -2613,7 +2618,7 @@ function newMaterial(color = mt.NEW_COLOR, name = 'New material') { const id = r
 function openMaterials(typing = false) { if (studio && studio.sheetK !== 'materials') studio.sheet('materials'); else renderPanel(); if (typing) { $('mtN')?.focus(); $('mtN')?.select(); } }
 // how many things wear each, on every level: walls, doors, closets and roofs
 function matCounts(id) { const n = {}; for (const l of project.levelOrder) for (const [k, L] of Object.entries(mt.wornBy(l === project.activeLevel ? state : levelState(l), id))) n[k] = (n[k] || 0) + L.length; return n; }
-const matSpots = () => mt.places(state, selIds(), lv.outsideWalls(state, A), WALL_LOOK, (c) => !!CASES[c.kind]?.top);
+const matSpots = () => mt.places(state, selIds(), lv.outsideWalls(state, A), WALL_LOOK, (c) => !!CASES[c.kind]?.top, { color: ROOF_LOOK.color });
 function matPanel() {
   if (studio && studio.showing !== 'materials') return ''; const L = mt.list(), at = L.find((m) => m.id === ui.mat), ids = selIds(), spots = at ? matSpots() : [], more = mt.FIRST.filter(([n]) => !mt.taken(n));
   const open = (m) => `<div class="props"><label class="wide">Name<input id="mtN" type="text" maxlength="${mt.NAME_MAX}" value="${esc(m.name)}"></label></div>
@@ -3059,7 +3064,7 @@ const api = {
   fitted: (inset) => { const was = { ...view }; edgeWith = inset; fit(); const to = { scale: view.scale, ox: view.ox, oy: view.oy }; edgeWith = null; Object.assign(view, was); return to; },
   // a dormer: the wall of the side that is picked, else its front
   facing: () => { const up = state.shapes?.[one()]; if (standsOn(up)) return shapes.wallOf?.() || up.slope.on[0]; const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(floorOf(state).walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials,
+  caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials, paintMenu, paintName, shapeLook,
   sizeAll, brush: (set) => { ui.brush = { on: false, ft: 20, near: 'touch', mix: [], ...(ui.brush || {}), ...(set || {}) }; if (set) { if (set.ft) brushSize(ui.brush.ft); preview = null; ui.hover = null; paint(); } return ui.brush; }, ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,

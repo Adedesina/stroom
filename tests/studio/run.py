@@ -4106,13 +4106,13 @@ def scenes(a, start, rules, L):      # (name, edits, words that must be said, or
     return ok, ' | '.join(out)
 garage_room = lambda a: a.reset([{**o, 'thick': 12} for o in ROOM])
 
-@test('SP84', 'What stands in the way of a garage door is said: a low wall, a column, tall furniture, another garage door, a stair, a wall or the lot line in front')
+@test('LG01', 'What stands in the way of a garage door is said: a low wall, a column, tall furniture, another garage door, a stair, a wall or the lot line in front')
 def _(a):
     one = scenes(a, garage_room, ['garageRoom'], [('nothing in its way', [G_()], None), ('its wall is lower', [G_(), {'t': 'editWall', 'id': 's', 'set': {'height': 60}}], 'its wall only'), ('a column', [G_(), COL_AT(20, 24)], 'A column stands where'), ('low furniture', [G_(), {'t': 'addFurn', 'id': 'f', 'type': 'fridge', 'x': 18, 'y': 20, 'rot': 0}], None), ('swing-up over a tall piece', [G_(up='swingup', head=78), {'t': 'addFurn', 'id': 'f', 'type': 'wardrobe', 'x': 18, 'y': 20, 'rot': 0}], 'under the garage door when that is open'),
         ('two at a corner', [G_(s=2.5), G_('h', 'e', s=11, width=18)], 'open into the same place'), ('two roll-ups at a corner', [G_(up='rollup', s=4, width=14), G_('h', 'e', 'rollup', s=6, width=14)], None), ('a stair', [G_(), {'t': 'addStair', 'id': 'st', 'x': 6, 'y': 24, 'a': 0, 'width': 36, 'tread': 11, 'shape': 'straight'}], 'A stair stands where'), ('swing-up, a wall outside', [G_(up='swingup'), WALL_AT(0, 36, 40, 36)], 'stands in front of it'), ('sectional, a wall outside', [G_(), WALL_AT(0, 36, 40, 36)], None)])
     garage_room(a); put_ops(a, G_(up='swingup')); lot = a.ev('''async () => { const M = await import('/src/moving.js'), run = (y) => { const out = []; M.movingChecks(__rg.state, { add: c => out.push(c.msg), doors: __rg.A.doors, furn: [], ownSt: [], inSt: [], lifts: [], rings: [], walls: [], inside: () => true, opts: { lot: [[-10, -10], [60, -10], [60, y], [-10, y]] } }); return out; }; return [run(36), run(60)]; }'''); return one[0] and len(lot[0]) == 1 and 'over the lot line' in lot[0][0] and not lot[1], f'{one[1]} | lot line {lot}'
 
-@test('SP85', 'A garage door is not put on a curved wall, and Stroom says why; on a wall bent afterwards it still closes its opening, and is said to be wrong; mirroring it says why nothing changes')
+@test('LG02', 'A garage door is not put on a curved wall, and Stroom says why; on a wall bent afterwards it still closes its opening, and is said to be wrong; mirroring it says why nothing changes')
 def _(a):
     out, ok = [], True
     for b in (5, -5):
@@ -4122,7 +4122,7 @@ def _(a):
             good = q['bow'] > 1 and q['gap'] < 3 and q['closed'] and hard != soft; ok = ok and good; out.append(f'opens {sw}, bends {b}: {q} {m}')
     garage_room(a); put_ops(a, G_()); a.click(20, 32); d0 = a.st('doors'); a.key('m'); a.w(200); same = a.st('doors') == d0; ok = ok and same; return ok, '; '.join(out) + f'; mirrored: unchanged {same}'
 
-@test('SP86', 'What a lift needs and does not have is said: a pit over a room, a shaft head in the storey above, a machine room in a wall or outside, too wide a door, no levels to serve, a column')
+@test('LG03', 'What a lift needs and does not have is said: a pit over a room, a shaft head in the storey above, a machine room in a wall or outside, too wide a door, no levels to serve, a column')
 def _(a):
     three = lambda a: (two_levels(a), a.p.click('#sLevel'), a.w(), a.p.click('#mAddLevel'), a.w(500), a.key('Escape'), lvl(a, 0)); R = ['liftRoom']
     one = scenes(a, two_levels, R, [('free', [L_()], None), ('older, no kind', [L_(drive=None)], None), ('hydraulic, room inside', [L_(x=30, drive='hydraulic')], None), ('hydraulic, room outside', [L_(x=32, drive='hydraulic', side=-1)], 'outside the building'), ('hydraulic, a wall through its room', [L_(x=12, drive='hydraulic', side=-1), WALL_AT(30, 0, 30, 14)], 'A wall runs through'), ('door wider than car', [L_(door=72)], 'its car only'), ('a column', [L_(), COL_AT(20, 5)], 'A column stands in the lift shaft')])
@@ -4131,7 +4131,7 @@ def _(a):
     ok = one[0] and len(none) == 1 and 'at no level' in none[0] and len(single) == 1 and 'one level only' in single[0] and any('hangs' in x for x in pit) and len(head) == 1 and 'runs on into the level above' in head[0] and not alone
     return ok, f'{one[1]} | skips all {none} | skips the upper {single} | starts on level 2 {pit} | ends below the top {head} | one-level building {alone}'
 
-@test('SP87', 'What an escalator runs into is said: a wall over its opening, a column, another right under it; and a level with only one way up or down')
+@test('LG04', 'What an escalator runs into is said: a wall over its opening, a column, another right under it; and a level with only one way up or down')
 def _(a):
     R = ['escalatorRoom', 'escalatorHead', 'escalatorWay']; one = scenes(a, mall, R, [('free', [E_()], None), ('a column', [E_(), COL_AT(30, 16)], 'A column stands in the escalator'), ('27.3 degrees, turned back', [E_(x=80, a=math.pi, angle=27.3, width=24)], None)])
     mall(a); put_ops(a, E_()); lvl(a, 1); up = said_by(a, *R); put_ops(a, WALL_AT(60, 0, 60, 32)); lvl(a, 0); a.w(300); well = said_by(a, *R); mall(a); put_ops(a, E_(run='down')); lvl(a, 1); down = said_by(a, *R); lvl(a, 0); put_ops(a, E_('f', 10, 27)); lvl(a, 1); both = said_by(a, *R)
@@ -4139,7 +4139,7 @@ def _(a):
     ok = one[0] and len(up) == 1 and 'nothing takes them down' in up[0] and any('wall stands over the opening' in x for x in well) and len(down) == 1 and 'nothing brings people up' in down[0] and not both and len(under['over']) == 1 and under['over'][0].startswith('escalatorHead') and not under['beside'] and len(under['across']) == 1
     return ok, f'{one[1]} | level 2 {up} | wall above {well} | down only {down} | one each way {both} | one over another {under}'
 
-@test('SP88', 'Lifts, escalators and stairs are duplicated beside themselves, copied and pasted, turned and mirrored by key; every size an escalator can climb is drawn closed')
+@test('LG05', 'Lifts, escalators and stairs are duplicated beside themselves, copied and pasted, turned and mirrored by key; every size an escalator can climb is drawn closed')
 def _(a):
     out, ok = [], True
     for name, start, op, at in (('escalator', mall, E_(y=10), (30, 10)), ('lift', two_levels, L_(x=12), (12, 5)), ('stair', mall, {'t': 'addStair', 'id': 's1', 'x': 10, 'y': 10, 'a': 0, 'width': 36, 'tread': 11, 'shape': 'straight'}, (14, 10))):
@@ -4154,7 +4154,7 @@ ON = "i => { const q = __rg.state.stairs[i], g = (__rg.A.liftDoors || []).find(o
 def lifts_tray(a): a.p.is_visible('.tac-lifts') or a.tool('lifts')
 def lift_room(a, *more): a.reset([{**o, 'thick': 12} for o in ROOM]); put_ops(a, *more) if more else None
 
-@test('SP89', 'A lift goes on a wall in one click: seen before the click, its doors cut in the wall, its shaft on the side pointed to; every kind keeps its parts; away from walls it still stands free')
+@test('LG06', 'A lift goes on a wall in one click: seen before the click, its doors cut in the wall, its shaft on the side pointed to; every kind keeps its parts; away from walls it still stands free')
 def _(a):
     out, ok = [], True
     for name, k in (('Machine-room-less', 'mrl'), ('Traction', 'traction'), ('Hydraulic', 'hydraulic')):
@@ -4165,7 +4165,7 @@ def _(a):
     lift_room(a); lifts_tray(a); a.tile('Machine-room-less'); a.click(20, 16); a.click(20, 24); q = list(a.st('stairs').values()); ok = ok and len(q) == 1 and 'host' not in q[0]; out.append(f'in the open: {len(q)} free')
     a.reset([W('g', (0, 0), (5, 0))]); lifts_tray(a); a.tile('Machine-room-less'); a.click(2.5, 0.2); ok = ok and a.n('stairs') == 0 and 'No room' in a.p.inner_text('body'); return ok, ' | '.join(out)
 
-@test('SP90', 'A lift stays on its wall: moved, thickened, split, bent, stretched, turned, copied with it; dragged along it, to another wall, across it; undone and opened again')
+@test('LG07', 'A lift stays on its wall: moved, thickened, split, bent, stretched, turned, copied with it; dragged along it, to another wall, across it; undone and opened again')
 def _(a):
     out, ok = [], True
     def see(name, want): nonlocal ok; q = a.ev(ON, 'l'); good = bool(q['door'] and q['door'][1] and want(q)); ok = ok and good; out.append(f'{"ok" if good else "NOT"} {name}: {q}')
@@ -4198,7 +4198,7 @@ def _(a):
 
 # a garage door and a lift, put in on the wall seen square on
 HELD = "JSON.parse(document.querySelector('#evC').dataset.held || 'null')"
-@test('SP92', 'Square on, a garage door is put in by a click: seen before it, its size on it; it slides, its kind and size change, it is undone and deleted; Esc puts it away')
+@test('LG08', 'Square on, a garage door is put in by a click: seen before it, its size on it; it slides, its kind and size change, it is undone and deleted; Esc puts it away')
 def _(a):
     a.face(); t0 = a.whole(); out = {}; a.tile('Garage door'); a.p.mouse.move(*a.on(120, 40), steps=4); a.w(300); out['seen, not kept'] = a.whole() == t0 and a.ev(HELD) is not None; a.shot('SP92-seen'); a.key('Escape'); out['Esc'] = a.whole() == t0 and a.ev(HELD) is None and a.ev('!!__rg.studio.api.elev && !__rg.preview')
     for name, k in (('Sectional', 'sectional'), ('Roll-up', 'rollup'), ('Swing-up', 'swingup')):
@@ -4209,7 +4209,7 @@ def _(a):
     a.key('Escape'); garage_room(a); put_ops(a, G_()); a.ev('(__rg.studio.go("elev", "g"), 0)'); a.w(700); out['held from its card'] = a.ids() == ['g'] and a.ev(HELD) is not None and a.p.locator('.tac').get_by_role('radio', name='Sectional', exact=True).get_attribute('aria-checked') == 'true'; a.face()
     a.tile('Flat'); a.pull((60, 24), (96, 84)); out['openings are still drawn'] = a.n('wins') == 1 and a.p.locator('.ev-under').is_visible(); return all(out.values()), str(out)
 
-@test('SP93', 'Square on, a lift is put in by a click: its doors face whoever looks, its shaft stands behind the wall, from either side; it slides, its kind changes, and it is undone')
+@test('LG09', 'Square on, a lift is put in by a click: its doors face whoever looks, its shaft stands behind the wall, from either side; it slides, its kind changes, and it is undone')
 def _(a):
     out = {}
     for side in ('out', 'in'):
@@ -4221,7 +4221,7 @@ def _(a):
     x = q['host']['s']; a.pull((x * 6, 40), (x * 6 + 30, 40)); s1 = a.st('stairs')[i]['host']; out['slides'] = 3 < s1['s'] - x < 7 and s1['wall'] == 's' and a.ev(ON, i)['door'][1]; a.tile('Traction'); out['kind changed'] = a.st('stairs')[i]['drive'] == 'traction' and a.n('stairs') == 1
     a.key('Escape'); a.w(200); out['put down'] = not a.ids(); a.tap(s1['s'] * 6, 40); out['picked again'] = a.ids() == [i]; a.key('1'); a.w(500); out['on the plan'] = a.n('stairs') == 1 and not a.errors; return all(out.values()), f'{out} {a.errors}'
 
-@test('SP94', 'Square on: no garage door on a curved wall but a lift can go there; no room is said; a door slides and stops at the next one; a free lift stays; a window keeps its gaps drawn')
+@test('LG10', 'Square on: no garage door on a curved wall but a lift can go there; no room is said; a door slides and stops at the next one; a free lift stays; a window keeps its gaps drawn')
 def _(a):
     out = {}; said = lambda: a.p.inner_text('body'); bent = [{**o, 'thick': 12, **({'bulge': 5} if o['id'] == 's' else {})} for o in ROOM]
     a.face(bent); a.tile('Garage door'); a.p.mouse.move(*a.on(120, 40), steps=3); a.w(200); none = a.ev(HELD) is None; a.tap(120, 40); a.w(200); out['curved: no garage door'] = none and a.n('doors') == 0 and 'straight wall' in said(); a.tile('Lift'); a.tap(120, 40); a.w(300); out['curved: a lift'] = a.n('stairs') == 1 and a.ev(ON, a.ids()[0])['door'][1]
@@ -4258,6 +4258,23 @@ def t(a):
             r = subprocess.run([sys.executable, '-c', f'import runpy; print("handler" in runpy.run_path({str(Path(d) / f)!r}))'], cwd=d, capture_output=True, text=True, timeout=60)
         o[f] = mb < 20 and r.stdout.strip() == 'True' or [round(mb, 1), r.stderr[-200:]]
     o['the built site is left out too'] = all('dist' in c.get('excludeFiles', '') for c in V.values()); return yes(o)
+
+@test('SC01', 'Shingles: a roof over the walls is painted from its card, its edges from a named material; 3D wears both; undo brings the roof back in its paint')
+def _(a):
+    a.reset(); a.key('j'); a.w(450); a.key('Enter'); a.w(400); i = next(iter(a.st('shapes')), None); on = i and a.ids() == [i]; look = lambda k=None: a.st('shapes')[k or i].get('look')
+    a.p.click('#sMoreSet'); a.w(300); sel = lambda l: a.p.locator('#studio label.f', has_text=l).locator('select'); sel('Shingles').select_option(label='Charcoal'); a.w(400); one = look()
+    a.p.click('[data-act=material]'); a.w(400); a.p.click('[data-first]'); a.w(300); apart = a.ev("(() => { const c = document.querySelector('#studio .ctx'), p = document.querySelector('#studio .sheet-p'), v = c.getBoundingClientRect(), s = p.getBoundingClientRect(); return c.hidden || getComputedStyle(c).visibility === 'hidden' || v.left >= s.right || s.left >= v.right || v.top >= s.bottom || s.top >= v.bottom })()"); m = a.ev('__rg.studio.api.materials()[0].id'); a.p.click('[data-spot=edges]'); a.w(400); two = look(); a.shot('SC01'); a.p.click('.sheet-p header button'); a.w(300)
+    a.ev(SCENE3); a.key('3'); a.w(1200); a.shot('SC01-3d'); reds = a.ev("() => { const L = new Set(); window.__scene3.traverse(o => o.material?.userData?.paint && L.add(o.material.userData.paint[0])); return [...L] }"); a.key('1'); a.w(500)
+    n = len(a.st('shapes')); a.key('Delete'); a.w(300); gone = a.n('shapes'); a.key('Control+z'); a.w(300); back = look()
+    ok = on and one == {'color': '#4a4f52'} and two['color'] == '#4a4f52' and two['trim'].startswith(m + '#') and '#4a4f52' in reds and len(reds) == 2 and n == 1 and gone == 0 and back == two
+    return ok and apart, f'card beside the panel, not under it {apart}; over the walls and picked {on}; shingles {one}; edges {two}; 3D wears {reds}; deleted to {gone}, undone: {back == two}'
+
+@test('SR130', 'Every tool has a key of its own, the key that is shown is the one that works, and the list of keys says the same')
+def t(a):
+    a.reset(); K = a.ev("[...document.querySelectorAll('.dock .ti')].map((b) => [b.dataset.k, b.dataset.key])"); o = {'no key twice': len({k for _, k in K}) == len(K) >= 13 or K}
+    for k, key in K:
+        a.key('Escape'); a.key('Escape'); a.key('1'); a.w(250); other = 'wall' if k != 'wall' else 'check'; a.p.locator(f'.dock .ti[data-k={other}]').click(); a.w(250); a.key(key.lower()); a.w(900 if k == 'sim' else 350); o[k] = a.p.locator(f'.dock .ti[data-k={k}]').get_attribute('aria-pressed') == 'true' or (key, a.ev("[...document.querySelectorAll('.dock .ti[aria-pressed=true]')].map((b) => b.dataset.k)"))
+    a.key('Escape'); a.key('Escape'); a.key('1'); a.w(300); a.key('Shift+?'); a.w(400); T = a.p.locator('.sheet').first.inner_text() if a.p.locator('.sheet').count() else a.ev("document.querySelector('#studio').innerText"); o['the list of keys'] = [x for x in ('Garden', 'Simulate', 'Structure', 'Roof', 'Furniture') if x not in T] == [] or T[:300]; return yes(o)
 
 def main():
     want = sys.argv[1:]; s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
