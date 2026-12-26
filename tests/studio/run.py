@@ -3186,7 +3186,7 @@ def lay(a, k, *P):
     a.p.mouse.up(); a.w(300)
 def garden(a): yard(a); lay(a, 'site', (0, 0), (120, 240)); lay(a, 'lawn', (10, 20)); lay(a, 'paving', (60, 117.2)); lay(a, 'bed', (40, 117.2))
 def drop_in(a, name, at):
-    a.p.fill('#shQ', name); a.w(900); b = a.p.locator('.pc.pl').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 30, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(*at), steps=4); a.w(300); a.p.mouse.up(); a.w(400)
+    a.p.fill('#shQ', name); a.w(900); a.p.wait_for_function("() => { const L = __rg.studio.lib, e = document.querySelector('.pc.pl'); return L && !L.stale && e && e.offsetHeight > 40; }"); b = a.p.locator('.pc.pl').first.bounding_box(); a.p.mouse.move(b['x'] + 30, b['y'] + 30); a.p.mouse.down(); a.p.mouse.move(b['x'] + 30, b['y'] + 10, steps=2); a.p.mouse.move(*a.at(*at), steps=4); a.w(300); a.p.mouse.up(); a.w(400)
 
 
 @test('SR111', 'After edits in 3D every wall, floor and tree is still drawn: nothing the graphics card is asked to draw has lost its points')

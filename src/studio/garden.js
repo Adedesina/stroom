@@ -22,10 +22,10 @@ export class Garden extends Shelf {
   // type, and the cards are there again as they were left. Whoever had the whole
   // plan in sight before still has it, with what was put down; a part chosen by hand stays where it is
   rest(whole) { const S = this.s; this.low = true; this.flora.shut(false); this.last.replaceChildren(...this.flora.again(5)); this.last.hidden = !this.last.childElementCount; this.wear(); S.think = true; S.stood(); if (whole && !S.api.clear(S.inset())) S.lift(true); }
-  rise() { if (!this.low) return; this.low = false; this.last.hidden = true; this.wear(); this.s.stood(); }
+  rise() { this.asked = true; if (!this.low) return; this.low = false; this.last.hidden = true; this.wear(); this.s.stood(); }
   wear() { const v = this.low; this.el.classList.toggle('low', v); for (const b of [this.star, this.late, this.more]) b.hidden = v; const t = v ? 'Show the plants' : 'Cards, or one small row'; this.bT.dataset.tip = t; this.bT.setAttribute('aria-label', t); this.bT.setAttribute('aria-pressed', `${!v && this.tall}`); this.s.api.paint(); }
   grow(v) { if (!this.low) return super.grow(v); this.rise(); this.input.focus({ preventScroll: true }); }
-  hold() { const S = this.s.api, was = S.state, whole = this.s.mode === 'plan' && S.whole(this.s.inset(false)); super.hold(() => { if (this.low || S.state !== was) this.rest(whole); }); }
+  hold() { const S = this.s.api, was = S.state, whole = this.s.mode === 'plan' && S.whole(this.s.inset(false)); this.asked = false; super.hold(() => { if (!this.asked && (this.low || S.state !== was)) this.rest(whole); }); }      // whoever is typing the next name by then keeps the cards
   // a small piece of each, in the hand it has in the plan
   swatches() { const k = Math.min(2, devicePixelRatio || 1); for (const b of this.tiles.children) { const c = b.querySelector('canvas'), w = 58, d = 34, is = b.dataset.ground; c.width = w * k; c.height = d * k; c.style.cssText = `width:${w}px;height:${d}px`; const g = c.getContext('2d'); g.scale(k, k); const R = [[1, 1], [w - 1, 1], [w - 1, d - 1], [1, d - 1]]; if (is === 'site') { g.setLineDash([7, 3, 1.5, 3]); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.strokeRect(3, 3, w - 6, d - 6); } else drawGround(g, { is, rings: [R] }, { X: (x) => x, Y: (y) => y, S: 3 }); } }
   lay() { for (const b of this.tiles.children) b.setAttribute('aria-pressed', `${this.s.api.ground.is === b.dataset.ground}`); }
