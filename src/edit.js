@@ -164,7 +164,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
 }
 // Copies of stairs. on: the place on a wall that a lift's copy gets. addStair does not carry all that a stair can hold, so the rest is set after it, in the same step
 function stairCopies(stairs, dx, dy, out, map = {}, on = null) {
-  return stairs.flatMap((q) => { const { id: _, lock, hide, host, ...st } = structuredClone(q), id = rid('st'), to = on || hostIn(q, map); out.push(id); if (to) st.host = { ...to }; st.x = tidy(st.x + dx); st.y = tidy(st.y + dy); return [{ t: 'addStair', ...st, id }, { t: 'setStair', id, set: st }]; });
+  return stairs.flatMap((q) => { const { id: _, lock, hide, host, ...st } = structuredClone(q), id = rid('st'), to = on || hostIn(q, map); out.push(id); if (to) st.host = { ...to }; st.x = tidy(st.x + dx); st.y = tidy(st.y + dy); if (st.tread == null) delete st.tread; return [{ t: 'addStair', ...st, id }, { t: 'setStair', id, set: st }]; });
 }
 // Copies of shapes, moved by dx, dy cells. What a shape is joined to, and what a cut reaches, is the copy where that was copied too. Otherwise it
 // stays the original, if that is here (s); pasted where it is not, the shape stands by itself and the cut takes what it touches.

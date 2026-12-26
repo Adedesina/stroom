@@ -183,6 +183,7 @@ export class Card {
     return null;
   }
   field(q) {
+    if (q.menu) return h('label', { class: 'f' }, h('span', { class: 'fl' }, q.l), q.menu());
     const i = h('input', { class: 'fi', 'data-len': q.len ? 'in' : null, value: q.v, 'aria-label': q.l, readonly: !!q.off, spellcheck: 'false', autocomplete: 'off' }); i.addEventListener('focus', () => i.select()); i.addEventListener('keydown', (e) => { e.stopPropagation(); if (e.key === 'Enter') i.blur(); if (e.key === 'Escape') { i.value = q.v; i.blur(); } }); i.addEventListener('change', () => { if (i.value !== q.v) q.f(i.value); this.sig = null; this.show(); }); const l = h('span', { class: `fl${q.pull ? ' pull' : ''}` }, q.l); if (q.pull) this.pulls(l, i, q); return h('label', { class: 'f' }, l, i);
   }
   // a name dragged left and right turns its number, tried as it goes and kept when it is let go
