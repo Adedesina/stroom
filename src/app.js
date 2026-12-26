@@ -2156,7 +2156,7 @@ window.addEventListener('keydown', (e) => {
     if (ui.sitePick || ui.siteMove) { ui.sitePick = ui.siteMove = false; renderPanel(); paint(); return; }
     if (cancelDrag()) return;
     if (chain) { endChain(); return; }
-    ui.cycle = null; selectIds([]); return;
+    ui.cycle = null; ui.roomPt = null; selectIds([]); return;      // the card of a room goes too: it may lie over what is wanted next
   }
   if (e.key === 'Enter' && chain) { endChain(); return; }
   if (ui.caseDraft) { if (e.key === 'Enter') { e.preventDefault(); if (ui.caseDraft.pts.length < 2 && ui.caseGhost && lastMove) caseTake(toCell(lastMove), { end: true }); else caseFinish(); return; } if (e.key === 'Backspace') { e.preventDefault(); caseBack(); return; } if (e.key === 'Tab') { e.preventDefault(); ui.caseDraft.flip = !ui.caseDraft.flip; if (lastMove) caseHover(toCell(lastMove)); return; } }
