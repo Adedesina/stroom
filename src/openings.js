@@ -12,6 +12,7 @@
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
 import { garageShape } from './garage.js';
+import { slideShape } from './sidedoor.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
 import { shaped, outline, facets } from './profile.js';
 import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN } from './walls.js';
@@ -361,7 +362,8 @@ export function openingGeom(s, o, kind) {
   if (ax) { g.v = w.x1 === w.x2; g.c = g.v ? w.x1 : w.y1; const u = g.v ? [A[1], B[1]] : [A[0], B[0]]; g.lo = Math.min(...u); g.hi = Math.max(...u); }
   if (o.off) for (const p of [A, B]) { const n = F.at(p === A ? s0 : s1).n; p[0] += n[0] * o.off; p[1] += n[1] * o.off; }      // a door that stands with its glass, off the wall's middle
   if (kind === 'door') { g.swing = o.swing; g.hinge = o.hinge; if (o.glass) g.glazed = true; if (o.look) g.look = o.look; if (o.hide) g.bare = true; const side = mul(mid.n, o.swing >= 0 ? 1 : -1);
-    if (o.up) {      // on a curved wall the way in is square to the door, not to the middle of the wall
+    if (o.up === 'slider') slideShape(s, g, o, side);
+    else if (o.up) {      // on a curved wall the way in is square to the door, not to the middle of the wall
       const u = norm(sub(B, A)), n = [-u[1], u[0]], sq = isCurved(w) ? (n[0] * side[0] + n[1] * side[1] >= 0 ? n : mul(n, -1)) : side; let bow = 0;
       if (isCurved(w)) for (const p of g.P) { const d = (p[0] - A[0]) * sq[0] + (p[1] - A[1]) * sq[1]; if (Math.abs(d) > Math.abs(bow)) bow = d; } garageShape(g, o, A, B, sq, bow);
     }

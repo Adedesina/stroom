@@ -1,15 +1,17 @@
 // Garage doors (2026-12-24): a door that goes up instead of swinging to the side. It is a door like any other in state.doors, with two more
-// fields: up, how it opens (sectional, rollup, swingup), and head, how high it is in inches. Its `swing` says which side of the wall it
+// fields: up, how it opens (sectional, rollup, swingup, or slider, which goes to the side: sidedoor.js), and head, how high it is in inches. Its `swing` says which side of the wall it
 // opens into. Older doors have neither field and are untouched.
 // The room each kind needs over it, beside it and behind it comes from its makers (rules.js). Shown closed in 3D, the section and IFC; the plan
 // shows it closed too, with the place it takes overhead when it is open dashed.
 import { RULES } from './rules.js';
 import { solidOf, BOX_T } from './stairs.js';
+import { slideNeeds, slideMesh } from './sidedoor.js';
 
 const CELL = 6;
-export const GARAGE = { sectional: 'Sectional', rollup: 'Roll-up', swingup: 'Swing-up' };
+export const GARAGE = { sectional: 'Sectional', rollup: 'Roll-up', swingup: 'Swing-up', slider: 'Side-sliding' };
 // inches: over = above the opening, side = beside it, back = into the room, near = what it takes at the floor, out = how far it comes out in front
 export function garageNeeds(up, head) {
+  if (up === 'slider') return slideNeeds();
   const D = RULES.garageDrawn; if (up === 'rollup') { const R = RULES.garageRollup, over = (R.steps.find(([h]) => head <= h) || R.steps.at(-1))[1], r = (over - 3) / 2; return { over, side: R.side, back: 2 * r + 1, near: D.track, out: 0, r }; }
   if (up === 'swingup') { const R = RULES.garageSwing; return { over: R.value, side: R.side, back: head, near: D.track, out: head * R.out }; }
   const R = RULES.garageSectional; return { over: R.value, side: R.side, back: head + R.back, near: D.track, out: 0 };
@@ -31,7 +33,8 @@ export function garageShape(g, o, A, B, side, bow = 0) {
   return g;
 }
 // Its solid parts, closed: { v, t, part } with v in plan cells and inches above its floor. top: nothing above this height
-export function garageMesh(g, { top = null } = {}) {
+export function garageMesh(g, { top = null, lath } = {}) {
+  if (g.up === 'slider') return slideMesh(g, { top, lath });
   const out = [], N = g.need, W = g.W, H = g.head, k = g.off, cap = top ?? Infinity, D = RULES.garageDrawn, P = (a, d, z) => [...add(add(g.A0, g.u, a / CELL), g.inn, k + d / CELL), z];
   const hexa = (a0, a1, r, part) => { if (Math.max(...r.map((q) => q[1])) > cap + 1e-6) return; out.push(solidOf({ v: [...r.map(([d, z]) => P(a0, d, z)), ...r.map(([d, z]) => P(a1, d, z))], t: BOX_T, part })); };
   const box = (a0, a1, d0, d1, z0, z1, part) => { z1 = Math.min(z1, cap); if (a1 - a0 > 1e-6 && d1 - d0 > 1e-6 && z1 - z0 > 1e-6) hexa(a0, a1, [[d0, z0], [d1, z0], [d1, z1], [d0, z1]], part); };
