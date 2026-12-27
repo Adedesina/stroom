@@ -4916,4 +4916,11 @@ def _(a):
     a.p.click('#sCount'); a.w(400); r['from here'] = a.ev(f'{C}.length') == 0; a.ev("(() => { const S = __rg.studio.api; S.undo(); S.undo(); })()"); a.w(400); u = a.ev(f'{C}.map(c => c.how)'); a.ev("__rg.commit({ t: 'moveFurn', id: 'pf1', x: 18, y: 10 })"); a.w(400); v = a.ev(f'{C}.map(c => [c.how, c.k])'); r['undone past it'] = sorted(u) == ['gone', 'new']; r['another way: the before stays'] = sorted(v) == [['gone', 'wins'], ['moved', 'furn'], ['new', 'furn']]
     r['no error'] = not a.errors; return all(r.values()), json.dumps(r) + (f' {L} {u} {v}' if not all(r.values()) else '')
 
+@test('FN15', 'A wall with a niche in it is left and faced again, from the plan and from 3D: it opens as it was')
+def _(a):
+    o = {}; N = {'t': 'addWin', 'id': 'n1', 'wall': 's', 's': 10, 'width': 10, 'sill': 40, 'head': 70, 'fill': 'solid', 'side': 1, 'into': True, 'outs': [{'id': 'e', 'd': 3.5, 'l': 0, 'r': 0, 'b': 0, 't': 0}]}; a.face([{**w, 'thick': 6} for w in ROOM] + [N]); go = lambda m, i=None: (a.ev('([m, i]) => (__rg.studio.go(m, i), 0)', [m, i]), a.w(400))
+    o['opens with it'] = bool(a.ev('!!__rg.studio.api.elev')); go('plan'); go('elev', 'e'); go('plan'); go('elev', 's'); o['again from the plan'] = bool(a.ev('!!__rg.studio.api.elev')); a.tap(90, 50); o['and it can be picked'] = a.ids() == ['n1'] or a.ids()
+    a.key('Escape'); go('axon'); a.w(1200); go('elev', 's'); o['again from 3D'] = bool(a.ev('!!__rg.studio.api.elev')); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+
 if __name__ == '__main__': main()
