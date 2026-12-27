@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · edit on a phone, show what changed, your own wall pieces
+- **A simple layout for phones.** Six tools in one row. **More** brings all the others and takes them away again. The plan fills the screen, and what you pick moves out from under the card.
+- **3D on a phone starts clean**, with the house filling the screen. Tap 3D again for its settings.
+- **Changes** is new, on a phone and in the drawing's menu everywhere else. It lists what was changed since you opened the drawing, in plain words with numbers: "Wall between Hall and Bath 1: moved 2 ft down". The same numbers stand on the plan and in 3D. What went is dashed red, what is new or moved is green.
+- **Before** and **After** show the drawing both ways. **Count from here** starts a new list.
+- **Send** makes one picture with before, after and the list, to share with a person or with the AI that drafts for you.
+- **Save as a piece.** Pick a panel you made on a wall and keep it with its niches, grooves and shelves. Face another wall and tap it: it goes where there is room, off the doors and windows and their trim, and is made narrower when it has to be. If there is no room, Stroom says how wide the free place is. Pieces are kept in this browser, for every drawing in it.
+- **A panel that is made wider or higher takes along what is in it.** Grooves stay as narrow and shelves as thick as they were.
+
 ## 27 Dec 2026 · shelves and niches
 - **Shelf** and **Niche** are new in the view of a wall square on, beside Glass, Open and Solid. Drag along the wall for a shelf. Drag a rectangle, or draw any outline, for a niche: a recess that goes into the wall and never through it.
 - **A niche can be cut in a panel as well.** Draw a panel for a bed console, cut recesses in it, and put shelves in them: a shelf begun in a niche stays in it, stands on its back and comes out level with the front.
