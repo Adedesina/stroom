@@ -77,6 +77,9 @@ sec('Q06', 'on the faces of a wall');
   // the top wall: 20 ft less half a wall at each end and the middle wall's 6 in (19 ft), 8 ft high: 152 sf
   ok('an outside wall painted inside stays plain outside', Math.abs(b.by[put('mb2')] - 152) < 1, `${b.by[put('mb2')]?.toFixed(1)} sf, by hand 152`);
   ok('and the two are kept apart: one colour outdoors, the other in the rooms', Math.abs(c.by[put('mb2')] - 152) < 1 && Math.abs(c.by[put('ma1')] - 20.5 * 8) < 1, `${c.by[put('ma1')]?.toFixed(1)} sf outside, by hand 164`);
+  // the top wall in two pieces that meet at 7.5 ft: siding on 7.75 ft of the outside, panels on the other 12.75 ft, 8 ft high
+  { const s = build([W('n', 0, 0, 15, 0, { look: { ...WALL_LOOK, color: '#111111' } }), W('n2', 15, 0, 40, 0, { look: { ...WALL_LOOK, face: 'panel', color: '#222222' } }), ...ROOM.slice(1)]), A = analyze(s, {}), by = {}; for (const q of dress(solidOf(A), A.geo, lv.footprint(A.geo))) by[q.look?.color] = (by[q.look?.color] || 0) + area(q.mesh);
+    ok('siding and panels on one straight line change exactly where the two walls meet', Math.abs(by['#111111'] - 62) < 0.5 && Math.abs(by['#222222'] - 102) < 0.5, `${by['#111111']?.toFixed(1)} and ${by['#222222']?.toFixed(1)} sf, by hand 62 and 102`); }
   ok('paint inside brings no boards round the openings', trims(b.A.geo, lv.footprint(b.A.geo), [], 96).length === 0);
   ok('the solved plan is the same with and without paint', same(analyze(build(ROOM), {}).rooms.map((r) => [r.name, r.area]), a.A.rooms.map((r) => [r.name, r.area])) && same(analyze(build(ROOM), {}).checks.map((x) => x.key), a.A.checks.map((x) => x.key))); }
 

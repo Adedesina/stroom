@@ -15,7 +15,7 @@ const LINES = `
           float joint = 0.0; { vec3 nw = abs(vWay); float up = vAt.y / uStep, al = (nw.x > nw.z ? vAt.z : vAt.x);
             if (uWay < 1.5) { float a = fwidth(up), f = fract(up); joint = ((1.0 - smoothstep(0.0, a * 1.3 + 0.03, f)) * 0.34 + smoothstep(0.55, 1.0, f) * 0.05) * (1.0 - smoothstep(0.25, 0.7, a)); }
             else if (uWay < 2.5) { float q = al / uStep, a = fwidth(q), f = abs(fract(q) - 0.5); joint = (1.0 - smoothstep(0.04, 0.04 + a * 1.4, f)) * 0.3 * (1.0 - smoothstep(0.2, 0.6, a)); }
-            else if (uWay > 3.5 && uWay < 4.5) { float q = al / uStep, r = vAt.y / (uStep * 2.0), a = fwidth(q), b = fwidth(r), f = 0.5 - abs(fract(q) - 0.5), e = 0.5 - abs(fract(r) - 0.5); joint = max(1.0 - smoothstep(0.004, 0.004 + a * 1.3, f), 1.0 - smoothstep(0.002, 0.002 + b * 1.3, e)) * 0.42 * (1.0 - smoothstep(0.1, 0.4, max(a, b))); }
+            else if (uWay > 3.5 && uWay < 4.5) { float q = al / uStep, r = vAt.y / (uStep * 2.0), a = fwidth(q), b = fwidth(r), f = 0.5 - abs(fract(q) - 0.5), e = 0.5 - abs(fract(r) - 0.5); joint = max(1.0 - smoothstep(0.006, 0.006 + a * 1.5, f), 1.0 - smoothstep(0.003, 0.003 + b * 1.5, e)) * 0.68 * (1.0 - smoothstep(0.12, 0.45, max(a, b))); }
             else if (uWay > 4.5) { if (nw.y > 0.5) { vec2 p = (uWay > 5.5 && uWay < 6.5 ? vAt.zx : vAt.xz) / uStep, id, e; float w;
                 if (uWay < 6.5) { float row = floor(p.y), long_ = 14.0, sh = fract(sin(row * 12.9898) * 43758.5453) * long_, u = (p.x + sh) / long_; id = vec2(floor(u), row); e = vec2((0.5 - abs(fract(u) - 0.5)) * long_, 0.5 - abs(fract(p.y) - 0.5)); w = 0.26; }
                 else if (uWay < 7.5) { p = vec2(p.x + p.y, p.y - p.x) * 0.70711; vec2 c = floor(p), f = fract(p), b = 0.5 - abs(f - 0.5); float m = mod(c.x - c.y, 10.0); if (m < 4.5) { id = vec2(c.x - m, c.y); e = vec2(min(m + f.x, 5.0 - m - f.x), b.y); } else { id = vec2(c.x + 0.5, c.y + m); float k = m - 5.0; e = vec2(b.x, min(k + 1.0 - f.y, 4.0 - k + f.y)); } w = 0.26; }
@@ -132,7 +132,7 @@ function shadeOf(m) {
   return { pos: Float32Array.from(pos), nor: Float32Array.from(nor), tri };
 }
 // the outline of what stands on a level, holes filled: what is outside it is outdoors
-const outs = new WeakMap(), fpOf = (LA) => { let f = outs.get(LA.geo); if (!f) outs.set(LA.geo, (f = footprint(LA.geo))); return f; };
+const outs = new WeakMap(), fpOf = (LA) => { let f = outs.get(LA.geo); if (!f) { const g = new Set([...LA.geo.walls.values()].filter((q) => q.w?.kind === 'guard').map((q) => q.w.id)); f = g.size ? footprint(LA.geo, g) : []; if (!f.length) f = footprint(LA.geo); outs.set(LA.geo, f); } return f; };      // a terrace behind its railing is outdoors: the wall beside it wears what the outside wears
 // thin boards as one mesh for each colour, with their edges
 function boards(list, y, cutHere) {
   const by = new Map(); for (const { color, mesh } of list) { let m = mesh; if (cutHere && Math.max(...m.v.map((p) => p[2])) > CUT * 12) { m = clipMesh(m, 2, CUT * 12, -1).mesh; if (!m?.t.length) continue; } if (!by.has(color)) by.set(color, []); by.get(color).push(m); }

@@ -27,9 +27,28 @@ const dressed = (geo, or = () => false) => [...geo.walls.values()].filter((g) =>
 function across(P, [x, y], e) { let best = null; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], s = (x - a[0]) * u[0] + (y - a[1]) * u[1], d = (x - a[0]) * -u[1] + (y - a[1]) * u[0]; if (s < (i === 1 ? -e : -1e-6) || s > L + (i === P.length - 1 ? e : 1e-6)) continue; if (!best || Math.abs(d) < Math.abs(best)) best = d; } return best; }
 
 const sub = (m, idx) => { const to = new Map(), v = [], t = idx.map((i) => { const T = m.t[i], q = T.map((k) => { if (!to.has(k)) to.set(k, v.push(m.v[k]) - 1); return to.get(k); }); q.s = T.s; return q; }); return { v, t }; };
+// two walls in one straight line that wear different things (siding, then panels) are one surface in the solid, and its triangles run across the place where they meet: cut them there, or each would wear the face of the wall its middle happens to be on
+const wears = (g) => JSON.stringify(g.w.look || null);
+function meets(W) {
+  const S = W.filter(({ g }) => !isCurved(g.w)).map(({ g, P, t }) => { const a = P[0], b = P[P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { g, a, b, t, u: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }; }), out = [];
+  S.forEach((p, i) => { for (const q of S.slice(i + 1)) if (Math.abs(p.u[0] * q.u[1] - p.u[1] * q.u[0]) < 1e-4 && wears(p.g) !== wears(q.g)) for (const e of [p.a, p.b]) for (const f of [q.a, q.b]) if (Math.hypot(e[0] - f[0], e[1] - f[1]) < 0.02) out.push({ e, u: p.u, t: Math.max(p.t, q.t) }); });
+  return out;
+}
+export function cutAtMeets(m, W) {
+  const J = meets(W); if (!J.length) return m; const v = [...m.v]; let t = m.t;
+  for (const { e, u, t: th } of J) {
+    const s = (k) => (v[k][0] / CELL_IN - e[0]) * u[0] + (v[k][1] / CELL_IN - e[1]) * u[1], off = (k) => Math.abs((v[k][1] / CELL_IN - e[1]) * u[0] - (v[k][0] / CELL_IN - e[0]) * u[1]), next = [];
+    for (const T of t) {
+      const d = T.map(s); if (Math.min(...d) > -1e-3 || Math.max(...d) < 1e-3 || T.some((k) => off(k) > th)) { next.push(T); continue; }
+      for (const side of [1, -1]) { const ring = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3, a = d[i] * side, b = d[j] * side; if (a >= 0) ring.push(T[i]); if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const f = a / (a - b); ring.push(v.push(v[T[i]].map((x, n) => x + (v[T[j]][n] - x) * f)) - 1); } }
+        for (let i = 2; i < ring.length; i++) { const q = [ring[0], ring[i - 1], ring[i]]; q.s = T.s; next.push(q); } }
+    } t = next;
+  }
+  return { ...m, v, t };
+}
 // a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face
 export function dress(m, geo, fp) {
-  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map();
+  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W); const N = normals(m), by = new Map();
   m.t.forEach((T, i) => {
     const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { g, P, t } of W) { const q = g.w.look; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } } }
     const k = look ? JSON.stringify(look) : ''; if (!by.has(k)) by.set(k, { look, idx: [] }); by.get(k).idx.push(i);
@@ -46,8 +65,8 @@ export function dressRoof(m, roofs, clear) {
 
 // Siding and brick go on over the edge of the floor between two storeys: a thin sheet over it, in what the wall above wears. deep: how thick that floor is. [{ look, mesh }]
 export function aprons(geo, fp, deep) {
-  const out = []; for (const { g, t } of dressed(geo)) { if (isCurved(g.w) || g.w.stands) continue; const F = frame(g.w), T = t * CELL_IN, m = F.at(F.L / 2), o = F.at(0), e = T / 2; for (const sd of [1, -1]) { if (isIn([m.p[0] + m.n[0] * sd * (t / 2 + 0.6), m.p[1] + m.n[1] * sd * (t / 2 + 0.6)], fp)) continue;
-    const end = (s, k) => { const p = F.at(s), q = [p.p[0] + p.t[0] * k * (t / 2 + 0.6) + p.n[0] * sd * 0.2, p.p[1] + p.t[1] * k * (t / 2 + 0.6) + p.n[1] * sd * 0.2]; return isIn(q, fp) ? -e : e + 0.3; }, a = -end(0, -1), b = F.L * CELL_IN + end(F.L, 1), at = (u, d) => [o.p[0] * CELL_IN + o.t[0] * u + o.n[0] * sd * (e + d), o.p[1] * CELL_IN + o.t[1] * u + o.n[1] * sd * (e + d)]; const p = at(a, 0.3), q = at(b, 0.3), z0 = -deep - 0.8, z1 = 0.8; out.push({ look: g.w.look, mesh: { v: [[...p, z0], [...q, z0], [...q, z1], [...p, z1]], t: sd > 0 ? [[0, 1, 2], [0, 2, 3]] : [[0, 2, 1], [0, 3, 2]] } }); } } return out;
+  const out = [], D = dressed(geo), J = meets(D); for (const { g, t } of D) { if (isCurved(g.w) || g.w.stands) continue; const F = frame(g.w), T = t * CELL_IN, m = F.at(F.L / 2), o = F.at(0), e = T / 2; for (const sd of [1, -1]) { if (isIn([m.p[0] + m.n[0] * sd * (t / 2 + 0.6), m.p[1] + m.n[1] * sd * (t / 2 + 0.6)], fp)) continue;
+    const end = (s, k) => { const p = F.at(s); if (J.some(({ e, u }) => Math.hypot(e[0] - p.p[0], e[1] - p.p[1]) < 0.02 && Math.abs(u[0] * p.t[1] - u[1] * p.t[0]) < 1e-4)) return 0; const q = [p.p[0] + p.t[0] * k * (t / 2 + 0.6) + p.n[0] * sd * 0.2, p.p[1] + p.t[1] * k * (t / 2 + 0.6) + p.n[1] * sd * 0.2]; return isIn(q, fp) ? -e : e + 0.3; }, a = -end(0, -1), b = F.L * CELL_IN + end(F.L, 1), at = (u, d) => [o.p[0] * CELL_IN + o.t[0] * u + o.n[0] * sd * (e + d), o.p[1] * CELL_IN + o.t[1] * u + o.n[1] * sd * (e + d)]; const p = at(a, 0.3), q = at(b, 0.3), z0 = -deep - 0.8, z1 = 0.8; out.push({ look: g.w.look, mesh: { v: [[...p, z0], [...q, z0], [...q, z1], [...p, z1]], t: sd > 0 ? [[0, 1, 2], [0, 2, 3]] : [[0, 2, 1], [0, 3, 2]] } }); } } return out;
 }
 // a roof drawn as a shape, in the colors it was given: { look, part, rise, mesh } as above
 export function dressSlope(m, look) {
