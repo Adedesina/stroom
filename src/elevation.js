@@ -17,6 +17,7 @@ import { outlineEditor } from './outlines.js';
 import { simple } from './loft.js';
 import { isSolid, EXTRA } from './form.js';
 import { isNiche, deepOf, mostIn, riders, hostOf, coverOf, within } from './niche.js';
+import { takePiece, layPiece, roomFor, stretched, SHORT } from './wallpiece.js';
 import { joineryOf, marksOf, designOf, besideOf } from './joinery.js';
 import { piecesOf, hasPieces } from './bay.js';
 import { FACES, paintName } from './finish.js';
@@ -368,7 +369,7 @@ export function openElevation(app, wallId, sel = null) {
     return { t: 'setWin', id: o.id, set, label };
   }
   // an edit to one row of a pattern that says nothing of single openings is an edit to all of its rows
-  const wide = (op) => { const P = op?.t === 'setRow' && !op.set.own ? patternOf(st(), st().rows?.[op.id]?.up?.id) : []; return P.length > 1 ? { t: 'batch', ops: P.map((r) => ({ t: 'setRow', id: r.id, set: op.set })), label: op.label } : op; };
+  const wide = (op) => { const at = stretched(st(), op); if (at) return at; const P = op?.t === 'setRow' && !op.set.own ? patternOf(st(), st().rows?.[op.id]?.up?.id) : []; return P.length > 1 ? { t: 'batch', ops: P.map((r) => ({ t: 'setRow', id: r.id, set: op.set })), label: op.label } : op; };
   const tryIt = (op) => { op = wide(op); if (op?.say) op = null; trying = op; clearTimeout(timer); trial = op ? app.trial(op) : null; paint(); timer = setTimeout(() => app.preview(op), op ? 8 : 60); };
   // Nothing is kept that would take an entrance away unasked: it says why, and neither the plan nor its history changes
   const why = (op) => op.say || unmade(op) || (op.t === 'setRow' && !op.set.own && lostDoors(st(), app.trial(op)).length ? refusal(NONE) : '');
@@ -673,7 +674,14 @@ export function openElevation(app, wallId, sel = null) {
     return null;
   }
   const clash = (s, id) => { const l = opens(s), T = tees(s), o = s.wins[id], c = { opens: 0, walls: 0, top: 0 }; for (const q of l.filter((x) => x.id === id || (o?.row && !only && x.row === o.row))) { const k = inWay(q, l, T); c.opens += k.opens; c.walls += k.walls; c.top += k.top; c.slab ||= k.slab; c.gap ||= k.gap; } return c; };
+  // a piece that was kept, put on this wall: where there is room for it, in the room one looks at, and narrower when it has to be
+  function lay(P) {
+    const w = wall(), side = flip ? -1 : 1, R = rooms(), here = zoom?.room ? [zoom.room] : R.length ? R.map((r) => [r.from, r.to]) : [[0, frame(w).L]], spans = here.map(([a, b]) => [(a + (R.length ? 0.25 : 0)) * CELL_IN, (b - (R.length ? 0.25 : 0)) * CELL_IN]), top = builtH(st(), w); if (w.bulge || !(frame(w).L > 0)) return app.toast('It goes on a straight wall');
+    const q = { wall: wallId, side, spans, top }, f = roomFor(st(), P, q), have = f ? f[1] - f[0] : 0; if (have < P.w * SHORT) return app.toast(f ? `No room for it here: the widest free place is ${fmtIn(have)}, and it is ${fmtIn(P.w)}` : 'No room for it on this wall');
+    const W = Math.min(P.w, have), ids = P.parts.map(() => rid('n')), ops = layPiece(st(), P, { ...q, at: Math.round((f[0] + (have - W) / 2) * 4) / 4, w: W }, (i) => ids[i]); if (!keep({ t: 'batch', ops, label: `Put ${P.name || 'a piece'} on a wall` })) return false; app.select(ids[0]); refresh(); if (W < P.w - 0.5) app.toast(`Made ${fmtIn(W)} wide to fit. It was ${fmtIn(P.w)}`); return true;
+  }
   const knobs = {
+    get piece() { return takePiece(st(), cur()); }, lay,
     drop: () => { drop(); refresh(); },
     get o() { return cur(); }, get n() { return cur() ? nOf(cur()) : 0; }, get m() { return rowOf(cur())?.up?.m || 1; }, get pattern() { return wholePat(cur()).length > 0; }, get least() { return LEAST; }, get fine() { return isSolid(cur()) ? FINE : 0; }, get pitch() { const U = rowOf(cur())?.up; return U ? (U.z1 - U.z0) / U.m - 0.25 : 96; }, get max() { return mostH(); }, get row() { return !!(cur() && rowOf(cur())); }, get wide() { return frame(wall()).L * CELL_IN; }, get up() { return reachH(); }, get turned() { return !!flip; }, get depth() { const o = cur(); return o && isSolid(o) ? outer(o).d : null; }, get only() { return only; }, set only(v) { only = v; refresh(); },
     edit, try: (k, v) => tryIt(edit(k, v)), keep(k, v) { const op = edit(k, v); if (op && !op.say) k === 'n' || k === 'm' ? (stacked.id = null, take(cur(), op)) : keep(op); else drop(); refresh(); },
