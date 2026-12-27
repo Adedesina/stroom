@@ -1777,7 +1777,7 @@ def cv06(app):
 @test('X01', 'Regression: wall/geometry/site test pages still pass', 'All earlier geometry tests pass')
 def x01(app):
     out = []
-    for page in ['tests.html', 'tests-walls.html', 'tests-site.html', 'tests-roofs.html', 'tests-casework.html', 'tests-materials.html', 'tests-shapes.html', 'tests-structure.html']:
+    for page in ['tests.html', 'tests-walls.html', 'tests-site.html', 'tests-roofs.html', 'tests-casework.html', 'tests-materials.html', 'tests-shapes.html', 'tests-structure.html', 'tests-lighting.html']:
         app.p.goto(app.base + page)
         app.p.wait_for_function('window.__fails !== undefined || window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests || window.__shapeTests || window.__done', timeout=120000)
         fails = app.ev('window.__fails ?? (window.__wallTests || window.__siteTests || window.__roofTests || window.__caseTests || window.__matTests || window.__shapeTests || window.__done).fails'); n = app.ev('document.querySelectorAll("#out .p").length')
