@@ -2302,6 +2302,59 @@ def t(a):
 def t(a):
     a.reset(ROOM); o = {}; a.p.click('#sLevel'); a.p.click('#mThisLevel'); a.w(400); a.p.click('#repN'); a.p.keyboard.type('4'); v = a.p.locator('#repN').input_value(); o['4, not 14'] = v == '4' or v; a.w(600); a.p.click('#repN'); a.p.keyboard.press('End'); a.p.keyboard.type('0'); v = a.p.locator('#repN').input_value(); o['then it can be added to'] = v == '40' or v; a.p.keyboard.press('Backspace'); a.p.click('#repGo'); a.w(900); n = a.ev('__rg.studio.api.levels().length'); o['five levels'] = n == 5 or n; o['no errors'] = not a.errors or a.errors; return yes(o)
 
+# ---------- a stair closed in between two walls: a long flight, a landing, three more steps; a bathroom under the landing and a store under the flight (docs/geometry/STAIRS.md, 5b) ----------
+SHUT = [{'t': 'addWall', 'id': i, 'x1': p[0], 'y1': p[1], 'x2': q[0], 'y2': q[1]} for i, p, q in (('n', (0, 0), (70, 0)), ('e', (70, 0), (70, 44)), ('s', (70, 44), (0, 44)), ('w', (0, 44), (0, 0)))]
+SITS = """() => __rg.A.stairs.map((p) => { const X = p.outline.map((q) => q[0]), Y = p.outline.map((q) => q[1]); return [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y), __rg.state.stairs[p.id].width, p.n].map((v) => +v.toFixed(3)); })[0]"""
+WRONG = "() => __rg.A.checks.filter((c) => c.kind !== 'code' && !/no door to the outside/.test(c.msg)).map((c) => c.msg)"
+def shut_house(a, thick=6):      # 35 by 22 ft, two levels, 12 ft 6 in from floor to floor: 20 steps of 7 1/2 in
+    a.reset([{**w, 'thick': thick} for w in SHUT]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0); a.w(300); a.p.click('#sLevel'); a.w(250); a.p.click('#mThisLevel'); a.w(400); a.p.fill('#lvH', "12'6"); a.p.press('#lvH', 'Enter'); a.w(400); a.key('Escape'); a.key('Escape')
+def shut_walls(a, L):
+    for p, q in L:
+        if not a.p.is_visible('.tac-wall'): a.tool('wall')
+        a.click(*p); a.click(*q); a.key('Escape')
+    a.key('Escape'); a.w(200)
+def shut_stair(a, turn=True):      # 17 risers along the outer wall, then 3 round the corner or straight on
+    if not a.p.is_visible('.tac [aria-label="Stair, run by run"]'): a.tool('stairs')
+    a.tile('Stair, run by run'); e = 10 + 16 * 11 / 6; a.click(10, 3.5); a.click(e + .05, 3.6); a.w(200); y, w = a.ev('[__rg.ui.stairDraft.runs[0].s[1], (__rg.ui.stairDraft.width || 36) / 12]')
+    if turn: a.click(e + w + .2, y + w + .2); a.click(e + w, y + w + 3.7)
+    else: a.click(e + 2 * w, y + .1); a.click(e + 2 * w + 3.7, y)
+    a.w(600)
+BESIDE = [((10, 7), (39, 7)), ((46, 0), (46, 22)), ((39, 7), (39, 22)), ((39, 22), (46, 22))]
+def tries(a): return [t.replace('Try: ', '') for t in a.p.locator('.ctx .sug').all_inner_texts()]
+
+
+@test('SR138', 'A stair drawn between two walls stands from face to face: not in the outer wall, no gap; only the wall that goes under it is ended there, the outer wall stays whole, and the level above has nothing wrong')
+def t(a):
+    shut_house(a); shut_walls(a, BESIDE + [((22, 0), (22, 7)), ((38, 0), (38, 7))]); shut_stair(a); q = a.ev(SITS); o = {}; o['face to face'] = abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 and q[5] == 20 or q; o['it says what is in it'] = a.ev(WRONG) == ['A wall stands in the stair'] or a.ev(WRONG); o['one thing to do'] = tries(a) == ['End the walls under the stair'] or tries(a)
+    a.p.locator('.ctx .sug').first.click(); a.w(800); W = a.st('walls'); o['two walls end under it, across it'] = sorted(w['x1'] for w in W.values() if w.get('under')) == [22, 38] and not W['n'].get('under') or {i: w.get('under') for i, w in W.items()}; o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG)
+    R = a.ev('__rg.studio.api.rooms().filter((r) => r.under && r.under.share > .5).map((r) => [Math.floor(r.under.lo), Math.floor(r.under.hi), Math.round(r.under.under), Math.round(r.under.high)])'); o['the store under the flight, and how high it is'] = R == [[37, 97, 28, 19]] or R
+    [a.key('Escape') for _ in range(4)]; a.w(300); L = a.ev("__rg.ui.names.list.map((q) => q.rows.join('/'))"); o['the plan says it, in the store'] = any(x.startswith('Closet') and x.endswith('high') for x in L) and len(L) == 3 or L; a.shot('SR138'); lvl(a, 1); a.w(500); o['the level above'] = a.ev(WRONG) == [] or a.ev(WRONG); return yes(o)
+
+
+@test('SR139', 'A stair that was there before its walls is offered its place between them, one step back undoes it; Alt puts a stair just where it is drawn; an outer wall that an older drawing cut under a stair is whole again')
+def t(a):
+    shut_house(a); a.p.keyboard.down('Alt'); shut_stair(a); a.p.keyboard.up('Alt'); q0 = a.ev(SITS); o = {'Alt: as drawn': q0[4] == 36 or q0}; [a.key('Escape') for _ in range(4)]; shut_walls(a, BESIDE); a.click(20, 3.6); a.w(400); o['offered'] = tries(a) == ['Fit it between the walls'] or tries(a); o['not done unasked'] = a.ev(SITS) == q0
+    a.p.locator('.ctx .sug').first.click(); a.w(700); q = a.ev(SITS); o['face to face'] = abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 or q; o['nothing more to offer'] = tries(a) == [] or tries(a); o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG); a.key('Control+z'); a.w(400); o['undone'] = a.ev(SITS) == q0; a.key('Control+Shift+z'); a.w(400); o['done again'] = a.ev(SITS) == q
+    CUT = "import('/src/stairwalls.js').then((m) => m.stairCuts(__rg.state, (st) => __rg.A.stairs.find((p) => p.id === st.id)).flatMap((c) => c.only))"; a.ev("(__rg.commit({ t: 'editWall', id: 'n', set: { under: true } }), 0)"); a.w(400); o['the outer wall is not cut'] = a.ev(CUT) == [] or a.ev(CUT); return yes(o)
+
+
+@test('SR140', 'Straight on after the landing, a left turn between walls 12 in thick, and one step back while drawing: each stands against its walls')
+def t(a):
+    shut_house(a); shut_walls(a, [((10, 7), (46, 7))]); shut_stair(a, False); q = a.ev(SITS); o = {'straight on': abs(q[2] - .5) < .002 and abs(q[3] - 6.625) < .002 and q[5] == 20 or q, 'nothing wrong': a.ev(WRONG) == [] or a.ev(WRONG)}
+    shut_house(a, 12); shut_walls(a, [((10, 37), (39, 37)), ((46, 44), (46, 22)), ((39, 37), (39, 22)), ((39, 22), (46, 22))]); a.tool('stairs'); a.tile('Stair, run by run'); e = 10 + 16 * 11 / 6; a.click(10, 40.5); a.click(e + .05, 40.4); a.w(200); o['the width it takes'] = a.ev('__rg.ui.stairDraft.width') == 33.75 or a.ev('__rg.ui.stairDraft.width')
+    a.key('Backspace'); o['one step back'] = a.ev('!__rg.ui.stairDraft || !__rg.ui.stairDraft.width'); [a.key('Escape') for _ in range(4)]; a.tool('stairs') if not a.p.is_visible('.tac') else 0; a.tile('Stair, run by run'); a.click(10, 40.5); a.click(e + .05, 40.4); a.w(200); y = a.ev('__rg.ui.stairDraft.runs[0].s[1]'); a.click(e + 3.2, y - 3.2); a.click(e + 3, y - 6.7); a.w(600)
+    q = a.ev(SITS); o['left'] = abs(q[3] - 43) < .002 and q[4] == 33.75 and q[5] == 20 or q; o['nothing wrong then'] = a.ev(WRONG) == [] or a.ev(WRONG); a.shot('SR140'); return yes(o)
+
+
+@test('SR141', 'Under a stair a thing may stand where it fits: a toilet under the landing is fine, under the low end it is not; a door into the high part is fine, one the stair closes is not')
+def t(a):
+    shut_house(a); shut_walls(a, BESIDE); shut_stair(a); [a.key('Escape') for _ in range(3)]; o = {}; ids = {(w['x1'], w['y1'], w['x2'], w['y2']): i for i, w in a.st('walls').items()}; side, bath = ids[(10, 7, 39, 7)], ids[(39, 7, 39, 22)]
+    def one(add, rid): a.ev('(q) => (__rg.commit(q), 0)', add); a.w(300); m = a.ev(WRONG); a.ev('(q) => (__rg.commit(q), 0)', rid); a.w(200); return m
+    F = lambda x: one({'t': 'addFurn', 'id': 'q', 'type': 'toilet', 'x': x, 'y': 1, 'rot': 0}, {'t': 'delFurn', 'id': 'q'}); D = lambda w, s: one({'t': 'addDoor', 'id': 'd', 'wall': w, 's': s, 'width': 5, 'swing': 1, 'hinge': 0}, {'t': 'delDoor', 'id': 'd'})
+    for k, x in (('under the landing', 41), ('under the high half', 33)): m = F(x); o[k] = m == [] or m
+    m = F(11); o['at the low end'] = any('stair' in x for x in m) or m; m = D(side, 22); o['a door into the high part'] = m == [] or m; m = D(bath, 8); o['the bathroom door'] = m == [] or m; m = D(side, 2); o['a door the stair closes'] = any('closes this door' in x for x in m) or m; return yes(o)
+
+
 @test('SR97', 'A drawing that is opened from a file is shown whole, also on a narrow screen')
 def t(a):
     o = {}

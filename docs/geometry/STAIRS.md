@@ -72,6 +72,22 @@ A wall with `under: true` ends 1/2 in under whatever stair of its level passes o
 - **A drawing without that word is not touched.** A wall in a stair stays as drawn and is reported ("A wall stands in the stair"). The stair's card then offers "End the wall under the stair" for each such wall that has at least a foot of room under the stair somewhere (never for one that only meets its lowest steps). The wall's card says "to the slab, or a stair" for its height; typing any height without "a stair" makes it a plain wall again.
 - What such a wall does beside the stair is as before: one that stands before the foot is still in the way there.
 
+## 5b. A stair between walls, and what is under it (27 December 2026)
+
+`src/stairseat.js`. Walls have a thickness, so their faces seldom lie on the 6 in grid. A stair drawn beside a wall used to stand a few inches in it, or leave a gap.
+- Drawn run by run within 6 in of a wall that runs along it (`stairSeat` in `src/rules.js`), a stair stands against that wall. Between two it takes the room there is, and its width follows. Alt puts it just where it is drawn. Its steps never change.
+- A stair that was there before its walls is offered its place on its card: "Fit it between the walls" or "Stand it against the wall". It is only offered where the stair stands better there.
+- Every way to stand it is tried, and the one that leaves least of it in a wall is kept, so it never stands worse than before.
+- **Limits.** A stair has one width: where the passage after a turn is wider than the one before it, a gap stays at one side. Bent stairs, and flights that open out, are left where they are drawn.
+
+`goesUnder` in `src/stairwalls.js`: only a wall whose whole thickness lies under the stair somewhere is cut. A wall beside it never is, and an outer wall is never offered to be ended.
+
+`src/understair.js` is the one source for how high it is under a stair. What reads it: furniture and closets (they may stand where they fit), doors and windows, the swing of a door, headroom, the size of a room, its label ("3'-1" to 8'-1" high") and its card. A stair made of blocks stands on the floor, so nothing is under it.
+
+`src/overlap.js`: the clipping library now and then gives a large answer where two edges only touch (up to 140 squares, about 1 case in 200 with edges in many pieces). What a stair and a wall share is therefore held against a sum of our own.
+
+Tests: SR138 to SR141 by pointer, S13 in `tests-stairs.html` (240 random stairs at any angle, 1000 random overlaps).
+
 ## 6. The tool (one way)
 Stairs, then on the plan: **click along where people walk, double-click or Enter at the top.** Two clicks = a straight stair. More = one smooth line through them. It stands at once, whole, with the look last used. No choosing of kind first.
 - Pull: a dot on the line bends it; a dot at either edge widens it there; the foot and the top move. A dot can be added by pulling the line and taken away by a double-click. Live, snapped, number shown while pulling, a typed number sets it. Undo is one step per pull. In plan and in 3D (side height, underside depth, rail height).

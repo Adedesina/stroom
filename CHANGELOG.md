@@ -1,5 +1,13 @@
 # Changelog
 
+## Not released yet · a stair closed in between two walls
+- **A stair fits itself between its walls.** Draw it between two walls and it runs from face to face; beside one wall it stands against it. It used to sink a few inches into one wall and leave a gap at the other. Hold Alt to put it just where you draw it.
+- Walls drawn after the stair: its card offers "Fit it between the walls".
+- **The outer wall stays whole.** "End the wall under the stair" only cuts walls that really go under it. It used to cut the wall beside it as well. Older drawings where that happened are whole again.
+- **What is under a stair is a real space.** A closet under the flight says so on the plan, with its area and how high it is at its lowest and highest. A bathroom under the landing can be furnished without false warnings.
+- Stroom tells you when something is too tall for its place under a stair, when a stair closes a door, and when a door swings into the underside of a stair.
+- Known gaps: a stair has one width, so where the hall after a turn is wider than the one before it, a gap stays at one side. Bent stairs are not fitted yet.
+
 ## 27 Dec 2026 · shelves and niches
 - **Shelf** and **Niche** are new in the view of a wall square on, beside Glass, Open and Solid. Drag along the wall for a shelf. Drag a rectangle, or draw any outline, for a niche: a recess that goes into the wall and never through it.
 - **A niche can be cut in a panel as well.** Draw a panel for a bed console, cut recesses in it, and put shelves in them: a shelf begun in a niche stays in it, stands on its back and comes out level with the front.
