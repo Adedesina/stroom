@@ -588,7 +588,7 @@ export function draw(cv, view, s, A, ui) {
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
   if (ui.siteGeo?.others.length) drawOthers(g, ui.siteGeo, X, Y, ui);
-  if (ui.siteGeo?.lot) drawSizes(g, ui.siteGeo, X, Y, !!SH || ui.density === 'none', !!ui.lotOn || !Object.keys(s.walls).length);
+  if (ui.siteGeo?.lot) drawSizes(g, ui.siteGeo, X, Y, !!SH || ui.density === 'none', !!ui.lotOn || !Object.keys(s.walls).length, !!ui.print);
   if (A.open && ui.northAt && !SH && !ui.print) drawScale(g, S, ui.northAt[0] - 34, ui.northAt[1] + 12);
   if (ui.print?.title && !SH) foot(g, Wpx, Hpx, S, ui.print.level || '', ui.print.title, INK, FACE);
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }

@@ -83,7 +83,8 @@ export function drawSite(g, G, X, Y, S, ui) {
       g.lineWidth = 0.8; g.beginPath(); g.moveTo(...a); g.lineTo(...b); for (const q of [a, b]) { g.moveTo(q[0] - 3, q[1] + 3); g.lineTo(q[0] + 3, q[1] - 3); } g.stroke();
       if (across ? L < w : L < 15) continue; if (across) g.fillText(t, (a[0] + b[0]) / 2, a[1] - 9); else g.fillText(t, a[0] + w / 2 + 7, (a[1] + b[1]) / 2);
     }
-    const all = (B.rings || []).flat(); if (all.length) { const x = Math.min(...all.map((p) => X(p[0]))), y = Math.max(...all.map((p) => Y(p[1]))); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText(`${Math.round(B.sf).toLocaleString('en-US')} SF INSIDE`, x + 25, y - 25); }
+    const all = ui.print ? [] : (B.rings || []).flat(); if (all.length) {      // a note for whoever draws: on paper it would run into the scale
+      const x = Math.min(...all.map((p) => X(p[0]))), y = Math.max(...all.map((p) => Y(p[1]))); g.textAlign = 'left'; g.textBaseline = 'bottom'; g.fillText(`${Math.round(B.sf).toLocaleString('en-US')} SF INSIDE`, x + 25, y - 25); }
   }
   if (ui.sitePick) {
     for (const p of G.parcels) if (p.id === ui.siteHover) { path(p.P, true); g.fillStyle = 'rgba(17,18,17,0.08)'; g.fill(); g.strokeStyle = '#111211'; g.lineWidth = 1.2; g.stroke(); }
@@ -114,11 +115,11 @@ export function drawOthers(g, G, X, Y, ui) {
 }
 
 // How long each side of your lot is, outside it, and the size of what the setbacks leave, inside that. To the nearest inch: the county's lines are no better
-export function drawSizes(g, G, X, Y, bare = false, inner = true) {
+export function drawSizes(g, G, X, Y, bare = false, inner = true, paper = false) {
   const rows = [], add = (P, out, once) => { const seen = [], z = ringArea(P) > 0 ? 1 : -1; for (const is of lotSides(P)) { const a = P[is[0]], b = P[(is.at(-1) + 1) % P.length], L = Math.round(is.reduce((s, i) => { const q = P[(i + 1) % P.length]; return s + Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); }, 0) * 6); if (once && seen.includes(L)) continue; seen.push(L); rows.push({ a: [X(a[0]), Y(a[1])], b: [X(b[0]), Y(b[1])], t: fmtIn(L), k: z * (out ? 1 : -1) }); } };
   add(G.lot.P, true, false); if (inner) for (const r of G.build.rings || []) add(r, false, true);
   g.save(); g.font = `500 11px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeStyle = '#55564f'; g.lineWidth = 0.8;
-  const top = G.lot.P.reduce((q, p) => (p[0] + p[1] < q[0] + q[1] ? p : q)); g.save(); g.textAlign = 'left'; g.fillStyle = '#111211'; g.fillText(`${G.parcels.length > 1 || G.others.length ? 'YOUR LOT · ' : ''}${(G.lot.address || `LOT ${G.lot.id}`).split(',')[0].toUpperCase()} · ${Math.round(G.lot.area_m2 * 10.7639).toLocaleString('en-US')} SF`, X(top[0]), Y(top[1]) - 32); g.restore();      // over its upper left corner
+  const top = G.lot.P.reduce((q, p) => (p[0] + p[1] < q[0] + q[1] ? p : q)); g.save(); g.textAlign = 'left'; g.fillStyle = '#111211'; g.fillText(`${G.parcels.length > 1 || G.others.length ? 'YOUR LOT · ' : ''}${(G.lot.address || `LOT ${G.lot.id}`).split(',')[0].toUpperCase()} · ${Math.round(G.lot.area_m2 * 10.7639).toLocaleString('en-US')} SF`, paper ? Math.max(40, X(top[0])) : X(top[0]), Y(top[1]) - 32); g.restore();      // over its upper left corner
   if (!bare) for (const { a, b, t, k } of rows) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = g.measureText(t).width; if (L < w + 26) continue; const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], off = 17 + Math.max(0, Math.abs(u[1]) * w / 2 - 10), n = [u[1] * k * off, -u[0] * k * off], p = [a[0] + n[0], a[1] + n[1]], q = [b[0] + n[0], b[1] + n[1]], at = 0.32, m = [p[0] + (q[0] - p[0]) * (u[0] + u[1] > 0 ? at : 1 - at), p[1] + (q[1] - p[1]) * (u[0] + u[1] > 0 ? at : 1 - at)], half = (Math.abs(u[0]) * w + Math.abs(u[1]) * 12) / 2 + 5;
     g.beginPath(); g.moveTo(...p); g.lineTo(m[0] - u[0] * half, m[1] - u[1] * half); g.moveTo(m[0] + u[0] * half, m[1] + u[1] * half); g.lineTo(...q); for (const e of [p, q]) { g.moveTo(e[0] - 3, e[1] + 3); g.lineTo(e[0] + 3, e[1] - 3); } g.stroke(); g.fillStyle = '#111211'; g.fillText(t, ...m);

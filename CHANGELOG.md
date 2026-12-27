@@ -3,6 +3,11 @@
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.
 - **Levels and heights on the section.** Every floor has its level line and mark, with the height from floor to floor and of the whole house. Every room says how high its ceiling is, measured on the model at the cut: under a slanted roof, the low end and the high end. One switch hides them.
+- **Save as a 3D model for Blender.** Find it by name: the whole building as a GLB file at its true size, each kind of thing with its colour as its own material.
+- **Checks.** The floor under the high part of a stair counts as floor to walk on, the edge where a stair arrives needs no guard, and a closet with a shelf at one end is no longer said to be out of reach.
+- **Plan sheets.** The name of the lot stays on the sheet, and notes meant for the screen no longer run into the scale.
+- **A section as a PDF, to scale.** Pick ⅛, ¼ or ½ in to the foot: Stroom takes the smallest sheet that holds it, from letter to 36 × 24 in, and draws the building anew for it. Print it at 100% and measure straight off the paper. Names, heights and level lines are real text and lines.
+- **The ground on a section** is a heavy line with hatched earth under it.
 - **Line weights in the section.** What is cut is the heaviest; what stands behind it gets thinner and paler the farther back it is.
 - **Three new remarks:** a TV, picture or mirror that hangs across a window, a wall that stops short of the slanted roof over it, and a beam that floats a little below its roof.
 - **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.

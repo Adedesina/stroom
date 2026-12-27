@@ -21,7 +21,7 @@ function sayings(rm, n, mode) {
   const a = areaSize(n), sf = `${Math.round(rm.area)} SF`, name = { text: rm.name, size: n, kind: 'name' }, out = [];
   const area = rm.open ? (rm.name.startsWith('Open to below') ? sf : 'OPEN TO BELOW') : sf;
   if (mode !== 'less') {
-    if (rm.people && !rm.open) out.push([name, { text: `${area} · ${rm.people} PEOPLE`, size: a, kind: 'area' }]);
+    if (rm.people > 1 && !rm.open) out.push([name, { text: `${area} · ${rm.people} PEOPLE`, size: a, kind: 'area' }]);
     out.push([name, { text: area, size: a, kind: 'area' }]);
   }
   out.push([name]);

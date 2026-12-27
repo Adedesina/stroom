@@ -61,6 +61,7 @@ import { leafMesh, openOf, mostOpen, touching } from './doormove.js';
 import { RULES } from './rules.js';
 import { cutaway } from './cutaway.js';
 import { heightsOn, paint as paintHeights } from './cutheights.js';
+import { glbOf } from './glb.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -289,7 +290,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const sec = cutaway(renderer, scene, { solid: [gFloor, gWall], loose: [gFurn] }, { mist: mistU, paper: paperU, sun: key });      // the whole building cut through (cutaway.js)
   // the heights on it (cutheights.js), on a sheet of their own over the picture. Measured when the building or the cut has changed, drawn where they are seen at every frame
   const over = document.createElement('canvas'); over.className = 'cut-heights'; over.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; over.hidden = true; el.appendChild(over); let HT = null, tall = true;
-  const heights = () => { const o = sec.at; if (!o || !last || !tall) return null; const k = `${turn}|${o.look}|${o.at}`; if (HT?.k !== k) { const [s, A, , , , ST] = last, L = ST ? ST.levels.filter((l, i) => ST.whole || i === ST.cur).map((l) => ({ name: l.name || '', elev: l.elev / 12, A: l.A || A })) : [{ name: 'Floor', elev: 0, A }], sh = Object.assign({}, s.shapes, ...(ST ? ST.levels.map((l) => l.st?.shapes) : [])); HT = { k, H: heightsOn(L, [gFloor, gWall], { side: !!o.n[0], at: o.at, ground: o.ground, skip: (m) => !!m.userData.rail || (m.userData.shape && !['mass', 'floor', 'roof'].includes(sh[m.userData.shape]?.as || 'mass')) }) }; } return HT.H; };
+  const heights = (always = false) => { const o = sec.at; if (!o || !last || !(tall || always)) return null; const k = `${turn}|${o.look}|${o.at}`; if (HT?.k !== k) { const [s, A, , , , ST] = last, L = ST ? ST.levels.filter((l, i) => ST.whole || i === ST.cur).map((l) => ({ name: l.name || '', elev: l.elev / 12, A: l.A || A })) : [{ name: 'Floor', elev: 0, A }], sh = Object.assign({}, s.shapes, ...(ST ? ST.levels.map((l) => l.st?.shapes) : [])); HT = { k, H: heightsOn(L, [gFloor, gWall], { side: !!o.n[0], at: o.at, ground: o.ground, skip: (m) => !!m.userData.rail || (m.userData.shape && !['mass', 'floor', 'roof'].includes(sh[m.userData.shape]?.as || 'mass')) }) }; } return HT.H; };
   const drawHeights = (g, w, h, k) => { const o = sec.at, H = heights(); if (!H || camera.position.x * o.n[0] + camera.position.z * o.n[1] <= o.at * (o.n[0] + o.n[1])) return; camera.updateMatrixWorld(); const v = new THREE.Vector3(), side = !!o.n[0]; paintHeights(g, H, (u, y) => { v.set(side ? o.at : u, y, side ? u : o.at).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; }, { ink: hexStr(L0.deep), paper: hexStr(L0.paper), k }); };
   const showHeights = () => { const on = !!sec.at && tall; if (over.hidden === on) over.hidden = !on; if (!on) return; const d = Math.min(3, window.devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight; if (over.width !== Math.round(w * d) || over.height !== Math.round(h * d)) { over.width = Math.round(w * d); over.height = Math.round(h * d); } const g = over.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, over.width, over.height); drawHeights(g, over.width, over.height, d); };
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
@@ -376,6 +377,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // lines: { way: 1 courses, 2 upright boards, 3 bricks, 4 panels, 5 and 6 boards on a floor, 7 herringbone, 8 tiles, step: inches between them }, drawn on the surface at its real height, so they run on round corners and from floor to floor
     const toned = (light, dark, o = {}, slant = 0, lines = null) => {
       const m = mk(0xffffff, o), u = { uWay: { value: lines?.way || 0 }, uStep: { value: Math.max(0.5, lines?.step || 6) / 12 }, uLight: { value: new THREE.Color(light) }, uDark: { value: new THREE.Color(dark) }, uInk: { value: new THREE.Color(L.lines.crease) }, uHatch: hatchU, uSp: spU, uRef: { value: 1.9 }, uSlant: { value: slant } };
+      m.userData.tint = u.uLight.value;      // what colour it is, for a program that knows nothing of these shaders (glb.js)
       m.onBeforeCompile = (sh) => {
         Object.assign(sh.uniforms, u);
         if (lines?.way) sh.vertexShader = 'varying vec3 vAt; varying vec3 vWay;\n' + sh.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\n vAt = position; vWay = normal;');
@@ -911,13 +913,22 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     section(o) {
       const was = sec.at; endShot(); if (inside.on) this.stand(false); if (!o || !extent) { sec.set(null); if (was && kept) { eyeY = was.eyeY; controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); kept = null; lockIso(iso); } bump(); return null; }
       exTarget = ex = exV = 0; const { x0, x1, z0, z1, top } = extent, n = LOOK[o.look] || LOOK.up, side = !!n[0], a = side ? x0 : z0, b = side ? x1 : z1, at = Math.max(a, Math.min(b, o.at ?? (a + b) / 2));
-      sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.78), earth: labMix(L0.poche, L0.surfLit, 0.86), paper: L0.paper, ground: o.ground || 0, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
+      sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.78), paper: L0.paper, ground: o.ground || 0, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
       if (was?.look !== o.look) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null; controls.enableDamping = false; const d = camera.position.distanceTo(controls.target), wide = side ? z1 - z0 : x1 - x0; eyeY = top / 2 - top * 0.12; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
         camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.74) / wide, ((camera.top - camera.bottom) * 0.52) / top); camera.updateProjectionMatrix(); controls.update(); }
       setWidths(); bump(); return { ...sec.at };
     },
     // the heights on a section: shown or not, and as they were measured
-    tall(on) { if (on != null) { tall = !!on; bump(); } return tall; }, heights: () => heights(),
+    tall(on) { if (on != null) { tall = !!on; bump(); } return tall; }, model: (title) => glbOf(THREE, [['floor', gFloor], ['furniture', gFurn], ['wall', gWall]], title), heights: (always) => heights(always),
+    // the section for a sheet of paper: from u0 to u1 along the cut and from y0 to y1 up (feet), k inches to the foot, on white. Made in tiles, since a sheet has more points than a browser draws at once
+    sectionPicture({ u0, u1, y0, y1, dpi, k }) {
+      const o = sec.at; if (!o) return null; const W = Math.round(Math.abs(u1 - u0) * k * dpi), Hh = Math.round((y1 - y0) * k * dpi), c = document.createElement('canvas'); c.width = W; c.height = Hh; const g = c.getContext('2d', { willReadFrequently: true }), side = !!o.n[0], D = reach * 4 + 200, mu = (u0 + u1) / 2, my = (y0 + y1) / 2, a = Math.abs(u1 - u0) / 2, b = (y1 - y0) / 2;
+      const cam = new THREE.OrthographicCamera(-a, a, b, -b, 0.1, 8000), old = renderer.getPixelRatio(), size = [el.clientWidth, el.clientHeight], paper = o.paper, bg = new THREE.Color(), al = renderer.getClearAlpha(), T = 2048; renderer.getClearColor(bg); cam.position.set(side ? o.at + o.n[0] * D : mu, my, side ? mu : o.at + o.n[1] * D); cam.lookAt(side ? o.at : mu, my, side ? mu : o.at);
+      gTool.visible = false; api.noAdapt = true; try { o.paper = 0xffffff; renderer.setClearColor(0xffffff); renderer.setPixelRatio(1);
+        for (let y = 0; y < Hh; y += T) for (let x = 0; x < W; x += T) { const w = Math.min(T, W - x), h = Math.min(T, Hh - y); renderer.setSize(w, h, false); cam.setViewOffset(W, Hh, x, y, w, h); cam.updateMatrixWorld(); for (const m of lineMats) { m.uniforms.uRes.value.set(w, h); m.uniforms.uWidth.value = Math.max(1, m.userData.w * L0.lw * (dpi / 130)); } sec.draw(cam); g.drawImage(renderer.domElement, x, y); }
+      } finally { o.paper = paper; renderer.setClearColor(bg, al); renderer.setPixelRatio(old); renderer.setSize(...size, false); gTool.visible = true; api.noAdapt = !!shot; applyQuality(); setWidths(); turn++; bump(); }
+      return c;
+    },
     sectioned: () => (sec.at ? { ...sec.at } : null),
     // where the camera looks from now, in film()'s own degrees
     from() { const p = camera.position, t = controls.target, x = p.x - t.x, y = p.y - t.y, z = p.z - t.z; return { from: Math.atan2(x, z) * 180 / Math.PI, tilt: Math.max(10, Math.min(80, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI)) }; },

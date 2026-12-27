@@ -4540,6 +4540,48 @@ def _(a):
     a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
     return all(o.values()), f'{o}; {H} {clear}; {drawn} {hid}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
 
+@test('CS02', 'A section saved as a PDF is at its scale: on the page two walls 20 ft apart stand 5 in apart at a quarter inch to the foot, 2 1/2 in at an eighth, the page is a real sheet, it is not to be fitted to the paper, and its words are words')
+def _(a):
+    import zlib
+    a.reset(ROOM); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}; said = []
+    for i, k, sheet in ((1, 1 / 4, (1224, 792)), (0, 1 / 8, (792, 612))):
+        with a.p.expect_download(timeout=60000) as d: a.p.locator(f'.tx[data-k=pdf{i}]').click()
+        f = SHOTS / f'CS02-{i}.pdf'; d.value.save_as(f); b = f.read_bytes(); flat = lambda q: zlib.decompress(b[q.end():q.end() + int(q.group('n'))])
+        box = re.search(rb'/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]', b); pic = re.search(rb'/Subtype /Image /Width (?P<w>\d+) /Height (?P<h>\d+)[^>]*?/Length (?P<n>\d+) >>\nstream\n', b); W, H = int(pic['w']), int(pic['h']); px = flat(pic); body = flat(re.search(rb'<< /Filter /FlateDecode /Length (?P<n>\d+) >>\nstream\n', b)).decode('latin1'); wide, high = (float(x) for x in re.search(r'q ([\d.]+) 0 0 ([\d.]+) ', body).groups())
+        row = int(H * 0.45); L = [x for x in range(W) if sum(px[(row * W + x) * 3:(row * W + x) * 3 + 3]) < 135]; runs = []
+        for x in L:
+            if runs and x - runs[-1][1] < 3: runs[-1][1] = x
+            else: runs.append([x, x])
+        mid = [(p + q) / 2 * wide / W / 72 for p, q in runs]; gap = mid[-1] - mid[0]; o[f'{k} in to the foot'] = len(mid) == 2 and abs(gap - 20 * k) < 0.01; o[f'{k}: square points'] = abs(wide / W - high / H) < 0.001; page = tuple(round(float(x)) for x in box.groups()); o[f'{k}: a real sheet'] = page in ((792, 612), (1224, 792)); said.append([mid, page])
+        o[f'{k}: words, and its own size'] = 'SCALE'.encode().hex() in body and b'/PrintScaling /None' in b
+    was = a.ev('[__rg.studio.api.v3d.canvas.width / __rg.studio.api.v3d.canvas.clientWidth, document.querySelector(".cut-heights").hidden]'); o['the view is as it was'] = 0.9 < was[0] <= 3 and not was[1]; o['no error'] = not a.errors
+    return all(o.values()), f'{o}; {said}; {was}; {a.errors[:1]}'
+
+@test('GM01', 'The building saved as a 3D model is at its true size in metres, with its colours and its faces turned outward')
+def _(a):
+    import struct
+    a.reset(ROOM); in3(a); a.w(900)
+    with a.p.expect_download(timeout=60000) as d: a.ev('__rg.studio.api.model3d()')
+    f = SHOTS / 'GM01.glb'; d.value.save_as(f); b = f.read_bytes(); magic, ver, size, n = struct.unpack('<4I', b[:16]); J = json.loads(b[20:20 + n]); body = b[28 + n:]; walls = [m for m in J['meshes'] if m['name'].startswith('wall') and 'glass' not in m['name']]; P = []; out = 0; faces = 0
+    for m in walls:
+        q = m['primitives'][0]['attributes']; g = [struct.unpack_from(f"<{J['accessors'][i]['count'] * 3}f", body, J['bufferViews'][J['accessors'][i]['bufferView']]['byteOffset']) for i in (q['POSITION'], q['NORMAL'])]; P += [g[0][i:i + 3] for i in range(0, len(g[0]), 3)]
+        for i in range(0, len(g[0]), 9):
+            v = [g[0][i + k:i + k + 3] for k in (0, 3, 6)]; u, w = ([v[k][j] - v[0][j] for j in range(3)] for k in (1, 2)); c = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]); faces += 1; out += sum(c[j] * g[1][i + j] for j in range(3)) >= -1e-6
+    wide = (max(p[0] for p in P) - min(p[0] for p in P)) / 0.3048; o = {'a GLB of the length it says': magic == 0x46546C67 and ver == 2 and size == len(b), 'as wide as it is': 20 <= wide <= 21.1, 'faces outward': faces > 10 and out == faces, 'a material for each': len(J['materials']) == len(J['meshes']), 'no error': not a.errors}
+    return all(o.values()), f'{o}; {wide}; {out}/{faces}; {[m["name"] for m in J["materials"]]}; {a.errors[:1]}'
+
+@test('SH126', 'The plan of a building on a lot saves as a sheet: a real picture of 17 x 11 in, and no error')
+def _(a):
+    a.reset(ROOM); a.ev('''async () => { const S = await import('/src/site.js'), sq = (x, y, r) => [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]];
+      const data = { format: 'stroom.site/1', query: { at: 'now', text: 'LABELLED TEST DATA' }, origin: { lat: 40, lon: -83, tz: 'America/New_York' }, radius_m: 100, lot: { id: 'TEST-LOT', outline: sq(0, 0, 8), area_m2: 256 }, parcels: [], buildings: [], surfaces: [], roads: [], walks: [], pavement_edges: [], sources: {}, warnings: [], summary: {}, assumptions: { storey_m: 3 } };
+      S.siteCommit(__rg.project, { t: 'loadSite', data, label: 'test' }); S.siteCommit(__rg.project, { t: 'placeUnit', x: 0, y: 0 }); __rg.recompute(); return 0 }''')
+    a.w(500)
+    try:
+        with a.p.expect_download(timeout=15000) as d: a.p.evaluate("(document.querySelector('#bShot').click(), 0)")
+        f = SHOTS / 'SH126.png'; d.value.save_as(f); b = f.read_bytes(); size = [int.from_bytes(b[i:i + 4], 'big') for i in (16, 20)]
+    except Exception as e: b, size = b'', [0, 1]
+    return len(b) > 20000 and abs(size[0] / size[1] - 17 / 11) < 0.01 and not a.errors, f'{size}, {len(b)} bytes; {a.errors[:1]}'
+
 @test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
 def t(a):
     o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); names = lambda: a.p.locator('.ag').evaluate_all('L => L.map((e) => e.dataset.tip)')

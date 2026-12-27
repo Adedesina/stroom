@@ -637,7 +637,7 @@ export function analyze(s, opts = {}) {
 
   // ---- walking body ----
   const solidAt = new Uint8Array(N); for (const { rings } of inWay) { const [x0, y0, x1, y1] = boxOf(rings.flat()); for (let j = Math.max(0, Math.floor(y0 - oy)); j < Math.min(H, Math.ceil(y1 - oy)); j++) for (let i = Math.max(0, Math.floor(x0 - ox)); i < Math.min(W, Math.ceil(x1 - ox)); i++) if (rings.reduce((n, r) => n + (inPoly([i + ox + 0.5, j + oy + 0.5], r) ? 1 : 0), 0) % 2) solidAt[j * W + i] = 1; }
-  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] || solidAt[j * W + i] ? 1 : 0), ox, oy);
+  const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || onStair(j * W + i, RULES.stairHead.value) || solidAt[j * W + i] ? 1 : 0), ox, oy);
   const ctx = { W, H, PO, PV, PH, ox, oy };
   // where a walking body starts: just inside the front door (a real site) or the shell's entry (a test shell)
   const openStarts = (k) => {
@@ -683,7 +683,7 @@ export function analyze(s, opts = {}) {
   }
   // a run needs the floor in front of it, and somebody has to get there. A closet that fills its own small room is used from outside its door
   cases.forEach((p, k) => {
-    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], look = (deep) => { let why = null; for (const quad of before(p.Q, deep - 1)) cellsOf(quad, (i) => { const x = (i % W) + ox + 0.5, y = ((i / W) | 0) + oy + 0.5; if (why || ![[0.06, 0.06], [-0.06, 0.06], [0.06, -0.06], [-0.06, -0.06]].every(([a, b]) => inPoly([x + a, y + b], quad))) return; if (deep === rule.hard) near.push(i); if (p.room && roomOf[i] !== p.room.id) why = 'a wall'; else if (occ[i] >= 0 && occ[i] !== furn.length + k) why = thing(occ[i]).def.name.toLowerCase(); if (why) why = { why, x, y }; }); return why; };
+    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], look = (deep) => { let why = null; for (const quad of before(p.Q, deep - 1)) cellsOf(quad, (i) => { const x = (i % W) + ox + 0.5, y = ((i / W) | 0) + oy + 0.5; if (![[0.06, 0.06], [-0.06, 0.06], [0.06, -0.06], [-0.06, -0.06]].every(([a, b]) => inPoly([x + a, y + b], quad))) return; if (deep === rule.hard) near.push(i); if (why) return; if (p.room && roomOf[i] !== p.room.id) why = 'a wall'; else if (occ[i] >= 0 && occ[i] !== furn.length + k) why = thing(occ[i]).def.name.toLowerCase(); if (why) why = { why, x, y }; }); return why; };
     for (const [level, deep] of [['hard', rule.hard], ['soft', rule.soft]]) { const w = look(deep); if (w) { add({ key: `case:${p.id}:clear:${level}`, level, rule: p.k.clear, msg: `${p.def.name}: ${rule.text.toLowerCase()} (${deep} in) is blocked by ${w.why}`, at: { x: w.x, y: w.y }, case: p.id }); break; } }
     if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length) || !nav4 || !near.length) return; if (!near.some((i) => nav4.cover[i])) add({ key: `case:${p.id}:reach`, level: 'hard', rule: 'body', msg: `${p.def.name}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`, at: { x: p.cx, y: p.cy }, case: p.id });
   });
@@ -998,7 +998,7 @@ export function analyze(s, opts = {}) {
       if (hit || well) add({ key: `swing:${g.id}:${(hit || well).id}`, level: 'soft', rule: 'doorSwing', msg: (hit || well).esc ? 'A door swings over the escalator' : hit ? 'A door swings over the stair' : 'A door opens over the stairwell', at: { x: g.mid?.[0] ?? P[0][0], y: g.mid?.[1] ?? P[0][1] }, stair: (hit || well).id, door: g.id }); }
     // the edge of a stair's opening: how much of it is floor somebody could fall from. Not where a wall, a guard or a shape stands along it, and not beside the last steps, less than 30 in down
     const openEdge = (pl) => {
-      const wells = pl.wells || [pl.outline], last = [...pl.steps, ...pl.landings].filter((q) => q.top > pl.rise - 30).map((q) => [...q.poly, q.poly[0]]), side = Math.max(0, ...['l', 'r'].map((x) => +pl.build?.side?.[x]?.thick || 0)) / CELL_IN + 1;
+      const wells = pl.wells || [pl.outline], last = [...pl.steps, ...pl.landings].filter((q) => q.top > pl.rise - 30).map((q) => [...q.poly, q.poly[0]]).concat(pl.arrive?.a ? [[pl.arrive.a, pl.arrive.b]] : []), side = Math.max(0, ...['l', 'r'].map((x) => +pl.build?.side?.[x]?.thick || 0)) / CELL_IN + 1;
       let long = 0, at = null; for (const r of wells) r.forEach((a, i) => { const b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]), m = Math.ceil(l); if (l < 1e-6) return; for (let j = 0; j < m; j++) { const f = (j + 0.5) / m, p = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f], n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l];
         const floor = [1, -1].some((z) => { const q = [p[0] + n[0] * z, p[1] + n[1] * z], c = cellAt(q[0], q[1]), k = c >= 0 ? roomOf[c] : -1; return k >= 0 && !rooms[k].open && !wells.some((g) => inPoly(q, g)); }); if (!floor || stood(p) || last.some((L) => toLine(p, L) < side || inPoly(p, L))) continue; long += l / m; at ||= p; } });
       return long > 4 ? { long, at } : null; };
