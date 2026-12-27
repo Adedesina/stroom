@@ -933,7 +933,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     fallen: () => (fall ? { end: fall.end, low: Object.fromEntries([...new Set(gFloor.children.map((m) => m.userData.fallen).filter(Boolean))].map((k) => [k, Math.min(...gFloor.children.filter((m) => m.userData.fallen === k).map((m) => { const a = m.geometry.attributes.position.array; let q = Infinity; for (let i = 1; i < a.length; i += 3) q = Math.min(q, a[i]); return q; })) * 12])) } : null),
     exploded: () => exTarget === 1,
     // stand in the building, seen in perspective (inside.js), or come out again. api.inside hears of every change: whether one is in, and what stands in the way
-    stand(on) { if (!!on === inside.on || (on && !extent)) return; if (on) { aim = null; exTarget = ex = exV = 0; layout(); controls.enabled = false; inside.enter(); } else { inside.leave(); controls.enabled = true; } setWidths(); bump(); api.inside?.(inside.on, ''); },
+    stand(on, at = null) {      // at: a place of the plan, feet
+      if (!!on === inside.on || (on && !extent)) return; if (on) { aim = null; exTarget = ex = exV = 0; layout(); controls.enabled = false; inside.enter(at); } else { inside.leave(); controls.enabled = true; } setWidths(); bump(); api.inside?.(inside.on, ''); },
     standing: () => inside.on, eyes: () => ({ wide: inside.wide, tall: inside.tall, ...inside.where() }), setLens: (v) => inside.lens(v), setEyes: (v) => inside.eyes(v),
     iso: () => iso,
     eye: () => ({ az: (controls.getAzimuthalAngle() * 180) / Math.PI, tilt: 90 - (controls.getPolarAngle() * 180) / Math.PI }),      // which way the eye looks from, and how far down

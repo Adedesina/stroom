@@ -16,7 +16,7 @@ export function lightAdvice(s, A, opts = {}) {
   const c = (rm) => (rm.label ? { x: rm.label.x, y: rm.label.y } : { x: (rm.minI + rm.maxI + 1) / 2 + A.ox, y: (rm.minJ + rm.maxJ + 1) / 2 + A.oy });
   for (const rm of A.rooms) {
     if (rm.open || rm.out || !need(rm) || rm.span < 9) continue; const mine = P.filter((p) => p.room === rm), fixed = mine.filter((p) => !plugged(p.f)); if (mine.some((p) => worked(p.f))) continue;
-    const may = STANDIN.test(rm.tag) ? '. An outlet that is switched may stand in' : ''; add(`room:${rm.name}`, 'litRoom', fixed.length ? `The light${fixed.length > 1 ? 's' : ''} in ${rm.name} ha${fixed.length > 1 ? 've' : 's'} no wall switch yet` : `${rm.name} has no light on a wall switch${may}`, c(rm), fixed.length ? { furn: fixed[0].f.id } : {});
+    const may = STANDIN.test(rm.tag) ? '. An outlet that is switched may stand in' : ''; add(`room:${rm.name}:${Math.round(rm.label?.x ?? rm.minI)}`, 'litRoom', fixed.length ? `The light${fixed.length > 1 ? 's' : ''} in ${rm.name} ha${fixed.length > 1 ? 've' : 's'} no wall switch yet` : `${rm.name} has no light on a wall switch${may}`, c(rm), fixed.length ? { furn: fixed[0].f.id } : {});
   }
   // a stair: a light at it whose leg has a switch on this floor and on the one above
   const up = opts.lights?.above; for (const pl of A.stairs || []) {

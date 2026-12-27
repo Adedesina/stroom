@@ -417,6 +417,8 @@ export function analyze(s, opts = {}) {
   for (const pl of ownSt) if (!pl.lift && !pl.esc && pl.steps) { const B = bodies(pl).map((b) => ({ lo: b.lo, x: b.poly.reduce((a, p) => a + p[0], 0) / b.poly.length, y: b.poly.reduce((a, p) => a + p[1], 0) / b.poly.length })); for (let c = 0; c < N; c++) if (stairCell[c] && !stairFree.has(c)) { const x = c % W + ox + 0.5, y = Math.floor(c / W) + oy + 0.5; if (!B.length || !inPoly([x, y], pl.outline)) continue; stairFree.set(c, B.reduce((a, b) => (Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a)).lo); } }
   const onStair = (c, h) => stairCell[c] && !(stairFree.get(c) >= h - 1e-6 && !wellHere([c % W + ox + 0.5, Math.floor(c / W) + oy + 0.5]));
   furn.forEach((p) => {
+    // a light on the wall beside a stair, and what hangs from the ceiling over a stair that comes up from below, stand on nothing here
+    if (isLighting(p.f) && p.sits === 'wall' || p.sits === 'ceiling' && !ownSt.length) return;
     const R = p.foot || p.fp; let on = false;
     for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy) && !on; j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (onStair(j * W + i, p.f.h || p.def.h || 84)) { on = true; break; }
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${lifts.length && !(ownSt.length + inSt.length - lifts.length) ? 'in the lift shaft' : inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });

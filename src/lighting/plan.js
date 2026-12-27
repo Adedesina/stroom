@@ -45,7 +45,7 @@ const pictures = new WeakMap();
 function picture(A, G, dark) {
   const key = dark ? 1 : 0, had = pictures.get(G.E); if (had?.[key]) return had[key]; const { W, H, roomOf } = A, n = W * H > 40000 ? 2 : 4, cv = document.createElement('canvas'); cv.width = W * n; cv.height = H * n; const g = cv.getContext('2d'), im = g.createImageData(cv.width, cv.height), D = im.data, C = BANDS.map(([, c]) => (dark ? over(rgb(c)) : rgb(c))), E = G.E;
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
-    const c = j * W + i, r = roomOf[c]; if (r < 0 && E[c] < 0.1) continue; const rm = A.rooms[r]; if ((!rm || rm.out || rm.open) && E[c] < 0.1) continue; const at = (a, b) => (a >= 0 && b >= 0 && a < W && b < H && roomOf[b * W + a] === r ? E[b * W + a] : E[c]);
+    const c = j * W + i, r = roomOf[c]; const rm = A.rooms[r]; if ((!rm || rm.out || rm.open) && E[c] < 0.5) continue; const at = (a, b) => (a >= 0 && b >= 0 && a < W && b < H && roomOf[b * W + a] === r ? E[b * W + a] : E[c]);
     for (let v = 0; v < n; v++) for (let u = 0; u < n; u++) { const fx = (u + 0.5) / n - 0.5, fy = (v + 0.5) / n - 0.5, a = fx < 0 ? -1 : 1, b = fy < 0 ? -1 : 1, x = Math.abs(fx), y = Math.abs(fy), q = E[c] * (1 - x) * (1 - y) + at(i + a, j) * x * (1 - y) + at(i, j + b) * (1 - x) * y + at(i + a, j + b) * x * y, col = C[bandOf(q)], k = ((j * n + v) * cv.width + i * n + u) * 4; D[k] = col[0]; D[k + 1] = col[1]; D[k + 2] = col[2]; D[k + 3] = 255; }
   }
   g.putImageData(im, 0, 0); const out = had || {}; out[key] = cv; pictures.set(G.E, out); return cv;

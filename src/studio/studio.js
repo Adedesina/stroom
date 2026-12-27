@@ -89,7 +89,7 @@ export class Studio {
   }
   // the colour of the bare page as it is seen now, for a panel that takes it on: one point of it, dressed as the drawing is
   page() {
-    const { ui } = this.api, own = this.night ? '#0a0f1c' : (ui.sheet || ui.in3d) && !this.api.elev && ui.look?.paper != null ? `#${ui.look.paper.toString(16).padStart(6, '0')}` : null, key = [own, this.turned, this.look].join(); if (this.pageK === key) return this.pageC;
+    const { ui } = this.api, own = this.night ? '#1a1e28' : (ui.sheet || ui.in3d) && !this.api.elev && ui.look?.paper != null ? `#${ui.look.paper.toString(16).padStart(6, '0')}` : null, key = [own, this.turned, this.look].join(); if (this.pageK === key) return this.pageC;
     const c = document.createElement('canvas'), g = c.getContext('2d'); c.width = c.height = 1; if (own) { g.fillStyle = own; g.fillRect(0, 0, 1, 1); } this.dress(c); this.pageK = key; return (this.pageC = [...g.getImageData(0, 0, 1, 1).data.slice(0, 3)]);
   }
   places() { const { ui, cv } = this.api, W = cv.clientWidth, H = cv.clientHeight; const sh = ui.sheet, d = this.dock ? this.rect(this.dock).w : 560; ui.attrAt = sh ? [W - 40, 110] : [W - 18, H - 26, W / 2 - d / 2 - 34]; ui.northAt = [W - 44, Math.min(H - (sh ? 96 : 78), ...[this.dock, this.libP].filter((p) => p && this.rect(p).w > W - 130).map((p) => this.rect(p).y - 40), H)]; ui.unmarked = this.trayK !== 'check'; }

@@ -63,6 +63,11 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
     if (!best) best = { x: T.x, z: Math.max(E.z1, T.z) + Math.max(10, (E.x1 - E.x0) * 0.7) };      // nowhere inside: before the building
     feet.set(best.x, floorAt(best.x, best.z, y) ?? y, best.z); face(T);
   }
+  // in a room somebody tapped (feet, plan): as near to that place as there is room to stand, looking the longest way
+  function near_(at) {
+    const y = ground(), ok = (x, z) => { const f = floorAt(x, z, y); if (f == null || Math.abs(f - y) > 0.3 || !headroom(x, z, f)) return null; for (let k = 0; k < 8; k++) if (near(V(x, f + 3, z), way(k * Math.PI / 4), 1.3) < Infinity || near(V(x, f + 1.2, z), way(k * Math.PI / 4), 1.1) < Infinity) return null; return V(x, f, z); };
+    for (let r = 0; r <= 12; r += 0.75) for (let k = 0; k < (r ? 16 : 1); k++) { const p = ok(at[0] + Math.cos(k * Math.PI / 8) * r, at[1] + Math.sin(k * Math.PI / 8) * r); if (!p || (r && near(V(at[0], y + 7, at[1]), V(p.x - at[0], 0, p.z - at[1]).normalize(), r) < Infinity)) continue; feet.copy(p); let best = 0; for (let j = 0; j < 24; j++) { const a = j * Math.PI / 12, l = near(V(p.x, p.y + height(), p.z), way(a), 80); if (l < Infinity && l > best) { best = l; yaw = a; } } tilt = 0; return true; } return false;
+  }
   const face = (T) => { const d = T.clone().sub(V(feet.x, feet.y + height(), feet.z)); yaw = Math.atan2(d.x, -d.z); tilt = clamp(Math.atan2(d.y, Math.hypot(d.x, d.z)), -0.35, 0.35); };
   const settle = () => { go = null; eye.set(feet.x, feet.y + height(), feet.z); place(); moved(); };
   const mine = (e) => on && !hold && !busy() && e.target === canvas;
@@ -75,7 +80,7 @@ export function createInside({ canvas, groups, ground, stairs, extent, busy, mov
   const press = (k, dt) => { if (k === 'ArrowLeft' || k === 'ArrowRight') { yaw += (k === 'ArrowLeft' ? -1 : 1) * 1.1 * dt; place(); moved(); } else if (walk((k === 'ArrowUp' ? 1 : -1) * 5 * dt)) moved(); else moved(why === 'wall' ? '' : why); };
   return {
     cam, get on() { return on; }, get wide() { return wide; }, get tall() { return tall; },
-    enter() { on = true; if (!been) choose(); been = true; settle(); },
+    enter(at = null) { on = true; if (!(at && near_(at)) && !been) choose(); been = true; settle(); },
     leave() { on = false; held.clear(); grab = go = null; },
     again() { choose(); settle(); },      // back to where one was put first
     lens(v) { wide = clamp(v, 25, 110); place(); moved(); }, eyes(v) { tall = clamp(v, 24, 120); settle(); },

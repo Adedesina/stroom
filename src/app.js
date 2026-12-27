@@ -3080,7 +3080,7 @@ function toggle3D() {
 let wasSeen = null;
 function standIn(on) {
   if (!v3d || !ui.in3d) return; v3d.busy = () => !!shapes.open; v3d.letOut = () => standIn(false); v3d.inside = (is, say) => { if (!is && wasSeen) { [ui.whole, ui.cut] = wasSeen; wasSeen = null; for (const [b, k] of [['bWhole', 'whole'], ['bCut', 'cut']]) $(b).classList.toggle('on', ui[k]); setTimeout(renderAll); } if (v3d.says !== say || !is) { v3d.says = say; studio?.sync(); } };
-  if (on) { wasSeen ||= [ui.whole, ui.cut]; ui.whole = true; ui.cut = false; $('bWhole').classList.add('on'); $('bCut').classList.remove('on'); renderAll(); } v3d.stand(on);
+  if (on) { wasSeen ||= [ui.whole, ui.cut]; ui.whole = true; ui.cut = false; $('bWhole').classList.add('on'); $('bCut').classList.remove('on'); renderAll(); } v3d.stand(on, on && ui.roomPt ? ui.roomPt.map((v) => v / 2) : null);      // in the room that is tapped, if one is. Cells of 6 in, in feet
 }
 let create3DLazy = () => null, soon3D = 'loading';      // asked for before it is there, 3D opens as soon as it is
 $('b3d').onclick = toggle3D;

@@ -5,8 +5,8 @@ import * as THREE from '../../vendor/three.module.js';
 import { sourcesOf, lightOf } from './calc.js';
 import { tintOf, isLamp } from './lamps.js';
 
-const MOST = 256, LEVELS = 8, WIDE = 1024, SKY = 0x0a0f1c, lin = (k) => { const c = new THREE.Color().setRGB(...tintOf(k), THREE.SRGBColorSpace); const m = Math.max(c.r, c.g, c.b); return [c.r, c.g, c.b].map((v) => (v / m) ** 0.22); };      // the eye gets used to the colour of a lamp: only a little of it is left
-const U = { nLamps: { value: null }, nRooms: { value: null }, nMap: { value: null }, nLv: { value: Array.from({ length: LEVELS }, () => new THREE.Vector4()) }, nLw: { value: Array.from({ length: LEVELS }, () => new THREE.Vector4()) }, nN: { value: 0 }, nExp: { value: 0.09 }, nMoon: { value: new THREE.Color(0.030, 0.038, 0.060) } };
+const MOST = 256, LEVELS = 8, WIDE = 1024, SKY = 0x1a1e28, lin = (k) => { const c = new THREE.Color().setRGB(...tintOf(k), THREE.SRGBColorSpace); const m = Math.max(c.r, c.g, c.b); return [c.r, c.g, c.b].map((v) => (v / m) ** 0.22); };      // the eye gets used to the colour of a lamp: only a little of it is left
+const U = { nLamps: { value: null }, nRooms: { value: null }, nMap: { value: null }, nLv: { value: Array.from({ length: LEVELS }, () => new THREE.Vector4()) }, nLw: { value: Array.from({ length: LEVELS }, () => new THREE.Vector4()) }, nN: { value: 0 }, nExp: { value: 0.078 }, nMoon: { value: new THREE.Color(0.0095, 0.0125, 0.0215) } };
 const DECL = `uniform sampler2D nLamps, nRooms, nMap; uniform vec4 nLv[${LEVELS}]; uniform vec4 nLw[${LEVELS}]; uniform int nN; uniform float nExp; uniform vec3 nMoon; varying vec3 vNight;
 int nRoomAt(vec3 p, vec3 N) { int l = -1; for (int i = 0; i < ${LEVELS}; i++) { if (i >= nN) break; if (p.y >= nLv[i].x - 0.6) l = i; } if (l < 0) return 0; vec4 a = nLv[l], b = nLw[l]; if (N.y > 0.1 && p.y > a.x + a.w) return int(b.w);      // on top of the roof
   ivec2 q = ivec2(floor(p.x * 2.0) - a.y, floor(p.z * 2.0) - a.z); if (q.x < 0 || q.y < 0 || q.x >= int(b.x) || q.y >= int(b.y)) return int(b.w); int n = int(b.z) + q.y * int(b.x) + q.x; return int(texelFetch(nMap, ivec2(n % ${WIDE}, n / ${WIDE}), 0).r + 0.5); }
@@ -19,11 +19,11 @@ vec3 nightOf(vec3 base, vec3 N, float flat_) {
 // what a material has to be given to stand in the night. Taken off again by undress
 const WRAP = new WeakMap();
 export function dressNight(m) {
-  if (!m || WRAP.has(m) || m.isShaderMaterial || m.isLineBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial || !(m.isMeshLambertMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return; const was = { c: m.onBeforeCompile, k: m.customProgramCacheKey }, key = was.k.call(m), own = /^toned/.test(key), lit = m.userData.lit; WRAP.set(m, was);
+  if (!m || WRAP.has(m) || m.isShaderMaterial || m.isLineBasicMaterial || m.isSpriteMaterial || m.isPointsMaterial || !(m.isMeshLambertMaterial || m.isMeshBasicMaterial || m.isMeshStandardMaterial)) return; const was = { c: m.onBeforeCompile, k: m.customProgramCacheKey }, key = was.k.call(m), own = /^toned/.test(key), pane = m.isMeshLambertMaterial && m.transparent && m.opacity > 0.3 && m.opacity < 0.9 && !own, lit = m.userData.lit; WRAP.set(m, was);
   m.onBeforeCompile = (sh, r) => { was.c?.call(m, sh, r); Object.assign(sh.uniforms, U, { nLit: { value: new THREE.Color(...(lit || [0, 0, 0])) } });
     sh.vertexShader = 'varying vec3 vNight;\n' + sh.vertexShader.replace('#include <project_vertex>', '#include <project_vertex>\n { vec4 q = vec4(transformed, 1.0);\n#ifdef USE_INSTANCING\n q = instanceMatrix * q;\n#endif\n vNight = (modelMatrix * q).xyz; }');
-    const i = sh.fragmentShader.lastIndexOf('#include <opaque_fragment>'), N = m.isMeshBasicMaterial ? 'vec3(0.0, 1.0, 0.0), 1.0' : 'inverseTransformDirection(normal, viewMatrix), 0.0'; sh.fragmentShader = `uniform vec3 nLit;\n${DECL}` + sh.fragmentShader.slice(0, i) + (lit ? 'outgoingLight = nLit;\n' : `outgoingLight = nightOf(${own ? 'min(outgoingLight, vec3(1.0))' : 'diffuseColor.rgb'}, ${N});\n`) + sh.fragmentShader.slice(i); };
-  m.customProgramCacheKey = () => `${key}|night${lit ? 'lit' : own ? '1' : '0'}`; m.needsUpdate = true;
+    const i = sh.fragmentShader.lastIndexOf('#include <opaque_fragment>'), N = m.isMeshBasicMaterial ? 'vec3(0.0, 1.0, 0.0), 1.0' : 'inverseTransformDirection(normal, viewMatrix), 0.0'; sh.fragmentShader = `uniform vec3 nLit;\n${DECL}` + sh.fragmentShader.slice(0, i) + (lit ? 'outgoingLight = nLit;\n' : pane ? '{ vec3 nn = inverseTransformDirection(normal, viewMatrix); outgoingLight = nightOf(diffuseColor.rgb, -nn, 1.0) + 0.12 * nightOf(diffuseColor.rgb, nn, 1.0); }      // a window shows what is behind it: from the street it glows, from inside it is dark\n' : `outgoingLight = nightOf(${own ? 'min(outgoingLight, vec3(1.0))' : 'diffuseColor.rgb'}, ${N});\n`) + sh.fragmentShader.slice(i); };
+  m.customProgramCacheKey = () => `${key}|night${lit ? 'lit' : pane ? 'pane' : own ? '1' : '0'}`; m.needsUpdate = true;
 }
 export function undress(m) { const w = m && WRAP.get(m); if (!w) return; WRAP.delete(m); m.onBeforeCompile = w.c; m.customProgramCacheKey = w.k; m.needsUpdate = true; }
 
