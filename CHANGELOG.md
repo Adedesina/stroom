@@ -9,7 +9,10 @@
 - **A dishwasher in a counter.** The counter runs on over it.
 - **A room under a stair reads clean on the plan.** Its floor and furniture are drawn, with one dashed line where the ceiling gets lower than 6 ft 8 in, not one for every step above.
 - **Keep the floor above over the first steps of a stair**, where there is headroom, with one button on the stair's card. Furniture and closets that fit under a stair are no longer called wrong.
+- **A shower shows how its floor falls to the drain**: four lines from its corners, on every plan.
 - **Fixed:** siding, brick and shingles had lost their lines in 3D.
+- **Fixed:** a privacy screen on a terrace no longer gets a strip of flat roof hanging in the air over it.
+- Round mirrors are round close up.
 - **Fixed:** thin white strips stood up past a stair where the wall under it was level with the stair's edge. The wall is now cut right through, and the wall behind it is one clean face.
 - **Fixed:** a heavy line ran along a wall between two floors where one floor reached a little past the other. Only the part that really stands out has a line now.
 

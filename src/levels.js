@@ -268,6 +268,13 @@ export function slabsOf(fps, wells = [], covers = fps) {
 // A wall lower than this has no roof on it: a planter, a parapet, a counter. One that is lower than its storey but taller than this still has.
 export const COVER_MIN = 72;
 export const openAbove = (s) => { const g = guardsOf(s); for (const w of Object.values(floorOf(s).walls)) if (w.height != null && w.height < COVER_MIN) g.add(w.id); return g; };
+// What of a level has a roof or a floor over it. A wall that ends lower than its level and closes no room carries none, however tall it is: a privacy screen on a terrace, a garden wall (owner, 2026-12-27: a strip of flat
+// roof hung in the air over a 6 ft screen). It closes no room when the floor without it is smaller by no more than the wall itself.
+export function underCover(s, geo, fp) {
+  const g = openAbove(s), size = (R) => Math.abs(R.reduce((a, r) => a + ringArea(r), 0)); let all = g.size ? footprint(geo, g) : fp;
+  for (const w of Object.values(floorOf(s).walls)) { const q = geo.walls.get(w.id); if (!q || w.height == null || g.has(w.id) || w.height >= (s.clearH ?? 96) - 0.5) continue; const less = footprint(geo, new Set([...g, w.id])); if (size(all) - size(less) <= (pathLength(q.P) + q.t) * q.t + 0.5) { g.add(w.id); all = less; } }
+  return all;
+}
 export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
 export function insideAny([x, y], rings) {

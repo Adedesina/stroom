@@ -267,7 +267,7 @@ const pitsAt = (l, i) => (l.lifts || []).filter((x) => x.pit && x.from === i).ma
 // is there a floor over all that the walls of this level close round?
 const lidded = () => { const up = state[ABOVE]; if (!up?.length || !A?.geo) return false; const fp = lv.footprint(A.geo); return !fp.length || lv.slabArea(difference(fp, up)) < 0.02 * lv.slabArea(fp); };
 // what a level needs a flat slab over: all of it that stands under cover, less what a pitched roof covers
-const coverOf = (s, geo, fp) => { const g = lv.openAbove(s), all = g.size ? lv.footprint(geo, g) : fp, own = roofedOver(s), open = own.length && all.length ? difference(all, own) : all, R = coverRings(geo.roofs); return R.length && BUILT ? difference(open, R).filter((r) => Math.abs(ringArea(r)) > 0.5) : open; };
+const coverOf = (s, geo, fp) => { const all = lv.underCover(s, geo, fp), own = roofedOver(s), open = own.length && all.length ? difference(all, own) : all, R = coverRings(geo.roofs); return R.length && BUILT ? difference(open, R).filter((r) => Math.abs(ringArea(r)) > 0.5) : open; };
 const opensOf = (s, geo) => enclosure(geo, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]));
 
 // ---------- levels ----------
@@ -304,7 +304,7 @@ let stack = null;
 // What a floor that is not being edited covers, kept as long as its solved walls are the same ones: an edit on Level 3 asks nothing new of Level 9
 const outlines = new WeakMap();
 function outlinesOf(s, geo) {
-  const k = JSON.stringify([geo.roofs || 0, [...lv.openAbove(s)], Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]), roofedOver(s)]), had = outlines.get(geo); if (had?.k === k) return had;
+  const k = JSON.stringify([geo.roofs || 0, [...lv.openAbove(s)], s.clearH, Object.values(s.rooms || {}).filter((t) => t.open).map((t) => [t.x, t.y]), roofedOver(s)]), had = outlines.get(geo); if (had?.k === k) return had;
   const fp = lv.footprint(geo), o = { k, fp, cover: coverOf(s, geo, fp), opens: opensOf(s, geo) }; outlines.set(geo, o); return o;
 }
 // The whole stack: every level's elevation, height, geometry and footprint, and the slabs between them.

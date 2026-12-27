@@ -107,5 +107,12 @@ sec('R11', 'a wall that ends under a stair leaves no strip on the wall behind it
   const on = r.t.filter((q) => [0, 1, 2].every((k) => Math.abs(r.v[q[k]][1] - 6) < 1e-6)), S = new Set(on.map((q) => q.s)); ok('the face behind is one face again', on.length > 0 && S.size === 1, `${[...S]}`); ok('and it is not painted as the cut', on.every((q) => !r.faces[q.s]?.cut));
   ok('the top of the cut wall is still a cut', r.t.some((q) => r.faces[q.s]?.cut && [0, 1, 2].every((k) => Math.abs(r.v[q[k]][2] - 40) < 1e-6))); }
 
+sec('R12', 'a screen that closes no room has no roof over it; the walls of a room have, however low');
+{ const { underCover } = await import('./src/levels.js'), { ringArea } = await import('./src/walls.js'), W_ = (id, x1, y1, x2, y2, more = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6, ...more }), size = (R) => Math.abs(R.reduce((q, r) => q + ringArea(r), 0));
+  const of = (h, sh) => { const st = build([W_('n', 0, 0, 24, 0, { height: h }), W_('e', 24, 0, 24, 20), W_('s', 24, 20, 0, 20), W_('w', 0, 20, 0, 0), ...(sh ? [W_('scr', 12, 20.5, 12, 30, { height: sh, thick: 2 })] : [])]), g = analyze(st).geo; return size(underCover(st, g, footprint(g))); };
+  const bare = of(null, null); for (const h of [60, 72, 84]) ok(`a screen ${h} in high on the terrace adds no roof`, near(of(null, h), bare, 0.3), `${of(null, h)} beside ${bare}`); ok('a room with one lower wall is roofed whole', near(of(80, null), bare, 0.3), `${of(80, null)}`); }
+sec('R13', 'the floor of a shower falls to its drain, and the plan says so');
+{ const { markOf } = await import('./src/marks.js'), L = [markOf(['shower', { seat: true }], 60, 36)].flat().filter((q) => q.p.length === 2 && !q.c && q.lv === 0 && q.k === 'q'); ok('four lines, from the corners toward the drain, at every zoom', L.length === 4 && new Set(L.map((q) => q.p[0].join())).size === 4, JSON.stringify(L.map((q) => q.p))); }
+
 const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__roofTests = { passes, fails, results };
 </script></body></html>
