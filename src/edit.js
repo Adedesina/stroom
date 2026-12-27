@@ -17,6 +17,7 @@ import { stairPlan } from './stairs.js';
 import { isLift } from './lifts.js';
 import { mapped as mapCase } from './casework.js';
 import { nextTo } from './liftwall.js';
+import { freshLegs } from './lighting/lamps.js';
 
 const sub = (a, b) => [a[0] - b[0], a[1] - b[1]], dot = (a, b) => a[0] * b[0] + a[1] * b[1], cross = (a, b) => a[0] * b[1] - a[1] * b[0];
 const unit = (v) => { const l = Math.hypot(v[0], v[1]) || 1; return [v[0] / l, v[1] / l]; };
@@ -155,7 +156,8 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     const nid = rid(door ? 'd' : 'n'); out.push(nid); map[id] = nid;
     ops.push(twinOf(o, door, nid, o.wall, tidy(pl.s)));
   }
-  for (const id of P.furn) { const f = s.furn[id], nid = rid('f'), { draw: R } = place(f); out.push(nid); from[nid] = [R.x + R.w / 2, R.y + R.h / 2]; const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
+  const legs = freshLegs(s, P.furn.map((id) => s.furn[id]));      // lights copied with their switch are a group of their own
+  for (const id of P.furn) { const f = legs(s.furn[id]), nid = rid('f'), { draw: R } = place(f); out.push(nid); from[nid] = [R.x + R.w / 2, R.y + R.h / 2]; const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
   ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come), ...memberCopies([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, map, P.members)], tidy(dx), tidy(dy), map, out)); for (const o of ops) if (o.t === 'addWall' && map[o.stands]) o.stands = map[o.stands];
   for (const id of P.cases) { const nid = rid('cs'); out.push(nid); const { id: _, lock, hide, ...run } = structuredClone(s.cases[id]); ops.push({ t: 'addCase', id: nid, run: { ...run, ...mapCase(run, [1, 0, 0, 1, tidy(dx), tidy(dy)]) } }); }
   // a stair, a lift or an escalator goes beside the first, as wide as it is; with walls it goes where they go
@@ -207,7 +209,8 @@ export function pasteOp(clip, at, s = null) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [], from = {};
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; if (!clip.come?.includes(w.id)) out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
   for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); map[o.id] = nid; ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make, shape: o.shape } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
-  for (const f of clip.furn) { const nid = rid('f'); out.push(nid); from[nid] = at; const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
+  const legs = s ? freshLegs(s, clip.furn) : (f) => f;
+  for (const f of clip.furn) { const nid = rid('f'); out.push(nid); from[nid] = at; const { id, lock, hide, ...rest } = legs(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   ops.push(...stairCopies(clip.stairs || [], dx, dy, out, map));
   ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come), ...memberCopies(clip.members || [], dx, dy, map, out));
   // a dormer without its roof: on the roof that is where it is put

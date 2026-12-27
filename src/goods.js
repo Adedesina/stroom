@@ -15,6 +15,7 @@ import SLEEP from './goods/sleep.js';
 import WET from './goods/wet.js';
 import SMALL from './goods/small.js';
 import PUBLIC from './goods/public.js';
+import LIGHTS from './goods/lights.js';
 
 // the materials: name, color, and glass where one looks through
 export const MATS = {
@@ -76,7 +77,7 @@ export class Build {
   line(pts, closed = false) { this.lines.push({ p: pts, c: closed }); return this; }
 }
 
-export const GOODS = [...LIVING, ...SLEEP, ...WET, ...SMALL, ...PUBLIC];
+export const GOODS = [...LIVING, ...SLEEP, ...WET, ...SMALL, ...PUBLIC, ...LIGHTS];
 const BY = new Map(GOODS.map((g) => [g.id, g])), MEMO = new Map(), empty = { parts: [], tops: [], lines: [], w: 1, d: 1, h: 1 };
 export const goodOf = (id) => BY.get(id) || null;
 export const sitsOf = (id) => BY.get(id)?.sits || 'floor';

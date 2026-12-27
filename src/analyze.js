@@ -27,6 +27,9 @@ import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
 import { openUnder } from './roofgap.js';
 import { sideSay } from './sideways.js';
+import { ceilingFor, underside } from './lighting/ceiling.js';
+import { lightAdvice } from './lighting/advice.js';
+import { isLighting } from './lighting/lamps.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, spot, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
 import { wallsOver, whoRests } from './underbeam.js';
 import { movingChecks } from './moving.js';
@@ -373,7 +376,7 @@ export function analyze(s, opts = {}) {
   // ---- furniture ----
   const furn = Object.values(s.furn).map((f) => ({ f, ...place(f) }));
   const cases = Object.values(s.cases || {}).map((c) => ({ c, id: c.id, Q: solveCase(c), k: CASES[c.kind] || CASES.closet }));
-  const tops = seatAll(furn, cases, s.clearH ?? 96);      // how high each piece stands, and on what (sits.js)
+  const clearAt = ceilingFor(s, (x, y) => rooms[roomAt(cellAt(x, y))] || null), tops = seatAll(furn, cases, clearAt);      // how high each piece stands, and on what (sits.js)
   const occ = new Int16Array(N).fill(-1);
   const checks = [];
   const add = (c) => checks.push(c);
@@ -384,7 +387,7 @@ export function analyze(s, opts = {}) {
 
   furn.forEach((p, k) => {
     const R = p.foot || p.fp, D = p.stands;
-    if (!p.flat && !p.host && !(p.z >= 48)) for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) { const c = j * W + i; if (occ[c] < 0) occ[c] = k; }
+    if (!p.flat && !p.host && !(p.z >= 48) && !(p.sits === 'wall' && p.din <= 2)) for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy); j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) { const c = j * W + i; if (occ[c] < 0) occ[c] = k; }
     const clash = p.flat ? null : furn.find((q, i) => i < k && !q.flat && meets(q.stands, D) && sameHeight(p, q));      // by their true sizes: two pieces side by side may share a 6 in square and still not touch
     p.room = rooms[roomOf[Math.min(H - 1, Math.max(0, Math.floor(p.cy) - oy)) * W + Math.min(W - 1, Math.max(0, Math.floor(p.cx) - ox))]];
     if (p.room) p.room.furn.push(p);
@@ -491,6 +494,8 @@ export function analyze(s, opts = {}) {
       }
     }
   }
+  // now that it is known what is outdoors: a light on a porch or a terrace is on the underside of what is over it
+  for (const p of furn) if (p.sits === 'ceiling' && isLighting(p.f) && p.room?.out) p.z = Math.max(0, clearAt(p) - p.def.h);
   // glass in an exterior wall gives a room its window and its daylight. Outside is off the plan, or a terrace, balcony or
   // courtyard: an outdoor space is not an indoor room because a guard runs round it
   if (open) for (const g of wins) if (g.valid && !g.blind) across(g, (ra, rb, q, a, b) => {
@@ -1053,6 +1058,12 @@ export function analyze(s, opts = {}) {
     for (const r of roofs) for (const k of eavesOf(r)) { const [a, b] = { n: [[r.x, r.y], [r.x + r.w, r.y]], s: [[r.x, r.y + r.d], [r.x + r.w, r.y + r.d]], w: [[r.x, r.y], [r.x, r.y + r.d]], e: [[r.x + r.w, r.y], [r.x + r.w, r.y + r.d]] }[k]; let on = false; for (let i = 0; i <= 24 && !on; i++) { const q = [a[0] + ((b[0] - a[0]) * i) / 24, a[1] + ((b[1] - a[1]) * i) / 24]; on = walls.some((w) => closest(centerline(w), q).d < 1.5) || roofs.some((o) => o !== r && (underAt([o], q[0], q[1], flat, 0) ?? -1) > (r.plate ?? flat) + 0.5); } if (!on) add({ key: `roofRest:${r.id}:${k}`, level: 'soft', rule: 'roofRest', msg: `Nothing stands under the ${{ n: 'upper', s: 'lower', e: 'right', w: 'left' }[k]} eave of a roof`, at: { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2 }, roof: r.id }); }
     for (const rm of rooms) { if (rm.open || rm.out || !/Bedroom|Living|Dining|Study|Office|Family/.test(rm.tag || '')) continue; let five = 0, seven = 0, any = false; for (const c of rm.cells) { const h = underAt(roofs, (c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, flat, 0); if (h != null) any = true; if ((h ?? flat) >= RULES.slopeCeil.low) five += 0.25; if ((h ?? flat) >= RULES.slopeCeil.value) seven += 0.25; } if (any && (five < RULES.slopeCeil.area || seven < RULES.slopeCeil.area / 2)) add({ key: `slopeCeil:${rm.minI + ox},${rm.minJ + oy}`, level: 'hard', rule: 'slopeCeil', msg: `${rm.name || 'A room'} has ${Math.round(five)} sf with a ceiling of 5 ft or more, ${Math.round(seven)} sf with 7 ft or more: at least ${RULES.slopeCeil.area} and ${RULES.slopeCeil.area / 2}`, at: { x: (rm.minI + rm.maxI + 1) / 2 + ox, y: (rm.minJ + rm.maxJ + 1) / 2 + oy } }); }
   }
+  // a light of a lighting plan needs something to hang on (src/lighting/)
+  for (const p of furn) { if (!isLighting(p.f) || !(p.f.leg || /^(light|switch)_/.test(p.f.sym)) || p.f.hide) continue; const at = { x: p.cx, y: p.cy }, say = (msg) => add({ key: `hangs:${p.f.id}`, level: 'soft', rule: 'hangs', msg, at, furn: p.f.id });
+    if (p.sits === 'ceiling' && !(p.room && !p.room.out && !p.room.open) && underside(s, p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2) == null && !(opts.above && (opts.aboveFp || []).reduce((n, r) => n + (inPoly([p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2], r) ? 1 : 0), 0) % 2)) say(`${p.def.name} has no ceiling or roof over it here`);
+    if (p.sits === 'wall') { const b = [[p.draw.x + p.draw.w / 2, p.draw.y], [p.draw.x + p.draw.w, p.draw.y + p.draw.h / 2], [p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h], [p.draw.x, p.draw.y + p.draw.h / 2]][((p.rot % 4) + 4) % 4], on = [...(open ? [] : shellWalls(s.shell)), ...walls].some((w) => closest(centerline(w), b).d <= wallT(w) / 2 + 0.35) || cases.some((c) => c.Q.outline?.length > 2 && (inPoly(b, c.Q.outline) || closest([...c.Q.outline, c.Q.outline[0]], b).d < 0.5)); if (!on) say(`${p.def.name} has no wall behind it any more`); }
+  }
+  if (opts.code) for (const c of lightAdvice(s, { rooms, roomOf, W, H, ox, oy, furn, doors, cases, stairs: ownSt, stairsIn: inSt }, opts)) add(c);
   // Building code is advice, and only when asked for (opts.code; the wheelchair lens asks for its own). It gets a level of its
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
   // hard and soft count geometry and design notes; counts keeps the three kinds apart.
@@ -1061,7 +1072,7 @@ export function analyze(s, opts = {}) {
   const tally = { geometry: 0, note: 0, code: 0, garden: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
-    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, cases, tops, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
+    W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, cases, tops, clearAt, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = geoNow()); }, solids,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again

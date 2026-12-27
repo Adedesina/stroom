@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom lighting tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
+<body><h1 style="font:600 18px sans-serif">Lights, switches and how much light falls where</h1><div id="sum"></div><div id="out"></div>
+<script type="module">
+// The expected numbers are worked out by hand here, from the inverse square law, never by the code under test. The rooms are labelled test data, not real buildings.
+import { OPEN_SITE, baseState, applyOp, cloneState } from './src/model.js';
+import { analyze } from './src/analyze.js';
+import { RULES, kindOf } from './src/rules.js';
+import { duplicateOp, copyOf, pasteOp, mirrorOp, rotateOp, moveOp } from './src/edit.js';
+import * as L from './src/lighting/lamps.js';
+import * as C from './src/lighting/calc.js';
+import * as Y from './src/lighting/layout.js';
+import { place } from './src/catalog.js';
+import * as hist from './src/history.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0, cur = ''; const results = {};
+const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
+const ok = (name, c, extra = '') => { c ? passes++ : (fails++, results[cur] = false); out.insertAdjacentHTML('beforeend', `<div class="${c ? 'p' : 'f'}">${c ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const build = (ops, from = baseState(OPEN_SITE)) => { const s = cloneState(from); ops.forEach((o) => applyOp(s, structuredClone(o))); return s; }, near = (a, b, e = 0.5) => Math.abs(a - b) <= e, pct = (a, b, p = 1) => Math.abs(a - b) <= Math.abs(b) * p / 100;
+const W = (id, x1, y1, x2, y2, o = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6, ...o });
+const F = (id, sym, w, d, h, x, y, o = {}) => ({ t: 'addFurn', id, type: 'block', sym, name: sym, w, d, h, x: x - (o.rot % 2 ? d : w) / 12, y: y - (o.rot % 2 ? w : d) / 12, rot: 0, ...o });      // its middle at x, y
+const CAN = (id, x, y, o) => F(id, 'light_can', 6, 6, 1, x, y, o), SW = (id, x, y, o) => F(id, 'switch_wall', 2.75, 0.5, 4.5, x, y, o);
+const ROOM = [W('n', 0, 0, 40, 0), W('e', 40, 0, 40, 32), W('s', 40, 32, 0, 32), W('w', 0, 32, 0, 0)];      // 20 by 16 ft to the middle of its walls
+const one = (I, m = 0) => ({ x: 0, y: 0, z: 0, parts: [m ? { I0: I, m, d: [0, 0, -1] } : { I }] });
+
+sec('L01', 'the straight light, by hand');
+ok('1000 candela, 8 ft straight down: 1000 / 64 = 15.6 fc', near(C.fcAt(one(1000), 0, 0, -8), 15.625, 1e-6), C.fcAt(one(1000), 0, 0, -8).toFixed(3));
+ok('at 45 degrees it is that times the cosine cubed: 5.52 fc', near(C.fcAt(one(1000), 8, 0, -8), 15.625 * Math.SQRT1_2 ** 3, 1e-6), C.fcAt(one(1000), 8, 0, -8).toFixed(3));
+ok('twice as far, a quarter of the light', near(C.fcAt(one(1000), 0, 0, -16) * 4, C.fcAt(one(1000), 0, 0, -8), 1e-9));
+ok('nothing falls on a table from below it', C.fcAt(one(1000), 0, 0, 3) === 0);
+{ const m = C.powerOf(60); ok('a 60 degree beam is half as strong 30 degrees from its middle', near(Math.cos(Math.PI / 6) ** m, 0.5, 1e-9), `power ${m.toFixed(3)}`); ok('a 120 degree beam is the plain cosine', near(C.powerOf(120), 1, 1e-9)); ok('a 90 degree beam on a floor 8 ft below is 16 ft across', near(C.beamAcross(90, 8), 16, 1e-9));
+  // all light that goes down has to land on a floor without end: the sum over the floor is the lumens
+  for (const beam of [40, 90, 120]) { const p = C.powerOf(beam), s = { x: 0, y: 0, z: 0, parts: [{ I0: C.candela(800, p), m: p, d: [0, 0, -1] }] }; let sum = 0; for (let r = 0.05; r < 400; r += 0.1) sum += C.fcAt(s, r, 0, -8) * 2 * Math.PI * r * 0.1; ok(`800 lumens in a ${beam} degree beam: what lands adds up to 800`, pct(sum, 800, 1), sum.toFixed(1)); } }
+{ let sum = 0; const s = one(1000 / (4 * Math.PI)); for (let r = 0.05; r < 3000; r += 0.1) sum += C.fcAt(s, r, 0, -8) * 2 * Math.PI * r * 0.1; ok('a bare globe of 1000 lumens sends half of them down', pct(sum, 500, 1), sum.toFixed(1)); }
+ok('the lumen method: 7560 lm, losses 0.87, 0.409 of it used, 600 sq ft: 4.48 fc (the example Revit gives)', near(C.lumenMethod({ lm: 7560, llf: 0.87, cu: 0.409, sf: 600 }), 4.483, 0.01), C.lumenMethod({ lm: 7560, llf: 0.87, cu: 0.409, sf: 600 }).toFixed(3));
+ok('what a room 10 by 10 by 8 ft sends back of 1000 lumens: 350 / (520 x 0.5) = 1.35 fc', near(C.bounced({ down: 1000, up: 0, floor: 100, walls: 320 }), 350 / 260, 1e-9), C.bounced({ down: 1000, up: 0, floor: 100, walls: 320 }).toFixed(3));
+
+sec('L02', 'a light in a room');
+{ const s = build([...ROOM, CAN('a', 20, 16, { leg: 'a', light: { lm: 1000, beam: 90 } })]), A = analyze(s), p = A.furn.find((q) => q.f.id === 'a'), S = C.sourcesOf(A)[0];
+  ok('it is on the ceiling of 8 ft', p.sits === 'ceiling' && near(p.z + p.def.h, 96, 1e-6), `${p.z}`); ok('it takes no floor and is in nobody\'s way', !A.checks.some((c) => c.furn === 'a'), JSON.stringify(A.checks.filter((c) => c.furn === 'a').map((c) => c.msg)));
+  const m = Math.log(0.5) / Math.log(Math.cos(Math.PI / 4)), lost = RULES.lampLoss.value, I0 = 1000 * lost * (m + 1) / (2 * Math.PI), h = (p.z - 30) / 12, hand = I0 / h / h, G = C.lightOf(s, A), c = (16 - A.oy) * A.W + 20 - A.ox, back = G.rooms.get(A.roomOf[c]).back, off = 0.25 * Math.SQRT2, d = Math.hypot(h, off), byHand = I0 * (h / d) ** (m + 1) / d / d;
+  ok('straight under it, 30 in up: the inverse square law', pct(G.E[c] - back, byHand, 0.5), `${(G.E[c] - back).toFixed(2)}, by hand ${byHand.toFixed(2)} (right below ${hand.toFixed(2)})`);
+  const i = 32 - A.ox, c2 = (16 - A.oy) * A.W + i, dx = 6.25, dy = 0.25, d2 = Math.hypot(dx, dy, h), I = I0 * (h / d2) ** m; ok('and 6 ft to the side', pct(G.E[c2] - back, I * (h / d2) / d2 / d2, 0.5), `${(G.E[c2] - back).toFixed(3)}, by hand ${(I * h / d2 ** 3).toFixed(3)}`);
+  const R = [...G.rooms.values()][0]; ok('the room says what is in it', R.n === 1 && R.lm === 1000 && R.fc > R.low && R.fc < R.high, JSON.stringify(R)); ok('its light is one source', !!S && S.room >= 0);
+  const dim = C.lightOf(s, A, { dim: () => 0.5 }); ok('dimmed to half, half the light', pct([...dim.rooms.values()][0].fc, R.fc / 2, 0.1)); ok('switched off, none', [...C.lightOf(s, A, { dim: () => 0 }).rooms.values()][0].fc === 0);
+  const two = build([CAN('b', 20, 16.01, { leg: 'a', light: { lm: 1000, beam: 90 } })], s); ok('two lights add up', pct([...C.lightOf(two, analyze(two)).rooms.values()][0].fc, 2 * R.fc, 0.5)); }
+{ const s = build([...ROOM, W('m', 20, 0, 20, 32), CAN('a', 10, 16, { leg: 'a' })]), A = analyze(s), G = C.lightOf(s, A), L0 = A.rooms.filter((r) => !r.open).map((r) => [r.minI, G.rooms.get(r.id).fc]).sort((a, b) => a[0] - b[0]); ok('a wall keeps the light in its room', L0[0][1] > 1 && L0[1][1] === 0, JSON.stringify(L0));
+  const t = build([{ t: 'addWin', id: 'o', wall: 'm', s: 12, width: 8, sill: 0, head: 96, fill: 'none' }], s), B = analyze(t), H = C.lightOf(t, B), at = (x, y) => H.E[(y - B.oy) * B.W + x - B.ox]; ok('through an opening it falls into the next one, and only in line with it', at(24, 16) > 0.05 && at(24, 3) < at(24, 16) / 3, `${at(24, 16).toFixed(3)} in line, ${at(24, 3).toFixed(3)} beside`);
+  const d = build([{ t: 'addDoor', id: 'd', wall: 'm', s: 12, width: 6, swing: 1, hinge: 0 }], s), D = analyze(d), K = C.lightOf(d, D); ok('a door counts as closed', D.rooms.filter((r) => !r.open).some((r) => K.rooms.get(r.id).fc === 0)); }
+
+sec('L03', 'every kind of lamp Stroom has knows its light');
+{ const { GOODS } = await import('./src/goods.js'), list = Object.values(GOODS).filter((g) => g.kind === 'Lighting' || /^light_/.test(g.id)); const none = list.filter((g) => !RULES.lamp.value[g.id]); ok(`all ${list.length} of them`, list.length > 25 && !none.length, none.map((g) => g.id).join(' '));
+  const bad = []; for (const g of list.filter((q) => RULES.lamp.value[q.id])) { const [, w, d, h] = g.sizes[0], s = build([...ROOM, F('q', g.id, w, d, h, 20, 16, {})]), A = analyze(s), S = C.sourcesOf(A), l = L.lampOf(s.furn.q), sent = S.reduce((a, q) => a + q.down + q.up, 0); if (!S.length || !pct(sent, l.lm * RULES.lampLoss.value, 0.6) || !(l.w > 0) || !(l.k >= 2200 && l.k <= 5000) || S.some((q) => !(q.z > 0 && q.z <= 8.01))) bad.push(`${g.id} ${sent.toFixed(0)} of ${l.lm} at ${S.map((q) => q.z.toFixed(1))}`); } ok('each sends out the lumens it says, from a point between floor and ceiling', !bad.length, bad.join('; '));
+  ok('a chair is no lamp', !L.isLamp({ sym: 'stool_counter' }) && !L.isLamp({ type: 'bed_king' }) && !L.isLamp({ sym: 'constructor' })); }
+
+sec('L04', 'switches and their legs');
+{ const s = build([...ROOM, CAN('a', 10, 10, { leg: 'a' }), CAN('b', 20, 10, { leg: 'a' }), CAN('c', 30, 10, { leg: 'b' }), SW('s1', 5, 0.6, { leg: 'a' }), SW('s2', 8, 0.6, { leg: 'b', sw: 'dim' })]), M = L.legsOf(s), say = (t, id) => { const m = L.legsOf(t); return L.sayText(L.sayOf(t.furn[id], m.get(t.furn[id].leg))); };
+  ok('a letter ties lights and switches together', M.get('a').lamps.length === 2 && M.get('a').switches.length === 1 && M.get('b').lamps.length === 1); ok('one switch is S, one that dims SD', say(s, 's1') === 'S' && say(s, 's2') === 'SD', `${say(s, 's1')} ${say(s, 's2')}`);
+  const t = build([SW('s3', 35, 31.4, { leg: 'a', rot: 2 })], s); ok('a second one makes both three-way', say(t, 's1') === 'S3' && say(t, 's3') === 'S3'); const u = build([SW('s4', 20, 31.4, { leg: 'a', rot: 2 })], t); ok('with a third, the one between is four-way', ['s1', 's3', 's4'].map((i) => say(u, i)).sort().join() === 'S3,S3,S4'); const v = build([{ t: 'delFurn', id: 's3' }, { t: 'delFurn', id: 's4' }], u); ok('taken away again, it is a plain switch', say(v, 's1') === 'S');
+  const A = analyze(s); ok('a switch and lights are in nobody\'s way', !A.checks.some((c) => c.furn), JSON.stringify(A.checks.filter((c) => c.furn).map((c) => c.msg))); ok('a switch is at 48 in, its middle', near(A.furn.find((p) => p.f.id === 's1').z + 2.25, 48, 0.01));
+  ok('the next letter leaves out what is there, and i, l and o', L.nextLeg(['a', 'b']) === 'c' && L.nextLeg([...'abcdefgh']) === 'j' && L.nextLeg([...'abcdefghjkmnpqrstuvwxyz']) === 'aa');
+  ok('a new light goes with the one of its kind near it', L.legFor(s, A, 'light_can', [28, 14]) === 'b' && L.legFor(s, A, 'light_bar', [28, 14]) === 'c'); const bare = build([CAN('z', 30, 28, { leg: 'k' })], s); ok('a new switch goes to the lights that have none', L.legFor(bare, analyze(bare), 'switch_wall', [2, 0.6]) === 'k');
+  const o = { id: 'up', name: 'Upper', s: build([...ROOM, SW('x', 5, 0.6, { leg: 'a', of: 'here' })]) }, N = L.legsOf(s, 'here', [o]); ok('a switch on another floor counts', L.sayText(L.sayOf(s.furn.s1, N.get('a'))) === 'S3' && N.get('a').away.length === 1); ok('and is not a leg of its own floor', !L.legsOf(o.s, 'up', [{ id: 'here', name: 'x', s }]).has('a')); }
+
+sec('L05', 'steps: set, undone, copied, turned, deleted, saved');
+{ const s = build([...ROOM, CAN('a', 10, 10, { leg: 'a' }), CAN('b', 20, 10, { leg: 'a' }), SW('s1', 5, 0.6, { leg: 'a' })]), set = build([{ t: 'setFurn', id: 'a', type: 'block', set: { light: { lm: 1200, k: 3000 }, leg: 'c' } }], s); ok('a light is set', set.furn.a.light.lm === 1200 && set.furn.a.leg === 'c' && s.furn.a.light === undefined); const back = build([{ t: 'setFurn', id: 'a', type: 'block', set: { light: null, leg: null } }], set); ok('and goes back to what its kind gives', !back.furn.a.light && !back.furn.a.leg && L.lampOf(back.furn.a).lm === RULES.lamp.value.light_can.lm);
+  const d = duplicateOp(s, ['a', 'b', 's1']), t = build(d.op ? [d.op] : [], s), legs = d.ids.map((i) => t.furn[i].leg); ok('lights copied with their switch get a letter of their own', new Set(legs).size === 1 && legs[0] !== 'a', legs.join()); const e = duplicateOp(s, ['a']), u = build([e.op], s); ok('a light copied alone stays on its switch', u.furn[e.ids[0]].leg === 'a');
+  const pst = pasteOp(copyOf(s, ['a', 'b', 's1']), [20, 24], s), v = build([pst.op], s); ok('pasted the same way', new Set(pst.ids.map((i) => v.furn[i].leg)).size === 1 && v.furn[pst.ids[0]].leg !== 'a'); const lv = pasteOp(copyOf(s, ['a', 's1']), [20, 24], build(ROOM)), w = build([lv.op], build(ROOM)); ok('on another floor it keeps its letter', w.furn[lv.ids[0]].leg === 'a');
+  for (const [n, op] of [['mirrored', mirrorOp(s, ['a', 's1'], 'x')], ['turned', rotateOp(s, ['a', 's1'], 1)], ['moved', moveOp(s, ['a', 's1'], 2, 1)]]) { const o = op.op || op, q = build([o], s); ok(`${n}, it is still the same light`, q.furn.a.leg === 'a' && q.furn.a.sym === 'light_can' && place(q.furn.a).win === 6); }
+  const g = build([{ t: 'delWall', id: 'n' }], s); ok('the wall behind a switch goes: the switch stays, and it is said', !!g.furn.s1 && analyze(g).checks.some((c) => c.rule === 'hangs' && c.furn === 's1')); ok('while the wall is there nothing is said', !analyze(s).checks.some((c) => c.rule === 'hangs')); ok('it is geometry, not code', kindOf({ rule: 'hangs' }) === 'geometry');
+  const r = JSON.parse(JSON.stringify(set)); ok('saved and opened again it is the same', JSON.stringify(cloneState(r).furn) === JSON.stringify(set.furn)); void hist; }
+
+sec('L06', 'on slopes, under eaves and on porches');
+{ const R0 = { x: -0.5, y: -0.5, w: 41, d: 33 }, G = [...ROOM, { t: 'addRoof', id: 'r', roof: { kind: 'gable', dir: 'x', pitch: 12, over: 24, rake: 8, thick: 10, ...R0 } }], z = (o, x, y, more = {}) => { const s = build([...G, F('q', 'light_soffit', 6, 6, 1, x, y, { leg: 'a', ...more })]), A = analyze(s), p = A.furn.find((q) => q.f.id === 'q'); return { top: p.z + p.def.h, say: A.checks.filter((c) => c.furn === 'q').map((c) => c.msg) }; };
+  const e = z(null, 20, -2.5), i = z(null, 20, 16), v = z(null, 20, 16, { light: { on: 'roof' } }), far = z(null, 20, -12); ok('under the eaves it sits on the soffit, below the ceiling', e.top < 96 && e.top > 60 && !e.say.length, JSON.stringify(e)); ok('inside it is on the flat ceiling', near(i.top, 96, 0.01), `${i.top}`); ok('or, where it is told to follow the roof, up under the ridge', v.top > 180, `${v.top.toFixed(1)}`); ok('out in the open there is nothing to hold it, and that is said', far.say.length === 1, far.say.join());
+  // by hand: the eaves are 24 in out; the underside of a slope of 12 in 12 falls 1 in for every inch out
+  const a = z(null, 20, -2), b = z(null, 20, -3); ok('6 in further out it is 6 in lower', near(a.top - b.top, 6, 0.05), `${a.top.toFixed(2)} ${b.top.toFixed(2)}`); const old = build([...G, F('q', 'lamp_flush', 13, 13, 4.5, 20, -2.5, {})]); ok('a lamp of an older drawing is left where it was', near(analyze(old).furn[0].z, 91.5, 0.01)); }
+
+const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__lightingTests = { passes, fails, results };
+</script></body></html>
