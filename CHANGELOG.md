@@ -1,5 +1,16 @@
 # Changelog
 
+## 27 Dec 2026 · lights
+- **A Lights tool in the bar.** Take a downlight, pendant, chandelier, fan, track, strip, sconce, bath bar, soffit light or outside wall light and click it into a room. It finds the ceiling, also a sloped one or the underside of a roof outside. Set how strong, how wide and how warm it is with three knobs.
+- **Switches.** Pick lights, take Switch and click a wall. A dashed line runs from the switch to its lights, and they share a letter. Two switches for the same lights become three-way by themselves, also when one is on another floor.
+- **Lay out.** Tap a room and Stroom offers downlights evenly apart, pendants over the island, sconces at the mirror, or a switch at the door. It is shown first and says how much light it gives. Nothing is placed until you press Use it.
+- **See the light.** A colored map of how much light falls where, with a number for every room beside what it is meant to have. Type your own aim. It says what it leaves out.
+- **At night.** The house in 3D lit by its own lamps, with every switch on, off or dimmed. Stand inside to see a room as somebody in it does. Shadows are left out.
+- **The list.** Every kind of light with its count, lumens, watts and warmth, to print beside the lighting plan or save for a spreadsheet.
+- **Advice, only when Code is on:** rooms, stairs and outside doors without a light on a switch, and lights too close to what is stored in a closet or to a tub.
+- **Lights and switches go into the IFC file** with their numbers.
+- Drawings from before open as they were. The lamps already in Furniture count as lights too.
+
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
 - **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
