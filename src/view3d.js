@@ -59,6 +59,7 @@ import { levelOfGround } from './ground.js';
 import { footOfHouse, contoursOf } from './terrain.js';
 import { leafMesh, openOf, mostOpen, touching } from './doormove.js';
 import { RULES } from './rules.js';
+import { cutaway } from './cutaway.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -243,7 +244,7 @@ const boxSegs = (x, z, w, d, y0, y1) => {
 };
 
 export function create3D(el, style = null) {      // style: the one chosen in the planner, so the first picture already has it
-  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+  const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true, stencil: true });
   const PR = Math.min(window.devicePixelRatio || 1, 2); renderer.setPixelRatio(PR);
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.VSMShadowMap;
   el.appendChild(renderer.domElement);
@@ -283,6 +284,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   Object.assign(ground.material, { transparent: false, depthWrite: false, blending: THREE.CustomBlending, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlpha }); ground.renderOrder = -1;
   const gFloor = new THREE.Group(), gFurn = new THREE.Group(), gWall = new THREE.Group(), gGuide = new THREE.Group(), gSite = new THREE.Group(), gTool = new THREE.Group();
   scene.add(gFloor, gFurn, gWall, gGuide, gSite, gTool);
+  const sec = cutaway(renderer, scene, { solid: [gFloor, gWall], loose: [gFurn] });      // the whole building cut through (cutaway.js)
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
   let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 }, near = null; const eyeV = new THREE.Vector3();
@@ -294,7 +296,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const lineMat = (hex, cls = 'crease', turn = '') => {      // turn: a line that knows its two faces. 'edge': seen unless both face away. 'curve': only where one faces the eye and the other does not
     const m = new THREE.ShaderMaterial({
       uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
-      vertexShader: `uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
+      clipping: true, vertexShader: `#include <clipping_planes_pars_vertex>
+        uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
         void main(){ vec4 va = modelViewMatrix*vec4(iA,1.0), vb = modelViewMatrix*vec4(iB,1.0); bool eye = projectionMatrix[2][3] < -0.5; vec3 to = eye ? -0.5*(va.xyz+vb.xyz) : vec3(0.0,0.0,1.0);      // eye: seen from a place (inside.js), not from far away
           if (eye) { float n = -0.16; if (va.z > n && vb.z > n) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; } if (va.z > n) va = mix(va, vb, (n-va.z)/(vb.z-va.z)); else if (vb.z > n) vb = mix(vb, va, (n-vb.z)/(va.z-vb.z)); }
           ${turn ? `float za = dot((modelViewMatrix*vec4(nA,0.0)).xyz, to), zb = dot((modelViewMatrix*vec4(nB,0.0)).xyz, to); if (${turn === 'edge' ? 'max(za, zb) < 1e-4' : 'za * zb > 0.0'}) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''} vec4 a = projectionMatrix*va; vec4 b = projectionMatrix*vb;
@@ -304,8 +307,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
           // would be several feet with a large site loaded, and the walls would show through the roof
           // The surfaces are set back too, by up to 1.42 px of real distance and never over 0.2 ft (backK below). The two together stay under the way through a 4½ in wall, or what stands behind it (shelves) shows through when you zoom out
           float px1 = 2.0/(projectionMatrix[1][1]*uRes.y), lift = clamp(1.5*px1, 0.05, max(0.05, 0.4 - min(1.42*px1, 0.2))) * abs(projectionMatrix[2][2]);
-          float z = mix(a.z/a.w, b.z/b.w, t) - min(lift, 0.0004); if (eye) { vec2 d2 = -vec2(va.z, vb.z), l2 = min(min(vec2(0.02) + d2*3.0/(projectionMatrix[1][1]*uRes.y), vec2(0.5)), d2*0.3); vec2 q = -projectionMatrix[2][2] + projectionMatrix[3][2]/(d2-l2); z = mix(q.x, q.y, t); } gl_Position = vec4(px*2.0/uRes, z, 1.0); }`,
-      fragmentShader: `uniform vec3 uColor; void main(){ gl_FragColor = vec4(uColor, 1.0); }`,
+          float z = mix(a.z/a.w, b.z/b.w, t) - min(lift, 0.0004); if (eye) { vec2 d2 = -vec2(va.z, vb.z), l2 = min(min(vec2(0.02) + d2*3.0/(projectionMatrix[1][1]*uRes.y), vec2(0.5)), d2*0.3); vec2 q = -projectionMatrix[2][2] + projectionMatrix[3][2]/(d2-l2); z = mix(q.x, q.y, t); } gl_Position = vec4(px*2.0/uRes, z, 1.0);
+          vec4 mvPosition = mix(va, vb, t);
+          #include <clipping_planes_vertex>
+        }`,
+      fragmentShader: `#include <clipping_planes_pars_fragment>
+        uniform vec3 uColor; void main(){
+          #include <clipping_planes_fragment>
+          gl_FragColor = vec4(uColor, 1.0); }`,
     });
     m.userData.w = LINE_PX[cls];
     lineMats.push(m); return m;
@@ -423,14 +432,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
       // siding, brick and paint: the same solid, each face in what it wears. While it is seen through (Simulate) it is plain
-      const worn = !thinM && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
+      const worn = !thinM && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}`, () => dress(m, LA.geo, fpOf(LA)).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = mesh.userData.shell = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
       const Fr = framingOf(st), hollow = [...Fr.pockets.filter((p) => p.inside), ...Fr.ends].map((p) => p.mesh);
       if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) { m.hollow = hollow; m.trim = Fr.ends.map((p) => p.deep); } wear(m); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
       else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}|${K?.fit?.key || ''}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => piecesOf(LA.geo, id, clearIn, K?.fit).map((m) => [K ? K.piece(m, id) : m, id]))) });
       if (prisms.some((p) => p.part === 'glass' || p.part === 'mull')) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `fill${clearIn}|${K ? K.cuts.map((c) => c.id) : ''}|${K?.fit?.key || ''}`, own: K, make: () => gathered(fillOf(LA.geo, clearIn, K?.fit).map((p) => [K ? K.piece(p.mesh, p.id) : p.mesh, p.id])) });
       // a painted wall that is picked keeps its paint, tinted like all that is picked, so that a colour shows while it is chosen
       const mine = one && worn && active ? [...LA.geo.walls.values()].filter((g) => isSel(g.id) && g.w?.look).map((g) => g.id) : [];
-      for (const id of mine) for (const p of piecesOf(LA.geo, id, clearIn, K?.fit)) { const m = cut4(K ? K.piece(p, id) : p).m; if (m.t.length) for (const { look, mesh } of dress(m, LA.geo, fpOf(LA))) { const f = look && FACES[look.face], q = new THREE.Mesh(lifted([builtGeometry(mesh)], y)[0], look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null, true) : selM); q.castShadow = q.receiveShadow = true; gWall.add(q); } }
+      for (const id of mine) for (const p of piecesOf(LA.geo, id, clearIn, K?.fit)) { const m = cut4(K ? K.piece(p, id) : p).m; if (m.t.length) for (const { look, mesh } of dress(m, LA.geo, fpOf(LA))) { const f = look && FACES[look.face], q = new THREE.Mesh(lifted([builtGeometry(mesh)], y)[0], look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null, true) : selM); q.castShadow = q.receiveShadow = q.userData.shell = true; gWall.add(q); } }
       // a wall that is cut: its glass and frames less the cut, and itself when it is picked or while the whole solid is not ready
       const open = K ? new Set([...LA.geo.walls.keys()].filter((id) => K.changed(id))) : null;
       if (open?.size) { for (const id of open) if (!one || (active && isSel(id) && !mine.includes(id))) for (const m of piecesOf(LA.geo, id, clearIn, K.fit).map((q) => K.piece(q, id))) solid(cut4(m).m, active && isSel(id) ? selM : wallM); for (const p of fillOf(LA.geo, clearIn, K.fit)) if (open.has(p.id)) solid(cut4(K.piece(p.mesh, p.id)).m, p.mat === 'glass' ? glassM : mullM, p.mat === 'glass' ? null : 'opening'); }
@@ -798,7 +807,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (arrow) arrow.fit(); layout();
     if (shot) { if (shot.ms) shot.u = Math.min(1, (performance.now() - shot.t0) / shot.ms); aimShot(shot.ms ? shot.u * shot.u * (3 - 2 * shot.u) : shot.u); if (shot.ms && shot.u === 1) { const { done } = shot; shot.ms = 0; shot.done = null; done(true); } }
     else if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving);
-    renderer.render(scene, c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
+    sec.draw(c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
@@ -866,6 +875,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // the stairs of this level, the picked one first, then the longest
     stairs: () => { const sel = last?.[3], L = (last?.[1]?.stairs || []).filter((p) => !p.lift && p.path?.length > 1); return L.sort((a, b) => (sel?.has?.(b.id) ? 1 : 0) - (sel?.has?.(a.id) ? 1 : 0) || b.n - a.n).map((p) => { const [a, b] = p.path, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, X = p.path.map((q) => q[0]), Z = p.path.map((q) => q[1]), mid = (Q) => (Math.min(...Q) + Math.max(...Q)) / 2; return { foot: new THREE.Vector3(a[0] * FT, toolY, a[1] * FT), way: new THREE.Vector3((b[0] - a[0]) / l, 0, (b[1] - a[1]) / l), mid: new THREE.Vector3(mid(X) * FT, toolY + p.rise / 24, mid(Z) * FT) }; }); },
   });
+  const LOOK = { up: [0, 1], right: [-1, 0], down: [0, -1], left: [1, 0] };      // towards the eye, in plan
   const lens = () => (inside.on && !kept ? inside.cam : camera);
   const api = {
     ...tool,
@@ -890,6 +900,16 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
       camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
     },
+    // the building cut through from top to bottom, seen square on. o: { look: 'up' | 'right' | 'down' | 'left' as on the plan, at: where, in feet of the plan }; null: as it was. Moving the cut leaves the eye where it is
+    section(o) {
+      const was = sec.at; endShot(); if (inside.on) this.stand(false); if (!o || !extent) { sec.set(null); if (was && kept) { eyeY = was.eyeY; controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); kept = null; lockIso(iso); } bump(); return null; }
+      exTarget = ex = exV = 0; const { x0, x1, z0, z1, top } = extent, n = LOOK[o.look] || LOOK.up, side = !!n[0], a = side ? x0 : z0, b = side ? x1 : z1, at = Math.max(a, Math.min(b, o.at ?? (a + b) / 2));
+      sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.72), earth: labMix(L0.poche, L0.surfLit, 0.8), ground: o.ground || 0, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
+      if (was?.look !== o.look) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null; controls.enableDamping = false; const d = camera.position.distanceTo(controls.target), wide = side ? z1 - z0 : x1 - x0; eyeY = top / 2 - top * 0.12; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
+        camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.8) / wide, ((camera.top - camera.bottom) * 0.52) / top); camera.updateProjectionMatrix(); controls.update(); }
+      setWidths(); bump(); return { ...sec.at };
+    },
+    sectioned: () => (sec.at ? { ...sec.at } : null),
     // where the camera looks from now, in film()'s own degrees
     from() { const p = camera.position, t = controls.target, x = p.x - t.x, y = p.y - t.y, z = p.z - t.z; return { from: Math.atan2(x, z) * 180 / Math.PI, tilt: Math.max(10, Math.min(80, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI)) }; },
     // film(what, { from, turn, tilt, fill, size }): degrees, how much of the picture it fills, and the picture's own size in pixels if not the window's. It is framed for the whole turn at once,
@@ -934,7 +954,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
       // the picture goes to the building: what is empty round it is left out, where all of the building is in view
       let near = null; if (extent && bounds && !extent.lot && !extent.bare && this.whole()) { camera.updateMatrixWorld(); const { x0, x1, z0, z1 } = bounds, { top } = extent, P = [x0, x1].flatMap((X) => [z0, z1].flatMap((Z) => [0, top].map((Y) => { const v = new THREE.Vector3(X, Y, Z).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; }))), a = [0, 1].map((k) => Math.min(...P.map((p) => p[k]))), b = [0, 1].map((k) => Math.max(...P.map((p) => p[k]))), k = Math.max((b[0] - a[0]) / w, (b[1] - a[1]) / h) * 1.5; if (k > 0.05 && k < 0.95) { near = [w * k, h * k]; camera.setViewOffset(w, h, (a[0] + b[0]) / 2 - near[0] / 2, (a[1] + b[1]) / 2 - near[1] / 2, near[0], near[1]); camera.updateProjectionMatrix(); } }
-      layout(); inside.frame(); shade.look(); renderer.render(scene, lens()); if (near) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+      layout(); inside.frame(); shade.look(); sec.draw(lens()); if (near) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
       x.drawImage(renderer.domElement, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);

@@ -4519,6 +4519,25 @@ def _(a):
         o[k] = len(L) == 1 and bool(L[0].get('bulge')) and all(L[0].get(q) == v for q, v in more.items()) and (k != 'painted' or 'kind' not in L[0])
     return all(o.values()), f'{o}'
 
+@test('CS01', 'A section through the whole building: every wall it cuts is filled black, as thick as it is, plain or faced with brick; the room between them is not; the cut moves with the knob, turns to look the other way, and the view is as it was when it is put off')
+def _(a):
+    a.reset(ROOM + [W('m', (16, 0), (16, 32), look={'face': 'brick', 'color': '#b5654a', 'course': 2.67, 'trim': None, 'casing': 4})]); in3(a); a.w(500); o = {}
+    eye = "(() => { const v = __rg.v3d || __rg.studio.api.v3d; return [v.toClient([0, 0, 0]), v.toClient([240, 192, 108])].flat().map(Math.round); })()"; was = a.ev(eye); on = lambda: a.ev('__rg.studio.api.v3d.sectioned()')
+    def black(axis, h=4.5):
+        """stretches of black along the cut, in feet, at h feet up"""
+        c = on()['at']; pt = lambda t: a.ev(f"__rg.studio.api.v3d.toClient({[t * 12, c * 12, h * 12] if axis == 'x' else [c * 12, t * 12, h * 12]})"); a.w(500); (x0, y0), (x1, _) = pt(0), pt(10); s = (x1 - x0) / 10; R = []; shade = a.ev("""async ([src, x0, y, s]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth, d = g.getImageData(0, Math.round(y * k), i.width, 1).data; return Array.from({ length: 3200 }, (_, n) => { const p = Math.round((x0 + (n / 100 - 3) * s) * k) * 4; return (d[p] + d[p + 1] + d[p + 2]) / 3; }); }""", [base64.b64encode(a.p.screenshot()).decode(), x0, y0, s])
+        for i in range(-300, 2900):
+            t = i / 100
+            if shade[i + 300] < 45:
+                if R and t - R[-1][1] < 0.03: R[-1][1] = t
+                else: R.append([t, t])
+        return [[round((p + q) / 2, 1), round(q - p, 2)] for p, q in R if q - p > 0.1]
+    a.p.locator('[data-k=section]').click(); a.w(900); L = black('x'); a.shot('CS01'); o['three walls black, each about as thick as it is, nothing else'] = [q[0] for q in L] == [0, 8, 20] and all(0.3 < q[1] < 0.65 for q in L); one = on()['at']
+    a.p.locator('.kn[aria-label="Cut at"]').focus(); [a.key('ArrowRight') for _ in range(4)]; a.w(400); o['the knob moves the cut'] = abs(on()['at'] - one - 1) < 0.01
+    a.p.locator('.tx[data-k=right]').click(); a.w(900); M = black('y'); o['turned: the two outside walls'] = [q[0] for q in M] == [0, 16]
+    a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
+    return all(o.values()), f'{o}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
+
 @test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
 def t(a):
     o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); names = lambda: a.p.locator('.ag').evaluate_all('L => L.map((e) => e.dataset.tip)')

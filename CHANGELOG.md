@@ -1,6 +1,7 @@
 # Changelog
 
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
+- **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.
 - **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
 - **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
 - **Tall flat heads over doors and windows**, with a thin cap on top: Capped head, on the card of an opening.
