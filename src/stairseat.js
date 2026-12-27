@@ -16,10 +16,16 @@ function flightsOf(st) {
   const F = st.runs.map((r) => { const d = r.d || 0, w = add([U[0] * Math.cos(d), U[1] * Math.cos(d)], V, Math.sin(d)), L = r.line ? r.line.pts.at(-1)[0] : (r.n - 1) * st.tread / CELL; return { s: add(add([st.x, st.y], U, r.a), V, r.b), w, v: [-w[1], w[0]], L }; });
   return F.map((f, k) => ({ ...f, from: k && dot(F[k - 1].w, f.w) < 0.999 ? -W : 0, to: f.L + (F[k + 1] && dot(F[k + 1].w, f.w) < 0.999 ? W : 0) }));
 }
+// the outline of a stair, or null where it cannot be made. It is the same wherever the stair stands, so it is worked out once and slid along: while a stair is drawn the same one is asked for at every move of the pointer
+const OUT = new Map();
+function outlineOf(st, rise, slab) {
+  const key = JSON.stringify([rise, slab, { ...st, id: 0, x: 0, y: 0 }]); let R = OUT.get(key); if (R === undefined) { const pl = stairPlan({ ...st, x: 0, y: 0 }, rise, slab); R = pl.say ? null : pl.outline; if (OUT.size >= 60) OUT.delete(OUT.keys().next().value); OUT.set(key, R); }
+  return R && R.map((p) => [p[0] + st.x, p[1] + st.y]);
+}
 // what a stair with sides or strings of its own takes up beyond its steps, left and right (cells)
 function beyond(st, rise, slab) {
-  if (!st.build) return [0, 0]; const h = st.width / CELL / 2, pl = stairPlan({ ...st, a: 0, x: 0, y: 0, runs: [{ a: 0, b: 0, d: 0, n: 8 }] }, rise, slab); if (pl.say) return null;
-  const Y = pl.outline.filter((p) => p[0] > -0.01).map((p) => p[1]); return [Math.max(0, -Math.min(...Y) - h), Math.max(0, Math.max(...Y) - h)];
+  if (!st.build) return [0, 0]; const h = st.width / CELL / 2, R = outlineOf({ ...st, a: 0, x: 0, y: 0, runs: [{ a: 0, b: 0, d: 0, n: 8 }] }, rise, slab); if (!R) return null;
+  const Y = R.filter((p) => p[0] > -0.01).map((p) => p[1]); return [Math.max(0, -Math.min(...Y) - h), Math.max(0, Math.max(...Y) - h)];
 }
 // the nearest face on each side of a strip that runs along f, from lo to hi across it: { l, r } as places across, or none
 function facesBy(state, geo, f, lo, hi, reach) {
@@ -38,8 +44,8 @@ function wider(st, F, d) {
   return st.runs.map((r, k) => { if (k) { const p = F[k - 1], f = F[k], c = dot(p.w, f.w), z = Math.sign(p.w[0] * f.w[1] - p.w[1] * f.w[0]); if (Math.abs(c) < 1e-6) go = add(add(go, p.w, d / 2), p.v, z * d / 2); else if (c < -0.999) go = add(go, p.v, Math.sign(dot(add(f.s, p.s, -1), p.v)) * d); } return k ? { ...r, a: r6(r.a + dot(go, U)), b: r6(r.b + dot(go, V)) } : { ...r }; });
 }
 // the walls a stair is to keep out of: all but those that go across under it, far from any edge of it that runs their way
-function besides(state, geo, pl, reach) {
-  const O = pl.outline, out = []; for (const [id, g] of geo.walls) {
+function besides(state, geo, O, reach) {
+  const out = []; if (!O) return out; for (const [id, g] of geo.walls) {
     if (state.walls?.[id]?.height != null && state.walls[id].height < LOW) continue; const P = g.P, a = P[0], b = P[P.length - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, d = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], n = [-d[1], d[0]], y = dot(a, n);
     const by = O.some((p, i) => { const q = O[(i + 1) % O.length], m = Math.hypot(q[0] - p[0], q[1] - p[1]); return m > 0.5 && same([(q[0] - p[0]) / m, (q[1] - p[1]) / m], d) && Math.abs(dot(p, n) - y) <= reach + g.t / 2 && Math.min(Math.max(dot(p, d), dot(q, d)), Math.max(dot(a, d), dot(b, d))) > Math.max(Math.min(dot(p, d), dot(q, d)), Math.min(dot(a, d), dot(b, d))); });
     if (by || overlapArea(g.rings, O) < 0.02) out.push(...g.rings); } return out;
@@ -56,7 +62,7 @@ export function wallSeat(state, geo, st0, rise, slab, { slide = false, reach = R
   // two flights side by side: the landing they turn on has an end, and a wall may stand there
   const endOf = () => { const f = F.find((x) => x.to > x.L); if (!f) return null; const s = strip(f.w), sg = Math.sign(dot(f.w, s.z.w)), w = [f.w[1], -f.w[0]], A = [s.lo, s.hi].map((y) => dot(add(add(s.z.s, s.z.v, y), f.s, -1), w)); return sg ? { z: { s: f.s, w, v: f.w, L: 0, from: Math.min(...A), to: Math.max(...A) }, lo: -1e9, hi: f.to + Math.max(...G) } : null; };
   // every way to stand it there is tried, and the one kept that leaves least of it in the walls beside it; of two as good the one that touches more of them, then the one that moves it less
-  const W = besides(state, geo, stairPlan(st, rise, slab), R), sum = () => { const pl = stairPlan(st, rise, slab); return pl.say ? Infinity : overlapArea(W, pl.outline); }, keep = () => [st, F], back = (k) => { [st, F] = k; };
+  const W = besides(state, geo, outlineOf(st, rise, slab), R), sum = () => { const O = outlineOf(st, rise, slab); return O ? overlapArea(W, O) : Infinity; }, keep = () => [st, F], back = (k) => { [st, F] = k; };
   const move = (z, d) => { st = { ...st, x: r6(st.x + z.v[0] * d), y: r6(st.y + z.v[1] * d) }; F = flightsOf(st); }, zero = keep(), done = [];
   const turnedTo = [-first.w[1], first.w[0]], stripOn = (ax) => strip(ax) || (ax === turnedTo ? endOf() : null);
   // the ways to stand it on one axis: against either wall, or between both with the room there is
