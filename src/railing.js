@@ -51,6 +51,12 @@ export function railPieces(g, all, h) {
   }
   return out;
 }
+// the same from above, for the plan: its handrail and its posts, as rings in cells
+const plans = new WeakMap();
+export function railPlan(g, all) {
+  if (plans.has(g)) return plans.get(g); const L = railPieces(g, all, 42), top = Math.max(0, ...L.map((q) => Math.max(...q.v.map((p) => p[2])))), r = { rail: [], posts: [] };
+  for (const q of L) { const lo = Math.min(...q.v.map((p) => p[2])), hi = Math.max(...q.v.map((p) => p[2])); if (hi > top - 1e-6 && lo > 1) { const A = [], B = []; for (let i = 0; i < q.v.length; i += 4) { A.push(q.v[i].slice(0, 2)); B.push(q.v[i + 1].slice(0, 2)); } r.rail.push([...A, ...B.reverse()]); } else if (lo < 1e-6) r.posts.push(q.v.slice(0, 4).map((p) => p.slice(0, 2))); } plans.set(g, r); return r;
+}
 // the same as one piece for each part, for the views
 export function railDrawn(g, all, h, top) {
   const by = {}; for (const q of railPieces(g, all, h)) { const back = volume(q) < 0, m = (by[q.part] ||= { v: [], t: [], edges: [] }), n = m.v.length; m.v.push(...q.v); q.t.forEach((t) => { const r = (back ? [t[0], t[2], t[1]] : t).map((k) => k + n); r.s = m.t.length + 1; m.t.push(r); }); m.edges.push(...q.edges); }

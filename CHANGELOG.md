@@ -1,11 +1,15 @@
 # Changelog
 
-## 27 Dec 2026 · railings, outside steps, hills and contour lines
+## 27 Dec 2026 · railings, outside steps, fences, and the real height of your land
 - **Real railings.** In the Wall tray pick Railing, then Bars, Cables, Slats, Glass or Solid. Straight or curved, in plan, square on and in 3D. Close one off against the outside of the house and the space inside it is a terrace.
 - **Steps from a door down to the ground.** In Garden pick Steps and click a door that leads outside, or a gap in a terrace railing. Stroom works out how many steps it takes. Set the width, the landing, the tread and the railing on the card. Move the door and the steps go with it.
 - **Hills, hollows, slopes and level areas.** In Garden pick Hill and drag from its middle outward, or pick Slope and drag from high to low. Type how high. The plan shows contour lines with their heights, and lawns, paving, streets and trees follow the land.
 - **Ground below the floor.** Type how far the ground lies below the ground floor, right above the tiles. The house gets a base that reaches down to the land, also on a slope.
-- The land is what you draw. It is not a survey, and the card says so. The earth itself is not in an IFC file yet.
+- **The real ground of your lot.** With an address set, pick Heights in Garden. Stroom fetches the measured heights (USGS, United States only), lays them under your house and draws the contour lines. Hills and slopes you draw go on top of them. It is measured from the air, not a survey, and the card says so.
+- **Fences.** In Garden pick Fence and drag or click along it; it catches on the corners of your lot. Wire mesh in a frame, bars, boards or slats, as high as you type, in four finishes. Click a fence to put a gate in it. It follows the land.
+- **Steps also start at a curved wall, and upstairs.** From a door on an upper floor they run down to the ground as it lies there.
+- **A railing on the plan looks like a railing**: its handrail and posts, not a black wall.
+- **More in the IFC file:** the land, fences, outside steps, and railings with their real bars, cables and glass.
 - **Fixed:** the edges of the floors showed as thin lines and bands on the outside of the walls.
 
 ## 27 Dec 2026 · push a door into its wall

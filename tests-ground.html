@@ -1,18 +1,25 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>Stroom land, steps and railing tests</title>
 <style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
-<body><h1 style="font:600 18px sans-serif">Land, steps and railing tests (G01–G07)</h1><div id="sum"></div><div id="out"></div>
+<body><h1 style="font:600 18px sans-serif">Land, steps and railing tests (G01–G12)</h1><div id="sum"></div><div id="out"></div>
 <script type="module">
 // LABELLED TEST DATA: a plain box of a house on land drawn by hand; none of it is a real place.
 import { OPEN_SITE, baseState, applyOp } from './src/model.js';
 import { analyze } from './src/analyze.js';
 import { hillOp, fallOp, offer, part, MAKE } from './src/groundtool.js';
 import { landOf, waysDown } from './src/ground.js';
-import { formOf, groundAt, contoursOf, footOfHouse } from './src/terrain.js';
+import { formOf, groundAt, contoursOf, footOfHouse, UNDER } from './src/terrain.js';
 import { grounded } from './src/groundbody.js';
 import { settleBeds, beds } from './src/groundfollow.js';
 import { railOf, railPieces, RAILS } from './src/railing.js';
 import { boxOf } from './src/walls.js';
+import { fenceOp, gateOp } from './src/groundtool.js';
+import { fenceOf, fenceMesh, onFence, FENCES } from './src/fence.js';
+import { heightsOf, evened, realGround } from './src/landheights.js';
+import { siteIs } from './src/standing.js';
+import { toPlan } from './src/site.js';
+import { within } from './src/rings.js';
+import { stepsOf } from './src/steps.js';
 
 const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {}; let cur = '';
 const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
@@ -66,6 +73,41 @@ for (const rail of Object.keys(RAILS)) for (const bent of [false, true]) { const
 
 for (const rail of ['bars', 'cables', 'slats', 'glass']) for (const bent of [false, true]) { const s = make(W('g', 50, 0, 80, 0, { kind: 'guard', h: 42, rail, ...(bent ? { bulge: 0.4 } : {}) }), { t: 'addWin', id: 'gap', wall: 'g', s: 10, width: 8, sill: 0, head: 42, fill: 'none' }), g = analyze(s).geo, P = railPieces(g.walls.get('g'), g.walls, 42), o = g.walls.get('g').openings[0].of, m = o.mid, near_ = P.flatMap((q) => q.t.map((t) => t.reduce((a, k) => [a[0] + q.v[k][0] / 3, a[1] + q.v[k][1] / 3], [0, 0]))).filter((p) => Math.hypot(p[0] - m[0], p[1] - m[1]) < 3); ok(`${RAILS[rail]}${bent ? ', curved' : ''}: a gap in it is open, from the floor all the way up`, near_.length === 0, `${near_.length}`); }
 
+sec('G08', 'steps at a door in a curved wall');
+for (const bulge of [0.35, -0.35]) for (const s0 of [18, 6]) { const s = make(low(36), W('s', 40, 30, 0, 30, { bulge }), { ...DOOR, s: s0 }), w = waysDown(s).find((x) => x.door === 'd'), n = `${bulge > 0 ? 'one way' : 'the other way'}, ${s0 === 18 ? 'in the middle' : 'near its end'}`; ok(`bent ${n}: the door leads outside`, !!w); if (!w) continue;
+  const o = offer(s, 'steps', { x: w.at[0] + w.n[0], y: w.at[1] + w.n[1] }, 'st', {}); ok(`bent ${n}: steps are offered`, !!o.op, o.no || ''); if (!o.op) continue; applyOp(s, o.op); const q = landOf(s).by.get('st'); ok(`bent ${n}: they go down 3 ft`, q?.steps.n === 6 && near(q.steps.drop, 36), `${q?.steps.n}`);
+  // right at the wall no spot in front of the landing is left open: from its left to its right, a hair off the face, either the house or the landing is there
+  const T = q.steps, H = landOf(s).house, open = []; for (let a = -T.wide / 2 + 1; a < T.wide / 2; a += 2) { const f = T.face(a); for (const d of [0.3, 1, 3]) if (!within(q.rings, T.to(a, f + d)) && !within(H, T.to(a, f + d))) open.push([a, d]); } ok(`bent ${n}: no gap between the wall and the landing`, open.length === 0, JSON.stringify(open.slice(0, 3)));
+  const B = bodies(s).filter((b) => b.ground === 'steps'); ok(`bent ${n}: every solid of it is whole`, B.length > 1 && B.every((b) => whole(b.mesh))); applyOp(s, { t: 'setDoor', id: 'd', set: { s: s0 + 2 } }); }
+
+sec('G09', 'a fence');
+for (const kind of Object.keys(FENCES)) { const s = make(low(36), fallOp('f', [0, 60], [40, 60], 48)); applyOp(s, fenceOp('fe', [[-10, 50], [50, 50], [50, 80]], { kind, tall: 48, mat: 'white' })); const q = landOf(s).by.get('fe'), F = q?.fence, n = FENCES[kind].n, b = { mesh: fenceMesh(F, formOf(s).at, 'fe') }; ok(`${n}: as long as it was drawn`, near(F.L, 90 * 6, 0.1), `${F.L}`); ok(`${n}: every part is whole`, whole(b.mesh)); { const L = bodies(s).filter((x) => x.ground === 'fence'); ok(`${n}: the 3D view shows all of it`, L.reduce((m, x) => m + x.mesh.t.length, 0) === b.mesh.t.length); } ok(`${n}: no two posts further apart than they may be`, F.runs.every((r) => r.b - r.a <= F.K.bay * 1.03));
+  const g = formOf(s), hi = Math.max(...b.mesh.v.map((p) => p[2] - g.at([p[0] / 6, p[1] / 6]))), lo = Math.min(...b.mesh.v.map((p) => p[2] - g.at([p[0] / 6, p[1] / 6]))); ok(`${n}: on a slope it stays 4 ft high all along`, hi < 48 + 9 && hi > 47 && lo > -20, `${lo.toFixed(1)} to ${hi.toFixed(1)}`); }
+{ const s = make(low(12)), room = analyze(s).rooms.length; applyOp(s, fenceOp('fe', [[60, 0], [60, 40], [100, 40], [100, 0], [60, 0]])); ok('closed all round it makes no room', analyze(s).rooms.length === room); ok('and no terrace: the steps still find only the doors of the house', waysDown(s).length === 0); const F = () => fenceOf(s.shapes.fe); ok('closed, its first post stands once', F().shut && F().posts.length === F().runs.length, `${F().posts.length} ${F().runs.length}`);
+  const g = gateOp(s.shapes.fe, [80, 40.5]); ok('a click on it offers a gate', !!g.op && /gate here/i.test(g.note)); applyOp(s, g.op); ok('the gate is there, 3 ft 6 in wide', F().gates.length === 1 && near(F().gates[0].wide, 42) && F().runs.filter((r) => r.gate).length === 1); const m = fenceMesh(F(), () => 0, 'fe'); ok('with it every part is whole', whole(m)); ok('a click on the gate takes it away', gateOp(s.shapes.fe, [80, 40]).op.set.ground.gates.length === 0); const c = gateOp(s.shapes.fe, [60.2, 0.5]); ok('at a corner it moves in beside the corner', !!c.op); applyOp(s, c.op); ok('and leaves room for its post', F().gates.every((q) => q.a >= -1e-6 && q.b <= F().L + 1e-6));
+  const P = s.shapes.fe.profile.pts, before = F().L; applyOp(s, { t: 'setShape', id: 'fe', set: { profile: { pts: P.map((p, i) => (i === 2 ? { p: [p.p[0] + 60, p.p[1]] } : p)) } } }); ok('a corner pulled takes the fence along', F().L > before + 40, `${before} ${F().L}`); ok('it is still 4 in wide', near(Math.hypot(...[0, 1].map((k) => s.shapes.fe.profile.pts[1].p[k] - s.shapes.fe.profile.pts.at(-2).p[k])), 4 * Math.SQRT2, 3)); const d = offer(s, 'fence', { x: 150, y: 150 }, 'z', {}); ok('on bare ground it says how to begin', !d.op && !!d.no); }
+
+sec('G10', 'the real heights of a lot');
+{ // LABELLED TEST DATA: a plane that falls 10 cm for every metre to the north, and a dome
+  const n = 40, r = 40, step = (2 * r) / n, z = []; for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const north = r - (j + 0.5) * step; z.push(20 - north * 0.1); } const lay = (place, north) => { const T = toPlan({ w: 40, h: 30 }, place, north); return { origin: { lat: 1, lon: 2 }, key: `here|${place.x},${place.y}|${north}`, T, lot: { P: [[-60, -60], [100, -60], [100, 90], [-60, 90]] } }; }; let S = lay({ x: 0, y: 0 }, 0); siteIs(() => S);
+  const s = make(low(12)); applyOp(s, realGround('r', { n, r, z, source: 'test' }, S, [20, 15])); const m = 1 / 0.1524; ok('in the middle of the house the ground lies where it was typed', near(groundAt(s, [20, 15]), -12, 0.5), `${groundAt(s, [20, 15])}`); ok('10 m to the north it lies 1 m lower', near(groundAt(s, [20, 15 - 10 * m]), -12 - 39.37, 1.2), `${groundAt(s, [20, 15 - 10 * m])}`); ok('to the east it is level', near(groundAt(s, [20 + 10 * m, 15]), -12, 0.5));
+  S = lay({ x: 0, y: 0 }, 90); ok('turn the building, and the heights stay with the lot: north lies to its left now', near(groundAt(s, [20 - 10 * m, 15]), -12 - 39.37, 1.2), `${groundAt(s, [20 - 10 * m, 15])}`); S = { ...lay({ x: 0, y: 0 }, 0), origin: { lat: 3, lon: 4 } }; ok('on another address they say nothing', near(groundAt(s, [20, -50]), -12)); S = null; ok('without its site the drawing keeps its land', near(groundAt(s, [20, 15 - 10 * m]), -12 - 39.37, 1.2)); S = lay({ x: 0, y: 0 }, 0);
+  applyOp(s, hillOp(s, 'h', [70, 15], 16, { rise: 24 }, 5)); ok('a hill drawn there lies on top of them', near(groundAt(s, [70, 15]), 12, 1.2), `${groundAt(s, [70, 15])}`); const B = bodies(s).filter((b) => b.ground === 'earth'); ok('the land is one whole solid', B.length > 0 && B.every((b) => whole(b.mesh))); ok('contour lines follow it', contoursOf(landOf(s).form, landOf(s).earth.all).lines.length > 3); const e = evened([0, 0, 0, 0, 9, 0, 0, 0, 0], 3); ok('one odd point is evened out', e[4] < 3); applyOp(s, { t: 'setShape', id: 'r', set: { hide: true } }); ok('hidden, the ground is as it was before', near(groundAt(s, [20, -50]), -12)); siteIs(() => null); }
+
+sec('G11', 'an answer that is not what it should be');
+{ const s = make(low(12)); applyOp(s, { t: 'addShape', id: 'r', shape: { make: 'extrude', as: 'floor', h: -1, profile: { pts: [[0, 0], [60, 0], [60, 60], [0, 60]].map((p) => ({ p })) }, ground: { is: 'real', to: 'site', of: '', m: [0, 0, 1], n: 4, z: [1, 2], o: [0, 0], T: [0, 0, 1, 0, 0, 1] } } }); ok('too few heights: the ground stays flat', formOf(s) === null && groundAt(s, [3, 3]) === -12); }
+
 const ids = Object.keys(results);
+{ const s = make(low(24)); applyOp(s, fallOp('f', [40, 30], [130, 120], 48)); applyOp(s, hillOp(s, 'h', [-45, 60], 34, { rise: 60 }, 2)); const L = landOf(s), C = contoursOf(L.form, L.earth.all).lines.find((l) => l.z === -24 && l.pts.length > 40), r = C.pts.map((p) => Math.hypot(p[0] + 45, p[1] - 60)); ok('the line round the foot of a hill is a clean circle', Math.max(...r) - Math.min(...r) < 0.15, `${(Math.max(...r) - Math.min(...r)).toFixed(3)} cells off`);
+  for (const by of [48, 30, 12]) { const s2 = make(low(24)); applyOp(s2, fallOp('f', [40, 30], [130 + by / 7, 120], by)); const e = bodies(s2).find((b) => b.ground === 'earth'), n = new Set(e.mesh.t.filter((T) => T.s > 1).map((T) => T.s)).size; ok('a block of land has its four sides and the four where the house stands, and no slits', n === 8, `${n}`); } }
+
+sec('G12', 'an upper floor stands on the same ground');
+{ const g = make(low(24)); applyOp(g, fallOp('f', [-20, 40], [60, 40], 36)); const u = make(DOOR), on = { up: 120, land: g }; u[UNDER] = on;
+  ok('the ground under it is the ground of the lowest floor, as far down as it stands higher', near(groundAt(u, [16, 40]), groundAt(g, [16, 40]) - 120));
+  const o = offer(u, 'steps', { x: 19, y: 31 }, 'st'); applyOp(u, o.op); const q = stepsOf(u, u.shapes.st); ok('steps from a door up there reach it', near(-q.drop, Math.min(...[-1, 0, 1].map((k) => groundAt(u, q.to((k * q.wide) / 2, q.len)))), 0.01) && q.drop > 140, `${q.n} risers, ${q.drop} in`);
+  const L = bodies(u); ok('each piece is whole', L.length > 0 && L.every((b) => whole(b.mesh))); ok('from its floor down', near(Math.max(...L.filter((b) => b.say === 'Steps').map(top)), 0, 0.01));
+  applyOp(u, fenceOp('fe', [[-10, 60], [50, 60]], { kind: 'bars', tall: 48, mat: 'black' })); const z1 = Math.max(...bodies(u).filter((b) => b.ground === 'fence').map(top)); ok('a fence drawn up there stands on the ground', z1 < -80 && z1 > -200, `${z1}`);
+  on.up = 132; const z2 = Math.max(...bodies(u).filter((b) => b.ground === 'fence').map(top)); ok('a floor that goes up leaves it where it is', near(z1 - z2, 12, 0.01)); ok('and its steps get longer', stepsOf(u, u.shapes.st).drop > q.drop + 11); ok('the lowest floor itself knows of nothing under it', !g[UNDER]); }
+
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`; window.__groundTests = { passes, fails, results };
 </script></body></html>

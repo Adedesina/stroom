@@ -587,7 +587,7 @@ html, body { touch-action: pan-x pan-y; }      /* two fingers zoom the drawing, 
 @media (max-width: 720px) { :where(.studio) .shelf.opened { height: auto; } :where(.studio) .fl-open { grid-template: auto minmax(180px, 1fr) auto / minmax(0, 1fr); height: min(640px, 74vh); overflow: auto; } }
 /* ---------- the garden: what the ground is laid with, and what a piece of it knows (garden.js) ---------- */
 :where(.studio) .grounds { display: flex; flex-wrap: wrap; gap: 4px; padding: 2px 0 8px; }
-:where(.studio) .gt { flex: 1 1 62px; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
+:where(.studio) .gt { flex: 1 1 54px; display: grid; justify-items: center; gap: 5px; padding: 7px 4px 6px; border-radius: 12px; font-size: 12px; line-height: 1; color: inherit; background: none; border: 0; cursor: pointer; }
 :where(.studio) .gt canvas { display: block; border-radius: 3px; }
 /* at night they are turned as the plan is */ .studio.dark .gt canvas { filter: invert(1) hue-rotate(180deg); }
 :where(.studio) .gt:hover { background: rgba(127, 127, 127, .14); }
@@ -596,7 +596,7 @@ html, body { touch-action: pan-x pan-y; }      /* two fingers zoom the drawing, 
 /* the garden's shelf as a low bar, after something was put down */
 :where(.studio) .shelf.low { display: flex; align-items: center; gap: 12px; height: auto; padding: 4px 14px; }
 :where(.studio) .shelf.low > :not(.grounds, .again, .shelf-top, .br.land:not([hidden])) { display: none; }
-.studio .gt:is([data-ground=steps], [data-ground=hill], [data-ground=fall], [data-ground=site])[aria-pressed=true] canvas { filter: invert(1); }
+.studio .gt:is([data-ground=steps], [data-ground=fence], [data-ground=real], [data-ground=hill], [data-ground=fall], [data-ground=site])[aria-pressed=true] canvas { filter: invert(1); }
 .studio .br.land { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; padding: 2px 6px 6px; } .studio .br.land[hidden] { display: none; } .studio .shelf.low > .br.land { flex: 1 0 100%; order: -1; justify-content: center; } .studio .shelf.low:has(> .br.land:not([hidden])) { flex-wrap: wrap; }
 .studio .ins .picks.seg { flex-wrap: wrap; justify-content: flex-start; height: auto; margin-left: -10px; flex-shrink: 0; }
 :where(.studio) .shelf.low .grounds { flex: none; gap: 0; padding: 0; }

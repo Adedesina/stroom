@@ -6,16 +6,24 @@
 import { frameOf } from './shapes.js';
 import { wallT, CELL_IN } from './walls.js';
 import { isCurved } from './curve.js';
+import { frame } from './openings.js';
 
 const r6 = (x) => Math.round(x * 1e6) / 1e6 + 0, NEAR = 0.35;
 // a straight wall as a ruler: along it, and off the face on this side
 export function rulerOf(w, side) { const L = Math.hypot(w.x2 - w.x1, w.y2 - w.y1); if (!(L > 1e-6) || isCurved(w)) return null; const u = [(w.x2 - w.x1) / L, (w.y2 - w.y1) / L], n = [-u[1] * side, u[0] * side], t = wallT(w) / 2; return { L, u, n, to: (a, o) => [w.x1 + u[0] * a + n[0] * (t + o), w.y1 + u[1] * a + n[1] * (t + o)], of: ([x, y]) => { const d = [x - w.x1, y - w.y1]; return [d[0] * u[0] + d[1] * u[1], d[0] * n[0] + d[1] * n[1] - t]; } }; }
+// the same at one place s of any wall: for a curved one the line that touches its face there. face(a): how far the face itself lies out from that line, a cells along it (less than nothing where the wall bends away)
+export function rulerAt(w, side, s) {
+  const R = rulerOf(w, side); if (R || !isCurved(w)) return R; const F = frame(w), t = wallT(w) / 2, { p, t: u } = F.at(s), n = [-u[1] * side, u[0] * side], to = (a, o) => [p[0] + u[0] * (a - s) + n[0] * (t + o), p[1] + u[1] * (a - s) + n[1] * (t + o)], of = ([x, y]) => { const d = [x - p[0], y - p[1]]; return [d[0] * u[0] + d[1] * u[1] + s, d[0] * n[0] + d[1] * n[1] - t]; };
+  const face = (a) => { let k = s + a, o = 0; for (let i = 0; i < 6; i++) { const q = F.at(Math.max(0, Math.min(F.L, k))), h = of([q.p[0] - q.t[1] * side * t, q.p[1] + q.t[0] * side * t]); o = h[1]; k += a - (h[0] - s); } return o; }; return { L: F.L, u, n, to, of, face };
+}
 // the middle of a door or window along its wall, in cells. What is kept of it (s) is where it begins
 export const midOf = (o) => o.s + (o.width || 6) / 2;
 // the four corners of a walk that starts at a door, in cells: along the face, then out. off: how far its middle lies from the door's
 // a way through a wall at its foot: a door, or an opening with nothing in it, such as a gap in a railing
 export const throughAt = (o) => !!o && o.fill === 'none' && !((o.sill || 0) > 6), wayBy = (state, id) => state.doors?.[id] || (throughAt(state.wins?.[id]) ? state.wins[id] : null);
-export function walkOf(state, on, len = on.len) { const d = wayBy(state, on.door), w = d && state.walls[d.wall], R = w && rulerOf(w, on.side); if (!R) return null; const s = midOf(d) + (on.off || 0), h = on.wide / CELL_IN / 2, l = len / CELL_IN; return [R.to(s - h, 0), R.to(s + h, 0), R.to(s + h, l), R.to(s - h, l)]; }
+// how far behind that line a strip h cells wide to either side has to begin, so that no gap is left at a wall that bends away
+export const backOf = (R, h) => (R.face ? Math.min(0, R.face(-h), R.face(h)) : 0);
+export function walkOf(state, on, len = on.len) { const d = wayBy(state, on.door), w = d && state.walls[d.wall], R = w && rulerAt(w, on.side, midOf(d)); if (!R) return null; const s = midOf(d) + (on.off || 0), h = on.wide / CELL_IN / 2, l = len / CELL_IN, b = backOf(R, h); return [R.to(s - h, b), R.to(s + h, b), R.to(s + h, l), R.to(s - h, l)]; }
 const inPlan = (sh, p) => { const F = frameOf(sh); return [(F.o[0] + F.u[0] * p[0] + F.v[0] * p[1]) / CELL_IN, (F.o[1] + F.u[1] * p[0] + F.v[1] * p[1]) / CELL_IN]; };
 const spots = (sh) => sh.profile.pts.flatMap((c) => (c.mid ? [c.p, c.mid] : [c.p])), corner = (R, q) => { const [a, o] = R.of(q); return a <= R.L - a ? [0, r6(a), r6(o)] : [1, r6(R.L - a), r6(o)]; };
 // what a bed is to that wall: null where no side of it lies on the wall's face

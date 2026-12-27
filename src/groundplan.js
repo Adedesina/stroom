@@ -67,6 +67,12 @@ export function drawLand(g, land, state, { X, Y, S, paper = false, isSel = () =>
     else if (sh.ground?.is === 'hill' && isSel(sh.id)) { pathOf(g, shapeFoot(sh).rings, X, Y); g.setLineDash([5, 4]); g.strokeStyle = '#111211'; g.lineWidth = 1.3; g.stroke(); g.setLineDash([]); }
   } g.restore();
 }
+// a fence: a line with its posts on it, a gate as the open space between two of them with the leaf drawn thin
+export function drawFence(g, q, { X, Y, S, paper = false, on = false }) {
+  const F = q.fence, k = S / 6, P = (s, i, c = 0) => { const { p, u } = F.at(s, i); return [X((p[0] - u[1] * c) / 6), Y((p[1] + u[0] * c) / 6)]; }; g.save(); g.lineCap = 'butt'; g.lineJoin = 'miter'; if (on) { g.strokeStyle = 'rgba(217,164,65,0.55)'; g.lineWidth = 9; g.beginPath(); F.P.forEach((p, i) => (i ? g.lineTo(X(p[0] / 6), Y(p[1] / 6)) : g.moveTo(X(p[0] / 6), Y(p[1] / 6)))); g.stroke(); }
+  g.strokeStyle = g.fillStyle = '#111211'; for (const r of F.runs) { const a = P(r.a, r.seg), b = P(r.b, r.seg); if (!r.gate) { g.lineWidth = paper ? 1 : 1.3; g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke(); } else { g.lineWidth = 0.7; for (const c of [-1, 1]) { g.beginPath(); g.moveTo(...P(r.a, r.seg, c)); g.lineTo(...P(r.b, r.seg, c)); g.stroke(); } if ((r.b - r.a) * k > 34 && !paper) halo(g, 'Gate', (a[0] + b[0]) / 2, (a[1] + b[1]) / 2, paper); } }
+  const w = Math.max(3, F.K.post * k); for (const s of F.posts) { const i = F.seg(s), [x, y] = P(s, i), { u } = F.at(s, i); g.save(); g.translate(x, y); g.rotate(Math.atan2(u[1], u[0])); g.fillRect(-w / 2, -w / 2, w, w); g.restore(); } g.restore();
+}
 // the edge of a site drawn by hand: the long and short dashes of a boundary
 export function drawSiteEdge(g, R, { X, Y, on = false, paper = false }) { g.save(); pathOf(g, R, X, Y); g.setLineDash([16, 5, 3, 5]); g.strokeStyle = on ? '#111211' : paper ? '#111211' : 'rgba(17,18,17,0.72)'; g.lineWidth = on ? 1.9 : 1.2; g.stroke(); g.restore(); }
 // one tag for each kind of plant in a bed: how many there are and what they are, on a small plate over the plants themselves

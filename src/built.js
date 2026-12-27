@@ -236,7 +236,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   if (furn) for (const p of [...(LA.furn || []), ...more]) { if (p.f?.hide) continue; const T = tree?.(p); if (T) { for (const q of T) out.push({ mesh: up(q.mesh), mat: q.what === 'leaves' ? 'leaves' : 'furn', id: p.f.id, foot: [q.foot[0], q.foot[1], q.foot[2] + base] }); continue; } if (goodOf(p.f?.sym)) { for (const q of goodSolids(p)) out.push({ mesh: up(q.mesh), mat: seeThrough(q.mat) ? 'glass' : 'furn', id: p.f.id }); continue; } const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (furn) for (const p of LA.cases || []) if (!p.c.hide && !p.Q.say) for (const q of caseParts(p.c, p.Q)) block([q.ring], q.z0, q.z1, 'furn', p.id);
   if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && what !== 'base' && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, what === 'base' ? 'mass' : 'slab'); }
-  if (K) for (const q of K.bodies) out.push({ mesh: up(q.mesh), mat: q.look, id: q.id });
+  if (K) for (const q of K.bodies) out.push({ mesh: up(q.fine?.drawn || q.mesh), mat: q.look, id: q.id });
   const R = roofOf(LA.geo.roofs, clearIn ?? 96); if (R?.mesh) out.push({ mesh: up(R.mesh), mat: 'roof' });
   return out;
 }

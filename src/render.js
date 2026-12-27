@@ -1,4 +1,4 @@
-import { drawGround, nameGround, drawSiteEdge, tagBeds, cutGround, drawLand } from './groundplan.js';
+import { drawGround, nameGround, drawSiteEdge, drawFence, tagBeds, cutGround, drawLand } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
 import { readOf } from './units.js';
@@ -12,6 +12,7 @@ import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
 import { upOf } from './dormer.js';
+import { railOf, railPlan } from './railing.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
 import { joineryOf, planOf as planOfParts } from './joinery.js';
@@ -122,7 +123,7 @@ export function draw(cv, view, s, A, ui) {
 
   // shapes (carve.js), as a plan cut 4 ft above the floor: here what of them lies below the cut, the lower ones first; the cut faces and what hangs over come with the walls
   const Q = solidsOf(s), editing = !SH && !ui.print, RP = (R) => { g.beginPath(); for (const r of R) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
-  const holesOf = slabCuts(s, 'slab').map((c) => ({ id: c.id, R: ui.floor?.rings.length ? intersect(sliceAt(c.mesh, -0.01), ui.floor.rings) : [] })).filter((h) => h.R.length), bodies = Q.drawn.filter((b) => !b.draped && b.ground !== 'steps').map((b) => ({ b, p: planOf(b.mesh) })).sort((a, b) => Math.min(a.p.hi, PLAN_CUT) - Math.min(b.p.hi, PLAN_CUT));
+  const holesOf = slabCuts(s, 'slab').map((c) => ({ id: c.id, R: ui.floor?.rings.length ? intersect(sliceAt(c.mesh, -0.01), ui.floor.rings) : [] })).filter((h) => h.R.length), bodies = Q.drawn.filter((b) => !b.draped && b.ground !== 'steps' && b.ground !== 'fence').map((b) => ({ b, p: planOf(b.mesh) })).sort((a, b) => Math.min(a.p.hi, PLAN_CUT) - Math.min(b.p.hi, PLAN_CUT));
   for (const { R } of holesOf) {      // the floor is open here
     g.save(); RP(R); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.clip('evenodd'); g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([6, 5]); const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), [x0, x1, y0, y1] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; line(g, x0, y0, x1, y1); line(g, x0, y1, x1, y0); g.restore();
     RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
@@ -130,7 +131,7 @@ export function draw(cv, view, s, A, ui) {
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
   for (const { st, dz, next } of ui.around || []) for (const b of bodiesOf(st)) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
-  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) }); if (Q.land?.form) drawLand(g, Q.land, s, { X, Y, S, paper: SH || !!ui.print, isSel });
+  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); for (const q of Q.land?.fences || []) drawFence(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) }); if (Q.land?.form) drawLand(g, Q.land, s, { X, Y, S, paper: SH || !!ui.print, isSel });
   for (const { b, p } of bodies) {
     if (b.ground || (!p.low.length && !p.lines.length)) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
     g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
@@ -328,6 +329,8 @@ export function draw(cv, view, s, A, ui) {
   const carve = cutLevel(s, geo, s.clearH ?? null), gap = carve ? union(carve.cuts.flatMap((c) => sliceAt(c.mesh, PLAN_CUT))) : []; if (gap.length) { g.save(); RP(gap); g.rect(-1e4, -1e4, Wpx + 2e4, Hpx + 2e4); g.clip('evenodd'); }
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
   g.fillStyle = WI; ringPath(geo.plan); g.fill('evenodd');
+  // a railing is no wall: its handrail as two thin lines, and its posts
+  for (const wg of geo.walls.values()) if (railOf(wg.w) && wg.rings.length) { const R = railPlan(wg, [...geo.walls.values()]); g.fillStyle = SH ? SHEET.paper : '#ffffff'; ringPath(wg.rings); g.fill('evenodd'); g.strokeStyle = WI; g.lineWidth = 0.6; g.globalAlpha = 0.35; g.stroke(); g.globalAlpha = 1; g.fillStyle = WI; ringPath(R.posts); g.fill('nonzero'); g.lineWidth = SH ? 0.8 : 1; ringPath(R.rail); g.stroke(); }
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = WI; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }

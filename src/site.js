@@ -138,7 +138,7 @@ export function siteGeometry(data, shell, place, north, setbacks = null, others 
     roads: data.roads.map((r) => ({ ...r, P: line(r.line), w: r.width_m / M_PER_CELL })),
     walks: data.walks.map((r) => ({ ...r, P: line(r.line), w: r.width_m / M_PER_CELL })),
     edges: data.pavement_edges.map((e) => ({ ...e, P: line(e.line) })),
-    radius: data.radius_m / M_PER_CELL, centre: T([0, 0]), T, notes,
+    origin: data.origin || null, radius: data.radius_m / M_PER_CELL, centre: T([0, 0]), T, notes,
   };
 }
 

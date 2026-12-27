@@ -1,5 +1,7 @@
-import { landOf, within, offEdge, gardenWells, levelOfGround } from './ground.js';
-import { footOfHouse, isLand } from './terrain.js';
+import { landOf, within, offEdge, gardenWells, levelOfGround, houseOf } from './ground.js';
+import { fetchHeights, realGround, reachOf, middleOfHouse } from './landheights.js';
+import { signed } from './groundplan.js';
+import { footOfHouse, isLand, contoursOf, UNDER } from './terrain.js';
 import { shapesUnder } from './gridwalls.js';
 import { gardenNotes } from './gardenadvice.js';
 import { GroundTool } from './groundtool.js';
@@ -279,7 +281,7 @@ function levelState(id) {
   let s;
   if (c && c.b === b.id && c.head === st.head && c.n === b.ops.length && c.last === last && c.rise === rise) s = c.s;
   else { s = hist.stateAt(st, st.head, up); lvCache.set(key, { rise, b: b.id, head: st.head, n: b.ops.length, last, s }); }
-  if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site }; }
+  if (id !== lv.L1) { s = { ...s, site: levelState(lv.L1).site, [UNDER]: { get up() { return lv.levelList(project).find((q) => q.id === id)?.elev || 0; }, get land() { return levelState(lv.L1); } } }; }
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
@@ -1484,7 +1486,7 @@ function pickAll(p) {
   for (const id of frameIds()) { const el = memberOf(state, id); if (el.hide) continue; const d = Math.min(...footOfMember(state, id).map(inR)); if (d <= 4 * px) out.push({ id, kind: isColumn(state, id) ? 'column' : 'beam', pri: (isColumn(state, id) ? 0.5 : el.role === 'joist' ? 2.7 : el.role === 'lintel' ? 1.8 : 1.5) - first, d: ui.selSet.has(id) ? -1 : d }); }
   // under everything that stands on it: a floor or a canopy covers a lot of the plan. Of two, the smaller; the one picked already first
   // the ground lies under all of them, and answers where it is really its own; the edge of a site only at its line
-  const G = landOf(state); for (const sh of Object.values(state.shapes || {})) { if (sh.hide) continue; if (sh.ground) { const g = G?.by.get(sh.id), at = (isLand(sh) ? within(footOf(sh), q) || offEdge(footOf(sh), q) <= 5 * px : sh.ground.is === 'site' ? Math.abs(offEdge(footOf(sh), q)) <= 5 * px : !!g && (within(g.rings, q) || offEdge(g.rings, q) <= 3 * px)); if (at) out.push({ id: sh.id, kind: 'shape', ground: true, pri: 9, d: isLand(sh) ? (offEdge(footOf(sh), q) <= 5 * px || sh.ground.is === 'fall' ? -1 : 1) : sh.ground.is === 'site' ? -1 : 0 }); continue; } const d = offFoot(sh, q); if (d <= 4 * px) out.push({ id: sh.id, kind: 'shape', pri: 3, d: ui.selSet.has(sh.id) ? -1 : sh.slope?.stands && ui.selSet.has(sh.slope.stands.on) ? -2 : d + footSize(sh) * 1e-6 }); /* what stands on the one that is picked lies before it */ }
+  const G = landOf(state); for (const sh of Object.values(state.shapes || {})) { if (sh.hide) continue; if (sh.ground) { const g = G?.by.get(sh.id), at = (sh.ground.is === 'real' ? !!G?.earth && within(G.earth.all, q) : isLand(sh) ? within(footOf(sh), q) || offEdge(footOf(sh), q) <= 5 * px : sh.ground.is === 'site' ? Math.abs(offEdge(footOf(sh), q)) <= 5 * px : !!g && (within(g.rings, q) || offEdge(g.rings, q) <= 3 * px)); if (at) out.push({ id: sh.id, kind: 'shape', ground: true, pri: 9, d: isLand(sh) ? (sh.ground.is === 'real' ? 2 : offEdge(footOf(sh), q) <= 5 * px || sh.ground.is === 'fall' ? -1 : 1) : sh.ground.is === 'site' || sh.ground.is === 'fence' ? -1 : 0 }); continue; } const d = offFoot(sh, q); if (d <= 4 * px) out.push({ id: sh.id, kind: 'shape', pri: 3, d: ui.selSet.has(sh.id) ? -1 : sh.slope?.stands && ui.selSet.has(sh.slope.stands.on) ? -2 : d + footSize(sh) * 1e-6 }); /* what stands on the one that is picked lies before it */ }
   // a roof is picked by its ridge or by its eaves, a little outside the walls: the middle of the plan belongs to what stands in it
   for (const r of Object.values(state.roofs || {})) { if (r.hide) continue; const n = roofNumbers(r, state.clearH ?? 96), [a, b, c2, d2] = n.out.map((v) => v / CELL_IN), S = [[[a, b], [c2, b]], [[c2, b], [c2, d2]], [[c2, d2], [a, d2]], [[a, d2], [a, b]]]; if (r.kind !== 'shed') S.push(r.dir === 'y' ? [[r.x + r.w / 2, b], [r.x + r.w / 2, d2]] : [[a, r.y + r.d / 2], [c2, r.y + r.d / 2]]); const d = Math.min(...S.map((P) => closest(P, q).d)); if (d <= 6 * px) out.push({ id: r.id, kind: 'roof', pri: 2.7, d }); }
   // "Only walls" and the like is for picking, never for a tool that puts something on a wall. Where a click finds nothing else, what is there is meant after all: the press takes the limit off again
@@ -1545,7 +1547,7 @@ cv.addEventListener('pointerdown', (e) => {
   // Control on a Mac makes a press a right click: over a door or a window it is still a press on it, to pull a copy off
   const twin = !spaceDown && e.button !== 1 && (e.ctrlKey || e.metaKey) && ui.tool === 'select' && !placing && !framing() && !shaping() && ['door', 'window'].includes((ui.setIn ? underIn(p) : pickAll(p))[0]?.kind);
   if (e.button === 1 || (e.button === 2 && !twin) || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
-  if (ui.brush?.on && !e.button && (placing?.piece.plant && !placing.start || ground.is && !['site', 'street'].includes(ground.is))) { const B = ui.brush; drag = { mode: 'brush', start, B: new Stroke(state, { pieces: ground.is ? [] : B.mix.length ? B.mix.map((m) => m.piece) : [placing.piece], is: ground.is || null, r: B.ft, near: B.near, seed: hist.branch(L()).ops.length + 1 }) }; preview = null; brushTo(p); return; }
+  if (ui.brush?.on && !e.button && (placing?.piece.plant && !placing.start || ground.is && !['site', 'street', 'fence', 'steps', 'hill', 'fall'].includes(ground.is))) { const B = ui.brush; drag = { mode: 'brush', start, B: new Stroke(state, { pieces: ground.is ? [] : B.mix.length ? B.mix.map((m) => m.piece) : [placing.piece], is: ground.is || null, r: B.ft, near: B.near, seed: hist.branch(L()).ops.length + 1 }) }; preview = null; brushTo(p); return; }
   if (placing?.piece.plant && !placing.start && e.pointerType !== 'touch') { drag = { mode: 'row', start, a: [Math.round(p.x), Math.round(p.y)], id: rid('g') }; placing.at = p; ghost(); return; }
   if (placing) { const see = (p) => { if (placing) { placing.at = p; ghost(); } }; put((p) => { see(p); putDown(e.shiftKey); }, see); return; }
   if (ground.is) { drag = { mode: 'ground', start }; ground.down(p, e); return; }
@@ -1962,7 +1964,7 @@ function cancelDrag() {
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
-  if (ground.is === 'street' || Date.now() - ground.ended < 600) return; if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; } if (shaping() && shapes.dbl()) return;
+  if (ground.lines || Date.now() - ground.ended < 600) return; if (chain) { endChain(); return; } if (ui.caseDraft) { caseFinish(); return; } if (shaping() && shapes.dbl()) return;
   if (ui.tool !== 'select' || pull.dbl(toCell(e))) return;
   const p = toCell(e), hd = hitHandle(p);
   if (hd?.kind === 'via') {      // a point of a curve: a double-click takes it out
@@ -2205,7 +2207,7 @@ window.addEventListener('keydown', (e) => {
   }
   if (e.code === 'Space' && ui.numeric == null) { spaceDown = true; e.preventDefault(); return; }
   const mod = e.metaKey || e.ctrlKey, k = e.key.toLowerCase();
-  if (ground.is === 'street' && ground.L.length && (e.key === 'Enter' || e.key === 'Backspace')) { e.preventDefault(); if (e.key === 'Enter') ground.end(); else ground.less(); return; }
+  if (ground.lines && ground.L.length && (e.key === 'Enter' || e.key === 'Backspace')) { e.preventDefault(); if (e.key === 'Enter') ground.end(); else ground.less(); return; }
   if (e.key === 'Escape' && ground.is) { e.preventDefault(); if (drag?.mode === 'ground') cancelDrag(); else ground.drop(); return; }
   if (ui.brush?.on && (placing?.piece.plant || ground.is)) { if (e.key === '[' || e.key === ']') { e.preventDefault(); return brushSize(ui.brush.ft * (e.key === ']' ? 1.25 : 0.8)); } if (mod && k === 'z') { e.preventDefault(); if (drag?.mode === 'brush') { drag = null; paint(); } else (e.shiftKey ? doRedo : backOne)(); return; } if (e.key === 'Enter') { e.preventDefault(); return; } }
   if (placing) {
@@ -3314,7 +3316,17 @@ $('inspX').onclick = closeInsp; $('bHelp').onclick = () => toggleHelp();
 $('inspTips').onclick = () => { const on = $('insp').classList.toggle('tips'); $('inspTips').setAttribute('aria-pressed', on); };
 // the history bar ends where the render bar begins, however wide that is
 new ResizeObserver(() => document.documentElement.style.setProperty('--rb', $('rbar').offsetWidth + 'px')).observe($('rbar'));
-ground = new GroundTool({ get state() { return () => state; }, rid: () => rid('g'), px: () => 1 / view.scale, ftIn: (i) => fmtIn(Math.round(i)), toast, ready: () => { if (elev) elev.close(); if (ui.in3d) toggle3D(); cancelDrag(); const k = ground?.is; if (ui.tool !== 'select') setTool('select'); disarm(); selectIds([]); if (ground) ground.is = k; if (stack && stack.cur > 0) { const g = stack.levels[0]; switchLevel(g.id); return `The yard is on ${g.name}, so you are there now. `; } return ''; },
+// the measured heights of the lot (landheights.js): fetched once, then kept in the drawing
+let fetching = false;
+async function realHeights() {
+  const S = ui.siteGeo, d = siteSt.data; if (!S?.T || !d) return toast('Find your lot by its address first: Menu, Site. Its real heights come after that'); if (fetching) return; fetching = true; toast('Asking the US Geological Survey how high the ground lies');
+  const from = project.activeLevel, key = S.key; try {
+    const H = houseOf(state), a = await fetchHeights(d.origin, reachOf(S, H.rings)); if (project.activeLevel !== from || !ui.siteGeo || ui.siteGeo.key !== key) return toast('The drawing changed meanwhile. Ask for the heights again');
+    const had = Object.values(state.shapes || {}).filter((sh) => sh.ground?.is === 'real').map((sh) => sh.id), id = rid('g'), op = realGround(id, a, ui.siteGeo, H.rings.length ? middleOfHouse(H.rings) : [state.shell.w / 2, state.shell.h / 2]); commit(had.length ? { t: 'batch', ops: [...had.map((q) => ({ t: 'delShape', id: q })), op], label: op.label } : op); selectIds([id]);
+    const L = landOf(state), { lo, hi } = contoursOf(L.form, L.earth.all); toast(`Real heights are in: the ground on your lot lies ${signed(Math.round(lo))} to ${signed(Math.round(hi))} from the floor`);
+  } catch (e) { toast(e.message); } finally { fetching = false; }
+}
+ground = new GroundTool({ real: realHeights, get state() { return () => state; }, rid: () => rid('g'), px: () => 1 / view.scale, ftIn: (i) => fmtIn(Math.round(i)), toast, ready: () => { if (elev) elev.close(); if (ui.in3d) toggle3D(); cancelDrag(); const k = ground?.is; if (ui.tool !== 'select') setTool('select'); disarm(); selectIds([]); if (ground) ground.is = k; if (stack && stack.cur > 0) { const g = stack.levels[0]; switchLevel(g.id); return `The yard is on ${g.name}, so you are there now. `; } return ''; },
   preview: (op) => { previewOp(op); return preview.s; }, clear: (soft) => { if (preview) { preview = null; } ui.hover = null; ui.landOn = null; if (!soft) cv.style.cursor = ground?.is ? 'crosshair' : 'default'; paint(); renderTop(); }, tip: (p, t, o) => { ui.hover = { x: p.x, y: p.y, text: t }; ui.landOn = o.no ? o.ids || null : null; cv.style.cursor = o.no && !o.ids ? 'crosshair' : 'copy'; paint(); }, commit: (op, id) => { commit(op); if (entity(id)) selectIds([id]); }, changed: () => studio?.lib?.lay?.() });
 frames = new FrameTool(api, () => { if (studio?.trayK === 'frame') studio.tray.sync(); });
 shapes = new (withOffset(RoofTool))(api, () => { if (studio?.trayK === 'shape' || studio?.trayK === 'roof') studio.tray.sync(); }); document.body.append(shapes.chip);

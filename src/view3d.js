@@ -476,10 +476,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
         else if (ownLook) for (const { look, part, rise, g } of keepMade(m, `slope${y}|${JSON.stringify(ownLook)}`, () => dressSlope(m, ownLook).map((q) => ({ ...q, g: lifted([builtGeometry(q.mesh)], y)[0] })))) put(g, paint(part === 'top' || part === 'meets' ? look.color : look.trim || look.color, part === 'top' && rise > 0.3 ? { way: 1, step: rise } : null, all));
         else if (!on || all) put(keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y))[0], on && !b.ground ? selM : mat);
         else { const ids = b.ids.filter(isSel), mine = (s) => ids.includes(m.faces?.[s]?.id); for (const [is, mt] of [[mine, selM], [(s) => !mine(s), mat]]) put(keepMade(m, `part${y}|${ids}|${mt === selM}`, () => lifted([builtGeometry(m, is)], y))[0], mt); }
-        if (!(b.ground === 'street' && /^(line|asphalt|base)/.test(b.mat))) turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y); if (b.ground !== 'earth') targets.push({ kind: 'shape', y, lvl, mesh: m, body: b });
+        if (!b.fine && !(b.ground === 'street' && /^(line|asphalt|base)/.test(b.mat))) turned.push({ y, cutHere, m, cls: true, soft: true }); if (caps.length) caps4(caps, y); if (b.ground !== 'earth') targets.push({ kind: 'shape', y, lvl, mesh: m, body: b });
       }
       // where separate ones stand in each other. A little at a time: the rest comes in the next picture
-      if (Q.land?.earth) for (const l of contoursOf(Q.land.form, Q.land.earth.all).lines) for (let i = 1; i < l.pts.length; i++) (l.heavy ? contourSegs[1] : contourSegs[0]).push(l.pts[i - 1][0] * FT, y + l.z / 12 + 0.03, l.pts[i - 1][1] * FT, l.pts[i][0] * FT, y + l.z / 12 + 0.03, l.pts[i][1] * FT);
+      if (Q.land?.earth) for (const l of contoursOf(Q.land.form, Q.land.earth.all).lines) for (let i = 1; i < l.pts.length; i++) (l.heavy ? contourSegs[1] : contourSegs[0]).push(l.pts[i - 1][0] * FT, y + l.z / 12 + 0.07, l.pts[i - 1][1] * FT, l.pts[i][0] * FT, y + l.z / 12 + 0.07, l.pts[i][1] * FT);
       if (!cutHere && Q.drawn.length > 1) { const t0 = performance.now(), w = seams(Q.drawn.filter((b) => !b.draped), () => performance.now() - t0 < 12); for (const [a, b] of w.lines) wallCls.crease.push(a[0] / 12, a[2] / 12 + y, a[1] / 12, b[0] / 12, b[2] / 12 + y, b[1] / 12); if (!w.all) setTimeout(again, 120); }
       // columns and beams (framing.js). While Play is on (st.play) the beams are drawn as they sag
       for (const b of st.play ? sagged(st, st.play) : members(st)) {
