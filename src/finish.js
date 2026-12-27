@@ -46,11 +46,20 @@ export function cutAtMeets(m, W) {
   }
   return { ...m, v, t };
 }
-// a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face
-export function dress(m, geo, fp) {
-  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W); const N = normals(m), by = new Map();
+// a wall that goes on up past the ceiling to a slanted roof has a room beside it below and the sky above, over the flat roof of that room: cut its faces at the ceiling
+export function cutAtHeight(m, z) {
+  const v = [...m.v], t = []; for (const T of m.t) { const d = T.map((k) => v[k][2] - z); if (Math.min(...d) > -1e-3 || Math.max(...d) < 1e-3) { t.push(T); continue; }
+    for (const side of [1, -1]) { const ring = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3, a = d[i] * side, b = d[j] * side; if (a >= 0) ring.push(T[i]); if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const f = a / (a - b); ring.push(v.push(v[T[i]].map((x, n) => x + (v[T[j]][n] - x) * f)) - 1); } } for (let i = 2; i < ring.length; i++) { const q = [ring[0], ring[i - 1], ring[i]]; q.s = T.s; t.push(q); } } }
+  return t.length === m.t.length ? m : { ...m, v, t };
+}
+// high.on: the walls that go on up. Above the ceiling only they are there
+// where the slanted roofs of a level cover it, without what stands out past the walls, in cells
+export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => s.slope && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
+// a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face. high: { top, under }, the ceiling in inches and what the slanted roofs cover
+export function dress(m, geo, fp, high = null) {
+  const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W); if (high?.under.length) m = cutAtHeight(m, high.top); const N = normals(m), by = new Map();
   m.t.forEach((T, i) => {
-    const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { g, P, t } of W) { const q = g.w.look; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } } }
+    const n = N[i]; let look = null; if (n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const up = high?.under.length && Math.min(...T.map((k) => m.v[k][2])) > high.top - 0.01, by1 = [c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], room = isIn(by1, fp) && !(up && !high.under.some((r) => isIn(by1, [r]))); for (const { g, P, t } of W) { const q = g.w.look; if (up && high.on?.length && !high.on.includes(g.w.id)) continue; if (!(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } } }
     const k = look ? JSON.stringify(look) : ''; if (!by.has(k)) by.set(k, { look, idx: [] }); by.get(k).idx.push(i);
   });
   return [...by.values()].map(({ look, idx }) => ({ look, mesh: idx.length === m.t.length ? m : sub(m, idx) }));

@@ -13,9 +13,11 @@
 - **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
 - **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
 - **Tall flat heads over doors and windows**, with a thin cap on top: Capped head, on the card of an opening.
+- **Boards round a window on the outside too.** Press Outside too on the card of an opening, and the trim and its head go on both faces of the wall.
 - **Fiber cement panels** as a wall facing, with joints you can see from a distance.
 - **Siding beside panels.** Two walls in one straight line can wear different faces, and the change falls exactly where the walls meet, on every floor.
 - **A wall beside a terrace** wears its siding or panels too. Behind a railing it used to count as indoors and stayed plain.
+- **A wall that rises above a flat roof** up to a slanted one wears its siding or panels on the part that stands in the open. The room below keeps its plain wall.
 - **A slanted roof with a hole under its side is said, in red**: where no wall reaches it, how long the hole is, and what closes it.
 - **A dishwasher in a counter.** The counter runs on over it.
 - **A room under a stair reads clean on the plan.** Its floor and furniture are drawn, with one dashed line where the ceiling gets lower than 6 ft 8 in, not one for every step above.
