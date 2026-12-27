@@ -282,7 +282,8 @@ function finished(pl, st, slab) {
   const big = (R) => R.filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a)), all = outsideOf(pl), o = big(all); if (o.length) { pl.outline = o[0]; pl.wells = o; pl.pieces = o.length; }
   const z = lay.flights[lay.flights.length - 1], t = z.L + z.e, a = z.edge[0](t), b = z.edge[1](t), d = z.way(t), D = RULES.stairLanding.value / CELL; pl.arrive = { a, b, dir: d, mid: z.at(t) }; pl.top = [a, b, [b[0] + d[0] * D, b[1] + d[1] * D], [a[0] + d[0] * D, a[1] + d[1] * D]];
   // a stair that goes all the way round comes up over its own foot. There the floor stays wherever a person below has the headroom under it: it is what one steps off on. (It opens as far before the first step without as a nosing stands out)
-  if (o.length && onto(pl, o)) {
+  // over: the same, asked for: the floor above goes on over the first steps, so there can be a room over them
+  if (o.length && (st.over || onto(pl, o))) {
     const low = [...pl.steps, ...pl.landings].filter((x) => pl.rise - slab - x.top < RULES.stairHead.value).sort((p, q) => p.top - q.top)[0], fl = low && lay.flights.find((f) => (low.i ? low.i > f.i0 && low.i <= f.i0 + f.n : f.land === low)), t = fl && Math.max(0, (low.i ? fl.ts[low.i - fl.i0 - 1] : fl.L) - ((st.build.finish?.nose ?? 1) + 0.25) / CELL);
     if (fl && (fl.k || t)) { const w = big(outsideOf(pl, 0, { run: fl.k, t })); if (w.length && onto(pl, w, [0.05, 0.15, 0.3]) < 0.3) { pl.wells = w; pl.from = { run: fl.k, t }; } }
     if (onto(pl, pl.wells, [0.05, 0.15, 0.3]) >= 0.3) pl.noFloor = true;      // staircheck.js says it

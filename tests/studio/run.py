@@ -3292,6 +3292,22 @@ def _(a):
     a.reset(round_corners()); over_walls(a); L = met(a)['roofs'][0]['lines']; o['round corners: four hips and a ridge'] = [sum(l['kind'] == k and math.dist(l['a'], l['b']) > 12 for l in L) for k in ('hip', 'ridge')] == [4, 1] and right(a); see3(a); a.shot('SH114-corners')
     n = a.ev("async () => { const S = await import('/src/solids.js'), B = await import('/src/built.js'), m = S.solidOf({ id: 'a', make: 'extrude', as: 'roof', at: { o: [0, 0, 108], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [...Array(40)].map((_, i) => ({ p: [120 * Math.cos(i * Math.PI / 20), 120 * Math.sin(i * Math.PI / 20)] })) }, slope: { pitch: 14, over: 12, thick: 8 } }); return B.edgesOf(m).list.filter((e) => e.cls !== 'curve' && e.f.every((i) => m.faces[m.t[i].s].part === 0 && m.faces[m.t[i].s].k === 'side')).length; }"); o['forty sides: forty hips'] = n == 40; return all(o.values()), f'{json.dumps(o)} seams {n} shade {max(abs(x - y) for x, y in zip(C, C[1:]))}'
 
+@test('MT01', 'Siding and panels show their joints in 3D and a smooth wall has none; a wood floor is wood all over, with no pale patches')
+def _(a):
+    o = {}; line = lambda: [sum(c) for c in inkat_(a, [px(a, [-3, 60 + i * 1.5, 30 + i * 0.7]) for i in range(100)])]; jumps = lambda C: sum(abs(x - y) > 6 for x, y in zip(C, C[1:]))
+    for f, n in (('plain', 0), ('lap', 6), ('panel', 1)):
+        a.reset(GVT()); a.ev("(f) => (__rg.commit({ t: 'batch', ops: Object.keys(__rg.state.walls).map((id) => ({ t: 'editWall', id, set: { look: { face: f, color: '#cbb692' } }, carry: false })), label: 'x' }), 0)", f); see3(a); a.w(500); j = jumps(line()); a.shot(f'MT01-{f}'); o[f] = j <= 1 if not n else j >= n or j
+    a.reset(GVT()); r = a.ev("(async () => { const { insideOf } = await import('/src/trimwork.js'), r = __rg.A.rooms.find((q) => !q.out), R = insideOf(__rg.A.geo, r).flat(); __rg.commit({ t: 'setRoom', id: 'rm1', x: r.label.x, y: r.label.y, set: { floor: 'boards', base: { h: 5.25, out: 0.5625, color: '#f4f3ee', shoe: '#b08a63' } } }); return [Math.max(...R.map((q) => q[0])) * 6, Math.min(...R.map((q) => q[1])) * 6]; })()"); see3(a); a.w(500); a.shot('MT01-floor')
+    C = inkat_(a, [px(a, [r[0] - 6 - i * 0.5, r[1] + 6 + i * 0.3, 0.3]) for i in range(60)]); o['wood all over'] = all(c[0] - c[2] > 14 for c in C) or [c for c in C if c[0] - c[2] <= 14][:4]
+    return all(v is True for v in o.values()) and not a.errors, f'{json.dumps(o)} {a.errors[:1]}'
+
+@test('US01', 'A wall that ends under a stair, with its outside face level with the edge of the stair, is cut right through: nothing of it stands up past the steps')
+def _(a):
+    a.reset([W('x', (-9, -1), (-17, -1), under=True, height=168, thick=4.5), W('u', (-17, 12), (16, 12), under=True, height=168, thick=4.5), {'t': 'addStair', 'id': 'st', 'x': 22.291667, 'y': 8.375, 'a': math.pi, 'width': 48, 'tread': 10, 'shape': 'runs', 'side': 1, 'mat': 'concrete', 'rail': {}, 'over': True, 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 20}, {'a': 35.666667, 'b': 4, 'd': math.pi / 2, 'n': 4}],
+        'build': {'hold': 'slab', 'under': 'smooth', 'waist': 6, 'finish': {'mat': 'wood', 'front': 'paint', 'tread': 1.25, 'riser': 0.75, 'nose': 0.75, 'round': 0.125}, 'side': {'l': None, 'r': None}, 'rail': {'l': {'prof': {'k': 'round', 'w': 1.5, 'h': 1.5}, 'up': 36, 'off': 1.5, 'end': 'straight', 'hold': 'posts', 'every': 36, 'mat': 'steel'}, 'r': None}}}]); a.w(400); a.ev("(() => { const P = __rg.project; P.compartments[P.activeLevel].height = 180; __rg.recompute(); })()"); a.w(800)
+    r = a.ev("(async () => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), S = await import('/src/stairwalls.js'), s = __rg.state, geo = __rg.A.geo, K = C.cutLevel(s, geo, 168), L = B.builtLevel(geo, 168, K?.fit), V = L.list.flatMap((q) => { const m = K.wall(q.mesh, q.ids); return m.t.flat().map((i) => m.v[i]); }).filter((p) => p[1] > 69 && p[1] < 76 && p[0] > -30 && p[0] < 99); return [S.stairCuts(s).length, V.length, V.filter((p) => p[2] > 135).length]; })()")
+    return r[0] == 1 and r[1] > 0 and r[2] == 0 and not a.errors, f'{r} {a.errors[:1]}'
+
 @test('SH115', 'The edge of the ground floor slab is solid in 3D: the shadow of the house does not show through it, and it has a tone of its own beside the paper, on a square house and on a round one')
 def _(a):
     o = {}; d = lambda p, q: max(abs(x - y) for x, y in zip(p, q))

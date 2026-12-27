@@ -3,11 +3,11 @@
 // Nothing is laid until somebody says so. "Every room" is one tap that proposes the usual finish by the use of each room and leaves alone what was chosen.
 // Sizes are typical ones, recalled, to verify: they are a drawing's texture and no quantity is taken from them.
 export const FLOORS = {
-  boards: { t: 'Timber boards', w: 6, l: 84 },
-  herring: { t: 'Herringbone', w: 5, r: 5 },
-  tile: { t: 'Small tiles', w: 6 },
-  large: { t: 'Large tiles', w: 24 },
-  carpet: { t: 'Carpet' },
+  boards: { t: 'Timber boards', w: 6, l: 84, color: '#b08a63' },
+  herring: { t: 'Herringbone', w: 5, r: 5, color: '#b08a63' },
+  tile: { t: 'Small tiles', w: 6, color: '#dcdad4' },
+  large: { t: 'Large tiles', w: 24, color: '#d5d2ca' },
+  carpet: { t: 'Carpet', color: '#cfc8bb' },
 };
 export const okFloor = (k) => (Object.hasOwn(FLOORS, k) ? k : null);
 /** The usual floor for a room, from what it is used for; null where a bare floor is usual. */

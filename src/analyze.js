@@ -18,13 +18,14 @@ import { overhangAt, footprint, guardsOf } from './levels.js';
 import { solidsInWay, leftOf } from './inway.js';
 import { clearOf, maybeGap, closing, gapSay } from './clearfloor.js';
 import { overlapArea, overlapDepth, inPoly } from './stairs.js';
-import { stairSense, between, under, isSpiral, PASS } from './staircheck.js';
+import { stairSense, between, bodies, under, isSpiral, PASS } from './staircheck.js';
 import { endsUnder } from './stairwalls.js';
 import { bodiesOf, standsIn, depthIn, TOL } from './solid.js';
 import { inWords } from './units.js';
 import { isBath, fixtures, judge, amount, forWhom } from './bath.js';
 import { liftDoor, holds } from './lifts.js';
 import { shapesOf } from './carve.js';
+import { openUnder } from './roofgap.js';
 import { sideSay } from './sideways.js';
 import { hasFrame, standing, needLintel, workOut, frameOf as membersOf, spot, nameOf, checkSay, pct, lowest, CHECK } from './structure.js';
 import { wallsOver, whoRests } from './underbeam.js';
@@ -405,9 +406,16 @@ export function analyze(s, opts = {}) {
       for (let i = Math.max(0, Math.floor(Math.min(...xs)) - ox); i < Math.min(W, Math.ceil(Math.max(...xs)) - ox); i++)
         if (inPoly([i + ox + 0.5, j + oy + 0.5], ring)) stairCell[j * W + i] = 1;
   }
+  // under a stair of this level: how high it is free, cell by cell. What is lower than that stands under the stair, not on it, and where a person can stand the floor is walked on
+  const stairFree = new Map(), wellHere = (p) => inSt.some((pl) => (pl.wells || [pl.outline]).some((r) => inPoly(p, r)));
+  for (const pl of ownSt) if (!pl.lift && !pl.esc && pl.steps) for (const b of bodies(pl)) { const xs = b.poly.map((q) => q[0]), ys = b.poly.map((q) => q[1]);
+    for (let j = Math.max(0, Math.floor(Math.min(...ys)) - oy); j < Math.min(H, Math.ceil(Math.max(...ys)) - oy); j++) for (let i = Math.max(0, Math.floor(Math.min(...xs)) - ox); i < Math.min(W, Math.ceil(Math.max(...xs)) - ox); i++) { const c = j * W + i; if (overlapArea([b.poly], [[i + ox, j + oy], [i + ox + 1, j + oy], [i + ox + 1, j + oy + 1], [i + ox, j + oy + 1]]) > 0.02) stairFree.set(c, Math.min(stairFree.get(c) ?? Infinity, b.lo)); } }
+  // its outline goes on a little past its last step, into the floor above: free as high as the step beside it
+  for (const pl of ownSt) if (!pl.lift && !pl.esc && pl.steps) { const B = bodies(pl).map((b) => ({ lo: b.lo, x: b.poly.reduce((a, p) => a + p[0], 0) / b.poly.length, y: b.poly.reduce((a, p) => a + p[1], 0) / b.poly.length })); for (let c = 0; c < N; c++) if (stairCell[c] && !stairFree.has(c)) { const x = c % W + ox + 0.5, y = Math.floor(c / W) + oy + 0.5; if (!B.length || !inPoly([x, y], pl.outline)) continue; stairFree.set(c, B.reduce((a, b) => (Math.hypot(b.x - x, b.y - y) < Math.hypot(a.x - x, a.y - y) ? b : a)).lo); } }
+  const onStair = (c, h) => stairCell[c] && !(stairFree.get(c) >= h - 1e-6 && !wellHere([c % W + ox + 0.5, Math.floor(c / W) + oy + 0.5]));
   furn.forEach((p) => {
     const R = p.foot || p.fp; let on = false;
-    for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy) && !on; j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (stairCell[j * W + i]) { on = true; break; }
+    for (let j = Math.max(0, R.y - oy); j < Math.min(H, R.y + R.h - oy) && !on; j++) for (let i = Math.max(0, R.x - ox); i < Math.min(W, R.x + R.w - ox); i++) if (onStair(j * W + i, p.f.h || p.def.h || 84)) { on = true; break; }
     if (on) add({ key: `fp:${p.f.id}:stair`, level: 'hard', rule: 'overlap', msg: `${p.def.name} stands ${lifts.length && !(ownSt.length + inSt.length - lifts.length) ? 'in the lift shaft' : inSt.length && !ownSt.length ? 'over the stairwell' : 'on the stair'}`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
   });
 
@@ -423,7 +431,7 @@ export function analyze(s, opts = {}) {
       if (Q.say) { say('shape', 'hard', 'caseShape', `${name}: ${Q.say[0].toLowerCase()}${Q.say.slice(1)}`); p.cells = []; if (!Q.n) return; }
       const cells = (p.cells = []); if (!Q.say) for (const [p0, p1] of Q.spans) cellsOf(Q.band(-0.3, Q.D - 0.05, p0, p1), (i) => cells.push(i)); const hits = (R, deep) => Q.built.some((b) => overlapDepth(R, b) > deep); const ci = Math.floor(mid[0]) - ox, cj = Math.floor(mid[1]) - oy; p.room = ci >= 0 && cj >= 0 && ci < W && cj < H ? rooms[roomOf[cj * W + ci]] : undefined;
       if (p.room) { (p.room.cases ||= []).push(p); const inside = cells.filter((i) => roomOf[i] === p.room.id).length; p.share = inside / Math.max(1, p.room.cells.length); p.niche = p.share > 0.6; }
-      if (cells.some((i) => stairCell[i])) say('stair', 'hard', 'overlap', `${name} stands on the stair or over its opening`);
+      if (cells.some((i) => onStair(i, top))) say('stair', 'hard', 'overlap', `${name} stands on the stair or over its opening`);
       if (hits(wallRings, 0.2)) say('wall', 'hard', 'overlap', `${name} cuts through a wall`);
       const Z = [c.z || 0, top]; for (const f of furn) { if (f.flat || f.f.hide || f.def.h <= Z[0] + 0.5 || Q.say) continue; const R = f.draw; if (hits([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0.2)) say(f.f.id, 'hard', 'overlap', `${f.def.name} stands in the ${low}`, f, { furn: f.f.id }); }
       for (const o of cases.slice(0, k)) if (!Q.say && !o.Q.say && o.def.h > Z[0] + 0.1 && Z[1] > (o.c.z || 0) + 0.1 && hits(o.Q.built, 0.15)) say(o.id, 'hard', 'overlap', `${name} overlaps ${o.def.name === name ? 'another one' : `the ${o.def.name.toLowerCase()}`}`);
@@ -1018,6 +1026,8 @@ export function analyze(s, opts = {}) {
   for (const w of shapesOf(s).wrong) { const p = shapeFoot(s.shapes[w.id]).rings.flat(), mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `shape:${w.id}`, level: 'hard', rule: 'shape', msg: `This shape cannot be made: ${w.say}`, at: p.length ? { x: mid(0), y: mid(1) } : null, shape: w.id }); }
   { const q = opts.code && opts.pushed?.now?.worst; if (q?.use > 1) add({ key: 'sideways', level: 'hard', rule: 'sideways', msg: `${sideSay(q)}${opts.pushed.now.heavy >= 1 ? `. ${Math.round(opts.pushed.now.heavy)} ft of brick, block or concrete is not counted` : ''}. An engineer has to check it` }); }
   if (hasFrame(s) || needLintel(s).length) frameChecks(s, { add, doors, stairs: ownSt, cellAt, roomOf, rooms, opts });
+  // a slanted roof with no wall under a stretch of its side: one looks in over the ceiling (roofgap.js)
+  if (Object.values(s.shapes || {}).some((q) => q.slope?.on)) for (const q of openUnder(s, geoS || whole(s, () => O, wallKeyed).geo, s.clearH ?? 96, ([x, y]) => { const r = rooms[roomAt(cellAt(x, y))]; return !!r && !r.out; })) add({ key: `roofOpen:${q.id}:${Math.round(q.at[0])},${Math.round(q.at[1])}`, level: 'hard', rule: 'roofOpen', msg: `The slanted roof is open for ${fmtIn(Math.round(q.len))}: no wall reaches it there. Run the wall on, and put an opening in it if one has to pass below`, at: { x: q.at[0], y: q.at[1] }, shape: q.id });
   // a roof that a floor was put over later (follow.js), and a wall that was told to be higher than its storey: it stops at the slab
   { const L = underFloor(drawing); if (L.length) { const all = L.every((q) => q.all), p = shapeFoot(s.shapes[L[0].id]).rings[0] || [], mid = (k) => (Math.min(...p.map((q) => q[k])) + Math.max(...p.map((q) => q[k]))) / 2; add({ key: `roofUnder:${L[0].id}`, level: 'soft', rule: 'roofUnder', n: L.length, msg: all ? 'This roof lies wholly under the floor above. Delete it, and put one on the top level' : 'The floor above goes through this roof. Press Roof to fit it to what is open to the sky', at: p.length ? { x: mid(0), y: mid(1) } : null, shape: L[0].id }); } }
   { const tall = s.clearH ? walls.filter((w) => !w.stands && w.height != null && w.height > s.clearH + 0.5) : []; if (tall.length) { const w = tall.reduce((a, b) => (b.height > a.height ? b : a)), P = frame(w).at(0.5).p, ft = (x) => fmtIn(Math.round(x)); add({ key: `tallWall:${w.id}`, level: 'soft', rule: 'tallWall', n: tall.length, msg: `${tall.length > 1 ? `${tall.length} walls are` : 'A wall is'} set to ${ft(w.height)}, but this storey has room for ${ft(s.clearH)}: ${tall.length > 1 ? 'they stop' : 'it stops'} there. Make the storey higher to go on up`, at: { x: P[0], y: P[1] }, wall: w.id }); } }

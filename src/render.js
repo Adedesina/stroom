@@ -13,6 +13,7 @@ import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
 import { upOf } from './dormer.js';
 import { railOf, railPlan } from './railing.js';
+import { endsUnder } from './stairwalls.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
 import { joineryOf, planOf as planOfParts } from './joinery.js';
@@ -188,7 +189,7 @@ export function draw(cv, view, s, A, ui) {
   };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
-    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1, roomed: up && Object.values(s.walls || {}).some((q) => q.under && endsUnder(s, q.id, pl)) }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     if (pl.esc) { drawEsc(pl, up, ghost); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows

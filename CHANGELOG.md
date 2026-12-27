@@ -1,5 +1,18 @@
 # Changelog
 
+## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
+- **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
+- **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
+- **Tall flat heads over doors and windows**, with a thin cap on top: Capped head, on the card of an opening.
+- **Fiber cement panels** as a wall facing, with their joints.
+- **A slanted roof with a hole under its side is said, in red**: where no wall reaches it, how long the hole is, and what closes it.
+- **A dishwasher in a counter.** The counter runs on over it.
+- **A room under a stair reads clean on the plan.** Its floor and furniture are drawn, with one dashed line where the ceiling gets lower than 6 ft 8 in, not one for every step above.
+- **Keep the floor above over the first steps of a stair**, where there is headroom, with one button on the stair's card. Furniture and closets that fit under a stair are no longer called wrong.
+- **Fixed:** siding, brick and shingles had lost their lines in 3D.
+- **Fixed:** thin white strips stood up past a stair where the wall under it was level with the stair's edge. The wall is now cut right through, and the wall behind it is one clean face.
+- **Fixed:** a heavy line ran along a wall between two floors where one floor reached a little past the other. Only the part that really stands out has a line now.
+
 ## 27 Dec 2026 · railings, outside steps, fences, and the real height of your land
 - **Real railings.** In the Wall tray pick Railing, then Bars, Cables, Slats, Glass or Solid. Straight or curved, in plan, square on and in 3D. Close one off against the outside of the house and the space inside it is a terrace.
 - **Steps from a door down to the ground.** In Garden pick Steps and click a door that leads outside, or a gap in a terrace railing. Stroom works out how many steps it takes. Set the width, the landing, the tread and the railing on the card. Move the door and the steps go with it.

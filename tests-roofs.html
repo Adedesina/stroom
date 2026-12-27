@@ -14,6 +14,8 @@ import { solved, underAt, over, asKind } from './src/roof.js';
 import { dress, dressRoof, trims } from './src/finish.js';
 import { footprint } from './src/levels.js';
 import { moveOp, rotateOp, mirrorOp } from './src/edit.js';
+import { cutLevel } from './src/carve.js';
+import { kindOf } from './src/rules.js';
 import * as hist from './src/history.js';
 
 const out = document.getElementById('out'); let fails = 0, passes = 0, cur = ''; const results = {};
@@ -82,8 +84,28 @@ sec('R07', 'siding and paint');
 sec('R08', 'the drawings read the same solid');
 { const s = build([...HOUSE(), roof('r', R0)]), P = partsOf(analyze(s), { clearIn: 96 }); ok('the roof is one of the parts of the level', P.filter((p) => p.mat === 'roof').length === 1); const E = project(P, { o: [0, 600, 0], r: [0, 1, 0], u: [0, 0, 1], d: [1, 0, 0] }, { cut: false }), hi = Math.max(...E.lines.flatMap((l) => [l.a[1], l.b[1]])); ok('an elevation of the gable end is as high as the top of the roof', near(hi, 171 + 10 * Math.SQRT2, 0.05), hi.toFixed(2)); }
 
+sec('R10', 'a slanted roof left open, the boards and floors of a room, a dishwasher');
+{ const slope = (x0, y0, x1, y1, on) => ({ t: 'addShape', id: 'sl', shape: { make: 'extrude', as: 'roof', at: { o: [0, 0, 96], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [[x0, y0], [x1, y0], [x1, y1], [x0, y1]].map((p) => ({ p })) }, slope: { pitch: 3, by: { 1: null, 2: null, 3: null }, over: 0, thick: 8, on } } });
+  // the right half of the house under a roof that rises to the front; the wall between the halls stops 6 ft short of the front in one, and runs on with an opening in it in the other
+  const open = (L) => analyze(build(L)).checks.filter((c) => c.rule === 'roofOpen'), on = slope(117, -3, 243, 147, ['n', 'e', 's', 'm']);
+  const a = open([...HOUSE(), W('m', 20, 0, 20, 12), on]); ok('a wall that stops short: said once, in red, with its length', a.length === 1 && a[0].level === 'hard' && kindOf(a[0]) === 'geometry' && /for 5′-10″:/.test(a[0].msg), a.map((c) => c.msg).join());
+  const whole = [...HOUSE(), W('m', 20, 0, 20, 24), { t: 'addWin', id: 'o', wall: 'm', s: 12.5, width: 11, sill: 0, head: 96, fill: 'none' }, on]; ok('one wall right across, open below: nothing to say', !open(whole).length); ok('no wall there at all: open from wall to wall, and said', open([...HOUSE(), on]).length === 1); ok('a porch roof beside the house has no side to close: not said', !open([...HOUSE(), W('p', 60, 0, 60, 24), slope(249, -3, 363, 147, ['p'])]).length);
+  const A = analyze(build(whole)), list = builtLevel(A.geo, 96, cutLevel(build(whole), A.geo, 96)?.fit).list; ok('that wall is a closed solid that goes up to the roof', list.length && list.every((q) => closed(q.mesh)) && Math.max(...list.flatMap((q) => q.mesh.v.map((v) => v[2]))) > 120, Math.max(...list.flatMap((q) => q.mesh.v.map((v) => v[2]))).toFixed(1)); }
+{ const T = await import('./src/trimwork.js'), CW = await import('./src/casework.js'), area = (q) => q.v.reduce((a, v) => [Math.min(a[0], v[2]), Math.max(a[1], v[2])], [1e9, -1e9]);
+  const A = analyze(build([...HOUSE(), { t: 'addDoor', id: 'd', wall: 's', s: 10, width: 6 }, { t: 'setRoom', id: 'r1', x: 10, y: 10, set: { base: { h: 5.25, out: 0.5625, color: '#f4f3ee', shoe: '#b08a63' }, floor: 'boards' } }])), F = T.finishesOf(A), base = F.filter((q) => q.part === 'base'), floor = F.filter((q) => q.part === 'floor');
+  ok('boards, a strip of wood and a floor, each a closed solid', base.length > 0 && F.some((q) => q.part === 'shoe') && floor.length === 1 && F.every((q) => closed(q.mesh) && volume(q.mesh) > 0), F.map((q) => q.part).join()); ok('the boards end at the height that was typed', near(Math.max(...base.map((q) => area(q.mesh)[1])), 5.25, 0.001));
+  const z = area(floor[0].mesh); ok('the floor lies flat, clear of the plain floor under it', z[0] >= 0 && z[1] > 0.2 && z[1] < 0.5, z.join()); const x = base.flatMap((q) => q.mesh.v).filter((v) => near(v[1], 24 * 6 - 3, 1)).map((v) => v[0]); ok('no board across the door', !x.some((v) => v > 24 * 6 + 1 && v < 30 * 6 - 1) || !x.length, x.map(Math.round).slice(0, 12).join());
+  const c = { id: 'c', pts: [[0, 0], [20, 0]], side: 1, kind: 'base', d: 24, h: 36, front: 'doors', fit: [{ k: 'dish', at: 60, w: 24 }] }, P = CW.partsOf(c), Q = CW.solve(c); ok('a dishwasher: the counter runs on over it in one piece, and it is a front of its own', !Q.say && P.filter((p) => p.m === 'top').length === 1 && P.some((p) => p.m === 'metal' && p.z1 - p.z0 > 20), JSON.stringify(Q.say || '')); }
+
 sec('R09', 'how long it takes');
 { const L = Object.values(build([roof('a', { x: 0, y: 0, w: 80, d: 48 }), roof('b', { x: 20, y: 20, w: 30, d: 50, dir: 'y' }), roof('c', { x: 60, y: 10, w: 20, d: 50, dir: 'y' })]).roofs); roofOf(L, 95); const t = []; for (let i = 0; i < 15; i++) { const q = performance.now(); roofOf(L, 96 + i / 7); t.push(performance.now() - q); } t.sort((a, b) => a - b); ok('three crossing roofs, worked out again', t[7] < 60, `median ${t[7].toFixed(1)} ms`); }
 void underAt;
+sec('R11', 'a wall that ends under a stair leaves no strip on the wall behind it');
+{ const { carved } = await import('./src/carve.js'), box = (x0, y0, z0, x1, y1, z1, s) => { const v = [[x0, y0, z0], [x1, y0, z0], [x1, y1, z0], [x0, y1, z0], [x0, y0, z1], [x1, y0, z1], [x1, y1, z1], [x0, y1, z1]], t = [[0, 2, 1], [0, 3, 2], [4, 5, 6], [4, 6, 7], [0, 1, 5], [0, 5, 4], [1, 2, 6], [1, 6, 5], [2, 3, 7], [2, 7, 6], [3, 0, 4], [3, 4, 7]].map((q, i) => Object.assign(q, { s: s + (i >> 1) })); return { v, t, faces: {} }; };
+  // a wall 120 long with another running into its face at y 6, and all of that second wall over 40 in taken away
+  const { joined } = await import('./src/csg.js'), T = joined([box(0, 0, 0, 120, 6, 96, 1), box(50, 5, 0, 55, 60, 96, 11)]), m = { v: T.v, t: T.t, faces: {} }, r = carved(m, [{ id: 'stair', mesh: box(40, 6, 40, 70, 70, 200, 1) }]);
+  const on = r.t.filter((q) => [0, 1, 2].every((k) => Math.abs(r.v[q[k]][1] - 6) < 1e-6)), S = new Set(on.map((q) => q.s)); ok('the face behind is one face again', on.length > 0 && S.size === 1, `${[...S]}`); ok('and it is not painted as the cut', on.every((q) => !r.faces[q.s]?.cut));
+  ok('the top of the cut wall is still a cut', r.t.some((q) => r.faces[q.s]?.cut && [0, 1, 2].every((k) => Math.abs(r.v[q[k]][2] - 40) < 1e-6))); }
+
 const ids = Object.keys(results); document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass</p>`; window.__roofTests = { passes, fails, results };
 </script></body></html>

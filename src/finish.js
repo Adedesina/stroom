@@ -1,5 +1,5 @@
 // finish.js: what a wall and a roof wear outside (2026-12-23). Paint and boards are a property of the wall, set by a step like any other; everything here is worked out from it.
-//   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
+//   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain' | 'panel', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
 //   roof.look = { color, trim, course: inches of each shingle showing }
 // A colour is '#rrggbb' or one of the plan's own materials (materials.js). wall.look.inside is the paint of its faces that look into rooms; a wall can have that and nothing outside.
 // It is worn on the side that faces outdoors only: a room inside keeps its plain walls. The white boards round the openings and at the corners are made from the openings and
@@ -13,7 +13,7 @@ import { piecesOf, hasPieces, openingsOf } from './bay.js';
 import { solved, underAt } from './roof.js';
 import { isHue, hue, nameOf } from './materials.js';
 
-export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, plain: { t: 'Smooth', course: 0, way: 0 } };      // course: a usual size, recalled, to verify
+export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, plain: { t: 'Smooth', course: 0, way: 0 }, panel: { t: 'Fiber cement panels', course: 48, way: 4 } };      // course: a usual size, recalled, to verify
 export const PAINTS = [['White', '#f4f3ee'], ['Cream', '#e9e4c9'], ['Pale green', '#cfd9c0'], ['Sage', '#9fb09a'], ['Pale blue', '#a9c4d6'], ['Blue', '#5f8fb4'], ['Deep blue', '#2f4f6f'], ['Pale grey', '#cfd2d1'], ['Grey', '#8f9698'], ['Charcoal', '#4a4f52'], ['Tan', '#cbb692'], ['Terracotta', '#b5654a'], ['Brick red', '#8f4336'], ['Black', '#26282a']];
 export const ROOF_LOOK = { color: '#5b5f63', trim: '#f4f3ee', course: 5 }, WALL_LOOK = { face: 'lap', color: '#5f8fb4', course: 6, trim: '#f4f3ee', casing: 4 };
 export const paintName = (c) => { const n = nameOf(c); if (n) return n; const h = isHue(c) ? hue(c) : String(c || ''); return PAINTS.find(([, x]) => x === h.toLowerCase())?.[0] || h.toUpperCase(); };

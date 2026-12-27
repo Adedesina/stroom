@@ -6,7 +6,7 @@
 //   lights   [across, up]: bars in each sash
 //   sill     false, or { out, h, past }: how far it stands out of the wall, how high it is, how far it goes past the opening. Inches, as all here
 //   lintel   false, or { h, past }: what is seen over the opening on its outer face. What carries is a member of its own (structure.js) and engineered there
-//   trim     false, or { w }: the boards round it, on the faces that are indoors
+//   trim     false, or { w, head }: the boards round it, on the faces that are indoors. head: { h, past }, a tall flat board over a straight opening that stands out past the ones at its sides, with a thin cap on it
 //   style    doors: a name of DOORS
 //   opens    doors: a name of WAYS. slide: two leaves, one past the other. pocket, barn: towards the hinge side. fold: each leaf in two
 //   sides, over   doors: glass beside the leaf, [left, right], and over it
@@ -81,7 +81,8 @@ export function partsOf(q, T, c) {
       if (k.k === 'flat') put('cap', 'lintel', [strip(a, b, base, hi + h * 0.55)], x(-k.out, 0)); else { const T0 = [[a, base], [b, base], [m, hi + h]], t = lip * Math.hypot(1, (hi + h - base) / (m - a)), T1 = [[a, base - 1], [b, base - 1], [m, hi + h - t]].map(([u, v]) => [u, v]); put('cap', 'lintel', difference([T0], [T1]), x(-k.out, 0)); put('cap-in', 'lintel', intersect([T0], [T1]), x(-k.out * 0.35, 0)); } }
     if (lintel && up > 1) { const h0 = Math.min(lintel.h, up), a = Math.min(lintel.past, side), arch = riseOf(q) > 0.01; put('lintel', 'lintel', arch ? rim(Math.min(h0, side), springOf(q)) : [strip(-a, W + a, hi, hi + h0)], x(-D.proud, 0)); }
     if (M.mold && c.out && !free) { const at = (u) => { if (u < 0.01) return P; const o = facets(ring(u), 0.05); return areaOf(o) < 0 ? [...o].reverse() : o; }, arch = riseOf(q) > 0.01; for (const m of moldParts(M.mold, { W, lo, hi, z0: arch ? springOf(q) : hi }, { side, up: up - 0.2 }, { ringAt: at, cut: difference, keep: intersect, join: union })) put(m.id, 'mold', m.rings, x(-m.d, 0)); }
-    if (trim) { const w = Math.min(trim.w, r0, r1, up || 0); if (w > 0.6) for (const [n, on] of [[1, c.out !== 1], [-1, c.out !== -1]]) if (on) { const d = n > 0 ? [-D.board, 0] : [T, T + D.board], stool = !door && lo > 1 && level; put(`trim${n > 0 ? 'A' : 'B'}`, 'trim', stool ? rim(w, lo) : rim(w, lo > 1 ? -BIG : lo), d); if (stool) { put(`stool${n > 0 ? 'A' : 'B'}`, 'trim', [strip(-w - 0.5 * (w < r0 - 0.5), W + w + 0.5 * (w < r1 - 0.5), lo - 1, lo)], n > 0 ? [-1.75, 0] : [T, T + 1.75]); } } }
+    if (trim) { const w = Math.min(trim.w, r0, r1, up || 0); if (w > 0.6) for (const [n, on] of [[1, c.out !== 1], [-1, c.out !== -1]]) if (on) { const d = n > 0 ? [-D.board, 0] : [T, T + D.board], stool = !door && lo > 1 && level, all = stool ? rim(w, lo) : rim(w, lo > 1 ? -BIG : lo), X = trim.head && riseOf(q) < 0.01 ? { ...D.header, ...(trim.head === true ? {} : trim.head) } : null, hh = X ? Math.min(X.h, up - X.cap - 0.25) : 0, id = `trim${n > 0 ? 'A' : 'B'}`;
+      put(id, 'trim', hh > w ? intersect(all, [strip(-BIG, BIG, -BIG, hi)]) : all, d); if (hh > w) { const [p, e] = [X.past, X.past + 0.9].map((k) => [r0, r1].map((r) => w + Math.max(0, Math.min(k, r - w)))), deep = (k) => (n > 0 ? [-k, 0] : [T, T + k]); put(`${id}-head`, 'trim', [strip(-p[0], W + p[1], hi, hi + hh)], deep(D.board + 0.25)); put(`${id}-cap`, 'trim', [strip(-e[0], W + e[1], hi + hh, hi + hh + X.cap)], deep(X.out)); } if (stool) { put(`stool${n > 0 ? 'A' : 'B'}`, 'trim', [strip(-w - 0.5 * (w < r0 - 0.5), W + w + 0.5 * (w < r1 - 0.5), lo - 1, lo)], n > 0 ? [-1.75, 0] : [T, T + 1.75]); } } }
     return list;
   });
 }

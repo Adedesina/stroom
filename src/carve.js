@@ -47,7 +47,20 @@ const lookOf = (b) => (b.as === 'ground' ? `ground-${b.mat}` : b.as === 'fill' ?
 export function carved(m, cuts) {
   const B = box(m), C = cuts.filter((c) => meet(box(c.mesh), B)); if (!C.length || !READY || !m.t.length) return m;
   return by(m, C.map((c) => uid(c.mesh)).join(), () => { const r = minus(m, C.map((c) => c.mesh)); if (r.say) { if (volume(m) > 0 && C.some((c) => covers(c.mesh, m))) return { v: [], t: [], faces: {} }; console.warn('A cut could not be made:', r.say); return m; }
-    const faces = {}; for (const T of r.t) if (!(T.s in faces)) { const q = r.from?.[T.s]; faces[T.s] = q && q[0] ? { ...C[q[0] - 1].mesh.faces?.[q[1]], id: C[q[0] - 1].id, cut: true } : { ...(q && m.faces?.[q[1]]) }; } return { v: r.v, t: r.t, faces }; });
+    const faces = {}; for (const T of r.t) if (!(T.s in faces)) { const q = r.from?.[T.s]; faces[T.s] = q && q[0] ? { ...C[q[0] - 1].mesh.faces?.[q[1]], id: C[q[0] - 1].id, cut: true } : { ...(q && m.faces?.[q[1]]) }; } return { v: r.v, t: flushed(r.v, r.t, faces), faces }; });
+}
+// Where a cut ends right at the face of another wall, what it lays bare of that wall is that wall's own face: the same paint, and no line round it (27 Dec 2026: two walls that ended under a stair left
+// a pale strip each on the garage wall behind them). A piece of a cut is part of a face it shares an edge with, lies level with and looks the same way as.
+function flushed(v, t, faces) {
+  if (!t.some((T) => faces[T.s]?.cut) || t.every((T) => faces[T.s]?.cut)) return t;
+  const N = t.map(([i, j, k]) => { const a = v[i], b = v[j], c = v[k], u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); return l > 1e-9 ? n.map((x) => x / l) : null; });
+  const spot = (i) => v[i].map((x) => Math.round(x * 1e4)).join(), at = new Map(), own = t.map((T) => (faces[T.s]?.cut ? null : T.s)); t.forEach((T, f) => { for (let i = 0; i < 3; i++) { const k = [spot(T[i]), spot(T[(i + 1) % 3])].sort().join('|'); if (at.has(k)) at.get(k).push(f); else at.set(k, [f]); } });
+  const level = (f, g) => N[f] && N[g] && N[f][0] * N[g][0] + N[f][1] * N[g][1] + N[f][2] * N[g][2] > 0.99999 && Math.abs(N[f].reduce((s, x, k) => s + x * (v[t[f][0]][k] - v[t[g][0]][k]), 0)) < 0.002, pairs = [...at.values()].filter((L) => L.length > 1);
+  let more = true, any = false; while (more) { more = false; for (const L of pairs) for (const f of L) if (own[f] == null) { const g = L.find((x) => own[x] != null && level(f, x)); if (g != null) { own[f] = own[g]; more = any = true; } } }
+  // and where such a piece lies between two faces of that wall that were apart only because the cut wall stood between them, the three are one
+  const to = new Map(), root = (s) => { while (to.has(s)) s = to.get(s); return s; }; if (any) for (const L of pairs) for (const f of L) for (const g of L) if (f < g && own[f] != null && own[g] != null && (faces[t[f].s]?.cut || faces[t[g].s]?.cut)) { const a = root(own[f]), b = root(own[g]); if (a !== b && level(f, g) && JSON.stringify(faces[a]) === JSON.stringify(faces[b])) to.set(b, a); }
+  if (to.size) own.forEach((s, f) => { if (s != null) own[f] = root(s); });
+  return any ? t.map((T, f) => { if (own[f] == null || own[f] === T.s) return T; const q = [T[0], T[1], T[2]]; q.s = own[f]; return q; }) : t;
 }
 // Where two solids that are not joined stand in each other: the line their surfaces meet in, [[p, q]...] in inches. free: may it be worked out now? null while it may not
 export function seams(bodies, free = () => true) {
