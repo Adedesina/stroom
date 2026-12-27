@@ -21,7 +21,7 @@
 import { frame, bays, standing, openingGeom, doorIn } from './openings.js';
 import { arrange, options, ENDS } from './distribute.js';
 
-const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze', 'door', 'deep', 'outs', 'frame', 'side', 'make'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
+const LOOK = ['sill', 'head', 'shape', 'fill', 'glaze', 'door', 'deep', 'outs', 'frame', 'side', 'make', 'look', 'into'], r6 = (v) => Math.round(v * 1e6) / 1e6, EPS = 1e-6;
 export const locksOf = (r) => r.lock || { n: true, width: true };
 // the rows of one pattern, lowest first, and where row k of it stands for holes h inches high
 export const patternOf = (s, id) => (id ? Object.values(s.rows || {}).filter((r) => r.up?.id === id).sort((a, b) => a.up.k - b.up.k) : []);

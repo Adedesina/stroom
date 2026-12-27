@@ -11,6 +11,7 @@
 //   smooth   the surface runs through its outlines in one bend (curvature continuous) instead of straight from each to the next. An outline with
 //            sharp: true breaks it: an edge stays there
 //   make   what the window in it is made of (joinery.js)
+//   into   a solid only: it goes into the wall instead of standing on it, a niche. d is then how far in (niche.js)
 //   look   a solid only: what it wears, { color, face: 'plain', 'board' (upright lines) or 'lap' (level lines), course: inches between them } (finish.js)
 //   fill   'glass', 'none' (a hole) or 'solid': a body that stands on a face of the wall, side 1 or -1. Then d is how far out from that face
 // The first face is the one on the left, walking along the wall from its start.
@@ -21,7 +22,7 @@ import { CELL_IN, arcStep, difference, intersect, ringArea } from './walls.js';
 
 export const JOINS = READY;      // solids can be joined and cut (csg.js)
 export const isSolid = (o) => o?.fill === 'solid';
-export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round', 'smooth', 'make', 'look'];      // what an opening may have besides size, shape and fill
+export const EXTRA = ['deep', 'outs', 'frame', 'side', 'through', 'round', 'smooth', 'make', 'look', 'into'];      // what an opening may have besides size, shape and fill
 export const glassAt = (o, T) => Math.max(0, Math.min(T, o.deep ?? T / 2));
 export const formed = (o) => isSolid(o) || !!o.outs?.length;
 const memo = new Map();
@@ -95,7 +96,7 @@ export function paneOf(o, T, H, more = []) { return kept(`g${recipe(o, T)}|${H}|
 // Plan cells and inches up. F: the wall's line (openings.js frame), s0: where the opening starts on it, T: its thickness in inches
 const place = (F, s0, off) => ([u, d, z]) => { const f = F.at(s0 + u / CELL_IN), k = off(d) / CELL_IN; return [f.p[0] + f.n[0] * k, f.p[1] + f.n[1] * k, z]; };
 export const inWall = (F, o, T) => place(F, o.s0 ?? o.s, (d) => T / 2 - d);
-export const onFace = (F, o, T) => place(F, o.s0 ?? o.s, (d) => (o.side === -1 ? -1 : 1) * (T / 2 + d));
+export const onFace = (F, o, T) => place(F, o.s0 ?? o.s, (d) => (o.side === -1 ? -1 : 1) * (T / 2 + (o.face || 0) + (o.into ? -d : d)));      // face: where it starts, out from the wall's own (niche.js)
 // where a curved wall bends, in inches from the opening's start: 2 degrees at a time or less (walls.js, arcStep)
 export function bends(F, o, a, b) {
   const s0 = o.s0 ?? o.s; if (F.S) return [...F.S].map((s) => (s - s0) * CELL_IN).filter((u) => u > a && u < b); if (!F.arc) return [];
@@ -137,4 +138,4 @@ export function frameSolids(o, T, H, door = null, more = []) {
     return c.flatMap((q, i) => { const m = plate(q.outer, q.holes, a, b); return m.say ? [] : [{ id: i ? `${p.id}~${i + 1}` : p.id, kind: p.kind, mesh: split(up ? lower(m, up) : m, 0, more) }]; });
   }));
 }
-export { mapped, clipMesh, plate, split };
+export { mapped, clipMesh, plate, split, solidOf };

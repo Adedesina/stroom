@@ -128,7 +128,7 @@ function make(geo, clearIn, fit) {
 }
 // a body, reaching a hair into its wall: every point that lies on the wall's face goes in by SINK
 function sunk(b, g) {
-  const F = frame(g.w), T = g.t / 2, sd = b.form.o.side === -1 ? -1 : 1; return { v: b.body.v.map(([x, y, z]) => { const p = [x / CELL_IN, y / CELL_IN], s = F.along(p), f = F.at(s), d = ((p[0] - f.p[0]) * f.n[0] + (p[1] - f.p[1]) * f.n[1]) * sd; return Math.abs(d - T) < 2e-3 ? [x - f.n[0] * sd * SINK, y - f.n[1] * sd * SINK, z] : [x, y, z]; }), t: b.body.t };
+  const F = frame(g.w), T = g.t / 2 + (b.form.o.face || 0) / CELL_IN, sd = b.form.o.side === -1 ? -1 : 1; return { v: b.body.v.map(([x, y, z]) => { const p = [x / CELL_IN, y / CELL_IN], s = F.along(p), f = F.at(s), d = ((p[0] - f.p[0]) * f.n[0] + (p[1] - f.p[1]) * f.n[1]) * sd; return Math.abs(d - T) < 2e-3 ? [x - f.n[0] * sd * SINK, y - f.n[1] * sd * SINK, z] : [x, y, z]; }), t: b.body.t };
 }
 
 // ---------- edges ----------

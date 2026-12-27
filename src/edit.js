@@ -190,7 +190,7 @@ function memberCopies(L, dx, dy, map, out) {
 // the lintels of openings that were copied go with them
 const liesOver = (s, map, has = []) => Object.values(s.beams || {}).filter((b) => b.role === 'lintel' && map[b.of] && !has.includes(b.id)).map((el) => ({ kind: 'beam', el }));
 // what a window or an arch looks like, for a copy of it
-const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}), ...(o.door ? { door: { ...o.door } } : {}), ...Object.fromEntries(['deep', 'outs', 'frame', 'side'].filter((k) => o[k] != null).map((k) => [k, structuredClone(o[k])])) });
+const winLook = (o) => ({ sill: o.sill, head: o.head, glaze: o.glaze, ...(o.shape ? { shape: { ...o.shape } } : {}), ...(o.fill ? { fill: o.fill } : {}), ...(o.door ? { door: { ...o.door } } : {}), ...Object.fromEntries(['deep', 'outs', 'frame', 'side', 'look', 'into'].filter((k) => o[k] != null).map((k) => [k, structuredClone(o[k])])) });
 // the clipboard: a self-contained copy of a selection, pasted with its middle at a point
 export function copyOf(s, ids) {
   const come = hangsOn(s, ids), P = parts(s, [...ids, ...come]), b = bounds(s, ids); if (!b) return null;

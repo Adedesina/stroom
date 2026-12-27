@@ -1,5 +1,14 @@
 # Changelog
 
+## Not released yet · shelves and niches
+- **Shelf** and **Niche** are new in the view of a wall square on, beside Glass, Open and Solid. Drag along the wall for a shelf. Drag a rectangle, or draw any outline, for a niche: a recess that goes into the wall and never through it.
+- **A niche can be cut in a panel as well.** Draw a panel for a bed console, cut recesses in it, and put shelves in them: a shelf begun in a niche stays in it, stands on its back and comes out level with the front.
+- **Grooves**: a niche can be as narrow as ¼ in. Type its width and depth, then turn How many, and they are spread evenly over the panel they are in.
+- Move a panel and what is in it goes along. Panels, shelves and niches now move up and down too.
+- Depth has its own knob, and each part wears its own colour. It is all one real solid: 3D, the plan and the IFC file show the same recess.
+- Stroom refuses a niche that is deeper than the wall allows, one that runs into a window or a door, and two that meet from both sides. It does not work out what holds a shelf up.
+- The wall is fitted again as soon as the tools below it grow or shrink. It used to jump at the next touch.
+
 ## Not released yet · walls of open blocks, one clean outside, round columns, round edges
 
 - **Blocks**, a new shape in Opening. Look at a wall square on, choose Blocks, and drag over the part that is to be open: holes 8 in square, one every 12 in, up and along. Turn **How many**, **Rows up**, **Width** and **Height** and every hole follows. "Only this one" still changes or closes a single hole. Any opening, or a row, can be repeated up the wall with **Rows up**.

@@ -330,6 +330,7 @@ export function draw(cv, view, s, A, ui) {
   g.fillStyle = WI; ringPath(geo.plan); g.fill('evenodd');
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
+  for (const b of A.niches || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.valid && b.z[0] < PLAN_CUT && b.z[1] > PLAN_CUT) continue; ringPath(b.foot); g.strokeStyle = b.valid ? 'rgba(255,255,255,0.75)' : RED; g.lineWidth = 1; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }      // a niche that the plan does not cut through: dashed in the wall
   for (const a of geo.apart) { ringPath(a.rings); g.fillStyle = WI; g.fill('evenodd'); g.strokeStyle = 'rgba(255,255,255,0.9)'; g.lineWidth = 1; g.stroke(); }
   // the walls of a dormer stand over the cut of the plan, on the roof: an outline, dashed like all that is overhead
   for (const u of upOf(s)) if (!u.hide) { const on = [...u.geo.walls.keys()].some(isSel); if (on) { ringPath(u.geo.plan); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } ringPath(u.geo.plan); g.strokeStyle = INK; g.lineWidth = 0.9; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }

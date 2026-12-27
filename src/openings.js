@@ -10,8 +10,9 @@
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
 import { besideOf, leafIn } from './joinery.js';
-import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
+import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, solidOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
+import { isNiche, faceOf, noNiche, dentsIn, within } from './niche.js';
 import { garageShape } from './garage.js';
 import { slideShape } from './sidedoor.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
@@ -353,8 +354,20 @@ function standsAs(s, q, w, F, f, T) {
 // what a body depends on besides itself: the walls, and what is in them when they cut it
 const around = (s, q, w) => JSON.stringify([w, q.round && peers(s, w), q.through && [Object.values(s.wins || {}).filter((o) => !isSolid(o)), Object.values(s.doors)]]);
 // a body that stands on a face of a wall: { form, foot: its outline from above, cut: its outline at 4 ft }
+// A recess in a face of a wall, and what is taken out of it: a mesh in inches in the plan, from a hair before the face to its back
+function nicheMesh(s, o, w, F) {
+  const T = wallT(w) * CELL_IN, face = faceOf(s, o), q = { ...o, s0: o.s, ...(face ? { face } : {}) }, f = formOf(q, 0); if (f.say) return f; return kept(`niche${JSON.stringify([q, w])}`, () => { const m = solidOf(f.L, -0.02, Math.max(...f.L.list.map((e) => e.d))), to = onFace(F, q, T); return m.say ? m : mapped(split(m, 0, bends(F, q, f.lo, f.hi)), (p) => { const r = to(p); return [r[0] * CELL_IN, r[1] * CELL_IN, r[2]]; }); });
+}
+function nicheGeom(s, o, w, F) {
+  const T = wallT(w) * CELL_IN, f = formOf({ ...o, s0: o.s }, 0), m = f.say ? f : o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4 ? { say: 'it runs past the end of the wall' } : nicheMesh(s, o, w, F), why = m.say || noNiche(s, o) || '', M = F.at(o.s + o.width / 2), k = ((o.side === -1 ? -1 : 1) * T) / 2 / CELL_IN;
+  const g = { id: o.id, kind: 'niche', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: { ...o, s0: o.s, face: faceOf(s, o) }, T, ok: !why, why }, sill: o.sill, head: o.head, mid: add(M.p, mul(M.n, k)), n: M.n, z: [o.sill, o.head], cut: [] }; g.P = [0, 1].map((e) => { const p = F.at(o.s + e * o.width); return add(p.p, mul(p.n, k)); });
+  if (o.look?.color) g.look = o.look; if (m.say) { g.foot = [[...g.P, ...[...g.P].reverse()]]; return g; } g.z = [f.z0, f.z1]; g.foot = shadow(m).map((r) => r.map(([x, y]) => [x / CELL_IN, y / CELL_IN])); if (!why) g.body = m; return g;
+}
+// a panel, less the niches cut in it
+function dented(s, o, F, w, m) { const L = m.say ? [] : dentsIn(s, o).filter((q) => !noNiche(s, q)).map((q) => nicheMesh(s, q, w, F)).filter((q) => !q.say); if (!L.length || !JOINS) return m; const r = minus(m, L); return r.say ? m : r; }
 function solidGeom(s, o, w, F) {
-  const T = wallT(w) * CELL_IN, q = { ...o, s0: o.s }, f = formOf(q, 0), B = f.say ? f : !(o.round && JOINS) && (o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4) ? { say: 'it runs past the end of the wall' } : kept(`body${JSON.stringify(q)}${around(s, q, w)}`, () => standsAs(s, q, w, F, f, T)), why = B.say || '', g = { id: o.id, kind: 'solid', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: q, T, ok: !why, why }, sill: o.sill, head: o.head };
+  if (isNiche(o)) return nicheGeom(s, o, w, F); const held = !!within(s, o);      // held: it stands on the back of a niche
+  const T = wallT(w) * CELL_IN, q = { ...o, s0: o.s, ...(held ? { held, face: faceOf(s, o) } : {}) }, f = formOf(q, 0), B = f.say ? f : !(o.round && JOINS) && (o.s + f.lo / CELL_IN < -1e-4 || o.s + f.hi / CELL_IN > F.L + 1e-4) ? { say: 'it runs past the end of the wall' } : kept(`body${JSON.stringify(q)}${around(s, q, w)}${JSON.stringify(dentsIn(s, o).map((d) => [d, faceOf(s, d), noNiche(s, d)]))}`, () => { const b = standsAs(s, q, w, F, f, T); return b.say ? b : { ...b, m: dented(s, o, F, w, b.m) }; }), why = B.say || '', g = { id: o.id, kind: 'solid', wall: o.wall, s0: o.s, s1: o.s + o.width, width: o.width, t: wallT(w), valid: !why, form: { o: q, T, ok: !why, why }, sill: o.sill, head: o.head };
   const M = F.at(o.s + o.width / 2), far = Math.max(0, ...(o.outs || []).map((e) => e.d)), k = (o.side === -1 ? -1 : 1) * (T / 2 + far / 2) / CELL_IN; g.mid = add(M.p, mul(M.n, k)); g.n = M.n; g.P = [0, 1].map((e) => { const p = F.at(o.s + e * o.width); return add(p.p, mul(p.n, k)); });
   if (o.look?.color) g.look = o.look; if (why) { g.foot = [[...g.P].flatMap((p, i) => { const n = F.at(o.s + i * o.width).n, h = far / 2 / CELL_IN; return i ? [add(p, mul(n, h)), add(p, mul(n, -h))] : [add(p, mul(n, -h)), add(p, mul(n, h))]; })]; g.cut = []; return g; }
   g.body = B.m; if (B.foot) g.foot = B.foot; else {      // its outline from above: how far it reaches each way at every depth, bent with the wall

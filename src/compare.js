@@ -19,7 +19,7 @@ const LEFT = { id: 1, lock: 1, hide: 1 };      // said by themselves, below
 
 // each kind of thing: what one is called, and what changed on it, most telling first. [the fields it speaks for, the words]
 const wallName = (w) => low(WALL_KINDS[w.kind || 'wall']?.name || 'Wall');
-const opening = (o) => (o.fill === 'solid' ? 'solid on a wall' : o.fill === 'none' ? 'arch' : 'window');
+const opening = (o) => (o.into ? 'niche' : o.fill === 'solid' ? 'solid on a wall' : o.fill === 'none' ? 'arch' : 'window');
 const KINDS = {
   walls: { name: wallName, tell: (a, b, sa, sb) => [
     [['kind', 'glass'], (a.kind || 'wall') !== (b.kind || 'wall') && `now ${wallName(b)}`],

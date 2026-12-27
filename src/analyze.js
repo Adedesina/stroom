@@ -204,15 +204,16 @@ function openingsOf(s, opts = {}) {
   for (const d of Object.values(s.doors)) { const g = doorGeom(s, d); if (g) doors.push(g); }
   // the doors the lifts cut on this level (lifts.js): openings in the walls, not doors a person placed
   const liftDoors = (opts.lifts || []).map((pl) => liftDoor(s, pl)).filter(Boolean);
-  const wins = [], solids = [];      // solids: bodies that stand on a wall's face. They cut nothing and bound no room
-  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : wins).push(g); }
+  const wins = [], solids = [], niches = [];      // niches: recesses in a wall's face (niche.js), taken out of the wall by carve.js.
+  // solids: bodies that stand on a wall's face. They cut nothing and bound no room
+  for (const d of Object.values(s.wins || {})) { const g = winGeom(s, d); if (g) (g.kind === 'solid' ? solids : g.kind === 'niche' ? niches : wins).push(g); }
   wins.push(...glazing(s), ...upGeoms(s, opts.through));      // and the openings that come up from the levels below (through.js)
   // the doors in glazed openings (openings.js, doorIn): a way through like any door, but the wall is already open there
   // It is a way through only where its opening is really cut: an opening a wall runs across is not cut (openings.js), and the door in it
   // stands in solid wall. It keeps its place and its id, and comes back by itself when the opening is cut again.
   const cutHere = new Map(wins.filter((g) => !g.virtual).map((g) => [g.id, g.valid]));
   for (const o of Object.values(s.wins || {})) { const d = doorIn(o), T = d && d.deep != null ? wallT(s.walls[o.wall]) * CELL_IN : 0, g = d && doorGeom(s, T ? { ...d, off: (T / 2 - glassAt(o, T)) / CELL_IN } : d); if (g) { g.inside = o.id; g.virtual = true; if (!cutHere.get(o.id)) { g.valid = false; g.shut = true; } doors.push(g); } }
-  return { doors, liftDoors, wins, solids, all: [...doors.filter((g) => !g.inside), ...wins, ...solids, ...liftDoors] };      // all: what the walls are cut by
+  return { doors, liftDoors, wins, solids, niches, all: [...doors.filter((g) => !g.inside), ...wins, ...solids, ...niches, ...liftDoors] };      // all: what the walls are cut by
 }
 // The walls worked out once (walls.js) and kept for the last few plans asked about, so moving furniture never works them out again. boxes: only what
 // stands near these places is needed; then, if the whole plan is not at hand, just the walls around them are worked out.
@@ -311,7 +312,7 @@ export function analyze(s, opts = {}) {
     }
     return P;
   }
-  const lifts = opts.lifts || [], O = openingsOf(s, opts), { doors, liftDoors, wins, solids } = O;
+  const lifts = opts.lifts || [], O = openingsOf(s, opts), { doors, liftDoors, wins, solids, niches } = O;
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
   const force = (k, arr) => { arr[k] = 2; };
@@ -563,7 +564,7 @@ export function analyze(s, opts = {}) {
   for (const g of doors) if (g.shut) add({ key: `shut:${g.id}`, level: 'hard', rule: 'openClash', msg: 'An entrance stands in an opening that is not cut: there is no way through it', at: { x: g.mid[0], y: g.mid[1] }, win: g.inside });
 
   // ---- a shape between outlines that can't be made: the opening is cut plain meanwhile ----
-  for (const g of [...wins, ...solids]) if (g.form?.why && g.valid !== (g.kind === 'solid')) add({ key: `form:${g.id}`, level: 'hard', rule: 'openClash', msg: g.kind === 'solid' ? `A solid on a wall is not made: ${g.form.why}` : `An opening's other outline is not used: ${g.form.why}. It is cut plain`, at: { x: g.mid[0], y: g.mid[1] }, win: g.id });
+  for (const g of [...wins, ...solids, ...niches]) if (g.form?.why && g.valid !== (g.kind === 'solid' || g.kind === 'niche')) add({ key: `form:${g.id}`, level: 'hard', rule: 'openClash', msg: g.kind === 'niche' ? `A niche is not cut: ${g.form.why}` : g.kind === 'solid' ? `A solid on a wall is not made: ${g.form.why}` : `An opening's other outline is not used: ${g.form.why}. It is cut plain`, at: { x: g.mid[0], y: g.mid[1] }, win: g.id });
 
   // ---- openings that run into each other, or a window across a wall that meets its own (it is then not cut) ----
   {
@@ -1052,7 +1053,7 @@ export function analyze(s, opts = {}) {
   return {
     W, H, vE, hE, roomOf, rooms, doors, wins, liftDoors, furn, cases, tops, occ, checks: shown, counts: tally, hard, soft, rays, bathPath, pinch, day,
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
-    get geo() { return this._geo || (this._geo = geoNow()); }, solids,   // solved wall geometry, only when something draws it
+    get geo() { return this._geo || (this._geo = geoNow()); }, solids, niches,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
     navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
     sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment

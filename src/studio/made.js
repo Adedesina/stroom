@@ -59,6 +59,7 @@ export class Made {
   // what it changes: { door, L: the ones picked } or none
   get what() {
     const S = this.S, s = S.now, ids = S.ids(), W = ids.map((id) => s.wins[id]).filter((o) => o && o.fill !== 'none' && !isSolid(o)), D = ids.map((id) => s.doors[id]).filter((d) => d && !d.up); if (ids.length && !(this.T.E && ids.every((id) => s.walls[id]))) return D.length && !W.length ? { door: true, L: D } : W.length ? { door: false, L: W } : null; if (this.T.E && S.beside) return null;      // square on, a wall that is picked is only the one that is looked at; with the plan or 3D beside it the height goes to the wall
+    if (this.T.E && this.T.E.fill !== 'glass') return null;      // what is drawn next has no window in it
     const k = this.T.E ? 'window' : S.ui.setIn; return k === 'window' || k === 'door' ? { door: k === 'door', L: [] } : null;
   }
   next(door) { const N = (this.S.ui.madeNext ||= { door: {}, window: { opens: 'hung' } }); return door ? N.door : N.window; }

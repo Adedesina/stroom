@@ -91,7 +91,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   plan.n = { walls: plan.walls.length, doors: dn.length, wins: wn.length };
   // shapes (carve.js): each body goes as what it is, with its joins and cuts made. A cut goes as an opening in each wall it goes through, and in the slab
   const Q = solidsOf(state); plan.shapes = Q.bodies.filter((b) => !b.ground && b.mesh.t.length && (!sel || b.ids.some((i) => sel.has(i)))); plan.gone = [];
-  for (const { w, as } of [...plan.walls]) for (const id of plan.cut?.hits(w.id) || []) if (state.stairs?.[id] && as !== 'glass' && as !== 'guard') plan.ready.add(w.id); else if (!memberOf(state, id)) plan.gone.push({ id, wall: w.id, as });      // a wall that ends under a stair goes as what is left of it
+  for (const { w, as } of [...plan.walls]) for (const id of plan.cut?.hits(w.id) || []) if ((state.stairs?.[id] || state.wins?.[id]) && as !== 'glass' && as !== 'guard') plan.ready.add(w.id); else if (!memberOf(state, id)) plan.gone.push({ id, wall: w.id, as });      // a wall that ends under a stair goes as what is left of it
   { const left = plan.slab && slabParts(state, plan.slab, -level.slab, 0); if (left && !left.length) { plan.slab = null; say(plan.out, 1, 'floor slab', 'a cut takes all of it away'); } }
   // a wall under a roof is written as it is fitted to it, with its holes already made (carve.js)
   plan.roofed = plan.walls.filter((x) => plan.cut?.fit?.own(x.w.id)); for (const { w, as } of plan.roofed) if (as !== 'glass') plan.ready.add(w.id);
