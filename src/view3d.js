@@ -60,6 +60,7 @@ import { footOfHouse, contoursOf } from './terrain.js';
 import { leafMesh, openOf, mostOpen, touching } from './doormove.js';
 import { RULES } from './rules.js';
 import { cutaway } from './cutaway.js';
+import { heightsOn, paint as paintHeights } from './cutheights.js';
 export { shapesOf, wallPrisms };
 
 // ---------- pure geometry (tested in tests-walls.html) ----------
@@ -284,7 +285,13 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   Object.assign(ground.material, { transparent: false, depthWrite: false, blending: THREE.CustomBlending, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlpha }); ground.renderOrder = -1;
   const gFloor = new THREE.Group(), gFurn = new THREE.Group(), gWall = new THREE.Group(), gGuide = new THREE.Group(), gSite = new THREE.Group(), gTool = new THREE.Group();
   scene.add(gFloor, gFurn, gWall, gGuide, gSite, gTool);
-  const sec = cutaway(renderer, scene, { solid: [gFloor, gWall], loose: [gFurn] });      // the whole building cut through (cutaway.js)
+  const mistU = { value: new THREE.Vector2(0, 0) }, paperU = { value: new THREE.Vector3(1, 1, 1) };      // where the lines and faces behind a cut begin to fade into the paper, and where they are gone (feet from the eye)
+  const sec = cutaway(renderer, scene, { solid: [gFloor, gWall], loose: [gFurn] }, { mist: mistU, paper: paperU, sun: key });      // the whole building cut through (cutaway.js)
+  // the heights on it (cutheights.js), on a sheet of their own over the picture. Measured when the building or the cut has changed, drawn where they are seen at every frame
+  const over = document.createElement('canvas'); over.className = 'cut-heights'; over.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;pointer-events:none'; over.hidden = true; el.appendChild(over); let HT = null, tall = true;
+  const heights = () => { const o = sec.at; if (!o || !last || !tall) return null; const k = `${turn}|${o.look}|${o.at}`; if (HT?.k !== k) { const [s, A, , , , ST] = last, L = ST ? ST.levels.filter((l, i) => ST.whole || i === ST.cur).map((l) => ({ name: l.name || '', elev: l.elev / 12, A: l.A || A })) : [{ name: 'Floor', elev: 0, A }], sh = Object.assign({}, s.shapes, ...(ST ? ST.levels.map((l) => l.st?.shapes) : [])); HT = { k, H: heightsOn(L, [gFloor, gWall], { side: !!o.n[0], at: o.at, ground: o.ground, skip: (m) => !!m.userData.rail || (m.userData.shape && !['mass', 'floor', 'roof'].includes(sh[m.userData.shape]?.as || 'mass')) }) }; } return HT.H; };
+  const drawHeights = (g, w, h, k) => { const o = sec.at, H = heights(); if (!H || camera.position.x * o.n[0] + camera.position.z * o.n[1] <= o.at * (o.n[0] + o.n[1])) return; camera.updateMatrixWorld(); const v = new THREE.Vector3(), side = !!o.n[0]; paintHeights(g, H, (u, y) => { v.set(side ? o.at : u, y, side ? u : o.at).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; }, { ink: hexStr(L0.deep), paper: hexStr(L0.paper), k }); };
+  const showHeights = () => { const on = !!sec.at && tall; if (over.hidden === on) over.hidden = !on; if (!on) return; const d = Math.min(3, window.devicePixelRatio || 1), w = el.clientWidth, h = el.clientHeight; if (over.width !== Math.round(w * d) || over.height !== Math.round(h * d)) { over.width = Math.round(w * d); over.height = Math.round(h * d); } const g = over.getContext('2d'); g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, over.width, over.height); drawHeights(g, over.width, over.height, d); };
   const labels = ['01 · floor', '02 · furniture', '03 · walls'].map((t) => { const d = document.createElement('div'); d.textContent = t; d.style.cssText = 'position:absolute;pointer-events:none;font:11px ui-monospace,Menlo,monospace;letter-spacing:.06em;text-transform:uppercase;opacity:0;white-space:nowrap'; el.appendChild(d); return d; });
   let S = style || loadStyle(), L0 = buildLook(S), moving = false, calmT = 0;
   let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 }, near = null; const eyeV = new THREE.Vector3();
@@ -295,14 +302,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   const labMixHex = (a, b, t) => labMix(a, b, t);
   const lineMat = (hex, cls = 'crease', turn = '') => {      // turn: a line that knows its two faces. 'edge': seen unless both face away. 'curve': only where one faces the eye and the other does not
     const m = new THREE.ShaderMaterial({
-      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) } },
+      uniforms: { uRes: { value: new THREE.Vector2(1, 1) }, uWidth: { value: 1 }, uColor: { value: new THREE.Vector3(...rgb(hex)) }, uMist: mistU, uPaper: paperU },
       clipping: true, vertexShader: `#include <clipping_planes_pars_vertex>
-        uniform vec2 uRes; uniform float uWidth; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
+        uniform vec2 uRes; uniform float uWidth; uniform vec2 uMist; varying float vMist; attribute vec3 iA; attribute vec3 iB; ${turn ? 'attribute vec3 nA; attribute vec3 nB;' : ''}
         void main(){ vec4 va = modelViewMatrix*vec4(iA,1.0), vb = modelViewMatrix*vec4(iB,1.0); bool eye = projectionMatrix[2][3] < -0.5; vec3 to = eye ? -0.5*(va.xyz+vb.xyz) : vec3(0.0,0.0,1.0);      // eye: seen from a place (inside.js), not from far away
           if (eye) { float n = -0.16; if (va.z > n && vb.z > n) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; } if (va.z > n) va = mix(va, vb, (n-va.z)/(vb.z-va.z)); else if (vb.z > n) vb = mix(vb, va, (n-vb.z)/(va.z-vb.z)); }
           ${turn ? `float za = dot((modelViewMatrix*vec4(nA,0.0)).xyz, to), zb = dot((modelViewMatrix*vec4(nB,0.0)).xyz, to); if (${turn === 'edge' ? 'max(za, zb) < 1e-4' : 'za * zb > 0.0'}) { gl_Position = vec4(2.0,2.0,2.0,1.0); return; }` : ''} vec4 a = projectionMatrix*va; vec4 b = projectionMatrix*vb;
           vec2 na = a.xy/a.w, nb = b.xy/b.w; vec2 d = (nb-na)*uRes; float L = length(d); vec2 dir = L>1e-4 ? d/L : vec2(1.0,0.0); vec2 nrm = vec2(-dir.y, dir.x);
-          float t = position.x; vec2 px = mix(na,nb,t)*uRes*0.5; px += nrm*position.y*uWidth*0.5 + dir*(t*2.0-1.0)*uWidth*0.5;
+          float t = position.x; vMist = uMist.y > 0.0 ? smoothstep(uMist.x, uMist.y, -mix(va.z, vb.z, t)) : 0.0; float wide = max(0.7, uWidth*(uMist.y > 0.0 ? 1.25 - vMist : 1.0)); vec2 px = mix(na,nb,t)*uRes*0.5; px += nrm*position.y*wide*0.5 + dir*(t*2.0-1.0)*wide*0.5;
           // pulled toward the eye by about a pixel and a half of real distance, never over 6 in: a share of the view depth
           // would be several feet with a large site loaded, and the walls would show through the roof
           // The surfaces are set back too, by up to 1.42 px of real distance and never over 0.2 ft (backK below). The two together stay under the way through a 4½ in wall, or what stands behind it (shelves) shows through when you zoom out
@@ -312,9 +319,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
           #include <clipping_planes_vertex>
         }`,
       fragmentShader: `#include <clipping_planes_pars_fragment>
-        uniform vec3 uColor; void main(){
+        uniform vec3 uColor; uniform vec3 uPaper; varying float vMist; void main(){
           #include <clipping_planes_fragment>
-          gl_FragColor = vec4(uColor, 1.0); }`,
+          gl_FragColor = vec4(mix(uColor, uPaper, vMist), 1.0); }`,
     });
     m.userData.w = LINE_PX[cls];
     lineMats.push(m); return m;
@@ -807,7 +814,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     if (arrow) arrow.fit(); layout();
     if (shot) { if (shot.ms) shot.u = Math.min(1, (performance.now() - shot.t0) / shot.ms); aimShot(shot.ms ? shot.u * shot.u * (3 - 2 * shot.u) : shot.u); if (shot.ms && shot.u === 1) { const { done } = shot; shot.ms = 0; shot.done = null; done(true); } }
     else if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving);
-    sec.draw(c); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
+    sec.draw(c); showHeights(); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
   }
   // ---------- for a tool that draws and pulls in this view ----------
   // Everything here is in inches, in the space of the level being edited: x right, y down the plan, z up from its floor. clientX and clientY are the pointer's.
@@ -904,11 +911,13 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     section(o) {
       const was = sec.at; endShot(); if (inside.on) this.stand(false); if (!o || !extent) { sec.set(null); if (was && kept) { eyeY = was.eyeY; controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); kept = null; lockIso(iso); } bump(); return null; }
       exTarget = ex = exV = 0; const { x0, x1, z0, z1, top } = extent, n = LOOK[o.look] || LOOK.up, side = !!n[0], a = side ? x0 : z0, b = side ? x1 : z1, at = Math.max(a, Math.min(b, o.at ?? (a + b) / 2));
-      sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.72), earth: labMix(L0.poche, L0.surfLit, 0.8), ground: o.ground || 0, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
+      sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.78), earth: labMix(L0.poche, L0.surfLit, 0.86), paper: L0.paper, ground: o.ground || 0, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
       if (was?.look !== o.look) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null; controls.enableDamping = false; const d = camera.position.distanceTo(controls.target), wide = side ? z1 - z0 : x1 - x0; eyeY = top / 2 - top * 0.12; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
-        camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.8) / wide, ((camera.top - camera.bottom) * 0.52) / top); camera.updateProjectionMatrix(); controls.update(); }
+        camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.74) / wide, ((camera.top - camera.bottom) * 0.52) / top); camera.updateProjectionMatrix(); controls.update(); }
       setWidths(); bump(); return { ...sec.at };
     },
+    // the heights on a section: shown or not, and as they were measured
+    tall(on) { if (on != null) { tall = !!on; bump(); } return tall; }, heights: () => heights(),
     sectioned: () => (sec.at ? { ...sec.at } : null),
     // where the camera looks from now, in film()'s own degrees
     from() { const p = camera.position, t = controls.target, x = p.x - t.x, y = p.y - t.y, z = p.z - t.z; return { from: Math.atan2(x, z) * 180 / Math.PI, tilt: Math.max(10, Math.min(80, Math.atan2(y, Math.hypot(x, z)) * 180 / Math.PI)) }; },
@@ -954,9 +963,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       renderer.setPixelRatio(3); renderer.setSize(w, h, false); hatchU.value = L0.F.hatch; spU.value = 4.2 * 3; setWidths();
       // the picture goes to the building: what is empty round it is left out, where all of the building is in view
       let near = null; if (extent && bounds && !extent.lot && !extent.bare && this.whole()) { camera.updateMatrixWorld(); const { x0, x1, z0, z1 } = bounds, { top } = extent, P = [x0, x1].flatMap((X) => [z0, z1].flatMap((Z) => [0, top].map((Y) => { const v = new THREE.Vector3(X, Y, Z).project(camera); return [((v.x + 1) / 2) * w, ((1 - v.y) / 2) * h]; }))), a = [0, 1].map((k) => Math.min(...P.map((p) => p[k]))), b = [0, 1].map((k) => Math.max(...P.map((p) => p[k]))), k = Math.max((b[0] - a[0]) / w, (b[1] - a[1]) / h) * 1.5; if (k > 0.05 && k < 0.95) { near = [w * k, h * k]; camera.setViewOffset(w, h, (a[0] + b[0]) / 2 - near[0] / 2, (a[1] + b[1]) / 2 - near[1] / 2, near[0], near[1]); camera.updateProjectionMatrix(); } }
-      layout(); inside.frame(); shade.look(); sec.draw(lens()); if (near) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
+      layout(); inside.frame(); shade.look(); sec.draw(lens()); const cw = renderer.domElement.width, ch = renderer.domElement.height, tags = document.createElement('canvas'); tags.width = cw; tags.height = ch; if (sec.at) drawHeights(tags.getContext('2d'), cw, ch, near ? Math.max(2, (cw / 1500) * 1.1) : 3); if (near) { camera.clearViewOffset(); camera.updateProjectionMatrix(); }
       const c = document.createElement('canvas'); c.width = renderer.domElement.width; c.height = renderer.domElement.height; const x = c.getContext('2d');
-      x.drawImage(renderer.domElement, 0, 0);
+      x.drawImage(renderer.domElement, 0, 0); x.drawImage(tags, 0, 0);
       x.fillStyle = hexStr(L0.deep); x.font = `500 ${Math.round(c.height * 0.022)}px "Helvetica Neue", Arial, sans-serif`; x.fillText(title.toUpperCase(), c.width * 0.03, c.height * 0.965);
       renderer.setPixelRatio(old); renderer.setSize(w, h, false); gTool.visible = true; moving = wasMoving; api.noAdapt = !!shot; applyQuality(); setWidths();
       return c;

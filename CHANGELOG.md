@@ -2,6 +2,9 @@
 
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.
+- **Levels and heights on the section.** Every floor has its level line and mark, with the height from floor to floor and of the whole house. Every room says how high its ceiling is, measured on the model at the cut: under a slanted roof, the low end and the high end. One switch hides them.
+- **Line weights in the section.** What is cut is the heaviest; what stands behind it gets thinner and paler the farther back it is.
+- **Three new remarks:** a TV, picture or mirror that hangs across a window, a wall that stops short of the slanted roof over it, and a beam that floats a little below its roof.
 - **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
 - **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
 - **Tall flat heads over doors and windows**, with a thin cap on top: Capped head, on the card of an opening.

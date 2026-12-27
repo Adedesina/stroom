@@ -4533,10 +4533,12 @@ def _(a):
                 else: R.append([t, t])
         return [[round((p + q) / 2, 1), round(q - p, 2)] for p, q in R if q - p > 0.1]
     a.p.locator('[data-k=section]').click(); a.w(900); L = black('x'); a.shot('CS01'); o['three walls black, each about as thick as it is, nothing else'] = [q[0] for q in L] == [0, 8, 20] and all(0.3 < q[1] < 0.65 for q in L); one = on()['at']
+    H = a.ev('(() => { const h = __rg.studio.api.v3d.heights(); return { top: h.top, floors: h.floors.length, rooms: h.rooms.map((r) => r.h && r.h.ends.map((x) => Math.round(x * 12))) }; })()'); clear = a.ev('__rg.state.clearH || __rg.stack.levels[0].height - __rg.stack.levels[0].over'); o['two rooms, each with its ceiling as high as it is built'] = len(H['rooms']) == 2 and all(q and abs(q[0] - clear) <= 1 and q[0] == q[1] for q in H['rooms'])
+    marks = lambda: a.ev("(() => { const c = document.querySelector('.cut-heights'); if (c.hidden) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) n++; return n; })()"); drawn = marks(); a.p.locator('.tx[data-k=off]').click(); a.w(400); hid = marks(); a.p.locator('.tx[data-k=on]').click(); a.w(400); o['the heights are drawn, hidden and shown again'] = drawn > 500 and hid == 0 and marks() > 500
     a.p.locator('.kn[aria-label="Cut at"]').focus(); [a.key('ArrowRight') for _ in range(4)]; a.w(400); o['the knob moves the cut'] = abs(on()['at'] - one - 1) < 0.01
     a.p.locator('.tx[data-k=right]').click(); a.w(900); M = black('y'); o['turned: the two outside walls'] = [q[0] for q in M] == [0, 16]
     a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
-    return all(o.values()), f'{o}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
+    return all(o.values()), f'{o}; {H} {clear}; {drawn} {hid}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
 
 @test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
 def t(a):
