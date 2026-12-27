@@ -20,6 +20,7 @@ import { hold, IN_WAY } from './field.js';
 import { goodOf } from './goods.js';
 import { seat, seatAll, topsOf, under as standsOver, keptOn, hangAt, riding, ridersOf } from './sits.js';
 import { aim3, slide3, pieceAt3, mark3, standsSay } from './place3.js';
+import * as chg from './changes.js';
 import * as hist from './history.js';
 import { centerline, closest, dist, isAxis, wallT, wallH, wallHs, pastBy, pathLength, pointAt, SNAP_PX, DEF_T_IN, DEF_H_IN, CELL_IN, JOIN_EPS, difference, floorOf, peers, area as ringsArea, union, ringArea } from './walls.js';
 import { withDormers, dormersOf, upOf, wallsWith, dormerOf, standsOn, footAt } from './dormer.js';
@@ -366,7 +367,7 @@ function simNow() {
 }
 const simTime = () => (!simIs ? 0 : ui.sim?.still != null ? ui.sim.still : ui.sim?.calm ? simIs.plan.end : simIs.t0 == null ? 0 : (performance.now() - simIs.t0) / 1000);      // it runs from the first picture on, not from the click
 function show3() {
-  if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.selSet), ui.siteGeo, stack3d());
+  if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.changed ? (changedHere()?.L || []).filter((c) => c.to).map((c) => c.id) : ui.selSet), ui.siteGeo, stack3d());
   const Q = simNow(), ST = stack3d(), F = { any: Q.any, plan: Q.plan, now: (only) => { if (!only && Q.t0 == null) Q.t0 = performance.now(); return simTime(); }, lit: () => ui.sim?.at ?? 0, levels: Q.parts?.map((p) => p.fall), faultOf: (i, k) => Math.max(0, Q.R.faults.findIndex((f) => f.level === i && (typeof k === 'number' ? f.n === k : f.id === k || f.by?.includes(k)))), moved: () => studio?.tray?.live?.() }; ST.whole = true; ST.fall = F;
   if (Q.any) { ST.levels = ST.levels.map((l, i) => ({ ...l, st: Q.parts[i].stand, A: i === ST.cur ? null : Q.parts[i].A })); ST.slabs = ST.slabs.map((r, i) => (i ? without(r, Q.R.levels[i - 1].patches) : r)); ST.roof = without(ST.roof, Q.R.levels.at(-1).patches); }
   v3d.show(Q.any ? Q.parts[ST.cur].stand : state, Q.any ? Q.parts[ST.cur].A : A, false, new Set(), ui.siteGeo, ST);
@@ -603,6 +604,7 @@ function edges() {
   const css = getComputedStyle(document.documentElement);
   return { L: parseFloat(css.getPropertyValue('--L')) + 28 + 56, R: parseFloat(css.getPropertyValue('--R')) + 28, top: Math.max(76, document.querySelector('.tc').getBoundingClientRect().bottom + 10), bot: 76, pad: 24 };
 }
+const edgesNow = () => edges();
 function fitBox(x0, y0, x1, y1) {
   const { L, R, top, bot, pad } = edges();
   const aw = Math.max(80, cv.clientWidth - L - R - pad * 2), ah = Math.max(80, cv.clientHeight - top - bot - pad * 2);
@@ -632,7 +634,7 @@ function paint() {
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
   ui.lift = finger.on ? 26 : 0; if (finger.on) { for (const q of [ui.stairTip, ui.hover]) if (q?.text) q.text = said(q.text); if (ui.snap?.label) ui.snap.label = said(ui.snap.label); }      // in the words of a finger, and clear of it
   if (ui.sizing) { ui.grip = null; ui.rounds = []; } else if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();      // while a size is typed the thing changes under its handles: none are shown
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (ui.brush?.on) drawBrush(); if (elev && ui.beside === 'plan') drawSight(); if (elev && ui.beside === 'plan') drawSight(); if (studio) studio.painted(); else tintBars(c.A); }
+  const past = ui.changed?.was && !preview && changedHere(), c = past ? past.was : current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.changed && !preview && !drag) drawMarks(); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (ui.brush?.on) drawBrush(); if (elev && ui.beside === 'plan') drawSight(); if (elev && ui.beside === 'plan') drawSight(); if (studio) studio.painted(); else tintBars(c.A); }
 // ---------- the brush (brush.js) ----------
 // ui.brush: { on, ft: across, near, mix: [{ key, name, piece }], at }
 function brushSize(ft) { ui.brush.ft = Math.round(Math.max(BRUSH[0], Math.min(BRUSH[1], ft)) * 2) / 2; paint(); studio?.lib?.brushed?.(); }
@@ -651,6 +653,7 @@ function roofLines(c) {
 // where an entrance stands now, and where the edit that is asked about would take it; a cross on an opening it would take away
 const overPlan = (f) => { const g = cv.getContext('2d'), d = cv.width / cv.clientWidth; g.save(); g.setTransform(d, 0, 0, d, 0, 0); f(g, (x) => view.ox + x * view.scale, (y) => view.oy + y * view.scale); g.restore(); }, drawShapes = () => overPlan((...q) => shapes.paint(...q));
 const drawFrames = () => { const g = cv.getContext('2d'), d = cv.width / cv.clientWidth; g.save(); g.setTransform(d, 0, 0, d, 0, 0); frames.paint(g, (x) => view.ox + x * view.scale, (y) => view.oy + y * view.scale); g.restore(); };
+function drawMarks() { const l = changedHere(); if (!l) return; const g = cv.getContext('2d'), d = cv.width / cv.clientWidth; g.save(); g.setTransform(d, 0, 0, d, 0, 0); chg.mark(g, l.L, (x) => view.ox + x * view.scale, (y) => view.oy + y * view.scale, { now: !ui.changed.was, size: 10 }); g.restore(); }
 function drawWent(list) {
   const g = cv.getContext('2d'), d = cv.width / cv.clientWidth, at = ([x, y]) => [view.ox + x * view.scale, view.oy + y * view.scale]; g.save(); g.setTransform(d, 0, 0, d, 0, 0); g.strokeStyle = g.fillStyle = '#c8402f'; g.lineWidth = 2;
   for (const { from, to } of list) { const p = at(from); if (!to) { g.setLineDash([]); g.beginPath(); for (const k of [-1, 1]) { g.moveTo(p[0] - 7, p[1] - 7 * k); g.lineTo(p[0] + 7, p[1] + 7 * k); } g.stroke(); continue; } const q = at(to), L = dist(p, q) || 1, u = [(q[0] - p[0]) / L, (q[1] - p[1]) / L], h = Math.min(9, L); g.setLineDash([4, 3]); g.beginPath(); g.arc(...p, 7, 0, 7); g.stroke(); g.setLineDash([]); g.beginPath(); g.moveTo(...p); g.lineTo(...q); g.stroke(); g.beginPath(); g.moveTo(...q); g.lineTo(q[0] - u[0] * h - u[1] * 5, q[1] - u[1] * h + u[0] * 5); g.lineTo(q[0] - u[0] * h + u[1] * 5, q[1] - u[1] * h - u[0] * 5); g.fill(); }
@@ -854,6 +857,7 @@ function scheduleForks() {
 
 // ---------- view ----------
 // the box around what is drawn (walls, furniture and shapes), in plan cells; null if nothing is
+const wallBox = () => { const P = Object.values(state.walls).flatMap((w) => centerline(w)), x = P.map((p) => p[0]), y = P.map((p) => p[1]); return P.length ? [Math.min(...x), Math.min(...y), Math.max(...x), Math.max(...y)] : null; };
 function planBox() {
   let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
   const at = (x, y) => { x0 = Math.min(x0, x); y0 = Math.min(y0, y); x1 = Math.max(x1, x); y1 = Math.max(y1, y); };
@@ -869,7 +873,7 @@ function planBox() {
 const secRoom = () => { if (!ui.sheet || !ui.section) return 0; const m = ui.model(current().A), h = Math.max(state.clearH, ...Object.values(state.walls).map((w) => w.height || 0)); return Math.max(24, (m ? Math.max(h, m.tall) * (ui.secKind === 'axon' ? 0.82 : 1) + (ui.secKind === 'axon' ? (m.box[2] - m.box[0] + m.box[3] - m.box[1]) * 0.41 : 0) : h) / 6 + 12); };
 function fit() {
   if (state.shell.open) {      // a real site: frame what is drawn, else the lot, else a 32 ft square around the origin
-    const B = planBox();
+    const B = (studio?.slim && !ui.sheet && wallBox()) || planBox();
     if (B) { const m = STUDIO ? 3 : Math.max(16, (B[2] - B[0]) * 0.15); fitBox(B[0] - m, Math.min(B[1] - m, secRoom() ? Math.min(A.oy || 0, B[1]) - secRoom() : Infinity), B[2] + m, B[3] + m); return; }
     if (ui.siteGeo) { fitSite(); return; }
     fitBox(-32, -32, 32, 32); return;
@@ -3119,16 +3123,35 @@ $('bIfc').onclick = async () => {
 };
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return;
+  const f = e.target.files[0]; if (!f) return; e.target.value = '';
   try {
     const data = JSON.parse(await f.text()); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
     // the drawing that was open is put aside first, and offered again: opening a file never replaces work
     const blank = blankNow(); if (!p.name) { const n = f.name.replace(/(\.stroom)?\.json$/i, '').replace(/-/g, ' ').trim(); if (!/^(stroom|x$)/i.test(n)) p.name = n; }
     if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return; } }
-    openProject(p); renderLevels(); ui.sel = null; recompute(); fit(); paint(); fit(); renderAll(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
+    openProject(p); for (const c of Object.values(project.compartments || {})) if (c.branches) hist.countFrom(c, false); hist.countFrom(project, false);      // what is changed is counted from the file as it came
+    renderLevels(); ui.sel = null; recompute(); fit(); paint(); fit(); renderAll(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
   } catch { toast("That file isn't a Stroom project"); }
 };
+
+// ---------- what was changed since the drawing was opened, or since the person said so (changes.js) ----------
+const changing = { key: '', L: [] };
+function levelsChanged() {
+  const O = [...new Set((project.levelOrder || [lv.L1]).map((id) => lvKey(id)))], key = `${ui.rev}|${project.activeLevel}|${O.map((id) => { const q = lv.storeOf(project, id), b = hist.branch(q); return [id, b.id, b.ops.length, q.head, q.since?.n, q.since?.b].join(); })}`; if (changing.key === key) return changing.L; changing.key = key; const L = [];
+  for (const id of O) {
+    const st = lv.storeOf(project, id), old = hist.before(st); if (!old) continue; const now = levelState(id), was = { ...hist.stateAt(old, old.head, gridsUnder(id)), clearH: now.clearH, overH: now.overH, ups: now.ups, ...(id === lv.L1 ? {} : { site: now.site }) };
+    const here = id === lvKey(project.activeLevel), i = stack.levels.findIndex((l) => lvKey(l.id) === id), l = stack.levels[i], up = stack.levels[i + 1], fit = (s) => (here ? aopts(s) : { lifts: l?.lifts || [], stairs: plansOf(s, l.height, l.over, up ? levelState(up.id) : null), stairsIn: stack.levels[i - 1]?.stairPlans || [], upper: i > 0 });
+    const A0 = analyze(was, fit(was)), A1 = here ? A : analyze(now, fit(now)), rest = here ? {} : { stairsDown: A1.stairsIn || [], floor: { rings: stack.slabs?.[i] || [], slab: l?.slab }, around: [], under: null, slab: null }, is = { s: now, A: A1, rest }, before = { s: was, A: A0, rest }, C = chg.changesOf(before, is, outlineOf), rooms = chg.roomsOf(A0, A1); if (!C.length && !rooms.length) continue;
+    const P = [...[was, now].flatMap((s) => Object.values(s.walls).flatMap((w) => centerline(w))), ...C.flatMap((c) => [...(c.from || []), ...(c.to || [])])], x = P.map((p) => p[0]), y = P.map((p) => p[1]), m = 3;
+    L.push({ id, name: project.compartments[id]?.levelName || project.compartments[id]?.name || lv.activeLevel(project).name, L: C, rooms, was: before, is, box: P.length ? [Math.min(...x) - m, Math.min(...y) - m, Math.max(...x) + m, Math.max(...y) + m] : [0, 0, 64, 64] });
+  }
+  return (changing.L = L);
+}
+const changedHere = () => levelsChanged().find((l) => l.id === lvKey(project.activeLevel));
+const bare = (print) => ({ ...ui, print, sheet: false, sel: null, selSet: new Set(), roomPt: null, hover: null, grip: null, curvePts: null, dims: null, spacing: null, rounds: null, snap: null, refs: null, band: null, box: null, flash: null, chain: null, chainPts: null, draft: null, numeric: null, names: null, siteGeo: null, siteData: null, lens: {}, northAt: null, attrAt: null });
+const changesSaid = () => ({ title: drawingName() || 'New drawing', when: new Date().toLocaleDateString('en-US', { day: 'numeric', month: 'long', year: 'numeric' }), levels: levelsChanged() });
+const changesPicture = () => { const q = exactly(() => chg.picture({ ...changesSaid(), face: "'Inter', system-ui, sans-serif", plan: (page, v, c, k) => { draw(page, v, c.s, c.A, { ...bare({ dpr: k }), ...c.rest, northAt: [page.clientWidth - 26, page.clientHeight - 38] }); } })); paint(); return q; };
 
 // ---------- what the Studio (src/studio/) can see and do. It has no other way in, and every edit it makes is one of these ----------
 const pick = (id) => $(id).click(), one = () => { const i = selIds(); return i.length === 1 ? i[0] : null; };
@@ -3149,6 +3172,8 @@ const outs = { A: null, ids: new Set() };
 const api = {
   cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || drag?.mode === 'wallDraw'; }, get project() { return project; },
   get site() { return siteSt.data; }, get called() { return project.name; }, get level() { return lv.activeLevel(project); }, get canUndo() { return L().head > 0 || !!lv.bornBy(project, project.activeLevel); }, get canRedo() { return L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
+  see: (p) => { const e = edgesNow(), r = cv.getBoundingClientRect(), x = view.ox + p[0] * view.scale, y = view.oy + p[1] * view.scale, X0 = e.L, X1 = r.width - e.R, Y0 = e.top, Y1 = r.height - e.bot; if (x > X0 && x < X1 && y > Y0 && y < Y1) return; view.ox += (X0 + X1) / 2 - x; view.oy += (Y0 + Y1) / 2 - y; paint(); },
+  changes: { get L() { return levelsChanged(); }, get here() { return changedHere(); }, said: changesSaid, words: () => chg.wordsOf(changesSaid()), picture: changesPicture, file: () => `${drawingName() ? fileName('-changes') : 'stroom-changes'}.png`, count: () => { for (const id of project.levelOrder || [lv.L1]) hist.countFrom(lv.storeOf(project, id)); changing.key = ''; hist.save(project); paint(); } },
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },
   rooms: () => A.rooms.filter((r) => r.area >= 6 && !r.out), levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, height: l.height, index: l.index, up: l.elev ? `+${ftIn(l.elev)}` : '0', twin: lv.twinsOf(project, l.id).length > 1 && l.id !== project.activeLevel && lv.sourceOf(project, l.id) === lv.sourceOf(project, project.activeLevel) })),
   undo: backOne, redo: doRedo, underWay, get reach() { return reach(); }, disarm, toggle3D, showElevation, setTool, arm, run, commit, dry, previewOp, drop: () => { preview = null; paint(); renderTop(); },
