@@ -8,7 +8,13 @@ const FT = 0.5, signs = new WeakMap(), say = (ft) => fmtIn(Math.round(ft * 12)),
 // The undersides that an upright plane goes through, as [u0, y0, u1, y1] in feet. side: the plane stands at one x (else at one y of the plan). A solid drawn inside out is read the right way round
 export function undersides(roots, side, at, skip = () => false) {
   const out = [], P = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()], e = new THREE.Vector3(), f = new THREE.Vector3(); let top = -Infinity, from = Infinity, to = -Infinity;
-  for (const r of roots) { r.updateMatrixWorld(true); r.traverse((m) => {
+  // Which way out is, from the volume. A shape whose faces have colours of their own is drawn as one mesh for each colour: none of them is closed alone, so their volumes are added up first
+  const parts = new Map(); for (const r of roots) { r.updateMatrixWorld(true); r.traverse((m) => {
+    const p = m.isMesh && m.userData.shape && m.geometry.attributes.position; if (!p) return; const ix = m.geometry.index, n = ix ? ix.count : p.count, get = (i, v) => v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(m.matrixWorld);
+    const q = parts.get(m.userData.shape) || { vol: 0, geos: [] }; if (!q.geos.length) parts.set(m.userData.shape, q); for (let i = 0; i + 2 < n; i += 3) { get(i, P[0]); get(i + 1, P[1]); get(i + 2, P[2]); q.vol += P[0].dot(e.crossVectors(P[1], P[2])); } q.geos.push(m.geometry);
+  }); }
+  for (const q of parts.values()) if (q.geos.length > 1) for (const g of q.geos) signs.set(g, q.vol < 0 ? -1 : 1);
+  for (const r of roots) { r.traverse((m) => {
     const mt = [m.material].flat()[0], p = m.isMesh && m.geometry.attributes.position; if (!p || !mt || mt.isShaderMaterial || mt.transparent || skip(m)) return;
     const ix = m.geometry.index, n = ix ? ix.count : p.count, get = (i, v) => v.fromBufferAttribute(p, ix ? ix.getX(i) : i);
     if (!signs.has(m.geometry)) { let vol = 0; if (!m.userData.shell) for (let i = 0; i + 2 < n; i += 3) { get(i, P[0]); get(i + 1, P[1]); get(i + 2, P[2]); vol += P[0].dot(e.crossVectors(P[1], P[2])); } signs.set(m.geometry, vol < 0 ? -1 : 1); }
@@ -50,6 +56,7 @@ export function paint(g, H, at, { ink, paper, k = 1 }) {
   g.save(); g.textBaseline = 'alphabetic'; g.textAlign = 'center';
   // every room: its name and its ceiling, in the middle of it
   for (const r of H.rooms) {
+    if (r.h && Math.max(...r.h.ends) < 3) continue;      // the low space under the first steps of a stair is no room with a ceiling
     const w = Math.abs(at(r.b, r.y)[0] - at(r.a, r.y)[0]) - 8 * k, t = words(r.h), [u, h] = middle(r), [x, y] = at(u, h); font(11); if (g.measureText(t).width > w || Math.abs(at(u, r.y)[1] - y) < 9 * k) continue; font(11, 600); const L = H.rooms.some((o) => o !== r && o.y === r.y && o.name === r.name && (o.b - o.a > r.b - r.a || (o.b - o.a === r.b - r.a && o.a < r.a))) ? [] : wrap(g, r.name, w), n = L.length + 1, y0 = y - ((n - 1) * 14 * k) / 2 + 4 * k; L.forEach((q, i) => put(q, x, y0 + i * 14 * k)); font(11); put(t, x, y0 + L.length * 14 * k);
   }
   // the levels: a line out from each floor to its mark, with how high it is over the lowest floor; between them how far it is from floor to floor, and beyond that the whole height from the ground up

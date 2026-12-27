@@ -2,7 +2,7 @@
 
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.
-- **Levels and heights on the section.** Every floor has its level line and mark, with the height from floor to floor and of the whole house. Every room says how high its ceiling is, measured on the model at the cut: under a slanted roof, the low end and the high end. One switch hides them.
+- **Levels and heights on the section.** Every floor has its level line and mark, with the height from floor to floor and of the whole house. Every room says how high its ceiling is, measured on the model at the cut: under a slanted roof, the low end and the high end. One switch hides them. A roof with its own colour underneath is read as the roof it is, no longer as open sky, and the low space under the first steps of a stair gets no ceiling height.
 - **Save as a 3D model for Blender.** Find it by name: the whole building as a GLB file at its true size, each kind of thing with its colour as its own material.
 - **Checks.** The floor under the high part of a stair counts as floor to walk on, the edge where a stair arrives needs no guard, and a closet with a shelf at one end is no longer said to be out of reach.
 - **Plan sheets.** The name of the lot stays on the sheet, and notes meant for the screen no longer run into the scale.
