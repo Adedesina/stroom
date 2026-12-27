@@ -110,13 +110,6 @@
 ## 26 Dec 2026 · no lawn goes missing
 - **A lawn with walks that run to a slanting lot line could be missing in 3D**, while the plan still showed it. It is there now, however many walks, drives and beds are cut out of it.
 - **If a piece of ground ever cannot be drawn, Stroom says so** in the checks, and it is no longer simply left out.
-- **Two student houses brought up to date**, blue and cream. Same walls, windows and boards; new are one joined roof each, real garage doors, lawns, paving, planted beds and real trees. All of the new parts were put in with the pointer and the keyboard.
-
-## 26 Dec 2026 · smaller versions of the two student houses
-- Each student house near Ohio State now has a small version on the same lot: 1,716 sq ft for the blue one and 1,698 for the cream one, against 3,593 and 2,907. They still have three floors, four bedrooms, gable roofs, laundry, bikes and a shared kitchen floor. They gave up the carport, two baths (blue) or one (cream), and some space in every room.
-- They are drawn to 0.40 of the lot's area, a limit seen only in search results. The zoning code itself has not been read, so this is not a zoning check.
-- No clashes on any of the six new floors. The optional advice has one remark for each stair, about a limit that does not apply inside houses.
-- The floor areas of the large houses are now measured to the outside of the walls. They were measured to the middle of the walls before, which made them look about 4% smaller.
 
 ## 26 Dec 2026 · your own materials
 - Name a colour once, "Oak" or "Kitchen green", and use it on walls, doors, closets, cabinets, worktops, roofs and shapes. Change it in one place and everything that wears it changes, on every level. Undo takes it back.
@@ -408,13 +401,6 @@ Two more people then tried to break the roofs and drew six real houses with them
 - **New drawing**, names for drawings, and **Kept drawings**, in the menu at the top left. A saved 3D picture goes to the house and carries its name.
 - The Roof tray shows less at a time, in plainer words. Type 8/12 or 34 deg. A number that cannot be is refused with the reason.
 - Six houses drawn as tests, with their sources, are in `docs/geometry/examples/roofs`.
-
-## 26 Dec 2026 · two student houses near Ohio State
-- Two benchmarks on real lots in Columbus, Ohio that the county lists as vacant: a blue house and a cream house. Each has three floors, four bedrooms and gable roofs that cross. They have study rooms, a shared kitchen and living floor, laundry, bikes and parking off the alley.
-- Everything is made from Stroom's own walls, openings, roofs, siding, stairs and furniture, written by a script. The saved drawings, the lots, the pictures and a page are in `docs/houses/student-houses`.
-- The drawing checks find no clashes on any of the six floors, and every upper wall stands on a wall below. The optional advice went from 14 and 13 remarks to one for each stair, about a limit that does not apply inside houses. One bed in the blue house gets about 20 minutes of low sun around waking time in June.
-- The kitchens, pantries and closets are drawn with the new closet and cabinet runs. Both kitchens, both pantries and three bedroom closets turn a corner in one piece.
-- The designs are made up. The lot lines are from the county tax map, not a survey, and building code, structure, fire safety and cost have not been checked. The zoning districts were looked up, but the code text could not be read. The houses may well be too big for their lots (`docs/site/zoning-two-columbus-lots.md`).
 
 ## 26 Dec 2026 · advice checked against the code itself
 - Nineteen of the numbers behind Stroom's optional code advice are no longer from memory. They were read in Ohio's own house code and in the 2010 ADA Standards, and each one says so, with its section: toilet, basin and shower space, room sizes, windows, stair width, headroom, landings, handrails, railings, sloping ceilings, wheelchair routes and lift cars.
