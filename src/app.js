@@ -21,6 +21,9 @@ import { SEASONS, sunTimes, clock, compass } from './sun.js';
 import { bandLater, wallWhy, slideRange, ghostForks } from './suggest.js';
 import { hold, IN_WAY } from './field.js';
 import { goodOf } from './goods.js';
+import { lightDesk } from './lighting/desk.js';
+import { isLighting, isSwitch } from './lighting/lamps.js';
+import { paintList } from './lighting/plan.js';
 import { seat, seatAll, topsOf, under as standsOver, keptOn, hangAt, riding, ridersOf } from './sits.js';
 import { aim3, slide3, pieceAt3, mark3, standsSay } from './place3.js';
 import * as hist from './history.js';
@@ -136,6 +139,8 @@ const L = () => lv.storeOf(project, project.activeLevel);
 let siteSt = { data: null, place: { x: 0, y: 0 } }, siteKey = '';
 let state, A, preview = null, forks = [], cancelForks = null, forksTimer = null, compareWith = '';
 const ui = { section: false, secPct: 50, look: null, sheet: false, hover: null, dims: null, rounds: null, chain: null, sel: null, sun: { season: 0, minutes: 540 }, lens: { clear: false, code: false, garden: false, walk: false, daylight: false, sight: true, access: false, sun: false }, band: null, draft: null, flash: null, deleting: false, cut: false, in3d: false, tool: 'select', snap: null };
+// the lights: what the Lights tool keeps, and the steps it makes (lighting/desk.js)
+const lights = lightDesk({ ui, state: () => state, A: () => A, now: () => current(), level: () => project.activeLevel, levels: () => lv.levelList(project).map((l) => ({ id: l.id, name: l.name, s: l.id === project.activeLevel ? state : levelState(l.id) })), commit: (op) => commit(op), previewOp: (op) => previewOp(op), drop: () => { preview = null; paint(); renderTop(); }, paint: () => { if (A) { paint(); if (ui.in3d) soon(); } }, show: () => { if (ui.in3d) soon(); }, arm: (a) => arm(a), select: (ids) => selectIds(ids), toast: (t) => toast(t), dark: () => !!studio?.dark, rid: (k) => rid(k) });
 // the selection is a set; ui.sel reads the one selected thing (null when none or several), so every single-entity
 // panel and drag keeps working, and writing ui.sel replaces the selection
 ui.selSet = new Set();
@@ -367,6 +372,7 @@ function simNow() {
 }
 const simTime = () => (!simIs ? 0 : ui.sim?.still != null ? ui.sim.still : ui.sim?.calm ? simIs.plan.end : simIs.t0 == null ? 0 : (performance.now() - simIs.t0) / 1000);      // it runs from the first picture on, not from the click
 function show3() {
+  v3d.night?.(ui.lights?.night && !filming ? (f, id) => lights.dimOf(f, id ?? project.activeLevel) : null);
   if (!ui.sim || !stack?.slabs) return v3d.show(played(current().s, curLevel()), current().A, ui.cut || !!filming?.open, new Set(filming ? [] : ui.selSet), ui.siteGeo, stack3d());
   const Q = simNow(), ST = stack3d(), F = { any: Q.any, plan: Q.plan, now: (only) => { if (!only && Q.t0 == null) Q.t0 = performance.now(); return simTime(); }, lit: () => ui.sim?.at ?? 0, levels: Q.parts?.map((p) => p.fall), faultOf: (i, k) => Math.max(0, Q.R.faults.findIndex((f) => f.level === i && (typeof k === 'number' ? f.n === k : f.id === k || f.by?.includes(k)))), moved: () => studio?.tray?.live?.() }; ST.whole = true; ST.fall = F;
   if (Q.any) { ST.levels = ST.levels.map((l, i) => ({ ...l, st: Q.parts[i].stand, A: i === ST.cur ? null : Q.parts[i].A })); ST.slabs = ST.slabs.map((r, i) => (i ? without(r, Q.R.levels[i - 1].patches) : r)); ST.roof = without(ST.roof, Q.R.levels.at(-1).patches); }
@@ -671,7 +677,7 @@ function paint() {
   ui.northAt = [cv.clientWidth - parseFloat(css.getPropertyValue('--R')) - 64, cv.clientHeight - 118]; }
   ui.lift = finger.on ? 26 : 0; if (finger.on) { for (const q of [ui.stairTip, ui.hover]) if (q?.text) q.text = said(q.text); if (ui.snap?.label) ui.snap.label = said(ui.snap.label); }      // in the words of a finger, and clear of it
   if (ui.sizing) { ui.grip = null; ui.rounds = []; } else if (!drag || drag.mode !== 'rotate') ui.grip = gripOf();      // while a size is typed the thing changes under its handles: none are shown
-  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (ui.brush?.on) drawBrush(); if (studio) studio.painted(); else tintBars(c.A); }
+  const c = current(), cw = c.s.walls[ui.sel]; ui.curvePts = cw && isSpline(cw) ? curveHandles(cw) : null; roofLines(c); if (ui.lights.on) { const d = ui.density; ui.density = 'none'; draw(cv, view, c.s, c.A, ui); ui.density = d; overPlan((g, X, Y) => lights.paint(g, X, Y, view.scale, c)); } else draw(cv, view, c.s, c.A, ui); if (ui.went) drawWent(ui.went); if (shaping()) drawShapes(); if (framing()) drawFrames(); if (pull) overPlan((...q) => pull.paint(...q)); if (ui.brush?.on) drawBrush(); if (studio) studio.painted(); else tintBars(c.A); }
 // ---------- the brush (brush.js) ----------
 // ui.brush: { on, ft: across, near, mix: [{ key, name, piece }], at }
 function brushSize(ft) { ui.brush.ft = Math.round(Math.max(BRUSH[0], Math.min(BRUSH[1], ft)) * 2) / 2; paint(); studio?.lib?.brushed?.(); }
@@ -1474,7 +1480,9 @@ function pickAll(p) {
     if (c.d < tol) out.push({ id: g.id, kind: 'window', part: 'opening', pri: 0, d: c.d });
   }
   // overlapping pieces: the selected one first (so a fresh copy can be dragged off its original), then the one drawn on top
-  for (const f of upFirst(A.furn)) { const R = goodOf(f.f.sym) ? f.draw : f.fp; if (f.f.hide) continue; if (p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h) out.push({ id: f.f.id, kind: 'furniture', pri: 1, d: (ui.selSet.has(f.f.id) ? 0 : 1) + out.length * 1e-4 }); }
+  // with the lighting plan open, lights and switches come first, and a small one is as easy to hit as its symbol
+  if (ui.lights.on) for (const f of A.furn) { if (f.f.hide || !isLighting(f.f)) continue; const m = [f.draw.x + f.draw.w / 2, f.draw.y + f.draw.h / 2], d = Math.hypot(Math.max(0, Math.abs(q[0] - m[0]) - f.draw.w / 2), Math.max(0, Math.abs(q[1] - m[1]) - f.draw.h / 2)), out_ = isSwitch(f.f) ? 1.6 : 0, n = [[0, 1], [-1, 0], [0, -1], [1, 0]][((f.rot % 4) + 4) % 4], far = isSwitch(f.f) ? Math.min(d, Math.hypot(q[0] - m[0] - n[0] * out_ * 7 * px, q[1] - m[1] - n[1] * out_ * 7 * px)) : d; if (far < 11 * px) out.push({ id: f.f.id, kind: 'furniture', pri: -1, d: far - (ui.selSet.has(f.f.id) ? 0.01 : 0) }); }
+  for (const f of upFirst(A.furn)) { const R = goodOf(f.f.sym) ? f.draw : f.fp; if (f.f.hide || (ui.lights.on && isLighting(f.f))) continue; if (p.x >= R.x && p.x <= R.x + R.w && p.y >= R.y && p.y <= R.y + R.h) out.push({ id: f.f.id, kind: 'furniture', pri: 1, d: (ui.selSet.has(f.f.id) ? 0 : 1) + out.length * 1e-4 }); }
   for (const r of A.cases || []) if (!r.c.hide && (r.Q.built.length ? r.Q.built : [r.Q.outline]).some((R) => R.length && inPoly(q, R))) out.push({ id: r.id, kind: 'case', pri: 1, d: 1.5 - ((r.c.z || 0) > 40 ? 0.1 : 0) - (ui.selSet.has(r.id) ? 1 : 0) });
   for (const w of Object.values(floorOf(state).walls)) {
     const c = closest(centerline(w), q), tol = Math.max(wallT(w) / 2 + 2 * px, 6 * px);
@@ -2109,7 +2117,7 @@ function putDown(again) {
   if (P.no) { toast(P.no); return; }      // still in the hand: it can be put somewhere else
   if (!(state.shell.open || (op.x > -2 && op.y > -2 && op.x < W && op.y < H))) { if (!again) disarm(); return; }
   if (P.turned) (ui.furnLast ||= {})[armed(P.asset).key] = { ...(ui.furnLast[armed(P.asset).key] || {}), rot: P.rot };
-  disarm(); ui.sel = op.id; if (typeof P.asset === 'string') used(P.asset); else P.asset.put?.(op); commit(op); catalog.paint(); if (again) { arm(P.asset); placing.rot = P.rot; }
+  disarm(); ui.sel = op.id; let made = null; if (typeof P.asset === 'string') used(P.asset); else made = P.asset.put?.(op); commit(made || op); catalog.paint(); if (again || P.asset.again) { arm(P.asset); placing.rot = P.rot; }
 }
 window.addEventListener('pointermove', (ev) => {
   if (!placing || drag || ui.in3d) return; if (placing.start && Math.hypot(ev.clientX - placing.start.x, ev.clientY - placing.start.y) >= 5) placing.moved = true;
@@ -3116,13 +3124,15 @@ const SCALES = [[1 / 4, '1/4'], [3 / 16, '3/16'], [1 / 8, '1/8'], [3 / 32, '3/32
 const printPlan = (papers) => exactly(() => printNow(papers));      // with every solid as it really is, however long that takes
 function printNow(papers) {
   const c = current(); const plot = state.shell.open && ui.siteGeo?.lot?.P; const many = plot && ui.siteGeo.others.length, here = many && Object.values(state.walls).some((w) => siteC.inRing([(w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2], plot)), drawn = many ? here && [0, 1].map((k) => Math.min(...plot.map((p) => p[k]))).concat([0, 1].map((k) => Math.max(...plot.map((p) => p[k])))) : state.shell.open ? planBox() : null, bare = !!(plot && !drawn), P = papers || (bare ? [LETTER, ...PAPER] : PAPER); let B = drawn || (plot ? [0, 1].map((k) => Math.min(...plot.map((p) => p[k]))).concat([0, 1].map((k) => Math.max(...plot.map((p) => p[k])))) : null) || [0, 0, state.shell.w || 64, state.shell.h || 64]; if (secRoom()) B = [B[0], Math.min(c.A.oy || 0, B[1]) - secRoom(), B[2], B[3]]; const w = B[2] - B[0], h = B[3] - B[1];      // with the section or elevation that stands over the plan on a drawing sheet
-  const fits = ([pw, ph], k) => w / 2 * k <= pw - (pw < 12 ? 1.2 : 1.6) && h / 2 * k <= ph - 2.6;      // a cell is half a foot
+  const side = ui.lights.on ? 3.7 : 0;      // the lighting plan: its list stands at the right
+  const fits = ([pw, ph], k) => w / 2 * k <= pw - side - (pw < 12 ? 1.2 : 1.6) && h / 2 * k <= ph - 2.6;      // a cell is half a foot
   const pick = SCALES.filter(([k]) => k >= 1 / 8).map((s) => [P[0], s]).concat(P.slice(1).flatMap((p, i) => SCALES.filter(([k]) => i === P.length - 2 || k >= 1 / 8).map((s) => [p, s]))).find(([p, s]) => fits(p, s[0])) || [P.at(-1), SCALES[SCALES.length - 1]];
   const [[pw, ph], [k, name]] = pick, S = (k * PX) / 2, W = pw * PX, H = ph * PX, page = document.createElement('canvas');
   Object.defineProperty(page, 'clientWidth', { value: W }); Object.defineProperty(page, 'clientHeight', { value: H });
-  const v = { scale: S, ox: W / 2 - ((B[0] + B[2]) / 2) * S, oy: H / 2 - ((B[1] + B[3]) / 2) * S }, print = { dpr: 2, title: `SCALE ${name} IN = 1 FT ON ${pw} × ${ph} IN`, scale: k, level: bare ? (ui.siteGeo.lot.address || 'The lot').split(',')[0] : many ? `${lotSaid(ui.siteGeo.lot)} · ${lv.activeLevel(project).name}` : lv.activeLevel(project).name };
-  const paper = { ...ui, print, lotOn: false, setback: null, sel: null, selSet: new Set(), roomPt: null, hover: null, grip: null, curvePts: null, dims: null, spacing: null, rounds: null, snap: null, refs: null, band: null, box: null, flash: null, chain: null, chainPts: null, draft: null, numeric: null, lens: {}, northAt: [W - 64, bare ? 64 : 176], attrAt: [W - 40, 116] };
-  draw(page, v, c.s, c.A, paper); for (const d of [1.5, 1]) if (isBlank(page)) { print.dpr = d; draw(page, v, c.s, c.A, paper); }      // a tablet holds no picture as large as the big sheet: coarser then, never empty
+  const v = { scale: S, ox: (W - side * PX) / 2 - ((B[0] + B[2]) / 2) * S, oy: H / 2 - ((B[1] + B[3]) / 2) * S }, print = { dpr: 2, title: `SCALE ${name} IN = 1 FT ON ${pw} × ${ph} IN`, scale: k, level: bare ? (ui.siteGeo.lot.address || 'The lot').split(',')[0] : many ? `${lotSaid(ui.siteGeo.lot)} · ${lv.activeLevel(project).name}` : lv.activeLevel(project).name };
+  const paper = { ...ui, print, lotOn: false, setback: null, sel: null, selSet: new Set(), roomPt: null, hover: null, grip: null, curvePts: null, dims: null, spacing: null, rounds: null, snap: null, refs: null, band: null, box: null, flash: null, chain: null, chainPts: null, draft: null, numeric: null, lens: {}, northAt: [W - 64 - side * PX, bare ? 64 : 176], attrAt: [W - 40 - side * PX, 116], ...(side ? { density: 'none' } : {}) };
+  const put = () => { draw(page, v, c.s, c.A, paper); if (!side) return; const g = page.getContext('2d'), d = print.dpr, X = (x) => v.ox + x * S, Y = (y) => v.oy + y * S; g.save(); g.setTransform(d, 0, 0, d, 0, 0); lights.paint(g, X, Y, S, c, { print: true, sel: new Set(), dark: false }); const on = lights.S(); paintList(g, lights.rows(c.s), { x: W - (side - 0.1) * PX, y: 0.7 * PX, w: (side - 0.6) * PX, s: c.s, id: on.id, others: on.others, map: lights.D.look === 'map' ? lights.map(c) : null, plane: lights.D.plane }); g.restore(); };
+  put(); for (const d of [1.5, 1]) if (isBlank(page)) { print.dpr = d; put(); }      // a tablet holds no picture as large as the big sheet: coarser then, never empty
   return { page, print, texts: paper.texts, w: pw, h: ph };
 }
 $('bLab').onclick = () => { const k = Object.keys(DENSITIES); ui.density = k[(k.indexOf(ui.density || 'auto') + 1) % k.length]; localStorage.setItem('stroom-labels', ui.density); showDensity(); paint(); };
@@ -3218,6 +3228,7 @@ const pointIn = (r, x, y) => { let c = false; for (let i = 0, j = r.length - 1; 
 let soonAt = 0, soonFlat = true; const soon = (flat = false) => { if (!flat) soonFlat = false; soonAt ||= requestAnimationFrame(() => { const only = soonFlat; soonAt = 0; soonFlat = true; if (ui.in3d) { if (!only && v3d) show3(); } else paint(); if (!only) studio?.tray?.live?.(); }); };
 const outs = { A: null, ids: new Set() };
 const api = {
+  lights, soon: () => soon(), stateOf: (id) => (id === project.activeLevel ? state : levelState(id)),
   cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || drag?.mode === 'wallDraw'; }, get project() { return project; },
   get site() { return siteSt.data; }, get called() { return project.name; }, get level() { return lv.activeLevel(project); }, get canUndo() { return (ui.lotOn && lastSite(0)) || L().head > 0 || !!lv.bornBy(project, project.activeLevel); }, get canRedo() { return (ui.lotOn && lastSite(1)) || L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
   problems: () => { const rank = (c) => (c.level === 'hard' ? 0 : c.kind === 'geometry' ? 1 : c.kind === 'note' ? 2 : 3); return A.checks.filter((c) => (c.kind !== 'code' || ui.lens.code || c.tag === 'access') && (c.tag !== 'access' || ui.lens.access)).map((c, i) => [rank(c), i, c]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map((q) => q[2]); },

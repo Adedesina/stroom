@@ -3,6 +3,8 @@
 // never overlap, so the 3D is a set of separate, clean solids that agree with the plan exactly.
 import { resting } from './rest.js';
 import { shadeKept } from './shadowkept.js';
+import { dressNight, undress, setNight, halosOf, litColor } from './lighting/night.js';
+import { isLamp, lampOf } from './lighting/lamps.js';
 import * as THREE from '../vendor/three.module.js';
 import { OrbitControls } from '../vendor/OrbitControls.js';
 import { ringArea, closest, difference } from './walls.js';
@@ -350,7 +352,9 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     renderer.setClearColor(L.bg); ground.material.color.setHex(L.dark ? 0x050a20 : 0x1a1a18); ground.material.opacity = L.shade * 0.75;
     key.castShadow = L.F.shadows; ground.visible = L.F.shadows; if (key.shadow.mapSize.x !== L.F.shadowRes) { key.shadow.mapSize.set(L.F.shadowRes, L.F.shadowRes); key.shadow.map?.dispose(); key.shadow.map = null; }
     hemi.intensity = L.amb * 1.5; hemi.groundColor.setHex(0xd8d4c8); key.intensity = L.sun * 1.7; fill.intensity = 1.7 * (1 - L.shade);
-    for (const l of labels) l.style.color = hexStr(L.deep);
+    // at night (lighting/night.js) no sun shines: the light of the lamps is worked out in the surfaces themselves
+    const N_ = night && !ST?.fall?.any ? night : null; if (N_) { hemi.intensity = 6.2; hemi.groundColor.setHex(0xffffff); key.intensity = fill.intensity = 0; key.castShadow = ground.visible = false; }
+    for (const l of labels) l.style.color = N_ ? '#8d96a8' : hexStr(L.deep);
     // the sun lens, when on, becomes the key light; otherwise a fixed low light from the back-right so the shadows fall toward the camera
     const sn = A.sunNow, dir = sn && sn.up ? [sn.dx * Math.cos(sn.alt * Math.PI / 180), Math.sin(Math.max(8, sn.alt) * Math.PI / 180), sn.dy * Math.cos(sn.alt * Math.PI / 180)] : [0.5, 0.95, -0.4];
     const dl = Math.hypot(...dir); key.userData.dir = dir.map((v) => v / dl);
@@ -470,15 +474,15 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const wares = new Map(); for (const p of LA.furn) {
         if (p.f.hide) continue;
         if (isGrown(p.f)) { const q = treeOf(p, st), M = treeMeshes(q, y, { many: trees, tint: active && isSel(p.f.id) ? L.accent : null, month: st.site?.season ?? null }); gFurn.add(...faint(M)); topFt = Math.max(topFt, y + q.stand / 12 + q.h); continue; }
-        if (goodOf(p.f.sym)) { const o = keepMade(p, `good${y}`, () => goodDrawn(p, y)), on = active && isSel(p.f.id); for (const q of o.parts) { const k = `${on ? '*' : ''}${q.mat}`; (wares.get(k) || wares.set(k, []).get(k)).push(q); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); topFt = Math.max(topFt, y + (p.z + p.def.h) / 12); continue; }
+        if (goodOf(p.f.sym)) { const o = keepMade(p, `good${y}`, () => goodDrawn(p, y)), on = active && isSel(p.f.id); for (const q of o.parts) { const k = `${on ? '*' : ''}${q.mat}${N_ && q.mat === 'light' && isLamp(p.f) ? `~${litColor(p, (f) => N_(f, lvl?.id), lampOf(p.f, p.win).k)}` : ''}`; (wares.get(k) || wares.set(k, []).get(k)).push(q); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); topFt = Math.max(topFt, y + (p.z + p.def.h) / 12); continue; }
         const art = furnArt(p); if (art) { const o = keepMade(p, `lift${y}`, () => { const q = liftPiece(p, art, y, liftM, FT); return { segs: q.segs, parts: q.meshes.map((m) => ({ g: m.geometry, mat: Object.keys(liftM).find((n) => liftM[n] === m.material), cast: m.castShadow, takes: m.receiveShadow, order: m.renderOrder })) }; });
           for (const q of o.parts) { const m = new THREE.Mesh(q.g, liftM[q.mat]); m.castShadow = q.cast; m.receiveShadow = q.takes; m.renderOrder = q.order; gFurn.add(m); } for (let i = 0; i < o.segs.length; i++) furnSegs.push(o.segs[i]); continue; }
         const R = p.draw, x = R.x * FT, z = R.y * FT, w = R.w * FT, d = R.h * FT, h = Math.max(0.04, p.def.h / 12);
         const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), p.def.wet ? wetM : furnM); b.position.set(x + w / 2, y + h / 2, z + d / 2); b.castShadow = true; b.receiveShadow = true; gFurn.add(b);
         furnSegs.push(...boxSegs(x, z, w, d, y, y + h));
       }
-      for (const [k, L_] of wares) { const on = k[0] === '*', m = on ? k.slice(1) : k, c = parseInt(colorOf(m).slice(1), 16), g = new THREE.BufferGeometry(); for (const [a, n] of [['pos', 'position'], ['nor', 'normal']]) { const all = new Float32Array(L_.reduce((s, q) => s + q[a].length, 0)); let i = 0; for (const q of L_) { all.set(q[a], i); i += q[a].length; } g.setAttribute(n, new THREE.BufferAttribute(all, 3)); }
-        const mesh = new THREE.Mesh(g, on ? selM : seeThrough(m) ? glassM : m === 'light' ? mk(c, { emissive: 0x6a5a30 }) : toned(c, labMixHex(c, 0x000000, 0.38))); mesh.castShadow = !seeThrough(m); mesh.receiveShadow = true; gFurn.add(mesh); }
+      for (const [k, L_] of wares) { const on = k[0] === '*', [m, glow] = (on ? k.slice(1) : k).split('~'), c = parseInt(colorOf(m).slice(1), 16), g = new THREE.BufferGeometry(); for (const [a, n] of [['pos', 'position'], ['nor', 'normal']]) { const all = new Float32Array(L_.reduce((s, q) => s + q[a].length, 0)); let i = 0; for (const q of L_) { all.set(q[a], i); i += q[a].length; } g.setAttribute(n, new THREE.BufferAttribute(all, 3)); }
+        const mesh = new THREE.Mesh(g, glow ? Object.assign(mk(c), { userData: { lit: glow.split(',').map(Number) } }) : on ? selM : seeThrough(m) ? glassM : m === 'light' ? mk(c, { emissive: 0x6a5a30 }) : toned(c, labMixHex(c, 0x000000, 0.38))); mesh.castShadow = !seeThrough(m); mesh.receiveShadow = true; gFurn.add(mesh); }
       topFt = Math.max(topFt, y + (clearIn ?? 96) / 12);
     };
     // the walls of the dormers: they stand on a roof, and have their own height whatever the slab over this floor is (dormer.js)
@@ -647,7 +651,14 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const need = G.radius * FT * 2.5, v = camera.position.clone().sub(controls.target), d = v.length();
       if (d < need) camera.position.copy(controls.target).add(v.multiplyScalar(need / d));
     }
-    setWidths(); buildGuides();
+    nightFall(N_, s, A, ST, cut); setWidths(); buildGuides();
+  }
+  // The lights on, or the day again. Materials that are kept from one drawing to the next are dressed for the one and undressed for the other
+  let night = null; const NIGHT_INK = new THREE.Vector3(0.012, 0.014, 0.022);
+  function nightFall(N_, s, A, ST, cut) {
+    for (const g of [gFloor, gFurn, gWall, gSite]) g.traverse((m) => { for (const q of [m.material].flat()) if (q) N_ ? dressNight(q) : undress(q); });
+    for (const m of lineMats) { const c = m.uniforms.uColor; if (N_) { m.userData.day ||= c.value; c.value = NIGHT_INK; } else if (m.userData.day) { c.value = m.userData.day; delete m.userData.day; } }
+    if (!N_) return; const L = ST ? ST.levels.map((l, i) => ({ A: i === ST.cur ? A : l.A, s: i === ST.cur ? s : l.st, y: l.elev / 12, dim: (f) => N_(f, l.id) })).filter((l, i) => l.A && (cut ? i <= ST.cur : ST.whole || i <= Math.max(ST.cur, ST.upto ?? 0))) : [{ A, s, y: 0, dim: (f) => N_(f, null) }]; const q = setNight(L); renderer.setClearColor(q.sky); gFurn.add(halosOf(q.halos));
   }
 
   // The building whole in the picture. again: from where one looks now, else from the front corner
@@ -878,6 +889,8 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     doors() { for (const d of moving3) d.fill(); setWidths(); turn++; },
     doorAt(x, y) { const r = rayAt(x, y), c = new THREE.Raycaster(new THREE.Vector3(r.o[0] / 12, r.o[2] / 12 + toolY, r.o[1] / 12), new THREE.Vector3(r.d[0], r.d[2], r.d[1])), h = c.intersectObjects(gFloor.children, true).find((q) => q.object.userData.garage), p = h && pick(x, y); return h && (!p || p.kind === 'ground' || (p.point[0] - r.o[0]) * r.d[0] + (p.point[1] - r.o[1]) * r.d[1] + (p.point[2] - r.o[2]) * r.d[2] > h.distance * 12 - 2) ? h.object.userData.garage : null; },
     show(s, A, cut, sel, G, ST) { turn++; if (shade.slow) bump(); resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
+    // the house with its lights on: how bright each one is (f, level id) => 0..1. null: by day. It is seen at the next show
+    night(f) { night = f || null; },
     hide() { endShot(); running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was

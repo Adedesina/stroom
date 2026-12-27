@@ -35,7 +35,7 @@ export function gridOps(s, A, rm, { apart = null, sym = 'light_can', S = {}, lig
   const make = (d) => { const q = spots(s, A, rm, d); return { ...q, d, ops: q.at.map((m) => put(sym, size, m, 0, { leg, ...(light ? { light } : {}) })) }; }; let q = null;
   if (apart != null) q = make(apart); else for (const k of [1, 0.9, 0.8, 0.7, 0.6, RULES.canSpacing.value]) { const t = make(Math.max(3, h * k)); if (!t.ops.length) continue; q = t; if (fcWith(s, A, rm, t.ops).fc >= aim) break; }
   if (!q?.ops.length) return { no: `No room for a row of downlights in ${rm.name}` }; const fc = fcWith(s, A, rm, q.ops).fc, a = q.apart.map((v) => fmtIn(Math.round(v * 12))), far = q.nx > 1 && q.ny > 1 ? (Math.abs(q.apart[0] - q.apart[1]) < 0.1 ? a[0] : `${a[0]} by ${a[1]}`) : q.nx > 1 ? a[0] : q.ny > 1 ? a[1] : null;
-  return { ops: q.ops, ids: q.ops.map((o) => o.id), apart: q.d, fc, aim, label: `${count(q.ops.length, 'downlight')} in ${rm.name}`, say: `${rm.name}: ${count(q.ops.length, 'downlight')}${far ? `, ${far} apart` : ''}. About ${sig(fc)} fc, aim ${aim}` };
+  return { ops: q.ops, ids: q.ops.map((o) => o.id), apart: q.nx > 1 || q.ny > 1 ? Math.max(q.nx > 1 ? q.apart[0] : 0, q.ny > 1 ? q.apart[1] : 0) : q.d, fc, aim, label: `${count(q.ops.length, 'downlight')} in ${rm.name}`, say: `${rm.name}: ${count(q.ops.length, 'downlight')}${far ? `, ${far} apart` : ''}. About ${sig(fc)} fc, aim ${aim}` };
 }
 export const sig = (v) => (v >= 10 ? Math.round(v) : Math.round(v * 10) / 10);
 // ---------- pendants over an island or a table ----------

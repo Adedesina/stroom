@@ -52,12 +52,12 @@ export function sees(B, x1, y1, x2, y2) {
 }
 // ---------- the whole level ----------
 // plane: inches over the floor. Gives { step, E: footcandles in every cell (bounced light included), rooms: Map room id -> { fc, low, high, lm, w, perSf, aim, back } }
-export function lightOf(s, A, { plane = RULES.workPlane.value, dim = () => 1, rooms = null } = {}) {
+export function lightOf(s, A, { plane = RULES.workPlane.value, dim = () => 1, rooms = null, points = true } = {}) {      // points: false, only what each room sends back
   const S = sourcesOf(A, { dim }), B = blockers(s, A), { W, H, roomOf } = A, ox = A.ox || 0, oy = A.oy || 0, z = plane / 12, E = new Float32Array(W * H), step = W * H > 9000 ? 2 : 1, out = new Map(), height = (s.clearH ?? 96) / 12;
   // a room without a corner that stands into it sees all of itself
   const plain = A.rooms.map((r) => r.cells.length === (r.maxI - r.minI + 1) * (r.maxJ - r.minJ + 1));
   const near = (q) => { const r = Math.sqrt(q.parts.reduce((a, p) => a + (p.I ?? p.I0), 0) / 0.03); return B.filter((b) => Math.min(b[0], b[2]) < q.x + r && Math.max(b[0], b[2]) > q.x - r && Math.min(b[1], b[3]) < q.y + r && Math.max(b[1], b[3]) > q.y - r); };
-  for (const q of S) {
+  if (points) for (const q of S) {
     const R = Math.min(60, Math.sqrt(q.parts.reduce((a, p) => a + (p.I ?? p.I0), 0) / 0.03)), my = near(q), i0 = Math.max(0, Math.floor((q.x - R) / CELL_FT) - ox), i1 = Math.min(W, Math.ceil((q.x + R) / CELL_FT) - ox), j0 = Math.max(0, Math.floor((q.y - R) / CELL_FT) - oy), j1 = Math.min(H, Math.ceil((q.y + R) / CELL_FT) - oy);
     for (let j = j0 - (j0 % step); j < j1; j += step) for (let i = i0 - (i0 % step); i < i1; i += step) { const c = j * W + i, r = roomOf[c], x = (i + ox + 0.5 * step) * CELL_FT, y = (j + oy + 0.5 * step) * CELL_FT, v = fcAt(q, x, y, z); if (v < 0.01) continue; if (rooms && !rooms.has(r)) continue; if (!(r >= 0 && r === q.room && plain[r]) && !sees(my, q.x, q.y, x, y)) continue; E[c] += v; }
   }
