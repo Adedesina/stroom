@@ -910,9 +910,10 @@ def geo(app): return app.ev("window.__rg.A.checks.filter(c => c.kind === 'geomet
 def st07(app):
     app.reset(house() + [dict(STAIR_U, shape='straight', y=30)], scale=10, ox=500, oy=250); app.p.click('#lvAdd')
     app.ev('ops => window.__rg.commit({ t: "batch", ops, label: "Test fixture" })', [{'t': 'addWall', 'id': 'up1', 'x1': 10, 'y1': 10, 'x2': 20, 'y2': 10}])
-    n = lambda: app.ev('window.__rg.project.levelOrder.length'); one = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))'); app.p.on('dialog', lambda d: d.accept()); app.p.click('#lvDel'); gone = n()
-    app.key('Meta+z'); back = n(); up = app.ev('Object.keys(window.__rg.levelState(window.__rg.project.levelOrder[1]).walls).includes("up1")'); same = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))') == one
-    app.key('Meta+Shift+z'); again = n(); kept = app.ev('JSON.stringify(window.__rg.levelState("unit-1"))') == one
+    DRAWN = 'JSON.stringify({ ...window.__rg.levelState("unit-1"), overH: 0, ups: 0 })'      # the drawing alone: those two say what stands above it
+    n = lambda: app.ev('window.__rg.project.levelOrder.length'); one = app.ev(DRAWN); app.p.on('dialog', lambda d: d.accept()); app.p.click('#lvDel'); gone = n()
+    app.key('Meta+z'); back = n(); up = app.ev('Object.keys(window.__rg.levelState(window.__rg.project.levelOrder[1]).walls).includes("up1")'); same = app.ev(DRAWN) == one
+    app.key('Meta+Shift+z'); again = n(); kept = app.ev(DRAWN) == one
     app.p.reload(); app.p.wait_for_function('window.__rg && window.__rg.A', timeout=20000); app.p.evaluate('document.activeElement.blur()'); reopened = n(); app.key('Meta+z'); later = n(); up2 = app.ev('Object.keys(window.__rg.levelState(window.__rg.project.levelOrder[1] || "unit-1").walls).includes("up1")')
     return gone == 1 and back == 2 and up and same and again == 1 and kept and reopened == 1 and later == 2 and up2, f'levels: deleted {gone}, undone {back} (its wall back: {up}), redone {again}; Level 1 unchanged {same and kept}; reopened {reopened}, undone after reopening {later} (its wall back: {up2})', app.shot('ST07_level_undo')
 
@@ -2692,12 +2693,12 @@ def rp02(app):
     return 'b' in str(sel) and near(s1, 60) and near(s2, L - 20 - 22, 1e-4) and s3 == 34 and 'fit' in say, f'{sel}: 30 ft from the start -> {s1 / 2} ft; 10 ft from the end -> {(L - s2 - 22) / 2:.4f} ft; "{say}"', app.shot('RP02_distance')
 
 
-@test('RP03', 'A low wall on an open terrace holds no roof', 'The roof stays over the room; a wall of 6 ft or more keeps its cover')
+@test('RP03', 'A low wall on an open terrace holds no roof', 'A wall that stands free and is lower than its storey is a garden wall: open sky over it. A room of walls 6 ft or more keeps its cover, one of lower walls has none')
 def rp03(app):
-    out = []
-    for h in (18, 71, 72, 120):
-        app.reset([*hall(), {'t': 'addWall', 'id': 'g', 'x1': 40, 'y1': 90, 'x2': 80, 'y2': 90, 'thick': 6, 'height': h}], scale=4, ox=300, oy=250); out.append(app.ev('__rg.stack.roof.length'))
-    return out == [1, 1, 2, 2], f'pieces of roof with a wall of 18, 71, 72, 120 in: {out}', app.shot('RP03_roof')
+    out = []; box = [('g', 40, 90, 80, 90), ('g2', 80, 90, 80, 120), ('g3', 80, 120, 40, 120), ('g4', 40, 120, 40, 90)]
+    for n, h in ((1, 18), (1, 71), (1, 72), (1, 120), (4, 71), (4, 72)):
+        app.reset([*hall(), *({'t': 'addWall', 'id': i, 'x1': a, 'y1': b, 'x2': c, 'y2': d, 'thick': 6, 'height': h} for i, a, b, c, d in box[:n])], scale=4, ox=300, oy=250); out.append(app.ev('__rg.stack.roof.length'))
+    return out == [1, 1, 1, 2, 1, 2], f'pieces of roof with a free wall of 18, 71, 72, 120 in, then a room of 71, 72 in: {out}', app.shot('RP03_roof')
 
 
 @test('RP04', 'A glass wall on a higher level is as high as its storey, seen from any level', 'The same pieces whether that level is open or not, also after its height is changed from another level')

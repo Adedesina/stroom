@@ -60,4 +60,6 @@ export function partSentences(sa, sb) {
   return out;
 }
 // Is there anything at all, told above or not?
-export const isSame = (sa, sb) => text(sa) === text(sb);
+// overH and ups are not drawn here: they are what the levels above tell this one (app.js, levelState)
+const own = ({ overH, ups, ...s }) => s;
+export const isSame = (sa, sb) => text(own(sa)) === text(own(sb));
