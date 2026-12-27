@@ -14,7 +14,7 @@ const rgb = (t) => [1, 3, 5].map((i) => parseInt(t.slice(i, i + 2), 16));
 // on a dark drawing the page is turned over at the end (studio.js, dress): colors that have to stay as they are, are turned over before
 const over = (c) => { const k = 255 - 2 * (0.3 * c[0] + 0.59 * c[1] + 0.11 * c[2]); return c.map((v) => Math.max(0, Math.min(255, v + k))); };
 // how large, in few words: across for a round one
-export const sizeText = (r) => { const i = (v) => (v < 24 ? `${fmtIn(v).replace(/^0′-/, '').replace('″', '')}` : null), a = i(r.w0), b = i(r.d0); return r.w0 === r.d0 ? (a ? `${a} in across` : `${fmtIn(r.w0)} across`) : a && b ? `${a} × ${b} in` : `${fmtIn(r.w0)} long`; };
+export const sizeText = (r) => { const i = (v) => (v < 12 ? `${fmtIn(v).replace(/^0′-/, '').replace('″', '')}` : null), a = i(r.w0), b = i(r.d0); return r.w0 === r.d0 ? (a ? `${a} in across` : `${fmtIn(r.w0)} across`) : a && b ? `${a} × ${b} in` : `${fmtIn(r.w0)} × ${fmtIn(r.d0)}`; };
 
 // ---------- the symbols ----------
 // one symbol with its middle at x, y (pixels). r: half its size. o: { a: which way it faces (0: down the page), long, wide: its real size in pixels, heads }

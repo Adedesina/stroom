@@ -31,7 +31,7 @@ export function lightAdvice(s, A, opts = {}) {
   for (const p of P) {
     const R = p.draw, at = { x: R.x + R.w / 2, y: R.y + R.h / 2 }, name = p.def.name; if (plugged(p.f)) continue;
     // a closet: what is stored in it is where the runs of closets stand
-    if (/Closet/.test(p.room?.tag || '') || A.cases.some((q) => q.c.kind === 'closet' && !q.c.hide && q.Q.outline?.length > 2 && inPoly([at.x, at.y], q.Q.outline))) {
+    if (/closet|wardrobe/i.test(`${p.room?.tag || ''} ${p.room?.name || ''}`) || A.cases.some((q) => q.c.kind === 'closet' && !q.c.hide && q.Q.outline?.length > 2 && inPoly([at.x, at.y], q.Q.outline))) {
       if (hangs(p.f)) add(`closet:${p.f.id}`, 'litCloset', `${name} hangs in a closet. There the light has to be closed and close to the ceiling`, at, { furn: p.f.id });
       else { const want = recessed(p.f) ? RULES.litCloset.recessed : RULES.litCloset.value, d = Math.min(Infinity, ...A.cases.filter((q) => (q.c.kind === 'closet' || q.c.kind === 'shelves') && !q.c.hide && q.Q.outline?.length > 2).map((q) => Math.min(...corners(R).map((k) => off(q.Q.outline, k)), ...q.Q.outline.map((k) => apart(R, { x: k[0], y: k[1], w: 0, h: 0 }))))); if (d < want - 0.05) add(`closet:${p.f.id}`, 'litCloset', `${name} is ${Math.round(d)} in from what is stored in this closet: ${want} in for ${recessed(p.f) ? 'a recessed' : 'this'} light`, at, { furn: p.f.id }); }
     }

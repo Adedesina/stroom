@@ -10,6 +10,8 @@
 import { INFILL, infillOf, rowsOf } from './infill.js';
 import { plantIn } from './plants.js';
 import { isGrown, treeOf, treeSolids } from './trees.js';
+import { goodSolids } from './goods.js';
+import { isLighting, isSwitch, plugged, lampOf } from './lighting/lamps.js';
 import { upOf } from './dormer.js';
 import { wallT, wallHs, ringArea, CELL_IN, solveWalls, union, intersect } from './walls.js';
 import { frame, subPath } from './openings.js';
@@ -146,9 +148,11 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   }
   // grown trees (trees.js): the limbs and one soft body for the leaves
   plan.trees = A.furn.filter((p) => isGrown(p.f) && !p.f.hide && (!sel || sel.has(p.f.id))); say(plan.inFile, plan.trees.length, 'tree', 'its stems and limbs, and its crown as one soft body: single leaves are not written', plan.trees.map((p) => p.f.id));
+  // lights that are wired, and switches (lighting/). A lamp with a plug is furniture
+  plan.lights = A.furn.filter((p) => isLighting(p.f) && !plugged(p.f) && !p.f.hide && (!sel || sel.has(p.f.id))); { const S_ = plan.lights.filter((p) => isSwitch(p.f)), L_ = plan.lights.filter((p) => !isSwitch(p.f)); say(plan.inFile, L_.length, 'light', 'its shape, lumens, warmth, watts, beam and the letter of its switch', L_.map((p) => p.f.id)); say(plan.inFile, S_.length, 'light switch', 'with its letter. Which wires run where is not written', S_.map((p) => p.f.id)); plan.inFile.filter((o) => o.what === 'light switch' && o.n !== 1).forEach((o) => { o.many = 'light switches'; }); }
   const runs = Object.keys(state.cases || {}).filter((i) => !sel || sel.has(i)); say(plan.out, runs.length, 'closet or cabinet run', 'not supported yet', runs);
   const roofs = Object.keys(state.roofs || {}).filter((i) => !sel || sel.has(i)); say(plan.out, roofs.length, 'pitched roof', 'not supported yet. The walls under it are in the file at their flat height, without gables', roofs);
-  const furn = Object.keys(state.furn).filter((i) => !isGrown(state.furn[i])); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
+  const wired_ = new Set(plan.lights.map((p) => p.f.id)), furn = Object.keys(state.furn).filter((i) => !isGrown(state.furn[i]) && !wired_.has(i)); say(plan.out, sel ? furn.filter((i) => sel.has(i)).length : furn.length, 'piece of furniture', 'not supported yet', furn); plan.out.filter((o) => o.what === 'piece of furniture' && o.n !== 1).forEach((o) => { o.many = 'pieces of furniture'; });
   // stairs go in whole: the stair, its flights, landings and railings, on the level they start from (the opening they climb
   // through is in the slab of the level above, and so in that level's file)
   plan.stairs = (A.stairs || []).filter((p) => !p.lift && !p.esc && state.stairs?.[p.id] && (!sel || sel.has(p.id))); void stairs;
@@ -197,7 +201,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   const api = new W.IfcAPI(); api.SetWasmPath(new URL('../vendor/web-ifc/', import.meta.url).pathname, true); await api.Init(undefined, true);
   const m = api.CreateModel({ schema: W.Schemas.IFC4, name: `${name}.ifc`, description: ['ViewDefinition [notYetAssigned]'], authors: [''], organizations: [''], authorization: '' });
   try {
-  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.shapes || []).length + (plan.trees || []).length + Math.floor((plan.ground?.plants.length || 0) / 40) + (plan.members || []).length + (plan.lifts || []).length + (plan.escs || []).length + 1; let done = 0;
+  const I = W.IFC4, ids = {}, made = [], total = plan.walls.length + plan.opens.length + (plan.stairs || []).length + (plan.shapes || []).length + (plan.trees || []).length + (plan.lights || []).length + Math.floor((plan.ground?.plants.length || 0) / 40) + (plan.members || []).length + (plan.lifts || []).length + (plan.escs || []).length + 1; let done = 0;
   const step = async () => { done++; if (onStep) await onStep(done, total); if (signal?.aborted) throw new DOMException('Cancelled', 'AbortError'); };
   const E = (cls, ...a) => { const o = new I[cls](...a); try { api.WriteLine(m, o); } catch (e) { throw new Error(`Could not write ${cls}: ${e.message}`); } return new W.Handle(o.expressID); };
   const L = (v) => new I.IfcLabel(v), T = (v) => (v ? new I.IfcText(v) : null), N = (v) => new I.IfcLengthMeasure(v), P = (v) => new I.IfcPositiveLengthMeasure(v), R = (v) => new I.IfcReal(v);
@@ -454,6 +458,12 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const h = E('IfcGeographicElement', await G(key), null, L(p.def.name), p.f.plant ? L(String(p.f.plant).split('|')[0]) : null, L('VEGETATION'), f.h, faceted([...mesh(of('wood'), inchTo, f, 0), ...mesh(of('leaves'), inchTo, f, 0)]), new I.IfcIdentifier(p.f.id), I.IfcGeographicElementTypeEnum.USERDEFINED); made.push({ cls: 'IfcGeographicElement', id: p.f.id }); inStorey.push(h);
     await facts(key, h, p.f.id, null, null, { Kind: p.f.plant ? 'plant' : 'tree', ...(plantIn(p.f) ? { Species: plantIn(p.f).name, ...(plantIn(p.f).common ? { CommonName: plantIn(p.f).common } : {}), ...(plantIn(p.f).fam ? { Family: plantIn(p.f).fam } : {}), GrownHeight: plantIn(p.f).h * 12 * IN, GrownWidth: plantIn(p.f).w * 12 * IN, FactsFrom: plantIn(p.f).from === 'own' ? 'its own' : `${plantIn(p.f).from} ${plantIn(p.f).of}`.trim() } : {}), Height: tall * 12 * IN, Crown: Math.min(p.win, p.din) * IN, StandsAbove: stand * IN, Leaves: T.leaves.length, Placeholder: 'Typical size and habit of its kind: not a surveyed tree' }); await step();
   }
+  // ---- lights and switches ----
+  for (const p of plan.lights || []) {
+    const sw = isSwitch(p.f), l = sw ? null : lampOf(p.f, p.win), key = `${lv}/light/${p.f.id}`, m = [p.draw.x + p.draw.w / 2, p.draw.y + p.draw.h / 2], f = place(st, w(m), [1, 0], elev), cls = sw ? 'IfcSwitchingDevice' : 'IfcLightFixture', T = sw ? I.IfcSwitchingDeviceTypeEnum[p.f.sw === 'dim' ? 'DIMMERSWITCH' : p.f.sw === 'sensor' ? 'USERDEFINED' : 'TOGGLESWITCH'] : I.IfcLightFixtureTypeEnum[l.beam ? 'DIRECTIONSOURCE' : 'POINTSOURCE'];
+    const h = E(cls, await G(key), null, L(p.def.name), null, sw && p.f.sw === 'sensor' ? L('OCCUPANCYSENSOR') : null, f.h, faceted(goodSolids(p).flatMap((q) => mesh([q.mesh], inchTo, f, 0))), new I.IfcIdentifier(p.f.id), T); made.push({ cls, id: p.f.id }); inStorey.push(h);
+    await facts(key, h, p.f.id, null, null, { ...(p.f.leg ? { SwitchLeg: p.f.leg } : {}), Bottom: (p.z || 0) * IN, ...(sw ? { Dims: p.f.sw === 'dim' } : { Lumens: l.lm, ColorTemperatureK: l.k, Watts: l.w, ...(l.beam ? { BeamDegrees: l.beam } : {}), Dimmable: !!l.dim, LightFrom: 'typical figures or as typed: not a file of the maker' }) }); await step();
+  }
   // ---- the garden: its pieces of ground, what they are laid of and the plants of its beds (groundifc.js) ----
   if (plan.ground) await writeGround({ E, I, G, L, N, R, place, mesh, faceted, facts, matOf, st, w, elev, lv, hSt, made, body, step }, plan.ground, state);
   // ---- columns, beams, joists and lintels: the real section run along the real line, as an extruded solid wherever it is one ----
@@ -566,7 +576,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     E('IfcRelAssociatesMaterial', await G(`${k}/material`), null, null, null, [h], E('IfcMaterialLayerSetUsage', mats.get(mk), I.IfcLayerSetDirectionEnum.AXIS2, I.IfcDirectionSenseEnum.POSITIVE, N(-t / 2), null));
   }
   // the file must hold exactly what the plan said
-  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id), ...(plan.trees || []).map((p) => p.f.id), ...(plan.ground?.ids || []), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
+  const there = new Set(made.map((x) => x.id)), lost = [...plan.walls.map((x) => x.w.id), ...(plan.members || []).map((b) => `${b.id}${b.el.role === 'joist' ? `:${b.key.split(':')[1]}` : ''}${b.part === 'out' ? ':casing' : ''}`), ...plan.opens.filter((o) => !o.bare).map((o) => (o.g.fill === 'none' ? `${o.g.id}:opening` : o.g.id)), ...plan.solids.map((g) => g.id), ...plan.opens.map((o) => inGlassDoor(plan.A, o.g)?.id).filter(Boolean), ...(plan.slab ? ['slab'] : []), ...plan.shapes.map((b) => b.id), ...plan.gone.filter((q) => q.as !== 'glass').map((q) => `${q.id}:cut:${q.wall}`), ...(plan.stairs || []).map((p) => p.id), ...(plan.trees || []).map((p) => p.f.id), ...(plan.lights || []).map((p) => p.f.id), ...(plan.ground?.ids || []), ...(plan.lifts || []).map((p) => p.id), ...(plan.escs || []).map((p) => p.id)].filter((id) => !there.has(id));
   if (lost.length) throw new Error(`${lost.length} of the promised elements did not get written (${lost.slice(0, 3).join(', ')})`);
   await step();
   // web-ifc 0.0.81 leaves the header's last field empty ($) where the standard wants text
