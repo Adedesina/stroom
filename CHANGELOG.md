@@ -8,6 +8,7 @@
 - Depth has its own knob, and each part wears its own colour. It is all one real solid: 3D, the plan and the IFC file show the same recess.
 - Stroom refuses a niche that is deeper than the wall allows, one that runs into a window or a door, and two that meet from both sides. It does not work out what holds a shelf up.
 - The wall is fitted again as soon as the tools below it grow or shrink. It used to jump at the next touch.
+- Fixed the same day: facing a wall that already has a niche in it opened nothing. It opens as it was.
 
 ## Not released yet · walls of open blocks, one clean outside, round columns, round edges
 
