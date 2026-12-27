@@ -9,7 +9,7 @@
 //              hinge 0 = hinged at the jamb nearer the wall's start, 1 = the far jamb.
 // Window fields: { id, wall, s, width, sill, head, glaze }  sill/head in inches; glaze 'curved' (follows the wall)
 //              or 'flat' (straight panes, each at most 36 in).
-import { besideOf, leafIn } from './joinery.js';
+import { besideOf, leafIn, archDoor } from './joinery.js';
 import { isSolid, glassAt, formOf, spanOf, wallRound, bodyOf, inWall, onFace, bends, sliceAt, framed, depthOf, mapped, plate, split, folded, kept, JOINS } from './form.js';
 import { minus, joined, shadow } from './csg.js';
 import { garageShape } from './garage.js';
@@ -230,6 +230,14 @@ export function placeOn(s, wallId, sc, width, { skip = null, tol = 0, free = fal
   return { s: x, a: r[0], b: r[1], dims: [x - r[0], r[1] - x - width], centred };
 }
 
+// One side of an opening pulled along its wall to t: the other side stays where it is. end: 0 the side nearer the wall's start, 1 the far one; min, max, step in cells.
+// It stops 2 in short of the next opening or wall. null: it lies on no wall
+export function stretchTo(s, id, end, t, { min = 1, max = 80, step = 2 / CELL_IN } = {}) {
+  const o = s.doors?.[id] || s.wins?.[id]; if (!o || !s.walls[o.wall]) return null; const L = frame(s.walls[o.wall]).L, solid = isSolid(s.wins?.[id]), run = solid ? [-JAMB, L + JAMB] : stretches(s, o.wall, id, false).find(([a, b]) => o.s + o.width / 2 > a && o.s + o.width / 2 < b), far = o.s + o.width; if (!run) return null;
+  const room = end ? run[1] - JAMB - o.s : far - run[0] - JAMB, want = end ? t - o.s : far - t, width = Math.max(Math.min(min, o.width), Math.min(max, Math.max(room, o.width), Math.round(want / step) * step));
+  return { s: end ? o.s : far - width, width, a: Math.max(0, run[0]), b: Math.min(L, run[1]) };
+}
+
 // ---------- geometry for drawing, cutting and checking ----------
 export const LEAF_MAX = 48;      // inches: a wider door is hung as a pair (widest single leaf: IBC 1010.1.1, recalled, to verify)
 // A door from its jambs: a = the jamb nearer the wall's start, b = the far one, side = the unit vector it opens toward.
@@ -387,6 +395,7 @@ export function openingGeom(s, o, kind) {
     }
     else if (besideOf(o).some((x) => x) && leafIn(o).width > 1) { const [l, r, over] = besideOf(o), q = leafIn(o); g.top = (o.head ?? DOOR_CUT) - over; hang(g, q, F.at(s0 + l / CELL_IN).p, F.at(s1 - r / CELL_IN).p, side); }
     else hang(g, o, A, B, side);
+    if (archDoor(o)) { g.shape = o.shape; g.head = o.head ?? DOOR_CUT; }
     g.how = !o.up && o.make?.opens || null; if (g.how && g.how !== 'swing') still(g, side);
   }
   else {

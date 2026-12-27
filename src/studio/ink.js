@@ -15,8 +15,8 @@ export function range(mode, role) {
   const I = INKS[mode], a = role === 'icon' ? hex(I.ink) : mode === 'dark' ? Math.max(hex(I.quiet), hex(I.red)) : Math.min(hex(I.quiet), hex(I.red));
   return mode === 'dark' ? { lo: NEED * (a + 0.05) - 0.05, hi: 1 } : { lo: 0.018, hi: (a + 0.05) / NEED - 0.05 - 0.012 };      // what is left out leaves room for the light under the pointer
 }
-export function sample(src, w, h) {
-  if (!src.width) return; mid.width = Math.ceil(src.width / 5); mid.height = Math.ceil(src.height / 5); mg.imageSmoothingQuality = 'medium'; mg.drawImage(src, 0, 0, mid.width, mid.height); g.imageSmoothingQuality = 'medium'; g.drawImage(mid, 0, 0, W, H); data = g.getImageData(0, 0, W, H).data; bw = w; bh = h;
+export function sample(src, w, h, under = [255, 255, 255]) {
+  if (!src.width) return; mid.width = Math.ceil(src.width / 5); mid.height = Math.ceil(src.height / 5); mg.fillStyle = `rgb(${under.slice(0, 3).map(Math.round).join()})`; mg.fillRect(0, 0, mid.width, mid.height); mg.imageSmoothingQuality = 'medium'; mg.drawImage(src, 0, 0, mid.width, mid.height); g.imageSmoothingQuality = 'medium'; g.drawImage(mid, 0, 0, W, H); data = g.getImageData(0, 0, W, H).data; bw = w; bh = h;
 }
 const at = (i, j) => { const k = (j * W + i) * 4; return lum(data[k], data[k + 1], data[k + 2]); };
 export function mood(mode, was) { if (mode !== 'auto') return mode; if (!data) return was || 'dark'; let s = 0, n = 0; for (let j = 0; j < H; j += 2) for (let i = 0; i < W; i += 2) { s += at(i, j); n++; } s /= n; return s < (was === 'light' ? 0.2 : 0.13) ? 'light' : 'dark'; }

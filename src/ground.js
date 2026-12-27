@@ -7,8 +7,11 @@ import { union, shutOf, difference, intersect, ringArea, solveWalls, centerline,
 import { useOf } from './spaces.js';
 import { streetsOf } from './street.js';
 import * as flat from './flat.js';
-import { midOf, rulerOf, walkOf } from './groundfollow.js';
+import { throughAt, midOf, rulerOf, walkOf } from './groundfollow.js';
 import { stackNow, siteNow } from './standing.js';
+import { within, offEdge } from './rings.js';
+import { formOf, alongRings, innermost } from './terrain.js';
+import { stepsOf } from './steps.js';
 
 const joinFlat = union, lessFlat = difference, bothFlat = intersect;
 const FT = CELL_IN / 12, SF = FT * FT;
@@ -20,15 +23,16 @@ export const GROUNDS = {
   paving: { name: 'Paving', mat: 'paver', layers: [['paver', 'Pavers', 2.375], ['sand', 'Sand', 1], ['base', 'Crushed stone', 4]] }, gravel: { name: 'Gravel', mat: 'gravel', layers: [['gravel', 'Gravel', 3], ['base', 'Crushed stone', 4]] },
   asphalt: { name: 'Asphalt', mat: 'asphalt', layers: [['asphalt', 'Asphalt', 3], ['base', 'Crushed stone', 6]] }, concrete: { name: 'Concrete', mat: 'walk', layers: [['walk', 'Concrete', 4], ['base', 'Crushed stone', 4]] },      // both recalled, to verify
   street: { name: 'Street', layers: [['asphalt', 'Asphalt', 4], ['base', 'Crushed stone', 8]] }, site: { name: 'Site edge', layers: [] },
+  // no pieces of the ground: what shapes it (terrain.js), and what leads down to it (steps.js)
+  hill: { name: 'Hill', layers: [] }, fall: { name: 'Slope', layers: [] }, steps: { name: 'Steps', layers: [] },
 };
 export const KINDS_OF_GROUND = ['lawn', 'bed', 'paving', 'gravel', 'asphalt', 'concrete'], isGround = (sh) => !!(sh?.ground && GROUNDS[sh.ground.is]);
 export const layersOf = (sh) => { const g = sh.ground, L = GROUNDS[g.is].layers.map((q) => [...q]); if (g.is === 'bed' && g.deep > 0) L[1][2] = g.deep; return L; };
 export const depthOf = (is) => GROUNDS[is].layers.reduce((a, q) => a + q[2], 0) || 1;
 export const levelOfGround = (state) => +state?.site?.ground || 0;      // inches, where the ground lies: below the floor it is less than nothing
 
-const inside = (R, [x, y]) => { let k = false; for (const P of R) for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [xi, yi] = P[i], [xj, yj] = P[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) k = !k; } return k; };
-export const within = inside, sizeOf = (R) => Math.abs(R.reduce((a, r) => a + ringArea(r), 0)) * SF;
-export const offEdge = (R, [x, y]) => { let d = Infinity; for (const P of R) for (let i = 0, j = P.length - 1; i < P.length; j = i++) { const [a, b] = P[j], [c, e] = P[i], l = (c - a) ** 2 + (e - b) ** 2 || 1, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (e - b)) / l)); d = Math.min(d, Math.hypot(a + t * (c - a) - x, b + t * (e - b) - y)); } return d; };
+export { within, offEdge };
+const inside = within; export const sizeOf = (R) => Math.abs(R.reduce((a, r) => a + ringArea(r), 0)) * SF;
 const solidRing = (r) => Math.abs(ringArea(r)) > 1e-3, few = (x) => (typeof x === 'number' ? +x.toFixed(4) : x ?? '');
 
 // ---------- the house, as the ground sees it ----------
@@ -55,6 +59,11 @@ export function waysOut(state) {
   const H = houseOf(state).rings, out = []; for (const d of Object.values(state.doors || {})) { const w = state.walls[d.wall]; if (!w || d.s == null) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R) continue; const m = midOf(d), q = R.to(m, 0.6), i = R.to(m, -((w.thick ?? 4.5) / CELL_IN) - 0.6); if (!inside(H, q) && inside(H, i)) out.push({ door: d.id, wall: w.id, side, at: R.to(m, 0), u: R.u, n: R.n, width: d.width }); } } return out.sort((a, b) => b.width - a.width);
 }
 
+// the same for steps: also the gaps in the railing of a terrace, which lies outside the house but on its floor
+export function waysDown(state) {
+  const Q = houseOf(state), on = (p) => inside(Q.rings, p) || Q.courts.some((r) => inside([r], p)), out = []; for (const d of [...Object.values(state.doors || {}), ...Object.values(state.wins || {}).filter(throughAt)]) { const w = state.walls[d.wall]; if (!w || d.s == null || d.sill > 6) continue; for (const side of [1, -1]) { const R = rulerOf(w, side); if (!R) continue; const m = midOf(d); if (!on(R.to(m, 0.6)) && on(R.to(m, -((w.thick ?? 4.5) / CELL_IN) - 0.6))) out.push({ door: d.id, wall: w.id, side, at: R.to(m, 0), u: R.u, n: R.n, width: d.width, open: w.kind === 'guard' }); } } return out.sort((a, b) => b.width - a.width);
+}
+
 // ---------- the lot ----------
 export const lotOf = (state) => { const own = Object.values(state.shapes || {}).find((sh) => sh.ground?.is === 'site' && !sh.hide); if (own) return { rings: shapeFoot(own).rings, own: own.id }; const L = siteNow()?.lot; return L?.P?.length > 2 ? { rings: [L.P], lot: L } : null; };
 const roadBy = (S, q) => { let best = null, d0 = Infinity; for (const r of S?.roads || []) for (let i = 1; i < r.P.length; i++) { const [a, b] = [r.P[i - 1], r.P[i]], l = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2 || 1, t = Math.max(0, Math.min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / l)), d = Math.hypot(a[0] + t * (b[0] - a[0]) - q[0], a[1] + t * (b[1] - a[1]) - q[1]); if (d < d0) { d0 = d; best = r; } } return d0 < 80 ? best : null; };
@@ -68,8 +77,8 @@ export function landOf(state) {
   // with streets everything here is cut by the engine they are made by (flat.js)
   const { union, difference, intersect } = Object.values(state?.shapes || {}).some((sh) => sh.ground?.is === 'street') && flat.READY ? flat : { union: joinFlat, difference: lessFlat, intersect: bothFlat };
   const S = state?.shapes; if (!S) return null; const L = Object.values(S).filter((sh) => isGround(sh) && !sh.hide); if (!L.length) return null;
-  const site = siteNow(), sig = `${wallSig(state)}|${Object.values(state.doors || {}).map((d) => [d.id, d.wall, d.s, d.width].map(few).join()).join(';')}|${site?.key ?? ''}`, all = Object.values(S), had = kept.get(S); if (had && had.sig === sig && had.site === site && had.all.length === all.length && had.all.every((x, i) => x === all[i])) return had.r;
-  const { rings: house, walls } = houseOf(state), lot = lotOf(state), streets = L.filter((sh) => sh.ground.is === 'street'), roads = streets.length ? streetsOf(streets) : new Map(), pieces = L.filter((sh) => sh.ground.is !== 'site').map((sh, i) => ({ id: sh.id, sh, is: sh.ground.is, i, z: (sh.ground.z ?? 1) + (sh.ground.on?.door ? 1e4 : 0), out: sh.ground.is === 'street' ? roads.get(sh.id)?.rings || [] : outline(state, sh, lot) })).filter((q) => q.out.length);
+  const form = formOf(state), site = siteNow(), sig = `${+state.site?.ground || 0}|${wallSig(state)}|${[...Object.values(state.doors || {}), ...Object.values(state.wins || {}).filter(throughAt)].map((d) => [d.id, d.wall, d.s, d.width].map(few).join()).join(';')}|${site?.key ?? ''}`, all = Object.values(S), had = kept.get(S); if (had && had.sig === sig && had.site === site && had.form === form && had.all.length === all.length && had.all.every((x, i) => x === all[i])) return had.r;
+  const { rings: house, walls, courts } = houseOf(state), lot = lotOf(state), streets = L.filter((sh) => sh.ground.is === 'street'), roads = streets.length ? streetsOf(streets) : new Map(), pieces = L.filter((sh) => !['site', 'hill', 'fall'].includes(sh.ground.is)).map((sh, i) => { const steps = sh.ground.is === 'steps' ? stepsOf(state, sh) : null; return { id: sh.id, sh, is: sh.ground.is, i, z: (sh.ground.z ?? 1) + (steps ? 2e4 : sh.ground.on?.door ? 1e4 : 0), ...(steps ? { steps } : {}), out: steps ? steps.rings || [] : sh.ground.is === 'street' ? roads.get(sh.id)?.rings || [] : outline(state, sh, lot) }; }).filter((q) => q.out.length);
   // the higher z lies on top, of two alike the one drawn last; but a piece that lies wholly within another is seen on it, unless the larger was put on top by hand
   pieces.sort((a, b) => a.z - b.z || a.i - b.i); for (let n = 0, again = true; again && n < pieces.length; n++) { again = false; for (let i = 0; i < pieces.length; i++) for (let j = i + 1; j < pieces.length; j++) if (!pieces[j].sh.ground.top && swallowed(pieces[i].out, pieces[j].out)) { const [q] = pieces.splice(i, 1); pieces.splice(j, 0, q); again = true; } }
   // what stands on the ground and is no ground: a planter, a bench, a drawn wall. Its foot
@@ -81,10 +90,18 @@ export function landOf(state) {
   const seen = pieces.filter((q) => q.sf > 0.1), hid = pieces.filter((q) => !(q.sf > 0.1)).map((q) => q.id); name(seen, state, ways);
   const near = [{ what: 'house', name: 'house', rings: house }, ...(walls.length ? [{ what: 'wall', name: 'garden wall', rings: walls }] : []), ...(stands.length ? [{ what: 'thing', name: 'what stands on it', rings: union(stands) }] : []), ...seen.map((q) => ({ what: 'ground', id: q.id, name: q.name, rings: q.rings }))];
   for (const q of seen) { q.edges = edgesOf(q, near, lot, site); q.layers = q.parts ? q.parts.flatMap((p) => p.layers.map(([mat, say, inches]) => ({ mat, say: p.k === 'walk' && mat === 'base' ? 'Stone under the walk' : say, in: inches, cuyd: (sizeOf(p.rings) * inches) / 12 / 27 }))) : layersOf(q.sh).map(([mat, say, inches]) => ({ mat, say, in: inches, cuyd: (q.sf * inches) / 12 / 27 })); }
-  const lotR = lot ? lot.rings : null, sum = (is) => seen.filter((q) => q.is === is).reduce((a, q) => a + (is === 'street' && lotR ? sizeOf(intersect(q.rings, lotR)) : q.sf), 0), r = { pieces: seen, hid, house, lot, by: new Map(seen.map((q) => [q.id, q])), sums: { site: lotR ? sizeOf(lotR) : 0, house: lotR ? sizeOf(intersect(house, lotR)) : sizeOf(house), walls: sizeOf(lotR ? intersect([...walls, ...stands], lotR) : [...walls, ...stands]), ...Object.fromEntries([...KINDS_OF_GROUND, 'street'].map((k) => [k, sum(k)])) } };
+  const lotR = lot ? lot.rings : null, sum = (is) => seen.filter((q) => q.is === is).reduce((a, q) => a + (is === 'street' && lotR ? sizeOf(intersect(q.rings, lotR)) : q.sf), 0), r = { pieces: seen, hid, house, lot, by: new Map(seen.map((q) => [q.id, q])), sums: { site: lotR ? sizeOf(lotR) : 0, house: lotR ? sizeOf(intersect(house, lotR)) : sizeOf(house), walls: sizeOf(lotR ? intersect([...walls, ...stands], lotR) : [...walls, ...stands]), ...Object.fromEntries([...KINDS_OF_GROUND, 'street', 'steps'].map((k) => [k, sum(k)])) } };
   if (lotR) { const cover = union([...house, ...walls, ...stands, ...seen.flatMap((q) => q.rings)]); r.left = difference(lotR, cover).filter((q) => Math.abs(ringArea(q)) * SF > 0.5); r.sums.left = sizeOf(r.left); } else { r.left = null; r.sums.left = 0; }
-  kept.set(S, { all, sig, site, r }); return r;
+  r.form = form; if (form) r.earth = earthOf(form, r, { house, walls, courts, lot });
+  kept.set(S, { all, sig, site, form, r }); return r;
 }
+// Where the ground is not flat it is drawn as a block cut out of the land: the lot, or where none is known 20 ft about what stands and is drawn there.
+// { bare: what of it no piece covers, all: all of it but the house, rim: its edge, low: how deep the block goes, inches }
+function earthOf(form, r, { house, walls, courts, lot }) {
+  const hills = form.hills.flatMap((h) => h.R); let rim; if (lot) rim = union([...lot.rings, ...hills].map(ccw)); else { const P = [...house, ...walls, ...courts, ...hills, ...r.pieces.filter((q) => q.is !== 'street').flatMap((q) => q.rings)].flat().concat(form.falls.flatMap((f) => [f.a, f.b]), form.hills.flatMap((h) => [[h.B[0], h.B[1]], [h.B[2], h.B[3]]])), x = P.map((p) => p[0]), y = P.map((p) => p[1]), m = 40; rim = [[[Math.min(...x) - m, Math.min(...y) - m], [Math.max(...x) + m, Math.min(...y) - m], [Math.max(...x) + m, Math.max(...y) + m], [Math.min(...x) - m, Math.max(...y) + m]]]; }
+  const built = [...house, ...walls, ...courts], all = built.length ? difference(rim, built) : rim, laid = r.pieces.filter((q) => q.is !== 'steps').flatMap((q) => q.rings), low = Math.min(alongRings(form, rim).lo, ...form.hills.map((h) => form.at(innermost(h.R).p))) - 36; return { rim, all, bare: laid.length ? difference(all, laid) : all, low };
+}
+const ccw = (q) => (ringArea(q) < 0 ? [...q].reverse() : q);
 // names write themselves: where it lies to the house, and what it is. A name typed by hand stays
 function name(L, state, ways) {
   const front = ways[0]?.n, used = new Map(); for (const q of L) {

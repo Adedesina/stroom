@@ -14,6 +14,7 @@
 // first face (the one on the left, walking along it), below 0 or over its thickness where a part stands out of it. The sizes are drawing sizes, not a product's.
 import { CELL_IN, difference, intersect, ringArea, union, shutRings } from './walls.js';
 import { RULES } from './rules.js';
+import { fmtIn } from './units.js';
 import { outline, facets, riseOf, springOf, widthIn } from './profile.js';
 import { inset, boxIn, mapped, plate, split, areaOf } from './loft.js';
 import { moldParts } from './molding.js';
@@ -84,11 +85,11 @@ export function partsOf(q, T, c) {
     return list;
   });
 }
-const solids = (rings) => { const out = rings.filter((r) => ringArea(r) > 0.01).map((outer) => ({ outer, holes: [] })); for (const h of rings.filter((r) => ringArea(r) < -0.01)) { const o = out.filter((p) => ringArea(p.outer) > -ringArea(h) && intersect([p.outer], [[...h].reverse()]).length).sort((a, b) => ringArea(a.outer) - ringArea(b.outer))[0]; if (o) o.holes.push(h); } return out; };
+export const solids = (rings) => { const out = rings.filter((r) => ringArea(r) > 0.01).map((outer) => ({ outer, holes: [] })); for (const h of rings.filter((r) => ringArea(r) < -0.01)) { const o = out.filter((p) => ringArea(p.outer) > -ringArea(h) && intersect([p.outer], [[...h].reverse()]).length).sort((a, b) => ringArea(a.outer) - ringArea(b.outer))[0]; if (o) o.holes.push(h); } return out; };
 
 // the same for an opening as the plan has it (openings.js, openingGeom), in the wall g of geo. top: how high its wall is, inches
 export function joineryOf(geo, g, o, F, top = null) {
-  const sort = sortOf(g, o); if (!sort || o.s0 == null || !(o.wall === g.w.id)) return null; const T = g.t * CELL_IN, out = outOf(geo, F, g.t, (o.s0 + o.s1) / 2), door = sort === 'door', W = { width: o.s1 - o.s0, make: o.make }, q = door ? { ...W, sill: 0, head: o.head ?? 80 } : { ...W, sill: o.sill, head: o.head, shape: o.shape, deep: o.form?.o?.deep };
+  const sort = sortOf(g, o); if (!sort || o.s0 == null || !(o.wall === g.w.id)) return null; const T = g.t * CELL_IN, out = outOf(geo, F, g.t, (o.s0 + o.s1) / 2), door = sort === 'door', W = { width: o.s1 - o.s0, make: o.make }, q = door ? { ...W, sill: 0, head: o.head ?? 80, ...(o.shape ? { shape: o.shape } : {}) } : { ...W, sill: o.sill, head: o.head, shape: o.shape, deep: o.form?.o?.deep };
   const list = partsOf(q, T, { sort, out, room: o.room || null, free: o.free || null, top: Math.min(g.w.height ?? Infinity, top ?? (g.h || Infinity), q.head + (o.over ?? Infinity)), bare: !!g.w.look?.trim }); return { id: o.id, sort, out, T, q, list, place: { s: o.s0, s0: o.s0 } };
 }
 // the sides of the opening from the face outdoors to the frame, as a thin lining: what a wall with a color of its own shows there
@@ -120,6 +121,14 @@ export function marksOf(J) {
 // ---------- a door ----------
 // What is glass beside its leaf and over it, in inches: [left, right, over], from the wall's start. The door's width and height are those of the whole
 export const besideOf = (d) => { const m = d?.make || {}, [l, r] = m.sides || [0, 0]; return d?.up ? [0, 0, 0] : [l || 0, r || 0, m.over || 0]; };
+// A door with a curved top: one that swings, with no glass beside or over it. Any other keeps its shape in the drawing and is made square
+export const archDoor = (d) => d?.shape?.k === 'arch' && !d.up && !d.lift && !(d.make?.opens && d.make.opens !== 'swing') && !besideOf(d).some((x) => x) && riseOf({ ...d, head: d.head ?? 80 }) > 0.01;
+// how far the top of a door curves up, in inches: 0 flat, null a half circle whatever its width. The edit that does it, or { say } why not
+export function doorTopOp(d, i = null) {
+  const half = widthIn(d) / 2, head = d.head ?? 80; if (i !== 0 && (d.up || besideOf(d).some((x) => x) || (d.make?.opens && d.make.opens !== 'swing'))) return { say: 'Only a door that swings, with no glass beside or over it, can have a round top' };
+  const r = i == null ? half : Math.max(0, Math.min(Math.max(half, head - 42), i)), full = Math.abs(r - half) < 0.05; if (r > head - 24) return { say: 'This door is too low for that curve. Make it higher, or type a smaller curve' };
+  return { t: 'setDoor', id: d.id, set: { shape: r < 0.5 ? null : full ? { k: 'arch', half: true } : { k: 'arch', rise: r } }, label: r < 0.5 ? 'Flat top on a door' : full ? 'Round top on a door' : `Curve of a door ${fmtIn(r)}` };
+}
 export const leafIn = (d) => { const [l, r] = besideOf(d); return l || r ? { ...d, s: d.s + l / CELL_IN, width: d.width - (l + r) / CELL_IN } : d; };
 // The design of a leaf, flat, in inches from the hinge: { lines: rectangles [u0, z0, u1, z1], panes: the ones that are glass }
 const grid = (u0, z0, u1, z1, nx, ny, g) => Array.from({ length: nx * ny }, (_, k) => { const i = k % nx, j = Math.floor(k / nx), w = (u1 - u0 + g) / nx, h = (z1 - z0 + g) / ny; return [u0 + i * w, z0 + j * h, u0 + (i + 1) * w - g, z0 + (j + 1) * h - g]; });
@@ -129,5 +138,13 @@ export function designOf(style, w, h) {
     louver: { lines: [...grid(s, a, e, n, 1, 14, 0.5), ...grid(s, n + G, e, b, 1, 14, 0.5)] }, full: { panes: [[s, a, e, b]] }, french: { panes: grid(s, a, e, b, 2, 5, 1) }, tenlight: { panes: grid(s, a, e, b, 3, 5, 1) }, half: { lines: grid(s, a, e, n - G, 2, 1, G), panes: [[s, n, e, b]] }, craftsman: { lines: grid(s, a, e, h * 0.68, 2, 1, G), panes: grid(s, h * 0.68 + G, e, b, 3, 1, 1) }, slot: { panes: [[e - Math.min(5, w / 6), a, e, b]] }, modern: { panes: grid(w * 0.3, a + 4, w * 0.7, b - 2, 1, 4, 5) } }[style];
   if (L) return { lines: L.lines || [], panes: L.panes || [] }; if (style !== 'six') return { lines: [[s, 8, e, 34], [s, 41, e, h - 5]], panes: [] };
   const m = w / 2, g = Math.min(2, w / 14); return { lines: [[8, 32], [38, h - 21], [h - 16, h - 5]].flatMap(([p, q]) => [[s, p, m - g, q], [m + g, p, e, q]]), panes: [] };
+}
+// A door with a curved top, flat, in inches from its hinge and over the floor: { frame, body, panels, panes }, each a list of outlines. L: how wide it is, two: a leaf goes to its middle.
+// Its frame, its leaf and what is on the leaf all follow the same curve
+export function archParts({ L, head, shape, two = false, glazed = false, style = null }) {
+  const f = RULES.doorLeaf.lining, e = f + 0.125, turn = (r) => (areaOf(r) < 0 ? [...r].reverse() : r), cut = (p, b) => difference([p], b), into = (R, n) => R.flatMap((r) => inset(turn(r), n, cut)), at = (drop) => turn(facets(outline({ width: L / CELL_IN, sill: -drop, head, shape: { k: 'arch', rise: riseOf({ width: L / CELL_IN, head, shape }) } }), 0.05));
+  const frame = intersect(difference([at(0)], into([at(f)], f)), [strip(-BIG, BIG, 0, BIG)]), body = intersect(into([at(e)], e), [strip(-BIG, two ? L / 2 - 0.06 : BIG, 0, BIG)]), w = (two ? L / 2 : L - f) - e, h = head - e, D = glazed ? { lines: [], panes: [[0, Math.min(9, h / 4), w, h]] } : designOf(style, w, h);
+  const inner = into(body, glazed ? Math.min(4, w / 4) : style === 'planks' ? 0.4 : Math.min(4.5, w / 5)), on = (L_) => L_.map(([a, b, c, d]) => intersect(inner, [strip(a + f, c + f, b, d)])).filter((R) => R.length);
+  return { frame, body, panels: on(D.lines), panes: on(D.panes), w };
 }
 export const panelsOf = (style, w, h) => designOf(style, w, h).lines;

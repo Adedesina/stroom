@@ -904,14 +904,15 @@ export function analyze(s, opts = {}) {
 
   // ---- the lot line (a real site): every wall, faces included, stays on the lot ----
   if (open && opts.lot && opts.lot.length > 2) {
-    const L = opts.lot, inLot = (p) => { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const a = L[i], b = L[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; };
+    const inside = (L, p) => { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) { const a = L[i], b = L[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < ((b[0] - a[0]) * (p[1] - a[1])) / (b[1] - a[1]) + a[0]) c = !c; } return c; }, all = opts.lots?.length ? opts.lots : [{ P: opts.lot, build: opts.build }]; let on = all[0], B = on.build; const inLot = (p) => inside(on.P, p), inBuild = (p) => B.filter((r) => inside(r, p)).length % 2 === 1;
     for (const w of walls) {
-      const P = centerline(w), h = wallT(w) / 2; let out = null;
+      const P = centerline(w), h = wallT(w) / 2; let out = null, past = null; if (all.length > 1) { const m = P[P.length >> 1], mid = P.length > 2 ? m : [(P[0][0] + P[1][0]) / 2, (P[0][1] + P[1][1]) / 2]; on = all.find((l) => inside(l.P, mid)) || all[0]; B = on.build; }      // of several lots, the one it stands on
       for (let k = 0; k < P.length && !out; k++) {
         const a = P[Math.max(0, k - 1)], b = P[Math.min(P.length - 1, k + 1)], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, nx = -(b[1] - a[1]) / d, ny = (b[0] - a[0]) / d;
-        for (const sg of [1, -1]) { const q = [P[k][0] + nx * h * sg, P[k][1] + ny * h * sg]; if (!inLot(q)) { out = q; break; } }
+        for (const sg of [1, -1]) { const q = [P[k][0] + nx * h * sg, P[k][1] + ny * h * sg]; if (!inLot(q)) { out = q; break; } if (B && !past && w.kind !== 'guard' && !inBuild(q)) past = q; }
       }
       if (out) add({ key: `lot:${w.id}`, level: 'hard', rule: 'lotLine', msg: 'A wall crosses the lot line', at: { x: out[0], y: out[1] } });
+      else if (past) add({ key: `setback:${w.id}`, level: 'hard', rule: 'setback', msg: 'A wall stands past a setback line', at: { x: past[0], y: past[1] } });
     }
   }
   // ---- stairs: the code (rules.js, IRC R311.7) and what stands in their way ----

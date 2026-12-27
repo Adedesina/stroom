@@ -33,9 +33,9 @@ const box = (m) => by(m, 'box', () => boxOf(m)), meet = (a, b, e = 1e-3) => a.lo
 // All of a level's shapes: what shapesOn gives, and drawn: the bodies that are not hidden. Kept as long as every shape in it is the same object
 const seen = new WeakMap();
 export function shapesOf(state) {
-  const S = state?.shapes; if (!S) return NONE; const L = Object.values(S); if (!L.length) return NONE; const had = seen.get(S), asked = askedOf(state), land = landOf(state); if (had && had.asked === asked && had.land === land && had.L.length === L.length && had.L.every((x, i) => x === L[i]) && (!had.rough || (had.at === turn() && !isExact()))) return had.r;
+  const S = state?.shapes; if (!S) return NONE; const L = Object.values(S); if (!L.length) return NONE; const had = seen.get(S), asked = askedOf(state), land = landOf(state); if (had && had.asked === asked && had.land === land && had.zg === (state.site?.ground || 0) && had.L.length === L.length && had.L.every((x, i) => x === L[i]) && (!had.rough || (had.at === turn() && !isExact()))) return had.r;
   let r = asked ? answered(state, shapesOn(state)) : shapesOn(state); if (land || L.some((sh) => sh.ground)) r = grounded(state, r); for (const b of r.bodies) if (b.mesh.rough && !b.ground) b.mesh.foot = b.ids.flatMap((id) => shapeFoot(S[id]).rings);      // not joined yet: its plan is only its outline
-  r.drawn = r.bodies.filter((b) => !b.hide).map((b) => ({ ...b, look: lookOf(b) })); seen.set(S, { L, r, asked, land, at: turn(), rough: [...r.bodies, ...r.cuts].some((b) => b.mesh.rough) }); return r;
+  r.drawn = r.bodies.filter((b) => !b.hide).map((b) => ({ ...b, look: lookOf(b) })); seen.set(S, { L, r, asked, land, zg: state.site?.ground || 0, at: turn(), rough: [...r.bodies, ...r.cuts].some((b) => b.mesh.rough) }); return r;
 }
 export const bodiesOf = (state) => shapesOf(state).drawn;
 // how a drawing treats it: a floor and a roof as slabs, what stands about in a room as furniture, glass as glass, a plain mass hatched

@@ -6,7 +6,9 @@
 //   site    kind 'site'  the lot and its surroundings, looked up from public data. A reference: read-only to units.
 //
 // The site's ops: loadSite (a lookup result, in the Stroom site format stroom.site/1, see docs/site/FORMAT.md) and
-// placeUnit (where the unit's centre sits on the site, in metres east/north of the site origin). Which way the unit
+// placeUnit (where the unit's centre sits on the site, in metres east/north of the site origin) and setbacks (d: inches the
+// building stays back, by the number of the lot's edge; lot: which lot). A drawing can hold several lots of yours: addLot (one more, in metres from
+// the same origin), useLot (the one you work on now) and dropLot. The one in use is data.lot, for everything that asks. Which way the unit
 // faces is its own north (a unit op), so turning the unit is still the unit's change.
 import { intersect, difference } from './walls.js';
 import { doubted } from './heights.js';
@@ -20,19 +22,43 @@ export function compartments(p) {
 }
 
 export function siteState(p) {
-  const c = compartments(p).site, st = { data: null, place: { x: 0, y: 0 } };
+  const c = compartments(p).site, st = { data: null, place: { x: 0, y: 0 }, setbacks: null, others: [] }; let lots = [], on = null;
   for (let i = 0; i < c.head; i++) {
     const op = c.ops[i];
-    if (op.t === 'loadSite') { st.data = op.data; st.place = { x: 0, y: 0 }; }
+    if (op.t === 'loadSite') { st.data = op.data; st.place = { x: 0, y: 0 }; lots = op.data?.lot ? [{ lot: op.data.lot, setbacks: null }] : []; on = lots[0]; }
+    else if (op.t === 'addLot') { if (!lots.some((l) => l.lot.id === op.lot.id)) lots = [...lots, { lot: sized(op.lot), setbacks: null }]; on = lots.find((l) => l.lot.id === op.lot.id); }
+    else if (op.t === 'useLot') on = lots.find((l) => l.lot.id === op.id) || on;
+    else if (op.t === 'dropLot') { if (lots.length > 1) { lots = lots.filter((l) => l.lot.id !== op.id); if (!lots.includes(on)) on = lots[0]; } }
     else if (op.t === 'placeUnit') st.place = { x: op.x, y: op.y };
-    else if (op.t === 'clearSite') { st.data = null; st.place = { x: 0, y: 0 }; }
+    else if (op.t === 'setbacks') { const l = lots.find((q) => q.lot.id === op.lot) || on; if (l) l.setbacks = op.d || null; }
+    else if (op.t === 'clearSite') { st.data = null; st.place = { x: 0, y: 0 }; lots = []; on = null; }
   }
+  if (st.data && on) { st.data = withLot(st.data, on.lot); st.setbacks = on.setbacks; st.others = lots.filter((l) => l !== on); }
   return st;
+}
+// a neighbouring parcel comes without its area: it is worked out from its outline then
+const areas = new WeakMap(), sized = (lot) => { if (lot.area_m2 > 0) return lot; if (!areas.has(lot)) areas.set(lot, { ...lot, area_m2: Math.round(Math.abs(ringArea(lot.outline)) * 10) / 10 }); return areas.get(lot); };
+// the same surroundings, seen from another lot of yours. The same answer every time, so nothing is worked out again for it
+const views = new WeakMap();
+function withLot(data, lot) { if (data.lot === lot) return data; let m = views.get(data); if (!m) views.set(data, m = new WeakMap()); if (!m.has(lot)) m.set(lot, { ...data, lot }); return m.get(lot); }
+// The lot that was asked for by its address. The point a map gives for an address can lie on the street, and the street can be a parcel of its own: the
+// lots around are searched for the same number and street. null: none of them says so
+export function lotCalled(d, q) {
+  const flat = (t) => String(t || '').split(',')[0].toLowerCase().replace(/[^a-z0-9]/g, ''), want = flat(q), no = want.match(/^\d+/)?.[0]; if (!no) return d.lot || null;
+  const same = (l) => { const t = flat(l.address); return t.match(/^\d+/)?.[0] === no && t.slice(no.length, no.length + 6) === want.slice(no.length, no.length + 6); }; return [d.lot, ...(d.parcels || [])].find((l) => l && same(l)) || null;
+}
+export const lotsOverlap = (P, Q) => Math.abs(intersect([P], [Q]).reduce((s, r) => s + ringArea(r), 0)) > 0.05 * Math.min(Math.abs(ringArea(P)), Math.abs(ringArea(Q)));
+// a lot that was looked up from its own origin, in metres from this drawing's (the same two scales as sitekit/geo.py). null: too far off to be one drawing
+export function lotFrom(data, origin, far = 1000) {
+  const scale = (lat) => { const f = lat * Math.PI / 180; return { y: 111132.92 - 559.82 * Math.cos(2 * f) + 1.175 * Math.cos(4 * f), x: 111412.84 * Math.cos(f) - 93.5 * Math.cos(3 * f) }; }, a = scale(data.origin.lat), b = scale(origin.lat);
+  const outline = data.lot.outline.map(([x, y]) => [(data.origin.lon + x / a.x - origin.lon) * b.x, (data.origin.lat + y / a.y - origin.lat) * b.y].map((v) => Math.round(v * 1000) / 1000));
+  return outline.some((p) => Math.hypot(...p) > far) ? null : { ...data.lot, outline };
 }
 
 export function siteCommit(p, op) {
   const c = compartments(p).site;
-  c.ops = c.ops.slice(0, c.head); c.ops.push({ ...op, at: Date.now() }); c.head = c.ops.length;
+  c.ops = c.ops.slice(0, c.head); if (op.t === 'useLot' && c.ops.at(-1)?.t === 'useLot' && c.ops.at(-1).after === op.after) c.ops.pop();      // going from lot to lot is one step, however often, until something is drawn
+  c.ops.push({ ...op, at: Date.now() }); c.head = c.ops.length;
   // a lookup is large: keep the data of the last three loads only (older loads keep their label, not their data)
   let n = 0;
   for (let i = c.ops.length - 1; i >= 0; i--) if (c.ops[i].t === 'loadSite' && c.ops[i].data && ++n > 3) c.ops[i] = { ...c.ops[i], data: null, dropped: true };
@@ -49,7 +75,42 @@ export function toPlan(shell, place, north) {
 }
 
 // Everything in plan cells, ready to draw (2D and 3D). Recomputed only when the site, the placement or north changes.
-export function siteGeometry(data, shell, place, north) {
+// ---------- setbacks: the line a building keeps behind, and the area it leaves ----------
+// A side of the lot as a person sees it: edges that run on into each other with small turns (a line the county cut in two, a curved front) are one side.
+export function lotSides(P) {
+  const n = P.length, dir = (i) => { const a = P[i], b = P[(i + 1) % n]; return Math.atan2(b[1] - a[1], b[0] - a[0]); }, on = P.map((_, i) => { const t = dir(i) - dir((i + n - 1) % n); return Math.abs(Math.atan2(Math.sin(t), Math.cos(t))) < 20 * Math.PI / 180; });
+  const first = on.findIndex((x) => !x); if (first < 0) return [P.map((_, i) => i)]; const out = [];
+  for (let k = 0; k < n; k++) { const i = (first + k) % n; if (on[i]) out.at(-1).push(i); else out.push([i]); } return out;
+}
+// how long and how wide a piece of ground is, along the side that gives the smallest box round it, and once round it: inches. up: it is no rectangle, so that is the most it measures
+export function sizeOf(P) {
+  const E = P.map((a, i) => { const b = P[(i + 1) % P.length]; return [b[0] - a[0], b[1] - a[1]]; });
+  const box = lotSides(P).map((is) => { const v = is.map((i) => E[i]).reduce((a, b) => [a[0] + b[0], a[1] + b[1]]), l = Math.hypot(...v) || 1, u = [v[0] / l, v[1] / l], span = (k) => { const t = P.map((p) => p[0] * k[0] + p[1] * k[1]); return Math.max(...t) - Math.min(...t); }; return [span(u), span([-u[1], u[0]])]; }).reduce((a, b) => (b[0] * b[1] < a[0] * a[1] ? b : a));
+  return { long: Math.max(...box) * 6, wide: Math.min(...box) * 6, round: E.reduce((s, v) => s + Math.hypot(...v), 0) * 6, up: box[0] * box[1] > 1.03 * Math.abs(ringArea(P)) };
+}
+// What is left of the lot: every edge takes its own strip away. An edge on the outside of the lot takes it along its whole line, so that two
+// setbacks meet in a square corner; an edge in a hollow only takes what lies beside it.
+function buildable(P, by) {
+  const ccw = ringArea(P) > 0 ? 1 : -1, strips = [], marks = [], edge = (i) => { const a = P[i], b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1e-9, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L]; return { a, b, L, u, n: [-u[1] * ccw, u[0] * ccw] }; };
+  const sides = lotSides(P).map((is) => { const E = is.map(edge), long = E.reduce((q, e) => (e.L > q.L ? e : q)), d = by?.[is[0]] || 0; if (d > 0) { const at = [(long.a[0] + long.b[0]) / 2, (long.a[1] + long.b[1]) / 2]; marks.push({ a: at, b: [at[0] + long.n[0] * d / 6, at[1] + long.n[1] * d / 6], inches: d }); } return { is, d, L: E.reduce((s, e) => s + e.L, 0), P: [E[0].a, ...E.map((e) => e.b)], edges: E }; });
+  P.forEach((_, i) => {
+    const d = (by?.[i] || 0) / 6; if (d <= 0) return; const { a, L, u, n } = edge(i), e = P.every((p) => (p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1] > -0.7) ? 6000 : d, at = (s, k) => [a[0] + u[0] * s + n[0] * k, a[1] + u[1] * s + n[1] * k];
+    strips.push([at(-e, -6), at(L + e, -6), at(L + e, d), at(-e, d)]);
+  });
+  const rings = strips.reduce((left, s) => (left.length ? difference(left, [s]) : left), [P]).filter((r) => r.length > 2 && Math.abs(ringArea(r)) > 0.5);
+  return { sides, marks, rings: strips.length ? rings : null, sf: Math.abs(rings.reduce((s, r) => s + ringArea(r), 0)) / 4 };
+}
+// the side of the lot nearest to a point: from its own line or from its setback, whichever is nearer. deep: how far inside that side the point lies, inches
+export function sideAt(build, [x, y]) {
+  let best = null;
+  build.sides.forEach((s, i) => { for (const e of s.edges) { const v = [x - e.a[0], y - e.a[1]], t = Math.max(0, Math.min(e.L, v[0] * e.u[0] + v[1] * e.u[1])), k = v[0] * e.n[0] + v[1] * e.n[1]; for (const c of [0, s.d / 6]) { const far = Math.hypot(v[0] - e.u[0] * t - e.n[0] * c, v[1] - e.u[1] * t - e.n[1] * c); if (!best || far < best.far - 1e-9) best = { i, far, deep: k * 6 }; } } });
+  return best;
+}
+export const deepIn = (side, [x, y]) => { const e = side.edges.reduce((q, r) => (r.L > q.L ? r : q)); return ((x - e.a[0]) * e.n[0] + (y - e.a[1]) * e.n[1]) * 6; };
+// the setbacks with one side set to d inches (0: none). null when none is left
+export function withSide(by, side, d) { const out = { ...(by || {}) }; for (const i of side.is) { if (d > 0) out[i] = d; else delete out[i]; } return Object.keys(out).length ? out : null; }
+
+export function siteGeometry(data, shell, place, north, setbacks = null, others = []) {
   const T = toPlan(shell, place, north), ring = (r) => r.map(T), line = (l) => l.map(T);
   const lotP = data.lot ? ring(data.lot.outline) : null, notes = [], CELL_M2 = M_PER_CELL * M_PER_CELL;
   // How each building stands to the lot: on it (existing, to be replaced), beyond it (a neighbour), or across the
@@ -69,6 +130,8 @@ export function siteGeometry(data, shell, place, north) {
   });
   return {
     lot: data.lot ? { ...data.lot, P: lotP } : null,
+    build: lotP ? buildable(lotP, setbacks) : null,
+    others: others.map((o) => { const P = ring(o.lot.outline); return { ...o.lot, P, build: buildable(P, o.setbacks) }; }),      // your other lots
     parcels: data.parcels.map((p) => ({ ...p, P: ring(p.outline) })),
     buildings,
     surfaces: (data.surfaces || []).map((f) => ({ ...f, P: ring(f.outline) })),
@@ -108,6 +171,7 @@ export async function lookupSite(q, r = null, src = null) {
   if (!res.ok) throw new Error(body?.error || `The site lookup failed (${res.status}).`);
   return body;
 }
+
 
 export function inRing([x, y], r) {
   let c = false;

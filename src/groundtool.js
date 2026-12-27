@@ -3,16 +3,19 @@
 //   a drag: just that part        a piece of another kind: it becomes what is in the hand
 // The 8 and the 4 ft are ours. The site edge is drawn the same way where no lot line is known.
 import { shapeFoot } from './shapes.js';
-import { GROUNDS, landOf, lotOf, houseOf, waysOut, depthOf, within, offEdge, sizeOf } from './ground.js';
+import { GROUNDS, landOf, lotOf, houseOf, waysOut, waysDown, depthOf, within, offEdge, sizeOf } from './ground.js';
+import { formOf, groundAt } from './terrain.js';
+import { STEP } from './steps.js';
 import { heldBy, rulerOf, walkOf } from './groundfollow.js';
 import { STREETS, crossOf, outlineOf, eased, offLine, middleOf } from './street.js';
 import { RULES } from './rules.js';
 import { difference, intersect, ringArea, boxOf, CELL_IN } from './walls.js';
 import { sfSay } from './groundplan.js';
+import { fmtIn } from './units.js';
 
 export const DEEP = 96, WIDE = 48, LEN = 120;      // inches: a bed at a wall, a walk, a walk where no lot is known
 const r2 = (x) => Math.round(x * 100) / 100 + 0, pts = (P) => ({ pts: P.map(([x, y]) => ({ p: [r2(x * CELL_IN), r2(y * CELL_IN)] })) }), rect = (a, b) => [[a[0], a[1]], [b[0], a[1]], [b[0], b[1]], [a[0], b[1]]];
-const upper = (t) => t[0].toUpperCase() + t.slice(1);
+const feet_ = (c) => fmtIn(Math.round(c * CELL_IN)), upper = (t) => t[0].toUpperCase() + t.slice(1);
 export const pieceOfGround = (id, is, P, g = {}, more = {}) => ({ t: 'addShape', id, label: is === 'site' ? 'Drew the edge of the site' : `Laid ${is === 'bed' ? 'a bed' : is}`, shape: { make: 'extrude', as: 'floor', h: -r2(depthOf(is)), profile: pts(P), ground: { is, ...g }, ...more } });
 // the top of the heap: newest in front, a poured one under all
 const nextZ = (state) => 1 + Object.values(state.shapes || {}).reduce((m, sh) => Math.max(m, sh.ground?.z ?? 0), 0);
@@ -33,8 +36,24 @@ export function bedAt(state, wid, side, deep = DEEP) { const w = state.walls[wid
 // a flat shape somebody drew out there, a green one as in other programs: one click and it knows what it is
 const canBeGround = (sh) => !sh.ground && !sh.hide && !sh.cut && !sh.join && !sh.slope && !sh.repeat && sh.make === 'extrude' && Math.abs(sh.h) <= 24 && Math.abs(sh.at?.o?.[2] || 0) <= 24 && !(Math.abs(sh.at?.u?.[2] || 0) + Math.abs(sh.at?.v?.[2] || 0) > 1e-6);
 
+// ---------- what shapes the land (terrain.js), and steps down to it (steps.js) ----------
+const round = (c, r) => ({ pts: [{ p: [r2(c[0] - r), r2(c[1])], mid: [r2(c[0]), r2(c[1] - r)] }, { p: [r2(c[0] + r), r2(c[1])], mid: [r2(c[0]), r2(c[1] + r)] }] }), flatOp = (id, label, profile, ground) => ({ t: 'addShape', id, label, shape: { make: 'extrude', as: 'floor', h: -1, profile, ground } });
+export const MAKE = { hill: { way: 'hill', rise: 24 }, fall: { by: 24 }, steps: { rail: 'bars' } };
+// a hill round a point of the plan, r cells wide from there
+export function hillOp(state, id, c, r, make = MAKE.hill, z = 1) { const g = make.way === 'level' ? { is: 'hill', way: 'level', top: Math.round(groundAt(state, c)), z } : { is: 'hill', rise: make.rise, z }; return flatOp(id, make.way === 'level' ? 'Made the ground level' : make.rise < 0 ? 'Made a hollow' : 'Made a hill', round(c.map((x) => x * CELL_IN), r * CELL_IN), g); }
+// the ground falls from a to b
+export function fallOp(id, a, b, by = 24, z = 1) { const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d) || 1, n = [-d[1] / l * 2, d[0] / l * 2], P = [[a[0] - n[0], a[1] - n[1]], [b[0] - n[0], b[1] - n[1]], [b[0] + n[0], b[1] + n[1]], [a[0] + n[0], a[1] + n[1]]]; return flatOp(id, 'The ground falls', { pts: P.map(([x, y]) => ({ p: [Math.round(x * CELL_IN * 1e3) / 1e3, Math.round(y * CELL_IN * 1e3) / 1e3] })) }, { is: 'fall', by, z }); }
+function stepsAt(state, q, near, id, z, make) {
+  const w = waysDown(state).map((d) => ({ d, a: (q[0] - d.at[0]) * d.u[0] + (q[1] - d.at[1]) * d.u[1], o: (q[0] - d.at[0]) * d.n[0] + (q[1] - d.at[1]) * d.n[1] })).filter((o) => Math.abs(o.a) < o.d.width / 2 + near / 2 && o.o > -near && o.o < 14).sort((a, b) => Math.abs(a.o) - Math.abs(b.o))[0]?.d;
+  if (!w) return { no: waysDown(state).length ? 'Click a door that leads outside, or a gap in a railing' : 'Steps start at a door that leads outside. There is none yet' };
+  const had = Object.values(state.shapes || {}).find((sh) => sh.ground?.is === 'steps' && sh.ground.on?.door === w.door); if (had) return { no: 'This door has its steps already', ids: [had.id] };
+  if (!formOf(state) && groundAt(state, w.at) > -0.5) return { no: 'The ground is level with the floor. Type how far it lies below, under the tiles' };
+  const on = { door: w.door, side: w.side, wide: Math.max(36, Math.round(w.width * CELL_IN + (w.open ? 0 : 12))), len: 60 }, P = walkOf(state, on); if (!P) return { no: 'Steps start at a door in a straight wall' }; return { op: { ...pieceOfGround(id, 'steps', P, { on, land: w.open ? 0 : STEP.land, tread: STEP.tread, rail: make.rail, z }), label: 'Steps from a door' }, what: 'steps from the door' };
+}
+
 // what lies under the pointer, for what is in the hand: { op, ids, say } or { no: why not }
-export function offer(state, is, p, id, { px = 0.05, road = STREETS.quiet } = {}) {
+export function offer(state, is, p, id, { px = 0.05, road = STREETS.quiet, make = MAKE } = {}) {
+  if (is === 'steps') return stepsAt(state, [p.x, p.y], Math.max(3, 14 * px), id, nextZ(state), make.steps); if (is === 'fall') return { no: 'Drag from where it is high to where it is low' }; if (is === 'hill') return { op: hillOp(state, id, [Math.round(p.x), Math.round(p.y)], 20, make.hill, nextZ(state)), what: '', note: `Click for one ${feet_(40)} across, or drag from its middle` };
   const q = [p.x, p.y], land = landOf(state), H = houseOf(state), lot = lotOf(state), z = nextZ(state), near = Math.max(3, 14 * px); if (is === 'site') return { no: 'Press and drag to draw the edge of your site' };
   if (is === 'paving') { const w = waysOut(state).map((d) => ({ d, off: Math.hypot(q[0] - d.at[0] - d.n[0] * 0.6, q[1] - d.at[1] - d.n[1] * 0.6) })).filter((o) => o.off < o.d.width / 2 + near).sort((a, b) => a.off - b.off)[0]?.d;
     if (w) { const had = land?.pieces.find((x) => x.sh.ground.on?.door === w.door); if (had) return { no: 'A walk starts at this door already', ids: [had.id] }; const on = { door: w.door, side: w.side, wide: WIDE, len: LEN }; if (lot) { const [f] = [walkOf(state, { ...on, len: 2400 })], far = Math.max(0, ...intersect([f], lot.rings).filter((r) => within([r], [w.at[0] + w.n[0] * 0.05, w.at[1] + w.n[1] * 0.05])).flat().map((c) => (c[0] - w.at[0]) * w.n[0] + (c[1] - w.at[1]) * w.n[1])); if (far > 1) on.len = Math.round(far * CELL_IN); } const P = walkOf(state, on); return { op: pieceOfGround(id, is, P, { on, z, ...(lot ? { to: 'lot' } : {}) }), what: 'a walk from the door' }; } }
@@ -55,7 +74,8 @@ export function stick(state, p, reach) {
   take(H.rings, 0); take(H.walls, 0); if (lot) take(lot.rings, 1); for (const q of land?.pieces || []) take(q.rings, 2); const best = (L, v) => { const o = L.filter(([x]) => Math.abs(x - v) < reach).sort((a, b) => Math.abs(a[0] - v) - Math.abs(b[0] - v) || a[1] - b[1])[0]; return o ? o[0] : Math.round(v); }; return [best(X, p.x), best(Y, p.y)];
 }
 // just that part, dragged from a to b. A bed with a side on a wall's face goes with that wall
-export function part(state, is, a, b, id) {
+export function part(state, is, a, b, id, make = MAKE) {
+  if (is === 'steps') return stepsAt(state, b, 3, id, nextZ(state), make.steps); if (is === 'hill' || is === 'fall') { const l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 3) return { no: 'Drag a little further' }; return is === 'hill' ? { op: hillOp(state, id, a, l, make.hill, nextZ(state)), what: '', note: `${feet_(l * 2)} across` } : { op: fallOp(id, a, b, make.fall.by, nextZ(state)), what: '', note: `Falls ${fmtIn(make.fall.by)} over ${feet_(l)}, ${Math.round((make.fall.by / (l * CELL_IN)) * 1000) / 10}%` }; }
   if (Math.abs(a[0] - b[0]) < 1 || Math.abs(a[1] - b[1]) < 1) return { no: 'Drag a little further' }; const lo = [Math.min(a[0], b[0]), Math.min(a[1], b[1])], hi = [Math.max(a[0], b[0]), Math.max(a[1], b[1])], P = rect(lo, hi), H = houseOf(state); if (is === 'site') return { op: pieceOfGround(id, is, P), what: 'the edge of your site', size: [hi[0] - lo[0], hi[1] - lo[1]] };
   if (sizeOf(difference([P], [...H.rings, ...H.walls])) < 0.3) return { no: 'This room has a roof. On its card, open it to the sky first' }; const op = pieceOfGround(id, is, P, { z: nextZ(state) }); if (is === 'bed') { let most = 1; for (const w of Object.values(state.walls)) for (const side of [1, -1]) { const R = !w.hide && rulerOf(w, side); if (!R || within(H.rings, R.to(R.L / 2, 0.5))) continue; const g = heldBy(op.shape, w, side); if (!g) continue; const A = P.map((q) => R.of(q)).filter((q) => Math.abs(q[1]) < 0.35).map((q) => Math.max(0, Math.min(R.L, q[0]))), l = Math.max(...A) - Math.min(...A); if (l > most) { most = l; op.shape.ground.on = g; } } }
   return { op, what: `a ${is === 'bed' ? 'bed' : `piece of ${is}`}`, size: [hi[0] - lo[0], hi[1] - lo[1]] };
@@ -63,8 +83,8 @@ export function part(state, is, a, b, id) {
 
 export class GroundTool {
   // S: { state, commit, preview, clear, tip, toast, px, ftIn, rid, changed }
-  constructor(S) { this.S = S; this.is = null; this.a = null; this.L = []; this.road = { ...STREETS.quiet }; this.ended = 0; }
-  take(is) { const went = this.S.ready() || ''; this.is = this.is === is ? null : is; this.a = this.o = null; this.L = []; this.id = this.S.rid(); this.S.clear(); this.S.changed(); if (this.is) this.S.toast(went + (is === 'site' ? 'Drag from one corner of your site to the other' : is === 'street' ? 'Street: click a wall for one along it, or click where it goes, point by point. Click the last point again, or press Enter, to end it' : `${GROUNDS[is].name}: click where it goes, or drag just a part. Esc puts it down`)); }
+  constructor(S) { this.S = S; this.is = null; this.a = null; this.L = []; this.road = { ...STREETS.quiet }; this.make = structuredClone(MAKE); this.ended = 0; }
+  take(is) { const went = this.S.ready() || ''; this.is = this.is === is ? null : is; this.a = this.o = null; this.L = []; this.id = this.S.rid(); this.S.clear(); this.S.changed(); if (this.is) this.S.toast(went + (is === 'site' ? 'Drag from one corner of your site to the other' : is === 'hill' ? 'Drag from the middle of it outward, or click. Esc puts it down' : is === 'fall' ? 'Drag from where the ground is high to where it is low' : is === 'steps' ? 'Click a door that leads outside, or a gap in a railing' : is === 'street' ? 'Street: click a wall for one along it, or click where it goes, point by point. Click the last point again, or press Enter, to end it' : `${GROUNDS[is].name}: click where it goes, or drag just a part. Esc puts it down`)); }
   drop() { if (!this.is) return false; if (this.L.length) { this.back(); return true; } this.is = this.a = this.o = null; this.S.clear(); this.S.changed(); return true; }
   // ---- a street: point by point, or dragged straight ----
   // where a corner of it goes: onto the middle of a street that is there, else the 6-inch grid; close to square with what was drawn before, square
@@ -77,11 +97,11 @@ export class GroundTool {
   less() { if (!this.L.length) return false; this.L.pop(); this.key = null; if (this.at) this.hover(this.at); return true; }
   put(o, again) { const { S } = this, id = o.id || this.id; this.id = S.rid(); this.o = null; this.L = []; this.ended = Date.now(); if (!again) this.is = null; S.clear(true); S.commit(o.op, id); S.changed(); }
   // the piece as it would come to lie, in words: its name and what is really its own of it
-  words(o) { if (o.no) return o.no; const s = o.after, q = s && landOf(s)?.by.get(o.id || this.id), n = o.size ? `${this.S.ftIn(o.size[0] * CELL_IN)} by ${this.S.ftIn(o.size[1] * CELL_IN)}` : ''; return [upper(o.what), n, q && this.is !== 'site' ? sfSay(q.sf) : ''].filter(Boolean).join(' · '); }
+  words(o) { if (o.no) return o.no; if (o.note) return o.note; const T = o.after && this.is === 'steps' && landOf(o.after)?.by.get(o.id || this.id)?.steps; if (T) return T.n ? `${T.n} riser${T.n > 1 ? 's' : ''} of ${fmtIn(Math.round(T.R * 8) / 8)}, down ${fmtIn(Math.round(T.drop))}` : T.say; const s = o.after, q = s && landOf(s)?.by.get(o.id || this.id), n = o.size ? `${this.S.ftIn(o.size[0] * CELL_IN)} by ${this.S.ftIn(o.size[1] * CELL_IN)}` : ''; return [upper(o.what), n, q && this.is !== 'site' ? sfSay(q.sf) : ''].filter(Boolean).join(' · '); }
   show(o, p) { this.o = o; if (o.op) o.after = this.S.preview(o.op); else this.S.clear(true); this.S.tip(p, this.words(o), o); }
-  hover(p) { this.at = p; if (this.L.length) { this.key = null; return this.show(this.way([...this.L, this.spot(p, this.L[this.L.length - 1])]), p); } const { S } = this, st = S.state(), o = offer(st, this.is, p, this.id, { px: S.px(), road: this.road }), key = o.op ? JSON.stringify(o.op) : `no ${o.no}`; if (key === this.key && this.o) { S.tip(p, this.words(this.o), this.o); return; } this.key = key; this.show(o, p); }
+  hover(p) { this.at = p; if (this.L.length) { this.key = null; return this.show(this.way([...this.L, this.spot(p, this.L[this.L.length - 1])]), p); } const { S } = this, st = S.state(), o = offer(st, this.is, p, this.id, { px: S.px(), road: this.road, make: this.make }), key = o.op ? JSON.stringify(o.op) : `no ${o.no}`; if (key === this.key && this.o) { S.tip(p, this.words(this.o), this.o); return; } this.key = key; this.show(o, p); }
   down(p, e) { if (this.is === 'street') { this.a = this.spot(p, this.L[this.L.length - 1]); this.moved = false; if (e.pointerType === 'touch') { this.key = null; this.hover(p); } return; } this.a = stick(this.S.state(), p, Math.max(0.75, 9 * this.S.px())); this.from = p; this.moved = false; if (e.pointerType === 'touch') { this.key = null; this.hover(p); } }
-  move(p, far) { if (!far && !this.moved) return; if (this.is === 'street') { if (this.L.length) { this.a = this.spot(p, this.L[this.L.length - 1]); return this.hover(p); } this.moved = true; this.key = null; return this.show(this.way([this.a, this.spot(p, this.a)]), p); } this.moved = true; const st = this.S.state(), b = stick(st, p, Math.max(0.75, 9 * this.S.px())); this.key = null; this.show(part(st, this.is, this.a, b, this.id), p); }
+  move(p, far) { if (!far && !this.moved) return; if (this.is === 'street') { if (this.L.length) { this.a = this.spot(p, this.L[this.L.length - 1]); return this.hover(p); } this.moved = true; this.key = null; return this.show(this.way([this.a, this.spot(p, this.a)]), p); } this.moved = true; const st = this.S.state(), b = stick(st, p, Math.max(0.75, 9 * this.S.px())); this.key = null; this.show(part(st, this.is, this.a, b, this.id, this.make), p); }
   up(p, again) {
     const { S } = this; if (this.is === 'street' && !this.moved) {
       const l = this.L[this.L.length - 1], q = this.a || this.spot(p, l); this.a = null; if (l) { if (Math.hypot(q[0] - l[0], q[1] - l[1]) < Math.max(1, 6 * S.px())) return void this.end(); this.L.push(q); this.hover(p); return; }

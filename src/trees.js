@@ -2,6 +2,9 @@
 // under its trunk (the soil of a bed, the ground) and grows round what is there: the floors above with their openings, walls, stairs and the head room over them. Worked out, never
 // stored: raise the bed, move the opening, and the tree follows. Plan, 3D, elevation, section and IFC ask here, so it is one tree. Only a piece with `grown` is one: the trees of an
 // older drawing stay the frosted crowns they are.
+import { houseOf } from './ground.js';
+import { groundAt } from './terrain.js';
+import { within } from './rings.js';
 import { SYMBOLS } from './symbolset.js';
 import { grow, habitOf, usualHeight } from './treeform.js';
 import { shapesOf } from './carve.js';
@@ -12,13 +15,14 @@ import { stackNow } from './standing.js';
 import { plantIn, grownPlant, shapeOfPlan } from './plants.js';
 import { isWood } from './plantgrow.js';
 
+const onFloor = (state, p) => { const H = houseOf(state); return within(H.rings, p) || within(H.walls, p) || H.courts.some((r) => within([r], p)); };
 const FT = 0.5, clamp = (x, a, b) => Math.max(a, Math.min(b, x));      // feet to a cell of the plan
 export const canGrow = (sym) => SYMBOLS[sym]?.art?.[0] === 'tree', isGrown = (f) => !!f?.grown && f.id !== 'thumb' && (!!f.plant || canGrow(f.sym));
 
 // ---------- what it stands on ----------
 // the highest top of a drawn shape under x, y (inches) that a tree can stand on, up to 5 ft up; else the floor
 export function standAt(state, x, y) {
-  let z = 0; for (const b of state?.shapes ? shapesOf(state).bodies : []) { if (b.hide) continue; const B = boxOf(b.mesh); if (x < B.lo[0] || x > B.hi[0] || y < B.lo[1] || y > B.hi[1] || B.lo[2] > 60) continue;
+  const at = [x / 6, y / 6], out = !!state?.walls && !onFloor(state, at); let z = out ? groundAt(state, at) : 0; for (const b of state?.shapes ? shapesOf(state).bodies : []) { if (b.hide || b.draped) continue; const B = boxOf(b.mesh); if (x < B.lo[0] || x > B.hi[0] || y < B.lo[1] || y > B.hi[1] || B.lo[2] > 60) continue;
     for (const [i, j, k] of b.mesh.t) { const [p, q, r] = [b.mesh.v[i], b.mesh.v[j], b.mesh.v[k]], D = (q[1] - r[1]) * (p[0] - r[0]) + (r[0] - q[0]) * (p[1] - r[1]); if (Math.abs(D) < 1e-9) continue; const u = ((q[1] - r[1]) * (x - r[0]) + (r[0] - q[0]) * (y - r[1])) / D, v = ((r[1] - p[1]) * (x - r[0]) + (p[0] - r[0]) * (y - r[1])) / D; if (u < -1e-6 || v < -1e-6 || u + v > 1 + 1e-6) continue; const h = u * p[2] + v * q[2] + (1 - u - v) * r[2]; if (h > z && h <= 60) z = h; } }
   return z;
 }

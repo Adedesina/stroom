@@ -148,7 +148,7 @@ function unbroken(counts, steps) {
 // nothing drifts apart. A landing is the smallest shape that joins the end of one run to the start of the next: where the
 // way turns it also reaches a stair's width past the end, so an L or a U landing is square to the runs.
 export const MATS = { concrete: 'Concrete', wood: 'Wood', steel: 'Steel', stone: 'Stone' }, RAIL_MATS = { steel: 'Steel', wood: 'Wood' };
-export const BODIES = { solid: 'Solid', beam: 'On a beam', blocks: 'Blocks' }, RAIL_KINDS = { posts: 'Posts', glass: 'Glass', solid: 'Solid side', slats: 'Slats' };
+export const BODIES = { solid: 'Solid', beam: 'On a beam', blocks: 'Blocks' }, RAIL_KINDS = { posts: 'Posts', bars: 'Bars', glass: 'Glass', solid: 'Solid side', slats: 'Slats' };
 export const runsDefaults = () => ({ mat: 'concrete', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'steel', kind: 'posts' } });
 // how many risers each run gets: the drawn counts, the last one taking the rest (at least 2 per run)
 export function fitRuns(counts, N) {
@@ -342,14 +342,14 @@ export function railMesh(r, size = 1.5) {
   } };
   if (kind === 'glass') { along(0.5, 3, r.h - 2, 'glass'); along(2, r.h - 1, r.h + 1, 'rail'); return out; }
   if (kind === 'solid') { along(3, 0, r.h - 1, 'panel', true); along(3.5, r.h - 1, r.h + 1, 'rail'); return out; }   // a cap rail along its top, of the railing's material
-  if (kind === 'slats') {
-    along(2.5, r.h - 0.75, r.h + 0.75, 'rail'); const se = 0.75 / CELL;
+  if (kind === 'slats' || kind === 'bars') {      // bars: thin ones from a lower rail to the handrail, closer than 4 in
+    const bars = kind === 'bars'; along(bars ? 2 : 2.5, r.h - 0.75, r.h + 0.75, 'rail'); if (bars) along(1, 3, 4, 'rail'); const se = (bars ? 0.3125 : 0.75) / CELL;
     let acc = 0; for (let i = 1; i < r.pts.length; i++) { const A = r.pts[i - 1], B = r.pts[i], L = Math.hypot(B[0] - A[0], B[1] - A[1]) * CELL; let t = acc === 0 && i === 1 ? 0 : 4 - acc;
-      for (; t <= L + 1e-9; t += 4) { const k = L ? t / L : 0, x = A[0] + (B[0] - A[0]) * k, y = A[1] + (B[1] - A[1]) * k, z = A[2] + (B[2] - A[2]) * k; const v = [[x - se, y - se], [x + se, y - se], [x + se, y + se], [x - se, y + se]]; out.push(solidOf({ v: [...v.map((p) => [...p, Math.max(0, z - r.low)]), ...v.map((p) => [...p, z + r.h - 0.75])], t: BOX_T, part: 'slat' })); }
+      for (; t <= L + 1e-9; t += 4) { const k = L ? t / L : 0, x = A[0] + (B[0] - A[0]) * k, y = A[1] + (B[1] - A[1]) * k, z = A[2] + (B[2] - A[2]) * k; const v = [[x - se, y - se], [x + se, y - se], [x + se, y + se], [x - se, y + se]]; out.push(solidOf({ v: [...v.map((p) => [...p, bars ? z + 3.5 : Math.max(0, z - r.low)]), ...v.map((p) => [...p, z + r.h - 0.75])], t: BOX_T, part: 'slat' })); }
       acc = (acc + L) % 4; }
-    return out;
+    if (!bars) return out;
   }
-  for (let i = 1; i < r.pts.length; i++) {   // the top rail, a square bar following the slope
+  if (kind !== 'bars') for (let i = 1; i < r.pts.length; i++) {   // the top rail, a square bar following the slope
     const A = r.pts[i - 1], B = r.pts[i], d = [B[0] - A[0], B[1] - A[1]], n = Math.hypot(...d); if (n < 1e-9) continue; const s = [-d[1] / n * e, d[0] / n * e];
     box([[A[0] - s[0], A[1] - s[1], A[2]], [B[0] - s[0], B[1] - s[1], B[2]], [B[0] + s[0], B[1] + s[1], B[2]], [A[0] + s[0], A[1] + s[1], A[2]]], r.h - ez, r.h + ez);
   }

@@ -35,6 +35,7 @@ export const RULES = {
   roomDoor:     { text: 'Every room needs a way in', source: 'Physical', status: 'physical' },
   wayTall:      { value: 72, text: 'An opening with no glass that stands on the floor and is at least 6 ft high is a way through between two rooms', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   lotLine:      { text: 'The building stays on its own lot', source: 'Lot line from the county parcel map (GIS, not a survey)', status: 'property line' },
+  setback:      { text: 'The building stays behind the setbacks set for this lot', source: 'Typed for this drawing. Not looked up in any zoning code, deed or plat', status: 'typed, to verify' },
   nearHeight:   { storey: 3.5, roof: 5, storeys: 3, garage: 8, hut: 40, small: 250, above: 1.6, text: 'A neighbour’s mapped height is not believed when it is more than 3.5 m a storey and 5 m for the roof (a house with no storeys on record counts as 3; a garage 8 m at most)', source: 'Stroom’s own limits, for drawing the surroundings', status: 'design rule' },
   doorSwing:    { text: 'Door swing must stay clear', source: 'Physical', status: 'physical' },
   openClash:    { value: 0, text: 'Two openings do not share the same piece of wall, and an opening does not run across a wall that meets its own', source: 'Physical', status: 'physical' },

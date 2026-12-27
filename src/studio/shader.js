@@ -105,9 +105,10 @@ export class OpticShader {
     }
     const up = (v) => Math.ceil(v / 256) * 256; return [up(w0), up(y + row)];
   }
-  source(list, cv, dpr, wide = 0) {
+  // under: the paper. A picture that is not drawn yet, or was just made another size, is empty: that is bare paper, never black
+  source(list, cv, dpr, wide = 0, under = [255, 255, 255]) {
     const k = wide ? cv.width / Math.round(wide * dpr) : 1, gl = this.gl, [w, h] = this.pack(list, cv, dpr, k), A = this.atlas, g = this.ag; if (A.width < w || A.height < h || A.width * A.height > 3 * w * h) { A.width = w; A.height = h; }
-    g.globalCompositeOperation = 'copy'; g.globalCompositeOperation = 'source-over'; for (const { s } of list) g.drawImage(cv, s.a * k, s.b * k, s.w * k, s.h * k, s.x, s.y, s.w, s.h);
+    g.fillStyle = `rgb(${under.slice(0, 3).map(Math.round).join()})`; g.fillRect(0, 0, A.width, A.height); for (const { s } of list) g.drawImage(cv, s.a * k, s.b * k, s.w * k, s.h * k, s.x, s.y, s.w, s.h);
     const size = `${A.width}x${A.height}`; if (size !== this.size) { this.size = size; gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, A); } else gl.texSubImage2D(gl.TEXTURE_2D, 0, 0, 0, gl.RGBA, gl.UNSIGNED_BYTE, A); gl.generateMipmap(gl.TEXTURE_2D);
   }
   draw(list, w, h, dpr, ptr, sun, paper = [255, 255, 255]) {

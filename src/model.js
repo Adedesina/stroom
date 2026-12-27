@@ -1,3 +1,4 @@
+import { keepRound } from './profile.js';
 import { settleGrids, changedGrid, gridSay, dropGrid, gridsMoved, placedBy, goneFrom } from './colgrid.js';
 import { followGrid } from './gridwalls.js';
 import { EXTRA } from './form.js';
@@ -117,7 +118,7 @@ export function editWall(s, id, set, follow = true, arcs = false) {
   const att = follow ? attachments(s, id) : [];
   const cs = arcs ? corners(s, id, att, arcs) : [], keep = pinOpenings(s, [id, ...att.map((a) => a.o), ...cs.map((c) => c.o)]);
   Object.assign(w, set);
-  for (const k of ['kind', 'thick', 'glass', 'under', 'made', 'bears', 'look', 'follow']) if (w[k] == null) delete w[k];
+  for (const k of ['kind', 'rail', 'thick', 'glass', 'under', 'made', 'bears', 'look', 'follow']) if (w[k] == null) delete w[k];
   if (w.height == null) delete w.height;          // no height of its own: it rises to the slab above
   if (w.join && w.join.every((m) => !m || m === 'auto')) delete w.join;
   if (w.via && !w.via.length) delete w.via;
@@ -260,7 +261,7 @@ function applyOnly(s, op) {
     case 'setLevel': case 'dropLevel': case 'addLevels': case 'ownLevel': case 'setName': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
-      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look', 'follow']) if (op[k] != null && !(k === 'under' && typeof op[k] === 'object')) w[k] = structuredClone(op[k]);
+      for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'rail', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look', 'follow']) if (op[k] != null && !(k === 'under' && typeof op[k] === 'object')) w[k] = structuredClone(op[k]);
       s.walls[op.id] = w; break;
     }
     case 'moveWall': slideWall(s, op.id, op.to, op.arcs, op.line); break;
@@ -268,13 +269,13 @@ function applyOnly(s, op) {
     case 'delWall': removeWall(s, op.id); break;
     case 'addDoor': {
       // plans saved before 17 Dec 2026 store 'at' on a square wall: read it as distance along the wall
-      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height, ...(op.low > 0 ? { low: op.low } : {}) } : op.head != null ? { head: op.head } : {}), ...(op.make ? { make: structuredClone(op.make) } : {}) };
+      const d = { id: op.id, wall: op.wall, s: op.s, at: op.at, width: op.width, swing: op.swing ?? 1, hinge: op.hinge ?? 0, ...(op.glass ? { glass: true } : {}), ...(op.look ? { look: { ...op.look } } : {}), ...(op.up ? { up: op.up, head: op.head ?? RULES.garageSize.height, ...(op.low > 0 ? { low: op.low } : {}) } : op.head != null ? { head: op.head } : {}), ...(op.make ? { make: structuredClone(op.make) } : {}), ...(op.shape ? { shape: { ...op.shape } } : {}) };
       s.doors[op.id] = fromAxisDoor(s.walls[op.wall], d); if (s.doors[op.id].at === undefined) delete s.doors[op.id].at; break;
     }
-    case 'setDoor': if (s.doors[op.id]) { const d = Object.assign(s.doors[op.id], structuredClone(op.set)); for (const k of ['head', 'make', 'low']) if (d[k] === null) delete d[k]; } break;
+    case 'setDoor': if (s.doors[op.id]) { const d = Object.assign(s.doors[op.id], structuredClone(op.set)); for (const k of ['head', 'make', 'low', 'shape']) if (d[k] === null) delete d[k]; } break;
     case 'delDoor': delete s.doors[op.id]; break;
-    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}), ...Object.fromEntries(EXTRA.filter((k) => op[k] != null).map((k) => [k, structuredClone(op[k])])) }; break;
-    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; for (const k of EXTRA) if (op.set[k] === null) delete s.wins[op.id][k]; } break;
+    case 'addWin': s.wins[op.id] = { id: op.id, wall: op.wall, s: op.s, width: op.width, sill: op.sill ?? 30, head: op.head ?? 84, glaze: op.glaze || 'curved', ...(op.shape ? { shape: { ...op.shape } } : {}), ...(op.fill ? { fill: op.fill } : {}), ...(op.door ? { door: { ...op.door } } : {}), ...Object.fromEntries(EXTRA.filter((k) => op[k] != null).map((k) => [k, structuredClone(op[k])])) }; keepRound(s.wins[op.id], {}); break;
+    case 'setWin': if (s.wins[op.id]) { ownChange(s, op.id, op.set); Object.assign(s.wins[op.id], structuredClone(op.set)); if (op.set.shape === null) delete s.wins[op.id].shape; if (op.set.door === null) delete s.wins[op.id].door; for (const k of EXTRA) if (op.set[k] === null) delete s.wins[op.id][k]; if (['width', 'sill', 'head', 'shape'].some((k) => k in op.set)) keepRound(s.wins[op.id], op.set); } break;
     case 'delWin': ownChange(s, op.id, null); delete s.wins[op.id]; break;
     // a row (rows.js): openings spread along a wall by one rule
     case 'addRow': (s.rows ||= {})[op.id] = { id: op.id, ...structuredClone(op.row) }; break;

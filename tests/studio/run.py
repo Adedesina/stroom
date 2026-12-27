@@ -79,8 +79,8 @@ def _(a):
 @test('SP04', 'Kinds of wall: glass, curtain, low')
 def _(a):
     a.reset(); a.click(20, 0); a.tool('wall'); got = {}
-    for k in ('Glass partition', 'Curtain wall', 'Guard (low wall)', 'Wall'): a.tile(k); q = a.st('walls')['n']; got[k] = (q.get('kind'), q.get('height'))
-    return got['Glass partition'][0] and got['Curtain wall'][0] and got['Glass partition'][0] != got['Curtain wall'][0] and got['Guard (low wall)'][1] and not got['Wall'][0], str(got)
+    for k in ('Glass partition', 'Curtain wall', 'Railing', 'Wall'): a.tile(k); q = a.st('walls')['n']; got[k] = (q.get('kind'), q.get('height'))
+    return got['Glass partition'][0] and got['Curtain wall'][0] and got['Glass partition'][0] != got['Curtain wall'][0] and got['Railing'][1] and not got['Wall'][0], str(got)
 
 @test('SP05', 'A curved wall and a curve through points')
 def _(a):
@@ -219,7 +219,7 @@ def _(a):
 @test('SP36', 'A floor opened round a guard, and the opening a stair cuts')
 def _(a):
     a.reset([{**o, 'thick': 12} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); slab = lambda i=1: round(a.ev('i => __rg.lv.slabArea(__rg.stack.slabs[i]) / 4', i), 1); s0 = slab()
-    a.tool('wall'); a.tile('Guard (low wall)'); a.click(34, 0.2); a.click(34, 31.8); a.key('Escape'); a.key('Escape'); g = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard']; a.click(37, 12); a.w(300); a.p.click('.ctx #rmO'); a.w(500); s1 = slab(); a.shot('SP36a'); a.key('Meta+z'); a.w(); s2 = slab(); a.key('Meta+Shift+z'); a.w(); s3 = slab(); a.key('Escape')
+    a.tool('wall'); a.tile('Railing'); a.click(34, 0.2); a.click(34, 31.8); a.key('Escape'); a.key('Escape'); g = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard']; a.click(37, 12); a.w(300); a.p.click('.ctx #rmO'); a.w(500); s1 = slab(); a.shot('SP36a'); a.key('Meta+z'); a.w(); s2 = slab(); a.key('Meta+Shift+z'); a.w(); s3 = slab(); a.key('Escape')
     a.p.click('#sLevel'); a.w(); a.p.locator('.lvls .lv-r').last.click(); a.w(400); a.key('Escape'); a.tool('stairs'); a.click(4, 26); a.click(17, 26); a.key('Enter'); a.key('Escape'); a.w(300); s4 = slab(); a.shot('SP36b'); return len(g) == 1 and s1 < s0 - 30 and s2 == s0 and s3 == s1 and s4 < s1 - 20 and a.n('stairs') == 1, f'floor {s0} sf, opened {s1}, undone {s2}, redone {s3}, with the stairwell {s4}; guard {len(g)}'
 
 @test('SP30', 'Only this one of a row, like the others, let the row go')
@@ -507,7 +507,7 @@ def _(a):
 @test('SP63', 'A round atrium: a guard drawn with Circle (click the middle, then the radius), the room inside opened to below and to the sky; the floor and the roof both get the round hole; undo puts the roof back')
 def _(a):
     a.reset([{**o, 'x1': o['x1'] * 2, 'x2': o['x2'] * 2, 'y1': o['y1'] * 2, 'y2': o['y2'] * 2, 'thick': 12} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape')
-    C = (40, 32); a.tool('wall'); a.tile('Guard (low wall)'); a.tile('Circle'); a.click(*C); a.click(C[0] + 10, C[1] + 0.2); a.key('Escape'); a.key('Escape'); g = [w for w in a.st('walls').values() if w.get('kind') == 'guard']
+    C = (40, 32); a.tool('wall'); a.tile('Railing'); a.tile('Circle'); a.click(*C); a.click(C[0] + 10, C[1] + 0.2); a.key('Escape'); a.key('Escape'); g = [w for w in a.st('walls').values() if w.get('kind') == 'guard']
     a.click(*C); a.w(300); a.p.click('.ctx #rmO'); a.w(500); a.click(*C); a.w(300); a.p.click('.ctx #rmS'); a.w(600); a.key('Escape')
     hole = lambda rings: max(rings, key=lambda r: len(r)) if rings else []
     slab = a.ev('__rg.stack.slabs[1]'); roof = a.ev('__rg.stack.roof'); dev = lambda r: max(abs(math.hypot(p[0] - C[0], p[1] - C[1]) - min(math.hypot(q[0] - C[0], q[1] - C[1]) for q in r)) for p in r) if r else 99
@@ -553,7 +553,7 @@ def _(a):
 @test('SP66', 'An opening in a guard is a gap, all the way up: no arch is left standing in it (in 3D nothing crosses it); an arch in a full wall still has its round top')
 def _(a):
     a.reset([{**o, 'x1': o['x1'] * 2, 'x2': o['x2'] * 2, 'y1': o['y1'] * 2, 'y2': o['y2'] * 2, 'thick': 12} for o in ROOM]); a.ev(SCENE3)
-    a.tool('wall'); a.tile('Guard (low wall)'); a.tile('Straight'); a.click(10, 20); a.click(40, 20); a.key('Escape'); a.key('Escape')
+    a.tool('wall'); a.tile('Railing'); a.tile('Straight'); a.click(10, 20); a.click(40, 20); a.key('Escape'); a.key('Escape')
     a.tool('opening'); a.tile('Arch'); a.knob('Width', ['ArrowUp'] * 12); a.click(25, 20); a.w(400); a.key('Escape'); a.key('Escape')
     g = [w for w in a.st('wins').values()]; guard = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard'][0]; on = [w for w in g if w['wall'] == guard]
     a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Arch'); a.click(*a.ev("(() => { const w = __rg.state.walls.n; return [(w.x1 + w.x2) / 2, w.y1]; })()")); a.w(400); a.key('Escape'); a.key('Escape')
@@ -662,7 +662,7 @@ def _(a):
     ok = L == 72 and left == 1 and not draft and tool == 'case' and s0 == -s1 and n0 == 2 and isl['pts'] == [[14, 14], [24, 14]] and isl['side'] == s1 and isl['kind'] == 'base' and mid == [[39.5, 19.5], [39.5, 31.5]] and pen['pts'] == mid and a.n('cases') == 4 and off
     return ok, f"typed 6 ft: {L} in; Esc leaves {left} drawn, still drawing {draft}, tool {tool}; on open floor {isl['pts']}, side {s0} then {isl['side']}; Shift carried on from {mid}; the room's name stood at {n1}, and at {n2} once a counter stood there"
 
-@test('SP94', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card, and only closets picked')
+@test('SP94', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card; with only closets to pick, a click on a wall takes that limit off')
 def _(a):
     a.reset(); a.key('/'); a.p.fill('#fndQ', 'counter'); a.key('Enter'); a.w(300); a.drag((.6, 26), (30, .6)); i = a.ids()[0]
     for t in ('+ Sink', '+ Cooktop', '+ Gap'): a.p.locator('.tac').get_by_text(t, exact=True).click(); a.w(250)
@@ -670,8 +670,8 @@ def _(a):
     f = a.p.locator('.ctx input').nth(1); f.fill("12'"); f.press('Enter'); a.w(300); pts = a.st('cases')[i]['pts']; hard = a.ev("__rg.A.checks.filter(c => c.case && c.kind !== 'code').map(c => c.msg)"); room = a.ev('__rg.A.rooms.map(r => r.name)')
     a.key('Escape'); a.tool('select'); a.p.click('.tac .tile[data-k=case]'); a.w(200); a.click(2, 14); got = a.ids() == [i]; a.key('Escape'); a.click(20, 0); wall = a.ids(); a.p.click('.tac .tile[data-k=""]') if a.p.locator('.tac .tile[data-k=""]').count() else None
     a.key('3'); a.w(1200); a.key('\\'); a.w(1200); pic = lambda: a.p.screenshot(clip={'x': 300, 'y': 150, 'width': 840, 'height': 560}, timeout=20000); p1 = pic(); a.w(300); p2 = pic(); a.shot('SP94-3d'); a.ev("i => (__rg.commit({ t: 'setFlags', ids: [i], set: { hide: true }, label: 'Hid it' }), 0)", i); a.w(900); p3 = pic(); a.key('Control+z'); a.w(900); p4 = pic(); solid = p1 == p2 == p4 and p1 != p3; a.key('\\'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(600)
-    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == [] and solid
-    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, the wall not {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
+    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == ['n'] and solid
+    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, then the wall {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
 
 @test('SP98', 'A counter gets no sink, cooktop or gap of its own, however long it is drawn or typed; only a tap puts one in')
 def _(a):
@@ -1964,7 +1964,7 @@ def t(a):
 
 @test('SR26', 'A stair that comes up through a free opening wider than itself is not said to run through the floor there: its own well and that opening are one opening')
 def t(a):
-    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Railing')
     for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
     a.key('Escape'); a.key('Escape'); a.click(10, 12); a.p.click('.ctx #rmO'); a.w(500); a.key('Escape'); lvl(a, 0); bad = [c[2] for c in checked(a)]; a.shot('SR26')
     return not any('slab' in m for m in bad), f'said: {bad or "nothing"} (the guard round the opening touches the head of this stair: that one is true)'
@@ -2167,7 +2167,7 @@ SLAB1 = '''async () => { const C = await import('/src/carve.js'), W = (await imp
     for (const q of R) q.forEach((p, i) => { const n = q[(i + 1) % q.length], l = Math.hypot(n[0] - p[0], n[1] - p[1]) * 6, m = Math.ceil(l); for (let k = 0; k < m; k++) { const t = (k + .5) / m, x = p[0] + (n[0] - p[0]) * t, y = p[1] + (n[1] - p[1]) * t, d = S.reduce((e, o) => Math.min(e, pip(o, x, y) ? 0 : off(o, x, y) * 6), 1e9); if (d > 21) far += l / m; if (d > 5) near += l / m; } }); return { far, near }; } }'''
 @test('SR88', 'A soft edge for an opening in a ceiling: one number on the room that is open to below. The slab stays one closed solid, square where the stair arrives; emptied, it is square again')
 def _(a):
-    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Railing')
     for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
     a.key('Escape'); a.key('Escape'); a.click(10, 12); o = {'only for a room that is open': a.p.locator('.ctx #rmE').count() == 0}; a.p.click('.ctx #rmO'); a.w(500); v0 = a.ev(SLAB1); e = a.p.locator('.ctx #rmE'); e.fill('4in'); e.press('Enter'); a.w(500); v1 = a.ev(SLAB1); a.shot('SR88'); each = 16 * (1 - math.pi / 4); got = v0['vol'] - v1['vol']
     o['a quarter round, 4 in'] = v1['closed'] and .97 * each * v0['far'] < got < 1.01 * each * v0['near'] and v0['far'] > 300 or [got, each * v0['far'], each * v0['near']]; o['kept with the room'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; e = a.p.locator('.ctx #rmE'); e.fill('90in'); e.press('Enter'); a.w(300); o['too big is refused'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; in3(a); a.w(500); a.shot('SR88-3d'); a.p.click('#sPlan') if a.p.is_visible('#sPlan') else None; a.w(300)
@@ -4585,7 +4585,8 @@ def _(a):
     a.reset()
     q = a.ev("""import('/src/goods.js').then(async (m) => { const { CATALOG } = await import('/src/catalog.js'), { SYMBOLS } = await import('/src/symbolset.js'), bad = [], ids = new Set(); let most = 0, sum = 0, colors = 0;
       for (const g of m.GOODS) { if (ids.has(g.id) || SYMBOLS[g.id] || CATALOG[g.id]) bad.push(`${g.id} twice`); ids.add(g.id); if (!CATALOG[g.base]) bad.push(`${g.id} base`); if (!['floor', 'top', 'any', 'wall', 'ceiling'].includes(g.sits || 'floor')) bad.push(`${g.id} sits`);
-        colors = Math.max(colors, Object.keys(g.colors).length); for (const [, w, d, h] of g.sizes) { const n = m.trianglesOf(g.id, w, d, h); most = Math.max(most, n); if (n > 1500) bad.push(`${g.id} heavy`); let lo = 1e9; for (const p of m.builtGood(g.id, w, d, h).parts) for (const [u, v, z] of m.meshOf(p).v) { lo = Math.min(lo, z); if (![u, v, z].every(Number.isFinite) || u < -0.8 || v < -0.8 || u > w + 0.8 || v > d + 0.8 || z < -0.8 || z > h + 0.8) { bad.push(`${g.id} out`); break; } } } sum += m.trianglesOf(g.id, ...g.sizes[0].slice(1)); }
+        colors = Math.max(colors, Object.keys(g.colors).length); for (const [, w, d, h] of g.sizes) { const n = m.trianglesOf(g.id, w, d, h); most = Math.max(most, n); if (n > 4500) bad.push(`${g.id} heavy`);      // 1500 until 2026-12-26: round things are smooth now, as the owner asked
+        let lo = 1e9; for (const p of m.builtGood(g.id, w, d, h).parts) for (const [u, v, z] of m.meshOf(p).v) { lo = Math.min(lo, z); if (![u, v, z].every(Number.isFinite) || u < -0.8 || v < -0.8 || u > w + 0.8 || v > d + 0.8 || z < -0.8 || z > h + 0.8) { bad.push(`${g.id} out`); break; } } } sum += m.trianglesOf(g.id, ...g.sizes[0].slice(1)); }
       const files = await Promise.all(['living', 'sleep', 'wet', 'small', 'public'].map((f) => fetch(`/src/goods/${f}.js`).then((r) => r.text()))), z = await new Response(new Blob([files.join('')]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
       return { n: m.GOODS.length, bad: [...new Set(bad)].slice(0, 8), most, mean: Math.round(sum / m.GOODS.length), kb: Math.round(z.byteLength / 1024), colors }; })""")
     return q['n'] > 330 and not q['bad'] and q['kb'] < 90 and q['colors'] >= 3 and not a.errors, f'{q}'

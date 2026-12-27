@@ -32,6 +32,8 @@ addEventListener('pointerdown', (e) => { finger.on = e.pointerType === 'touch'; 
 
 // two fingers zoom the drawing, never the page: the tools would leave the screen (touch-action in studio.css; Safari has an event of its own for it)
 for (const k of ['gesturestart', 'gesturechange']) document.addEventListener(k, (e) => e.preventDefault(), { passive: false });
+// a pinch on a trackpad comes as a wheel with Control. Over the drawing it zooms the drawing; over a card or a bar the browser would blow up the whole page and push the tools off the screen. A page that is blown up already may go back
+window.addEventListener('wheel', (e) => { if (e.ctrlKey && (globalThis.visualViewport?.scale ?? 1) < 1.01) e.preventDefault(); }, { capture: true, passive: false });
 
 // a number in a panel that is pressed is typed over, not added to: 4 in a field that says 1 is 4, not 14
 {

@@ -1,5 +1,51 @@
 # Changelog
 
+## 27 Dec 2026 · railings, outside steps, hills and contour lines
+- **Real railings.** In the Wall tray pick Railing, then Bars, Cables, Slats, Glass or Solid. Straight or curved, in plan, square on and in 3D. Close one off against the outside of the house and the space inside it is a terrace.
+- **Steps from a door down to the ground.** In Garden pick Steps and click a door that leads outside, or a gap in a terrace railing. Stroom works out how many steps it takes. Set the width, the landing, the tread and the railing on the card. Move the door and the steps go with it.
+- **Hills, hollows, slopes and level areas.** In Garden pick Hill and drag from its middle outward, or pick Slope and drag from high to low. Type how high. The plan shows contour lines with their heights, and lawns, paving, streets and trees follow the land.
+- **Ground below the floor.** Type how far the ground lies below the ground floor, right above the tiles. The house gets a base that reaches down to the land, also on a slope.
+- The land is what you draw. It is not a survey, and the card says so. The earth itself is not in an IFC file yet.
+- **Fixed:** the edges of the floors showed as thin lines and bands on the outside of the walls.
+
+## 27 Dec 2026 · push a door into its wall
+- **Set a door back from the face of the house.** In 3D, click a door or a garage door and drag it in, or pull it out again. Or type or drag Set in on its card. The wall grows thicker into the house and its outside face stays where it is, so a thin house can look like a heavy block. Every door in that wall goes back with it.
+- **Doors that swing can be clicked in 3D**, as garage doors could.
+- **Take the band over a door away**, with one button on the door's own card. Press it again to put it back.
+
+## 26 Dec 2026 · round-topped doors, smooth tubs, and a copy with Control
+- **Doors with a round top.** Pick a door and press Make its top round, or choose Shallow, Round or Tall with the wall seen square on. Type how far it curves. Planks, panels and glass follow the curve, single or as a pair, in plan, square on, in 3D and in sections. Two ready-made ones stand with the other doors.
+- **Hold Control and drag a door or a window: you pull off a copy.** The first stays where it is. It works on the plan and square on, along the wall or onto another one.
+- **Tubs that look like tubs.** The alcove, oval, slipper and clawfoot tubs are drawn anew, with rolled rims and smooth sides. Toilets too. Everything round in the catalogue is smooth now.
+- **Inside wall, Outside wall.** Two buttons in the Wall tray, for the next walls you draw or for all the ones you picked.
+- A door you pull catches on common widths, like 3', 9' and 16'. Alt lets go.
+- **Fixed:** with "only openings" chosen in Select, closets and walls could not be clicked, and the Opening tool kept saying "Click on a wall". It limits picking only now, and a click on something else takes the limit off.
+- **Fixed:** a pinch on the trackpad over a card or a toolbar blew up the whole page and pushed the tools off the screen.
+- **Fixed:** the toolbars could turn black when 3D opened or the window changed size. They are drawn afresh when you come back to the page from another tab.
+
+## 26 Dec 2026 · pull a door to the size you want
+- **Points on both sides of a door.** Pick a door, garage door or window on the plan and pull either side. The other side stays where it is, and the width shows as you go. It moves in 2 in steps (Alt: finer) and stops short of the next opening or wall.
+- **Drag a number to change it.** Hold a number in a card and drag up for more, down for less (Shift: finer). The drawing follows, and it is one step to undo. A plain click is still for typing.
+- **Fixed:** in 3D, shelves and inner walls showed faintly through the outer walls when you zoomed out.
+- The sizes inside your setbacks step aside once you draw walls. Click the lot to see them again.
+
+## 26 Dec 2026 · several lots in one drawing, and their sizes
+- **Your neighbouring lots in one drawing.** Press Add a lot and type its address, or pick it on the map. Click the lot you want to work on: it turns white, the others go faint, with whatever stands on them.
+- **Every lot keeps its own setbacks**, and a wall is judged by the lot it stands on. Take a lot out again when you like: what you drew on it stays.
+- **Tools go close to the lot you are on.** Fit the view goes between that lot and all of them.
+- **Lengths on the drawing.** Every side of your lot has its length, and so has the space the setbacks leave. The card adds length by width, perimeter and area. They come from the county's map, not from a survey.
+- **A scale bar** beside the north arrow, at every zoom, so you can judge a size while you draw.
+- **An address finds its lot** when the map's point for it lies on the street, also when that is some way off.
+- All lots in a drawing share their levels, and room counts and areas are added up over all of them.
+
+## 26 Dec 2026 · your lot, setbacks by clicking, and a round window
+- **Your lot is a thing you can click.** It stands out in white with a strong line. Click it and a card shows its address, its size and what you can do with it.
+- **Setbacks without a form.** Press Setback, choose 3', 5', 10' or 20' or type any distance, and click a side of the lot. Or pull a side in by hand. Click it again to take it off. Undo works on it.
+- The area left inside the setbacks is shown, walls snap to the setback lines, and they are there in 3D and in print. With code advice on, a wall past a setback is pointed out. It never stops you.
+- The distances are your own. Stroom does not look up what your city, plat or deed asks for.
+- **Round window.** A ready-made one, with the other windows. Type how far it is across and it stays a true circle, inside its wall.
+- **Print a lot to sketch on.** A lot with nothing drawn on it yet prints to scale, on a letter sheet if it fits.
+
 ## 26 Dec 2026 · carved windows, and your own streets
 - **Moldings round windows and doors.** Pick a window, press Molding, and choose a profile: a flat band, three steps, classical, rich or round. Or drag over the small drawing and shape your own. Type how wide it is and how far it stands out.
 - **Ornament that runs along it**: teeth, beads, eggs, leaves or cut stones, spaced evenly round an arch or along a flat head. Add a plain or carved keystone, ears where the arch begins, or run it down both sides.

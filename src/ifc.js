@@ -386,7 +386,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const y = [-c[1], c[0]], k = (y[0] * n[0] + y[1] * n[1]) * s < 0 ? -1 : 1, d = [c[0] * k, c[1] * k]; return { o: k > 0 ? a : b, d, len };
   }
   // an opening that is higher than its wall is written as far as the wall goes, with its true outline
-  const within_ = (g, h) => (g.kind === 'window' && shaped(g) && g.head * IN > h + 0.05 ? { ...g, head: h / IN, shape: { k: 'cut', v: clip(outline(g), 1, h / IN, -1) } } : g);
+  const within_ = (g, h) => (shaped(g) && g.head * IN > h + 0.05 ? { ...g, head: h / IN, shape: { k: 'cut', v: clip(outline(g), 1, h / IN, -1) } } : g);
   // the parts of a glazed opening that has a frame, a depth of its own or a door in it, as meshes about its wall
   function filled(g, x) {
     const F = frame(x), T = wallT(x) * CELL_IN, o = g.form?.o || { ...g, s: g.s0, s0: g.s0 }, d = inGlassDoor(plan.A, g), q = d ? { s: o.s + (d.s0 - g.s0), width: d.s1 - d.s0, head: g.door?.head ?? DOOR_H * 12 } : null, H = wallTop[g.wall] / IN, [a, b] = [0, widthIn(o)], more = bendsAt(F, o, a, b);
@@ -396,7 +396,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
   // what it is made of (joinery.js), and a door's frame, leaf and handle (doors.js), as 3D shows them: { list, to }, or null where it brings its own
   function madeOf_(g) {
     const W0 = plan.A.geo.walls.get(g.wall); if (!W0?.w || g.up) return null; const F = frame(W0.w), H = wallTop[g.wall] / IN, J = joineryOf(plan.A.geo, W0, { ...g, valid: true }, F, H), to = ([x, y, z]) => [x / CELL_IN, y / CELL_IN, z], list = J ? partSolids(J, F, H) : [];
-    if (g.kind === 'door' && g.tip) for (const q of doorOf({ ...g }, W0, { clearIn: H })) for (const mesh of raised([q.ring], q.z0, q.z1)) if (!mesh.say) list.push({ id: q.m, kind: q.m, mesh });
+    if (g.kind === 'door' && g.tip) for (const q of doorOf({ ...g }, W0, { clearIn: H })) for (const mesh of q.mesh ? [q.mesh] : raised([q.ring], q.z0, q.z1)) if (!mesh.say) list.push({ id: q.m, kind: q.m, mesh });
     return list.length && (g.kind === 'door' ? g.tip : J?.sort !== 'own') ? { list, to } : null;
   }
   async function leaf(g, parent, z0, z1, own = null) {
@@ -414,7 +414,7 @@ export async function writeIFC(plan, { name = 'Stroom project', signal = null, o
     const g = within_(g0, wallTop[g0.wall]), [z0, z1] = heights(g), { o, d } = setOut(g), key = `${lv}/${bare ? 'liftdoor' : g.kind}/${g.id}`;
     for (const [i, b] of [...(as === 'hole' ? [{ id: g.wall, s0: g.s0, s1: g.s1 }] : []), ...(g.also || [])].entries()) {
       const hb = wallF[b.id]?.wall; if (!hb) continue; const f = place(wallF[b.id], o, d, elev + z0), k = `${key}/opening${b.id === g.wall ? '' : '/' + b.id}`;
-      const arch = g.kind === 'window' && shaped(g), hw = state.walls[b.id], far = arch && Math.hypot(...[0, 1].map((q) => w(frame(state.walls[g.wall]).at(g.s0).p)[q] - o[q])) > 1;
+      const arch = shaped(g), hw = state.walls[b.id], far = arch && Math.hypot(...[0, 1].map((q) => w(frame(state.walls[g.wall]).at(g.s0).p)[q] - o[q])) > 1;
       const made_ = plan.ready.has(b.id), fm = !made_ && g.form?.ok && g.form.o.outs?.length ? g.form : null, hF = fm && frame(state.walls[g.wall]), solidCut = fm && cutSolid(fm.o, fm.T, bendsAt(hF, fm.o, ...spanOf(fm.o, fm.T)), b.id === g.wall ? 1 : wallT(hw) * CELL_IN); if (solidCut?.say) throw new Error(`Opening ${g.id}: ${solidCut.say}`);
       const cutter = fm ? faceted(mesh([solidCut], inWall(hF, fm.o, fm.T), f, z0)) : arch ? (bends(hw) ? shape([skin(g, hw, f, z0, wallT(hw) / 2 + 0.1)], null, true) : shape([across(g, z0, z1, far, (wallT(hw) + 0.2) * MM)])) : null;
       const op = await std('IfcOpeningElement', k, `${g.id}:opening${b.id === g.wall ? '' : ':' + b.id}`, `Opening ${g.id}`, f, made_ ? null : cutter || shape([solid(profile(strip(frame(state.walls[b.id]), b.s0, b.s1, wallT(state.walls[b.id]) / 2 + 0.1), f), 0, z1 - z0)]), I.IfcOpeningElementTypeEnum.OPENING);

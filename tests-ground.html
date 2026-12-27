@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Stroom land, steps and railing tests</title>
+<style>body{font:13px/1.55 ui-monospace,Menlo,monospace;margin:24px;background:#f6f5f3;color:#111}.p{color:#2f8a5b}.f{color:#d24a3a;font-weight:600}h2{font:600 14px/1 sans-serif;margin:20px 0 6px}</style></head>
+<body><h1 style="font:600 18px sans-serif">Land, steps and railing tests (G01–G07)</h1><div id="sum"></div><div id="out"></div>
+<script type="module">
+// LABELLED TEST DATA: a plain box of a house on land drawn by hand; none of it is a real place.
+import { OPEN_SITE, baseState, applyOp } from './src/model.js';
+import { analyze } from './src/analyze.js';
+import { hillOp, fallOp, offer, part, MAKE } from './src/groundtool.js';
+import { landOf, waysDown } from './src/ground.js';
+import { formOf, groundAt, contoursOf, footOfHouse } from './src/terrain.js';
+import { grounded } from './src/groundbody.js';
+import { settleBeds, beds } from './src/groundfollow.js';
+import { railOf, railPieces, RAILS } from './src/railing.js';
+import { boxOf } from './src/walls.js';
+
+const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {}; let cur = '';
+const sec = (id, t) => { cur = id; results[id] = true; out.insertAdjacentHTML('beforeend', `<h2>${id} · ${t}</h2>`); };
+const ok = (name, c, extra = '') => { c ? passes++ : (fails++, results[cur] = false); out.insertAdjacentHTML('beforeend', `<div class="${c ? 'p' : 'f'}">${c ? 'PASS' : 'FAIL'} · ${name} ${extra}</div>`); };
+const near = (a, b, e = 1e-3) => Math.abs(a - b) <= e;
+const W = (id, x1, y1, x2, y2, more = {}) => ({ t: 'addWall', id, x1, y1, x2, y2, thick: 6, ...more });
+const BOX = [W('n', 0, 0, 40, 0), W('e', 40, 0, 40, 30), W('s', 40, 30, 0, 30), W('w', 0, 30, 0, 0)], DOOR = { t: 'addDoor', id: 'd', wall: 's', s: 16, width: 6, head: 84 };
+const make = (...ops) => { const s = baseState(OPEN_SITE); for (const o of [...BOX, ...ops]) applyOp(s, o); return s; }, low = (z) => ({ t: 'setSite', set: { ground: -z } });
+// a solid is whole when every edge of a triangle is met by another the other way round; volume in cubic inches
+const whole = (m) => { const k = new Map(), key = (i) => m.v[i].map((x) => Math.round(x * 100)).join(); for (const t of m.t) for (let i = 0; i < 3; i++) { const a = key(t[i]), b = key(t[(i + 1) % 3]); if (a === b) continue; k.set(`${a}|${b}`, (k.get(`${a}|${b}`) || 0) + 1); } for (const [e, n] of k) { const [a, b] = e.split('|'); if ((k.get(`${b}|${a}`) || 0) !== n) return false; } return true; };
+const volume = (m) => m.t.reduce((s, [a, b, c]) => { const [p, q, r] = [m.v[a], m.v[b], m.v[c]]; return s + (p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0])) / 6; }, 0);
+const top = (b) => Math.max(...b.mesh.v.map((p) => p[2])), foot = (b) => Math.min(...b.mesh.v.map((p) => p[2]));
+const bodies = (s) => { return grounded(s, { bodies: [], wrong: [] }).bodies; };
+
+sec('G01', 'the shape of the land');
+{ const s = make(low(36)); ok('flat ground is as before: no shape of its own', formOf(s) === null && groundAt(s, [100, 100]) === -36);
+  applyOp(s, hillOp(s, 'h', [100, 100], 20, { rise: 24 })); ok('a hill 2 ft high is that high in its middle', near(groundAt(s, [100, 100]), -12, 0.6), `${groundAt(s, [100, 100])}`); ok('and is not there past its edge', near(groundAt(s, [125, 100]), -36)); const m = groundAt(s, [110, 100]); ok('half way out it is in between', m > -36 && m < -12, `${m}`);
+  applyOp(s, hillOp(s, 'v', [-100, 100], 20, { rise: -24 })); ok('a hollow goes down by as much', near(groundAt(s, [-100, 100]), -60, 0.6));
+  const f = make(low(36), fallOp('f', [0, 60], [40, 60], 48)); ok('a slope: at its foot the ground lies 4 ft lower', near(groundAt(f, [0, 60]), -36, 0.01) && near(groundAt(f, [40, 60]), -84, 0.01), `${groundAt(f, [0, 60])} ${groundAt(f, [40, 60])}`); ok('half way, 2 ft', near(groundAt(f, [20, 200]), -60, 0.01)); ok('past both ends it goes on level', near(groundAt(f, [-80, 0]), -36, 0.01) && near(groundAt(f, [200, 0]), -84, 0.01));
+  applyOp(f, hillOp(f, 'l', [20, 100], 16, { way: 'level' }, 9)); ok('a level area on a slope is level', near(groundAt(f, [20, 100]), groundAt(f, [22, 101]), 0.01)); }
+
+sec('G02', 'contour lines');
+{ const s = make(low(36), fallOp('f', [0, 60], [40, 60], 48)), sq = [[[-20, 40], [60, 40], [60, 90], [-20, 90]]], C = contoursOf(formOf(s), sq); ok('lines at even heights, not too many', C.lines.length >= 3 && C.lines.length < 12 && C.lines.every((l) => near(l.z / C.every, Math.round(l.z / C.every))), `${C.lines.length}, every ${C.every} in`);
+  const f = formOf(s); ok('each line stays at its height', C.lines.every((l) => l.pts.every((p) => near(f.at(p), l.z, 0.6)))); ok('flat ground has none', contoursOf({ at: () => -36, zg: -36, falls: [], hills: [] }, sq).lines.length === 0); }
+
+sec('G03', 'steps from a door to the ground');
+{ const s = make(low(36), DOOR), w = waysDown(s).find((x) => x.door === 'd'); ok('the door leads outside', !!w); const o = offer(s, 'steps', { x: w.at[0], y: w.at[1] + 2 }, 'st', { make: MAKE }); ok('a click at it offers steps', !!o.op, o.no || ''); applyOp(s, { ...o.op });
+  const q = landOf(s).by.get('st'), T = q?.steps; ok('they go down all 3 ft', near(T.drop, 36), `${T?.drop}`); ok('no riser is over 7 in', T.R <= 7 + 1e-6 && near(T.R * T.n, T.drop), `${T.n} of ${T.R}`);
+  const B = bodies(s).filter((b) => b.id === 'st' || b.of === 'st'); ok('they are solid pieces, each of them whole', B.length > 0 && B.every((b) => whole(b.mesh)), `${B.length}`); ok('nothing is inside out', B.every((b) => volume(b.mesh) > 0)); ok('they stand on the ground and end at the floor', near(Math.max(...B.filter((b) => b.mat === 'walk').map(top)), 0, 1) && Math.min(...B.map(foot)) <= -36 + 0.01, `${Math.max(...B.filter((b) => b.mat === 'walk').map(top))} ${Math.min(...B.map(foot))}`);
+  ok('a second click at the same door offers none', !!offer(s, 'steps', { x: w.at[0], y: w.at[1] + 2 }, 'st2', { make: MAKE }).no);
+  const was = beds(s), x0 = q.rings[0].map((p) => p[0]); s.doors.d = { ...s.doors.d, s: 20 }; settleBeds(s, was); const x1 = landOf(s).by.get('st').rings[0].map((p) => p[0]); ok('move the door, and they go with it', near(Math.abs(Math.min(...x1) - Math.min(...x0)), 4, 0.01), `${Math.min(...x1) - Math.min(...x0)}`);
+  const was2 = beds(s); delete s.doors.d; settleBeds(s, was2); ok('delete the door, and they are gone', !s.shapes.st);
+  const flat = make(DOOR), u = waysDown(flat).find((x) => x.door === 'd'); ok('level with the floor: it says what to do, and makes nothing', !!offer(flat, 'steps', { x: u.at[0], y: u.at[1] + 2 }, 'z', { make: MAKE }).no); }
+
+sec('G04', 'steps on a slope reach the ground where they end');
+{ const s = make(low(36), DOOR, fallOp('f', [20, 32], [20, 72], 48)), w = waysDown(s).find((x) => x.door === 'd'), o = offer(s, 'steps', { x: w.at[0], y: w.at[1] + 2 }, 'st', { make: MAKE }); applyOp(s, o.op); const q = landOf(s).by.get('st'), T = q.steps, P = q.rings.flat(), far = P.reduce((a, p) => (Math.abs(p[1] - w.at[1]) > Math.abs(a[1] - w.at[1]) ? p : a)); ok('more risers than on flat ground', T.drop > 36 + 6, `${T.drop}`); ok('the last step meets the land', near(-groundAt(s, [w.at[0], far[1]]), T.drop, 7.1), `${groundAt(s, [w.at[0], far[1]])} ${T.drop}`); }
+
+{ const s = make(low(36), W('g', 40, 8, 56, 8, { kind: 'guard', h: 42, rail: 'bars' }), W('g2', 56, 8, 56, 22, { kind: 'guard', h: 42, rail: 'bars' }), W('g3', 56, 22, 40, 22, { kind: 'guard', h: 42, rail: 'bars' })); ok('a railing without a gap is no way down', !waysDown(s).some((x) => x.open)); applyOp(s, { t: 'addWin', id: 'gap', wall: 'g2', s: 4, width: 6, sill: 0, head: 42, fill: 'none' }); const w = waysDown(s).find((x) => x.door === 'gap'); ok('a gap in the railing of a terrace is one', !!w && w.open === true); const o = w && offer(s, 'steps', { x: w.at[0] + 1, y: w.at[1] }, 'st', { make: MAKE }); ok('steps start there', !!o?.op, o?.no || ''); if (o?.op) { applyOp(s, o.op); const T = landOf(s).by.get('st').steps; ok('and go down to the ground', near(T.drop, 36) && !T.say); const x0 = s.wins.gap.s; const was = beds(s); s.wins.gap = { ...s.wins.gap, s: x0 + 2 }; settleBeds(s, was); ok('move the gap, and they go with it', near(landOf(s).by.get('st').rings[0].map((p) => p[1]).sort((a, b) => a - b)[0], 8 + x0 + 2, 0.6), `${landOf(s).by.get('st').rings[0].map((p) => p[1]).sort((a, b) => a - b)[0]}`); const w2 = beds(s); s.wins = {}; settleBeds(s, w2); ok('close the gap, and they are gone', !s.shapes.st); } }
+
+sec('G05', 'the house reaches down to the land');
+{ const s = make(low(36)), sq = [[[0, 0], [40, 0], [40, 30], [0, 30]]]; ok('a floor 3 ft over the ground: its base goes down 3 ft', near(footOfHouse(s, sq, 12), -36)); ok('a floor on the ground needs none', footOfHouse(make(), sq, 12) === null); applyOp(s, fallOp('f', [0, 15], [40, 15], 48)); ok('on a slope it goes down past the lowest side', footOfHouse(s, sq, 12) <= -84); }
+
+sec('G06', 'the land is one whole solid, and pieces lie on it');
+{ const lot = { t: 'addShape', id: 'lot', shape: { make: 'extrude', as: 'floor', h: -1, profile: { pts: [[-20, -20], [60, -20], [60, 60], [-20, 60]].map(([x, y]) => ({ p: [x * 6, y * 6] })) }, ground: { is: 'site' } } }, lawn = { t: 'addShape', id: 'la', shape: { make: 'extrude', as: 'floor', h: -1, profile: { pts: [[0, 40], [30, 40], [30, 55], [0, 55]].map(([x, y]) => ({ p: [x * 6, y * 6] })) }, ground: { is: 'lawn' } } };
+  const s = make(low(36), lot, lawn, fallOp('f', [0, 0], [40, 40], 48), hillOp({ shapes: {} }, 'h', [50, 50], 8, { rise: 18 }, 4)), B = bodies(s), E = B.filter((b) => b.ground === 'earth'), L = B.filter((b) => b.id === 'la'); ok('there is earth and there is a lawn', E.length > 0 && L.length > 0, `${E.length} ${L.length}`); ok('each is a closed solid the right way out', [...E, ...L].every((b) => whole(b.mesh) && volume(b.mesh) > 0), [...E, ...L].map((b) => `${whole(b.mesh)} ${Math.round(volume(b.mesh))}`).join(' ')); const f = formOf(s); ok('the top of the lawn follows the land', L.length && Math.abs(Math.max(...L.flatMap((b) => b.mesh.v).map((p) => p[2] - f.at([p[0] / 6, p[1] / 6])))) < 8); const t0 = performance.now(); applyOp(s, hillOp(s, 'h2', [-10, 50], 9, { rise: 12 }, 7)); bodies(s); const dt = performance.now() - t0; ok('a change to the land takes under half a second', dt < 500, `${Math.round(dt)} ms`); }
+
+sec('G07', 'railings');
+for (const rail of Object.keys(RAILS)) for (const bent of [false, true]) { const s = make(W('g', 50, 0, 80, 0, { kind: 'guard', h: 42, rail, ...(bent ? { bulge: 0.4 } : {}) })), a = analyze(s), w = s.walls.g, P = railOf(w) ? railPieces(a.geo.walls.get('g'), a.geo.walls, 42) : null, n = `${RAILS[rail]}${bent ? ', curved' : ''}`; if (rail === 'solid') { ok(`${n}: a plain low wall, as before`, P === null); continue; }
+  ok(`${n}: made of separate parts, each whole`, P.length >= 3 && P.every((q) => whole({ v: q.v.map((p) => p.map((x) => x * 100)), t: q.t })), `${P.length}`); const B = boxOf(P.flatMap((q) => q.v.map((p) => [p[0], p[1]]))); ok(`${n}: it runs the whole length and is 3 ft 6 in high`, near(B[2] - B[0], 30, 0.6) && near(Math.max(...P.flatMap((q) => q.v.map((p) => p[2]))), 3.5, 0.01), `${B[2] - B[0]}`);
+  if (rail === 'bars' && !bent) { const X = P.filter((q) => boxOf(q.v.map((p) => [p[0], p[1]]))[2] - boxOf(q.v.map((p) => [p[0], p[1]]))[0] < 1).map((q) => boxOf(q.v.map((p) => [p[0], p[1]]))).sort((a, b) => a[0] - b[0]), gap = Math.max(...X.slice(1).map((b, i) => (b[0] - X[i][2]) * 6)); ok('bars: no gap is wider than 4 in', gap < 4, `${gap}`); } }
+
+for (const rail of ['bars', 'cables', 'slats', 'glass']) for (const bent of [false, true]) { const s = make(W('g', 50, 0, 80, 0, { kind: 'guard', h: 42, rail, ...(bent ? { bulge: 0.4 } : {}) }), { t: 'addWin', id: 'gap', wall: 'g', s: 10, width: 8, sill: 0, head: 42, fill: 'none' }), g = analyze(s).geo, P = railPieces(g.walls.get('g'), g.walls, 42), o = g.walls.get('g').openings[0].of, m = o.mid, near_ = P.flatMap((q) => q.t.map((t) => t.reduce((a, k) => [a[0] + q.v[k][0] / 3, a[1] + q.v[k][1] / 3], [0, 0]))).filter((p) => Math.hypot(p[0] - m[0], p[1] - m[1]) < 3); ok(`${RAILS[rail]}${bent ? ', curved' : ''}: a gap in it is open, from the floor all the way up`, near_.length === 0, `${near_.length}`); }
+
+const ids = Object.keys(results);
+document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`; window.__groundTests = { passes, fails, results };
+</script></body></html>
