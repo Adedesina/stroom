@@ -243,6 +243,46 @@ export function outersOf(rings) {
   const s = Math.sign(ringArea(big));
   return rings.filter((r) => Math.sign(ringArea(r)) === s && Math.abs(ringArea(r)) > 1e-6);
 }
+// A railing is thinner than the walls it stands in line with, and a floor does not step back because of that (owner, 2026-12-28: a terrace edge 2 in behind the wall beside it). Where a railing on the floor's edge runs in line with a wall,
+// the floor goes out to that wall's outside face, and the railing stands in from the edge. In line with: its middle lies within the wall's thickness and runs the same way, and the wall either comes to its end on this level (straight on, or
+// through a wall that crosses there, or over another railing in the same line) or stands under it. The railing itself does not move, and a floor never comes in because of one.
+// fp: the outline as footprint() gives it. geo: the walls it was made from. below: the walls of the level under it, or null.
+const decks = new WeakMap(), WITH = 0.02, HOP = 4, LAP = 0.01;      // how far from parallel still counts as in line (about a degree), and how thick a crossing wall may be, in cells; how far pieces lap over each other
+export function deckOf(fp, geo, below = null) {
+  if (!geo || !fp?.length) return fp; const had = decks.get(fp); if (had && had.geo === geo && had.below === below) return had.out;
+  const out = deckMade(fp, geo, below); decks.set(fp, { geo, below, out }); return out;
+}
+function deckMade(fp, geo, below) {
+  const live = (G) => [...(G?.walls.values() || [])].filter((g) => g.w && g.P?.length > 1), all = live(geo), rails = all.filter((g) => g.w.kind === 'guard'); if (!rails.length) return fp;
+  const walls = all.filter((g) => g.w.kind !== 'guard'), under = live(below).filter((g) => g.w.kind !== 'guard' && !g.w.under && !(g.w.height != null && g.w.height < COVER_MIN));
+  const way = (P, i) => { const a = P[i], b = P[i + 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, ends = (g) => [{ p: g.P[0], d: way(g.P, 0), out: -1 }, { p: g.P.at(-1), d: way(g.P, g.P.length - 2), out: 1 }];
+  const same = (u, v) => Math.abs(u[0] * v[1] - u[1] * v[0]) < WITH, left = (d) => [-d[1], d[0]], dot = (a, b) => a[0] * b[0] + a[1] * b[1];
+  const filled = (a, b) => { const n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 0.1); for (let k = 1; k < n; k++) { const q = [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n]; if (!all.some((g) => closest(g.P, q).d <= g.t / 2 + 1e-3)) return false; } return true; };
+  // how far the floor goes past a railing's middle, to its left [0] and to its right [1]
+  const reach = new Map(rails.map((g) => [g.id, [g.t / 2, g.t / 2]])), grow = (g, off, l, r) => { const R = reach.get(g.id), a = off + l, b = r - off; let more = false; if (a > R[0] + 1e-4) { R[0] = a; more = true; } if (b > R[1] + 1e-4) { R[1] = b; more = true; } return more; };
+  const meets = (g, h) => { for (const e of ends(g)) for (const f of ends(h)) { const v = [f.p[0] - e.p[0], f.p[1] - e.p[1]], on = dot(v, e.d) * e.out, off = dot(v, left(e.d)); if (same(e.d, f.d) && on > -1e-3 && on <= HOP && Math.abs(off) <= h.t / 2 + 1e-3 && dot(f.d, e.d) * f.out * e.out < 0 && filled(e.p, f.p)) return { off, turn: dot(f.d, e.d) < 0, e, f }; } return null; };
+  for (const g of rails) {
+    for (const h of walls) { const m = meets(g, h); if (m) grow(g, m.off, h.t / 2, h.t / 2); }
+    const L = pathLength(g.P), n = Math.max(2, Math.round(L / 0.5));
+    for (const h of under) { let k = 0, sum = 0; for (let i = 0; i < n; i++) { const q = at(g.P, ((i + 0.5) * L) / n), c = closest(h.P, q.p); if (c.d > h.t / 2 + 1e-3) continue; const a = at(h.P, c.u * pathLength(h.P)); if (!same(q.d, a.d)) continue; k++; sum += dot([a.p[0] - q.p[0], a.p[1] - q.p[1]], left(q.d)); } if ((k * L) / n >= 1) grow(g, sum / k, h.t / 2, h.t / 2); }
+  }
+  for (let go = true, i = 0; go && i <= rails.length; i++) { go = false; for (const g of rails) for (const h of rails) if (g !== h) { const m = meets(g, h); if (m) { const [l, r] = reach.get(h.id); if (grow(g, m.off, m.turn ? r : l, m.turn ? l : r)) go = true; } } }
+  // only on a side where the floor ends at the railing, never where there is floor on both sides or on neither
+  const add = [], side = new Map();
+  for (const g of rails) { const L = pathLength(g.P); let s = 0; for (let i = 0; i < 9; i++) { const q = at(g.P, ((i + 0.5) * L) / 9), n = left(q.d), k = g.t / 2 + 0.05, a = insideAny([q.p[0] + n[0] * k, q.p[1] + n[1] * k], fp), b = insideAny([q.p[0] - n[0] * k, q.p[1] - n[1] * k], fp); s += a === b ? 0 : a ? -1 : 1; } if (s) side.set(g.id, Math.sign(s)); }
+  const far = (g) => reach.get(g.id)[side.get(g.id) > 0 ? 0 : 1];
+  for (const g of rails) { const k = side.get(g.id), r = k && far(g); if (!k || r <= g.t / 2 + 1e-4) continue;
+    const edge = g.P.map((p, i) => { const u = way(g.P, Math.max(0, i - 1)), v = way(g.P, Math.min(g.P.length - 2, i)), n = left(u), m = left(v), c = 1 + dot(n, m); return [p[0] + (k * r * (n[0] + m[0])) / c, p[1] + (k * r * (n[1] + m[1])) / c]; }); add.push([...g.P, ...edge.reverse()]);
+    // where it runs on into a wall or another railing: one piece across the joint, or rounding leaves a hairline crack there
+    for (const h of all) { if (h === g) continue; const m = meets(g, h); if (!m) continue; const l = h.w.kind === 'guard' ? reach.get(h.id) : [h.t / 2, h.t / 2], to = k > 0 ? m.off + (m.turn ? l[1] : l[0]) : (m.turn ? l[0] : l[1]) - m.off, w = Math.min(r, to); if (w <= 0) continue; const n = left(m.e.d), u = [m.e.d[0] * m.e.out, m.e.d[1] * m.e.out], on = dot([m.f.p[0] - m.e.p[0], m.f.p[1] - m.e.p[1]], u) + LAP, p = [m.e.p[0] - u[0] * LAP, m.e.p[1] - u[1] * LAP], q = [m.e.p[0] + u[0] * on, m.e.p[1] + u[1] * on]; add.push([p, q, [q[0] + n[0] * k * w, q[1] + n[1] * k * w], [p[0] + n[0] * k * w, p[1] + n[1] * k * w]]); }
+    // a corner: the two edges run on until they meet
+    for (const e of ends(g)) for (const h of all) { if (h === g) continue; for (const f of ends(h)) { if (Math.hypot(f.p[0] - e.p[0], f.p[1] - e.p[1]) > 0.05 || same(e.d, f.d)) continue; const hk = h.w.kind === 'guard' ? side.get(h.id) : null, turn = e.out !== f.out ? 1 : -1, q = hk || k * turn; if (hk && hk !== k * turn) continue; const w = h.w.kind === 'guard' ? far(h) : h.t / 2, n = left(e.d), m = left(f.d), A = [e.p[0] + n[0] * k * r, e.p[1] + n[1] * k * r], B = [f.p[0] + m[0] * q * w, f.p[1] + m[1] * q * w], x = e.d[0] * f.d[1] - e.d[1] * f.d[0], t = ((B[0] - A[0]) * f.d[1] - (B[1] - A[1]) * f.d[0]) / x; if (t * e.out <= 0 || Math.abs(t) > 4 * Math.max(r, w)) continue; const z = LAP * e.out, y = LAP * f.out; add.push([e.p, [A[0] - e.d[0] * z, A[1] - e.d[1] * z], [A[0] + e.d[0] * t, A[1] + e.d[1] * t], [B[0] - f.d[0] * y, B[1] - f.d[1] * y]]); } } }
+  if (!add.length) return fp; const ccw = (r) => (ringArea(r) < 0 ? [...r].reverse() : r); return outersOf(union([...fp, ...add].map(ccw))).map(smoothRing).map(dusted);
+}
+// points that stand less than two thousandths of an inch off the line between their neighbours: rounding, not a shape
+function dusted(r) { const o = [...r]; for (let i = 0; i < o.length && o.length > 3; i++) { const a = o[(i - 1 + o.length) % o.length], p = o[i], b = o[(i + 1) % o.length], x = b[0] - a[0], y = b[1] - a[1], L = Math.hypot(x, y); if (L > 1e-9 && Math.abs(x * (p[1] - a[1]) - y * (p[0] - a[0])) / L < 3e-4 && (p[0] - a[0]) * (b[0] - p[0]) + (p[1] - a[1]) * (b[1] - p[1]) >= 0) { o.splice(i, 1); i = Math.max(-1, i - 2); } } return o; }
+// a point so far along a path, and the way it runs there
+function at(P, s) { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > 1e-9 && (s <= l || i === P.length - 1)) { const k = Math.min(1, s / l); return { p: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }; } s -= l; } return { p: P[0], d: [1, 0] }; }
 // The slabs of a stack of footprints (fp[i] for level i, from the ground up): slabs[i] is the slab a level stands on
 // (i = 0 the ground floor slab, then the floors between levels), and roof covers the top level.
 // wells[i]: the openings cut in slab i, the stairwells of the stairs that climb from level i - 1 (holes kept, so a slab

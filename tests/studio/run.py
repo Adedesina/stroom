@@ -2645,7 +2645,7 @@ def wall_shot(a, i): a.ev('i => (__rg.studio.go("elev", i), 0)', i); a.w(700)
 def pix(a, u, z): return a.ev("([x, y]) => { const c = document.querySelector('#evC'), r = c.getBoundingClientRect(), k = c.width / r.width; return [...c.getContext('2d').getImageData((x - r.left) * k, (y - r.top) * k, 1, 1).data].slice(0, 3); }", a.on(u, z))      # the colour of the wall seen square on, u and z in inches
 glassy = lambda c: c[2] > c[0] + 5
 WALLS3 = "async (ids) => { const B = await import('/src/built.js'), C = await import('/src/carve.js'), s = __rg.state, g = __rg.A.geo, K = C.cutLevel(s, g, s.clearH), o = {}; for (const i of ids) o[i] = C.piecesOf(g, i, s.clearH, K?.fit).map(m => K ? K.piece(m, i) : m).filter(m => m.t.length).flatMap(m => m.v); o.glass = B.fillOf(g, s.clearH, K?.fit).filter(p => p.mat === 'glass').map(p => K ? K.piece(p.mesh, p.id) : p.mesh).filter(m => m.t.length).map(m => [C.boxOf(m).lo[2], C.boxOf(m).hi[2]]); return o; }"      # the corners of the walls named, and from where to where each glass is, as every drawing has them
-IFCZ = "import sys, json, ifcopenshell, ifcopenshell.geom as G; f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); V = lambda e: (lambda v: [[round(q / .0254, 2) for q in v[i:i + 3]] for i in range(0, len(v), 3)])(G.create_shape(s, e).geometry.verts); print(json.dumps({'walls': [V(w) for w in f.by_type('IfcWall') if w.Representation], 'windows': [V(w) for w in f.by_type('IfcWindow') if w.Representation]}))"
+IFCZ = "import sys, json, ifcopenshell, ifcopenshell.geom as G; f = ifcopenshell.open(sys.argv[1]); s = G.settings(); s.set('use-world-coords', True); V = lambda e: (lambda v: [[round(q / .0254, 2) for q in v[i:i + 3]] for i in range(0, len(v), 3)])(G.create_shape(s, e).geometry.verts); print(json.dumps({'walls': [V(w) for w in f.by_type('IfcWall') if w.Representation], 'windows': [V(w) for w in f.by_type('IfcWindow') if w.Representation], 'slabs': [V(w) for w in f.by_type('IfcSlab') if w.Representation]}))"
 def ifc_of(a, n):      # Export IFC by hand, the file read back with ifcopenshell; heights in inches
     a.p.click('#sMore') if not a.p.is_visible('#mIfc') else None; a.w(); a.p.click('#mIfc'); a.p.wait_for_selector('#ifcDlg'); a.w(400); t = a.ev("document.querySelector('#ifcDlg').innerText")
     with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
@@ -4899,5 +4899,28 @@ def _(a):
     a.reset(); a.ev("(__rg.studio.use('sim'), 0)"); a.w(3500); n = a.p.locator('#simHold').count(); o['Simulate leads there'] = n == 1 or a.p.inner_text('#studio')[-600:]
     if n: a.p.click('#simHold'); a.w(600); o['the sheet'] = a.p.locator('#toHold').count() == 1
     o['no errors'] = not a.errors or a.errors; return yes(o)
+
+@test('TE01', 'A terrace railing thinner than the walls: the floor under it ends on one line with the wall beside it and the wall under it, the same on the plan, in a section, in the 3D file and in IFC; the railing stands in from the edge')
+def _(a):
+    import struct
+    a.reset(ROOM); a.ev('(__rg.addLevelAbove(), 0)'); a.w(500); ids = a.ev('__rg.project.levelOrder'); a.ev('i => (__rg.switchLevel(i), 0)', ids[1]); a.w(400); o = {}
+    G = lambda i, p, q: {'t': 'addWall', 'id': i, 'kind': 'guard', 'thick': 2, 'height': 42, 'rail': 'bars', 'x1': p[0], 'y1': p[1], 'x2': q[0], 'y2': q[1]}
+    for op in [{'t': 'removeWall', 'id': i} for i in a.ids()] + [W('un', (0, 0), (40, 0)), W('ue', (40, 0), (40, 20)), W('um', (40, 20), (0, 20)), W('uw', (0, 20), (0, 0)), G('t1', (40, 20), (40, 32)), G('t2', (40, 32), (0, 32)), G('t3', (0, 32), (0, 20))]: a.ev('op => (__rg.commit(op), 0)', op)
+    a.w(500); e = a.ev('__rg.A.geo.walls.get("ue").t / 2'); S = a.ev('__rg.stack.slabs'); up, low = [r for r in S[1]], [r for r in S[0]]; box = lambda R: [f(p[k] for r in R for p in r) for f, k in ((min, 0), (max, 0), (min, 1), (max, 1))]
+    want = [-e, 40 + e, -e, 32 + e]; o['plan'] = len(up) == 1 and len(up[0]) == 4 and all(abs(x - y) < 1e-3 for x, y in zip(box(up), want)) or up; o['as the floor under it'] = all(abs(x - y) < 1e-3 for x, y in zip(box(up), box(low))) or [box(up), box(low)]
+    o['the railing stands in'] = a.ev('__rg.A.geo.walls.get("t1").t / 2') < e - 0.1; L = a.ev('__rg.stack.levels.map((l) => [l.elev, l.slab])')[1]; mid = L[0] - L[1] / 2
+    _t, f = ifc_of(a, 'TE01'); X = [p for V in f['slabs'] for p in V if L[0] - L[1] - 1 < p[2] < L[0] + 1]; got = [min(p[0] for p in X) / 6, max(p[0] for p in X) / 6, min(abs(p[1]) for p in X), (max(p[1] for p in X) - min(p[1] for p in X)) / 6] if X else None
+    o['IFC'] = bool(got) and abs(got[0] + e) < .01 and abs(got[1] - 40 - e) < .01 and abs(got[3] - 32 - 2 * e) < .01 or got
+    in3(a); a.ev("(__rg.studio.api.see3('whole'), 0)"); a.w(900)
+    with a.p.expect_download(timeout=60000) as d: a.ev('(__rg.studio.api.model3d(), 0)')
+    b = Path(d.value.path()).read_bytes(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = 28 + n; far = []
+    for m in j['meshes']:
+        for q in m['primitives']:
+            A = j['accessors'][q['attributes']['POSITION']]; V = j['bufferViews'][A['bufferView']]; st = V.get('byteStride') or 12; o0 = B + V.get('byteOffset', 0) + A.get('byteOffset', 0); far += [struct.unpack_from('<3f', b, o0 + i * st) for i in range(A['count'])]
+    ft = [[v / .3048 for v in p] for p in far]; Z = [p for p in ft if abs(p[1] * 12 - L[0]) < .1 or abs(p[1] * 12 - L[0] + L[1]) < .1]; x1, z1 = max(p[0] for p in Z), max(p[2] for p in Z); o['3D file'] = abs(x1 - (40 + e) / 2) < 1e-3 and abs(z1 - (32 + e) / 2) < 1e-3 or [x1, z1, (40 + e) / 2, (32 + e) / 2]
+    a.p.locator('[data-k=section]').click(); a.w(900); a.ev("(__rg.studio.api.v3d.section({ ...__rg.studio.api.v3d.sectioned(), look: 'up', at: 13 }), 0)"); a.w(900)
+    P = [a.ev('p => __rg.studio.api.v3d.toClient(p)', [x * 6, 156, z]) for z in (mid, mid - 40) for x in (40 + e - .15, 40 + e + .25)]
+    ink = a.ev("""async ([src, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return P.map(([x, y]) => { const d = g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data; return Math.max(d[0], d[1], d[2]) < 60; }); }""", [base64.b64encode(a.p.screenshot()).decode(), P])
+    a.shot('TE01'); o['section: floor and wall under it end together'] = ink == [True, False, True, False] or [ink, P]; o['no errors'] = not a.errors or a.errors; return yes(o)
 
 if __name__ == '__main__': main()

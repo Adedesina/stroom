@@ -318,13 +318,15 @@ function levelStack() {
   const lifts = liftsOf(levels.map((l) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, state: levelState(l.id) })));
   levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
   const all = withStates(levels); levels.forEach((l, i) => { l.through = comingUp(all, i); });
-  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; const o = l.geo ? outlinesOf(levelState(l.id), l.geo) : null; l.fp = o?.fp || []; l.cover = o?.cover || []; l.opens = o?.opens || []; const over = levels[levels.indexOf(l) + 1]; l.stairPlans = plansOf(levelState(l.id), l.height, l.over, over ? levelState(over.id) : null); }
-  return { levels, cur: Math.max(0, cur) };
+  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; const o = l.geo ? outlinesOf(levelState(l.id), l.geo) : null; l.own = o?.fp || []; l.cover = o?.cover || []; l.opens = o?.opens || []; const over = levels[levels.indexOf(l) + 1]; l.stairPlans = plansOf(levelState(l.id), l.height, l.over, over ? levelState(over.id) : null); }
+  decked(levels, cur, stack?.levels.find((l) => l.id === project.activeLevel)?.geo); return { levels, cur: Math.max(0, cur) };      // the level being edited is solved after this: until then, its walls as they last were
 }
+// The floor of each level, out to the walls its railings stand in line with, on the level itself and under it (levels.js, deckOf)
+function decked(levels, k = -1, geo = null) { const G = (i) => (i === k ? geo : levels[i]?.geo) || null; levels.forEach((l, i) => { l.fp = lv.deckOf(l.own, G(i), G(i - 1)); }); }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
 function finishStack() {
   if (!stack) return;
-  const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
+  const me = stack.levels[stack.cur]; me.geo = A.geo; me.own = lv.footprint(A.geo); decked(stack.levels); me.cover = coverOf(state, A.geo, me.own); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof; if (stack.levels.length === 1 && stack.roof.length) { const g = gardenWells(state); if (g.length) stack.roof = difference(stack.roof, g); }
   // a shaft that needs more height than the top storey has goes up through the roof
@@ -844,7 +846,7 @@ function previewOp(op, how = null) {
   op = roundIn(op);
   op = whole(op); if (whole.no) return toast(whole.no); const h = gated(stamp(op), how); preview = h.error ? { s: state, A } : { s: h.s, A: analyze(h.s, aopts(h.s)) };
   if (h.error || h.shifted) ui.spacing = null;      // it stands on a wall's face, not where the gaps are equal
-  if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
+  if (stack && stack.cur > 0) { const now = stack.levels.map((l, i) => (i === stack.cur ? { own: lv.footprint(preview.A.geo) } : { own: l.own, geo: l.geo })); decked(now, stack.cur, preview.A.geo); const fps = now.map((l) => l.fp); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
   paint(); renderTop(); return h;
 }
 
