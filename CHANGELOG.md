@@ -10,7 +10,7 @@
 - The wall is fitted again as soon as the tools below it grow or shrink. It used to jump at the next touch.
 - Fixed the same day: facing a wall that already has a niche in it opened nothing. It opens as it was.
 
-## Not released yet · walls of open blocks, one clean outside, round columns, round edges
+## 27 Dec 2026 · walls of open blocks, one clean outside, round columns, round edges
 
 - **Blocks**, a new shape in Opening. Look at a wall square on, choose Blocks, and drag over the part that is to be open: holes 8 in square, one every 12 in, up and along. Turn **How many**, **Rows up**, **Width** and **Height** and every hole follows. "Only this one" still changes or closes a single hole. Any opening, or a row, can be repeated up the wall with **Rows up**.
 - **A wall can run past the floor above.** A drag that goes over a floor does it by itself, or tick "Wall runs past the floor above". The wall goes on up without a break and the floor stops at its inner face.
