@@ -79,8 +79,8 @@ def _(a):
 @test('SP04', 'Kinds of wall: glass, curtain, low')
 def _(a):
     a.reset(); a.click(20, 0); a.tool('wall'); got = {}
-    for k in ('Glass partition', 'Curtain wall', 'Guard (low wall)', 'Wall'): a.tile(k); q = a.st('walls')['n']; got[k] = (q.get('kind'), q.get('height'))
-    return got['Glass partition'][0] and got['Curtain wall'][0] and got['Glass partition'][0] != got['Curtain wall'][0] and got['Guard (low wall)'][1] and not got['Wall'][0], str(got)
+    for k in ('Glass partition', 'Curtain wall', 'Railing', 'Wall'): a.tile(k); q = a.st('walls')['n']; got[k] = (q.get('kind'), q.get('height'))
+    return got['Glass partition'][0] and got['Curtain wall'][0] and got['Glass partition'][0] != got['Curtain wall'][0] and got['Railing'][1] and not got['Wall'][0], str(got)
 
 @test('SP05', 'A curved wall and a curve through points')
 def _(a):
@@ -219,7 +219,7 @@ def _(a):
 @test('SP36', 'A floor opened round a guard, and the opening a stair cuts')
 def _(a):
     a.reset([{**o, 'thick': 12} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); slab = lambda i=1: round(a.ev('i => __rg.lv.slabArea(__rg.stack.slabs[i]) / 4', i), 1); s0 = slab()
-    a.tool('wall'); a.tile('Guard (low wall)'); a.click(34, 0.2); a.click(34, 31.8); a.key('Escape'); a.key('Escape'); g = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard']; a.click(37, 12); a.w(300); a.p.click('.ctx #rmO'); a.w(500); s1 = slab(); a.shot('SP36a'); a.key('Meta+z'); a.w(); s2 = slab(); a.key('Meta+Shift+z'); a.w(); s3 = slab(); a.key('Escape')
+    a.tool('wall'); a.tile('Railing'); a.click(34, 0.2); a.click(34, 31.8); a.key('Escape'); a.key('Escape'); g = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard']; a.click(37, 12); a.w(300); a.p.click('.ctx #rmO'); a.w(500); s1 = slab(); a.shot('SP36a'); a.key('Meta+z'); a.w(); s2 = slab(); a.key('Meta+Shift+z'); a.w(); s3 = slab(); a.key('Escape')
     a.p.click('#sLevel'); a.w(); a.p.locator('.lvls .lv-r').last.click(); a.w(400); a.key('Escape'); a.tool('stairs'); a.click(4, 26); a.click(17, 26); a.key('Enter'); a.key('Escape'); a.w(300); s4 = slab(); a.shot('SP36b'); return len(g) == 1 and s1 < s0 - 30 and s2 == s0 and s3 == s1 and s4 < s1 - 20 and a.n('stairs') == 1, f'floor {s0} sf, opened {s1}, undone {s2}, redone {s3}, with the stairwell {s4}; guard {len(g)}'
 
 @test('SP30', 'Only this one of a row, like the others, let the row go')
@@ -507,7 +507,7 @@ def _(a):
 @test('SP63', 'A round atrium: a guard drawn with Circle (click the middle, then the radius), the room inside opened to below and to the sky; the floor and the roof both get the round hole; undo puts the roof back')
 def _(a):
     a.reset([{**o, 'x1': o['x1'] * 2, 'x2': o['x2'] * 2, 'y1': o['y1'] * 2, 'y2': o['y2'] * 2, 'thick': 12} for o in ROOM]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape')
-    C = (40, 32); a.tool('wall'); a.tile('Guard (low wall)'); a.tile('Circle'); a.click(*C); a.click(C[0] + 10, C[1] + 0.2); a.key('Escape'); a.key('Escape'); g = [w for w in a.st('walls').values() if w.get('kind') == 'guard']
+    C = (40, 32); a.tool('wall'); a.tile('Railing'); a.tile('Circle'); a.click(*C); a.click(C[0] + 10, C[1] + 0.2); a.key('Escape'); a.key('Escape'); g = [w for w in a.st('walls').values() if w.get('kind') == 'guard']
     a.click(*C); a.w(300); a.p.click('.ctx #rmO'); a.w(500); a.click(*C); a.w(300); a.p.click('.ctx #rmS'); a.w(600); a.key('Escape')
     hole = lambda rings: max(rings, key=lambda r: len(r)) if rings else []
     slab = a.ev('__rg.stack.slabs[1]'); roof = a.ev('__rg.stack.roof'); dev = lambda r: max(abs(math.hypot(p[0] - C[0], p[1] - C[1]) - min(math.hypot(q[0] - C[0], q[1] - C[1]) for q in r)) for p in r) if r else 99
@@ -553,7 +553,7 @@ def _(a):
 @test('SP66', 'An opening in a guard is a gap, all the way up: no arch is left standing in it (in 3D nothing crosses it); an arch in a full wall still has its round top')
 def _(a):
     a.reset([{**o, 'x1': o['x1'] * 2, 'x2': o['x2'] * 2, 'y1': o['y1'] * 2, 'y2': o['y2'] * 2, 'thick': 12} for o in ROOM]); a.ev(SCENE3)
-    a.tool('wall'); a.tile('Guard (low wall)'); a.tile('Straight'); a.click(10, 20); a.click(40, 20); a.key('Escape'); a.key('Escape')
+    a.tool('wall'); a.tile('Railing'); a.tile('Straight'); a.click(10, 20); a.click(40, 20); a.key('Escape'); a.key('Escape')
     a.tool('opening'); a.tile('Arch'); a.knob('Width', ['ArrowUp'] * 12); a.click(25, 20); a.w(400); a.key('Escape'); a.key('Escape')
     g = [w for w in a.st('wins').values()]; guard = [k for k, w in a.st('walls').items() if w.get('kind') == 'guard'][0]; on = [w for w in g if w['wall'] == guard]
     a.tool('opening') if not a.p.is_visible('.tac-opening') else None; a.tile('Arch'); a.click(*a.ev("(() => { const w = __rg.state.walls.n; return [(w.x1 + w.x2) / 2, w.y1]; })()")); a.w(400); a.key('Escape'); a.key('Escape')
@@ -662,7 +662,7 @@ def _(a):
     ok = L == 72 and left == 1 and not draft and tool == 'case' and s0 == -s1 and n0 == 2 and isl['pts'] == [[14, 14], [24, 14]] and isl['side'] == s1 and isl['kind'] == 'base' and mid == [[39.5, 19.5], [39.5, 31.5]] and pen['pts'] == mid and a.n('cases') == 4 and off
     return ok, f"typed 6 ft: {L} in; Esc leaves {left} drawn, still drawing {draft}, tool {tool}; on open floor {isl['pts']}, side {s0} then {isl['side']}; Shift carried on from {mid}; the room's name stood at {n1}, and at {n2} once a counter stood there"
 
-@test('SP94', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card, and only closets picked')
+@test('SP94', 'A kitchen in one piece: a sink, a cooktop and a gap let in, its front changed, a size typed on its card; with only closets to pick, a click on a wall takes that limit off')
 def _(a):
     a.reset(); a.key('/'); a.p.fill('#fndQ', 'counter'); a.key('Enter'); a.w(300); a.drag((.6, 26), (30, .6)); i = a.ids()[0]
     for t in ('+ Sink', '+ Cooktop', '+ Gap'): a.p.locator('.tac').get_by_text(t, exact=True).click(); a.w(250)
@@ -670,8 +670,8 @@ def _(a):
     f = a.p.locator('.ctx input').nth(1); f.fill("12'"); f.press('Enter'); a.w(300); pts = a.st('cases')[i]['pts']; hard = a.ev("__rg.A.checks.filter(c => c.case && c.kind !== 'code').map(c => c.msg)"); room = a.ev('__rg.A.rooms.map(r => r.name)')
     a.key('Escape'); a.tool('select'); a.p.click('.tac .tile[data-k=case]'); a.w(200); a.click(2, 14); got = a.ids() == [i]; a.key('Escape'); a.click(20, 0); wall = a.ids(); a.p.click('.tac .tile[data-k=""]') if a.p.locator('.tac .tile[data-k=""]').count() else None
     a.key('3'); a.w(1200); a.key('\\'); a.w(1200); pic = lambda: a.p.screenshot(clip={'x': 300, 'y': 150, 'width': 840, 'height': 560}, timeout=20000); p1 = pic(); a.w(300); p2 = pic(); a.shot('SP94-3d'); a.ev("i => (__rg.commit({ t: 'setFlags', ids: [i], set: { hide: true }, label: 'Hid it' }), 0)", i); a.w(900); p3 = pic(); a.key('Control+z'); a.w(900); p4 = pic(); solid = p1 == p2 == p4 and p1 != p3; a.key('\\'); a.ev('(__rg.studio.go("plan"), 0)'); a.w(600)
-    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == [] and solid
-    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, the wall not {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
+    ok = [x[0] for x in F] == ['sink', 'hob', 'gap'] and all(x[1] for x in F) and len(fit) == 3 and front == 'drawers' and pts[1] == [.5, .5] and pts[2] == [24.5, .5] and not hard and room == ['Kitchen'] and got and wall == ['n'] and solid
+    return ok, f'let in {F}, front {front}; side 2 typed 12 ft: {pts}; checks {hard}; the room is called {room}; picked {got}, then the wall {wall}; in 3D it is there, gone when hidden, back with undo: {solid}'
 
 @test('SP98', 'A counter gets no sink, cooktop or gap of its own, however long it is drawn or typed; only a tap puts one in')
 def _(a):
@@ -1964,7 +1964,7 @@ def t(a):
 
 @test('SR26', 'A stair that comes up through a free opening wider than itself is not said to run through the floor there: its own well and that opening are one opening')
 def t(a):
-    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Railing')
     for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
     a.key('Escape'); a.key('Escape'); a.click(10, 12); a.p.click('.ctx #rmO'); a.w(500); a.key('Escape'); lvl(a, 0); bad = [c[2] for c in checked(a)]; a.shot('SR26')
     return not any('slab' in m for m in bad), f'said: {bad or "nothing"} (the guard round the opening touches the head of this stair: that one is true)'
@@ -2167,7 +2167,7 @@ SLAB1 = '''async () => { const C = await import('/src/carve.js'), W = (await imp
     for (const q of R) q.forEach((p, i) => { const n = q[(i + 1) % q.length], l = Math.hypot(n[0] - p[0], n[1] - p[1]) * 6, m = Math.ceil(l); for (let k = 0; k < m; k++) { const t = (k + .5) / m, x = p[0] + (n[0] - p[0]) * t, y = p[1] + (n[1] - p[1]) * t, d = S.reduce((e, o) => Math.min(e, pip(o, x, y) ? 0 : off(o, x, y) * 6), 1e9); if (d > 21) far += l / m; if (d > 5) near += l / m; } }); return { far, near }; } }'''
 @test('SR88', 'A soft edge for an opening in a ceiling: one number on the room that is open to below. The slab stays one closed solid, square where the stair arrives; emptied, it is square again')
 def _(a):
-    free(a); lvl(a, 1); a.tool('wall'); a.tile('Guard (low wall)')
+    free(a); lvl(a, 1); a.tool('wall'); a.tile('Railing')
     for q in ((6, 2), (34, 2), (34, 30.5), (6, 30.5), (6, 2)): a.click(*q)
     a.key('Escape'); a.key('Escape'); a.click(10, 12); o = {'only for a room that is open': a.p.locator('.ctx #rmE').count() == 0}; a.p.click('.ctx #rmO'); a.w(500); v0 = a.ev(SLAB1); e = a.p.locator('.ctx #rmE'); e.fill('4in'); e.press('Enter'); a.w(500); v1 = a.ev(SLAB1); a.shot('SR88'); each = 16 * (1 - math.pi / 4); got = v0['vol'] - v1['vol']
     o['a quarter round, 4 in'] = v1['closed'] and .97 * each * v0['far'] < got < 1.01 * each * v0['near'] and v0['far'] > 300 or [got, each * v0['far'], each * v0['near']]; o['kept with the room'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; e = a.p.locator('.ctx #rmE'); e.fill('90in'); e.press('Enter'); a.w(300); o['too big is refused'] = [r.get('soft') for r in a.st('rooms').values() if r.get('open')] == [4]; in3(a); a.w(500); a.shot('SR88-3d'); a.p.click('#sPlan') if a.p.is_visible('#sPlan') else None; a.w(300)
@@ -2287,7 +2287,7 @@ def t(a):
 def t(a):
     a.reset(size=PHONE); f = Hand(a); o = {}; box = "(q) => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })"; hit = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
     o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['six tools, on the screen'] = len(T) == 6 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
-    f.tool('all'); T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['More: every tool, on the screen'] = len(T) == 17 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['still nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
+    f.tool('all'); T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['More: every tool, on the screen'] = len(T) == 18 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['still nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
     f.tool('wall'); f.on(8, 8); f.on(24, 8); f.press('.fing .go'); f.tool('select'); f.on(16, 8); o['picked'] = len(a.ids()) == 1 or a.ids(); c = a.ev(box, '.ctx')[0]; w = [*a.at(8, 8), *a.at(24, 8)]; o['its card leaves it in sight'] = not hit(c, [w[0] - 8, w[1] - 8, w[2] + 8, w[3] + 8]) and c[0] >= 0 and c[2] <= 390 or [c, w]; f.tool('wall'); q = a.p.locator('.tac .tray-r').bounding_box(); y = q['y'] + 14; f.slide((q['x'] + q['width'] - 90, y), (q['x'] + 40, y)); o['the tray slides'] = a.ev("document.querySelector('.tac .tray-r').scrollLeft") > 60 or a.ev("document.querySelector('.tac .tray-r').scrollLeft")
     f.press('#sOffset'); o['asks for the number'] = a.ev("document.activeElement.closest('.fing') !== null"); a.p.keyboard.type("4'"); a.shot('SR95-offset'); f.press('.fing .go'); L = [q for q in a.st('walls').values() if q['id'] not in 'nesw']; o['4 ft off'] = len(L) == 2 and abs(abs(L[0]['y1'] - L[1]['y1']) - 8) < .01 or L; w = L[1]['id']; f.tool('stairs'); f.tool('stairs'); a.shot('SR95')
     f.tool('opening'); k = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); f.press(k.locator('.kn-v')); a.p.keyboard.type('48'); f.press('.tac .tr-f'); o['a knob\'s number is tapped and typed'] = k.get_attribute('aria-valuenow') == '48' or k.get_attribute('aria-valuenow'); o['no errors'] = not a.errors or a.errors; return yes(o)
@@ -2302,6 +2302,59 @@ def t(a):
 @test('SR137', 'A number in a panel that is clicked is typed over: 4 in a field that says 1 repeats the floor four times, not fourteen; a second click puts the cursor in it as usual')
 def t(a):
     a.reset(ROOM); o = {}; a.p.click('#sLevel'); a.p.click('#mThisLevel'); a.w(400); a.p.click('#repN'); a.p.keyboard.type('4'); v = a.p.locator('#repN').input_value(); o['4, not 14'] = v == '4' or v; a.w(600); a.p.click('#repN'); a.p.keyboard.press('End'); a.p.keyboard.type('0'); v = a.p.locator('#repN').input_value(); o['then it can be added to'] = v == '40' or v; a.p.keyboard.press('Backspace'); a.p.click('#repGo'); a.w(900); n = a.ev('__rg.studio.api.levels().length'); o['five levels'] = n == 5 or n; o['no errors'] = not a.errors or a.errors; return yes(o)
+
+# ---------- a stair closed in between two walls: a long flight, a landing, three more steps; a bathroom under the landing and a store under the flight (docs/geometry/STAIRS.md, 5b) ----------
+SHUT = [{'t': 'addWall', 'id': i, 'x1': p[0], 'y1': p[1], 'x2': q[0], 'y2': q[1]} for i, p, q in (('n', (0, 0), (70, 0)), ('e', (70, 0), (70, 44)), ('s', (70, 44), (0, 44)), ('w', (0, 44), (0, 0)))]
+SITS = """() => __rg.A.stairs.map((p) => { const X = p.outline.map((q) => q[0]), Y = p.outline.map((q) => q[1]); return [Math.min(...X), Math.max(...X), Math.min(...Y), Math.max(...Y), __rg.state.stairs[p.id].width, p.n].map((v) => +v.toFixed(3)); })[0]"""
+WRONG = "() => __rg.A.checks.filter((c) => c.kind !== 'code' && !/no door to the outside/.test(c.msg)).map((c) => c.msg)"
+def shut_house(a, thick=6):      # 35 by 22 ft, two levels, 12 ft 6 in from floor to floor: 20 steps of 7 1/2 in
+    a.reset([{**w, 'thick': thick} for w in SHUT]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.key('Escape'); lvl(a, 0); a.w(300); a.p.click('#sLevel'); a.w(250); a.p.click('#mThisLevel'); a.w(400); a.p.fill('#lvH', "12'6"); a.p.press('#lvH', 'Enter'); a.w(400); a.key('Escape'); a.key('Escape')
+def shut_walls(a, L):
+    for p, q in L:
+        if not a.p.is_visible('.tac-wall'): a.tool('wall')
+        a.click(*p); a.click(*q); a.key('Escape')
+    a.key('Escape'); a.w(200)
+def shut_stair(a, turn=True):      # 17 risers along the outer wall, then 3 round the corner or straight on
+    if not a.p.is_visible('.tac [aria-label="Stair, run by run"]'): a.tool('stairs')
+    a.tile('Stair, run by run'); e = 10 + 16 * 11 / 6; a.click(10, 3.5); a.click(e + .05, 3.6); a.w(200); y, w = a.ev('[__rg.ui.stairDraft.runs[0].s[1], (__rg.ui.stairDraft.width || 36) / 12]')
+    if turn: a.click(e + w + .2, y + w + .2); a.click(e + w, y + w + 3.7)
+    else: a.click(e + 2 * w, y + .1); a.click(e + 2 * w + 3.7, y)
+    a.w(600)
+BESIDE = [((10, 7), (39, 7)), ((46, 0), (46, 22)), ((39, 7), (39, 22)), ((39, 22), (46, 22))]
+def tries(a): return [t.replace('Try: ', '') for t in a.p.locator('.ctx .sug').all_inner_texts()]
+
+
+@test('SR138', 'A stair drawn between two walls stands from face to face: not in the outer wall, no gap; only the wall that goes under it is ended there, the outer wall stays whole, and the level above has nothing wrong')
+def t(a):
+    shut_house(a); shut_walls(a, BESIDE + [((22, 0), (22, 7)), ((38, 0), (38, 7))]); shut_stair(a); q = a.ev(SITS); o = {}; o['face to face'] = abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 and q[5] == 20 or q; o['it says what is in it'] = a.ev(WRONG) == ['A wall stands in the stair'] or a.ev(WRONG); o['one thing to do'] = tries(a) == ['End the walls under the stair'] or tries(a)
+    a.p.locator('.ctx .sug').first.click(); a.w(800); W = a.st('walls'); o['two walls end under it, across it'] = sorted(w['x1'] for w in W.values() if w.get('under')) == [22, 38] and not W['n'].get('under') or {i: w.get('under') for i, w in W.items()}; o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG)
+    R = a.ev('__rg.studio.api.rooms().filter((r) => r.under && r.under.share > .5).map((r) => [Math.floor(r.under.lo), Math.floor(r.under.hi), Math.round(r.under.under), Math.round(r.under.high)])'); o['the store under the flight, and how high it is'] = R == [[37, 97, 28, 19]] or R
+    [a.key('Escape') for _ in range(4)]; a.w(300); L = a.ev("__rg.ui.names.list.map((q) => q.rows.join('/'))"); o['the plan says it, in the store'] = any(x.startswith('Closet') and x.endswith('high') for x in L) and len(L) == 3 or L; a.shot('SR138'); lvl(a, 1); a.w(500); o['the level above'] = a.ev(WRONG) == [] or a.ev(WRONG); return yes(o)
+
+
+@test('SR139', 'A stair that was there before its walls is offered its place between them, one step back undoes it; Alt puts a stair just where it is drawn; an outer wall that an older drawing cut under a stair is whole again')
+def t(a):
+    shut_house(a); a.p.keyboard.down('Alt'); shut_stair(a); a.p.keyboard.up('Alt'); q0 = a.ev(SITS); o = {'Alt: as drawn': q0[4] == 36 or q0}; [a.key('Escape') for _ in range(4)]; shut_walls(a, BESIDE); a.click(20, 3.6); a.w(400); o['offered'] = tries(a) == ['Fit it between the walls'] or tries(a); o['not done unasked'] = a.ev(SITS) == q0
+    a.p.locator('.ctx .sug').first.click(); a.w(700); q = a.ev(SITS); o['face to face'] = abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 or q; o['nothing more to offer'] = tries(a) == [] or tries(a); o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG); a.key('Control+z'); a.w(400); o['undone'] = a.ev(SITS) == q0; a.key('Control+Shift+z'); a.w(400); o['done again'] = a.ev(SITS) == q
+    CUT = "import('/src/stairwalls.js').then((m) => m.stairCuts(__rg.state, (st) => __rg.A.stairs.find((p) => p.id === st.id)).flatMap((c) => c.only))"; a.ev("(__rg.commit({ t: 'editWall', id: 'n', set: { under: true } }), 0)"); a.w(400); o['the outer wall is not cut'] = a.ev(CUT) == [] or a.ev(CUT); return yes(o)
+
+
+@test('SR140', 'Straight on after the landing, a left turn between walls 12 in thick, and one step back while drawing: each stands against its walls')
+def t(a):
+    shut_house(a); shut_walls(a, [((10, 7), (46, 7))]); shut_stair(a, False); q = a.ev(SITS); o = {'straight on': abs(q[2] - .5) < .002 and abs(q[3] - 6.625) < .002 and q[5] == 20 or q, 'nothing wrong': a.ev(WRONG) == [] or a.ev(WRONG)}
+    shut_house(a, 12); shut_walls(a, [((10, 37), (39, 37)), ((46, 44), (46, 22)), ((39, 37), (39, 22)), ((39, 22), (46, 22))]); a.tool('stairs'); a.tile('Stair, run by run'); e = 10 + 16 * 11 / 6; a.click(10, 40.5); a.click(e + .05, 40.4); a.w(200); o['the width it takes'] = a.ev('__rg.ui.stairDraft.width') == 33.75 or a.ev('__rg.ui.stairDraft.width')
+    a.key('Backspace'); o['one step back'] = a.ev('!__rg.ui.stairDraft || !__rg.ui.stairDraft.width'); [a.key('Escape') for _ in range(4)]; a.tool('stairs') if not a.p.is_visible('.tac') else 0; a.tile('Stair, run by run'); a.click(10, 40.5); a.click(e + .05, 40.4); a.w(200); y = a.ev('__rg.ui.stairDraft.runs[0].s[1]'); a.click(e + 3.2, y - 3.2); a.click(e + 3, y - 6.7); a.w(600)
+    q = a.ev(SITS); o['left'] = abs(q[3] - 43) < .002 and q[4] == 33.75 and q[5] == 20 or q; o['nothing wrong then'] = a.ev(WRONG) == [] or a.ev(WRONG); a.shot('SR140'); return yes(o)
+
+
+@test('SR141', 'Under a stair a thing may stand where it fits: a toilet under the landing is fine, under the low end it is not; a door into the high part is fine, one the stair closes is not')
+def t(a):
+    shut_house(a); shut_walls(a, BESIDE); shut_stair(a); [a.key('Escape') for _ in range(3)]; o = {}; ids = {(w['x1'], w['y1'], w['x2'], w['y2']): i for i, w in a.st('walls').items()}; side, bath = ids[(10, 7, 39, 7)], ids[(39, 7, 39, 22)]
+    def one(add, rid): a.ev('(q) => (__rg.commit(q), 0)', add); a.w(300); m = a.ev(WRONG); a.ev('(q) => (__rg.commit(q), 0)', rid); a.w(200); return m
+    F = lambda x: one({'t': 'addFurn', 'id': 'q', 'type': 'toilet', 'x': x, 'y': 1, 'rot': 0}, {'t': 'delFurn', 'id': 'q'}); D = lambda w, s: one({'t': 'addDoor', 'id': 'd', 'wall': w, 's': s, 'width': 5, 'swing': 1, 'hinge': 0}, {'t': 'delDoor', 'id': 'd'})
+    for k, x in (('under the landing', 41), ('under the high half', 33)): m = F(x); o[k] = m == [] or m
+    m = F(11); o['at the low end'] = any('stair' in x for x in m) or m; m = D(side, 22); o['a door into the high part'] = m == [] or m; m = D(bath, 8); o['the bathroom door'] = m == [] or m; m = D(side, 2); o['a door the stair closes'] = any('closes this door' in x for x in m) or m; return yes(o)
+
 
 @test('SR97', 'A drawing that is opened from a file is shown whole, also on a narrow screen')
 def t(a):
@@ -3274,6 +3327,22 @@ def _(a):
     top = q['hi'][2]; P = [px(a, [144 + 60 * math.cos(math.radians(t)), 204 + 60 * math.sin(math.radians(t)), 116 + 14 / 12 * 63]) for t in range(100, 171)]; C = [sum(c) for c in inkat_(a, P)]; o['an even shade'] = max(abs(x - y) for x, y in zip(C, C[1:])) <= 9 and max(C) - min(C) > 12
     a.reset(round_corners()); over_walls(a); L = met(a)['roofs'][0]['lines']; o['round corners: four hips and a ridge'] = [sum(l['kind'] == k and math.dist(l['a'], l['b']) > 12 for l in L) for k in ('hip', 'ridge')] == [4, 1] and right(a); see3(a); a.shot('SH114-corners')
     n = a.ev("async () => { const S = await import('/src/solids.js'), B = await import('/src/built.js'), m = S.solidOf({ id: 'a', make: 'extrude', as: 'roof', at: { o: [0, 0, 108], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: [...Array(40)].map((_, i) => ({ p: [120 * Math.cos(i * Math.PI / 20), 120 * Math.sin(i * Math.PI / 20)] })) }, slope: { pitch: 14, over: 12, thick: 8 } }); return B.edgesOf(m).list.filter((e) => e.cls !== 'curve' && e.f.every((i) => m.faces[m.t[i].s].part === 0 && m.faces[m.t[i].s].k === 'side')).length; }"); o['forty sides: forty hips'] = n == 40; return all(o.values()), f'{json.dumps(o)} seams {n} shade {max(abs(x - y) for x, y in zip(C, C[1:]))}'
+
+@test('MT01', 'Siding and panels show their joints in 3D and a smooth wall has none; a wood floor is wood all over, with no pale patches')
+def _(a):
+    o = {}; line = lambda: [sum(c) for c in inkat_(a, [px(a, [-3, 60 + i * 1.5, 30 + i * 0.7]) for i in range(100)])]; jumps = lambda C: sum(abs(x - y) > 6 for x, y in zip(C, C[1:]))
+    for f, n in (('plain', 0), ('lap', 6), ('panel', 1)):
+        a.reset(GVT()); a.ev("(f) => (__rg.commit({ t: 'batch', ops: Object.keys(__rg.state.walls).map((id) => ({ t: 'editWall', id, set: { look: { face: f, color: '#cbb692' } }, carry: false })), label: 'x' }), 0)", f); see3(a); a.w(500); j = jumps(line()); a.shot(f'MT01-{f}'); o[f] = j <= 1 if not n else j >= n or j
+    a.reset(GVT()); r = a.ev("(async () => { const { insideOf } = await import('/src/trimwork.js'), r = __rg.A.rooms.find((q) => !q.out), R = insideOf(__rg.A.geo, r).flat(); __rg.commit({ t: 'setRoom', id: 'rm1', x: r.label.x, y: r.label.y, set: { floor: 'boards', base: { h: 5.25, out: 0.5625, color: '#f4f3ee', shoe: '#b08a63' } } }); return [Math.max(...R.map((q) => q[0])) * 6, Math.min(...R.map((q) => q[1])) * 6]; })()"); see3(a); a.w(500); a.shot('MT01-floor')
+    C = inkat_(a, [px(a, [r[0] - 6 - i * 0.5, r[1] + 6 + i * 0.3, 0.3]) for i in range(60)]); o['wood all over'] = all(c[0] - c[2] > 14 for c in C) or [c for c in C if c[0] - c[2] <= 14][:4]
+    return all(v is True for v in o.values()) and not a.errors, f'{json.dumps(o)} {a.errors[:1]}'
+
+@test('US01', 'A wall that ends under a stair, with its outside face level with the edge of the stair, is cut right through: nothing of it stands up past the steps')
+def _(a):
+    a.reset([W('x', (-9, -1), (-17, -1), under=True, height=168, thick=4.5), W('u', (-17, 12), (16, 12), under=True, height=168, thick=4.5), {'t': 'addStair', 'id': 'st', 'x': 22.291667, 'y': 8.375, 'a': math.pi, 'width': 48, 'tread': 10, 'shape': 'runs', 'side': 1, 'mat': 'concrete', 'rail': {}, 'over': True, 'runs': [{'a': 0, 'b': 0, 'd': 0, 'n': 20}, {'a': 35.666667, 'b': 4, 'd': math.pi / 2, 'n': 4}],
+        'build': {'hold': 'slab', 'under': 'smooth', 'waist': 6, 'finish': {'mat': 'wood', 'front': 'paint', 'tread': 1.25, 'riser': 0.75, 'nose': 0.75, 'round': 0.125}, 'side': {'l': None, 'r': None}, 'rail': {'l': {'prof': {'k': 'round', 'w': 1.5, 'h': 1.5}, 'up': 36, 'off': 1.5, 'end': 'straight', 'hold': 'posts', 'every': 36, 'mat': 'steel'}, 'r': None}}}]); a.w(400); a.ev("(() => { const P = __rg.project; P.compartments[P.activeLevel].height = 180; __rg.recompute(); })()"); a.w(800)
+    r = a.ev("(async () => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), S = await import('/src/stairwalls.js'), s = __rg.state, geo = __rg.A.geo, K = C.cutLevel(s, geo, 168), L = B.builtLevel(geo, 168, K?.fit), V = L.list.flatMap((q) => { const m = K.wall(q.mesh, q.ids); return m.t.flat().map((i) => m.v[i]); }).filter((p) => p[1] > 69 && p[1] < 76 && p[0] > -30 && p[0] < 99); return [S.stairCuts(s).length, V.length, V.filter((p) => p[2] > 135).length]; })()")
+    return r[0] == 1 and r[1] > 0 and r[2] == 0 and not a.errors, f'{r} {a.errors[:1]}'
 
 @test('SH115', 'The edge of the ground floor slab is solid in 3D: the shadow of the house does not show through it, and it has a tone of its own beside the paper, on a square house and on a round one')
 def _(a):
@@ -4346,9 +4415,9 @@ def _(a):
 def t(a):
     a.reset(); a.tool('wall'); a.w(400); o = {}; J = '''() => { const B = [...document.querySelectorAll('.dock .ti')].filter((b) => b.getClientRects().length), r = (e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, T = B.map(r), N = B.map((b) => { const g = document.createRange(); g.selectNodeContents(b.lastElementChild); return r(g); }), hit = (p, q) => p[0] < q[2] - .5 && q[0] < p[2] - .5 && p[1] < q[3] - .5 && q[1] < p[3] - .5, two = (L) => L.some((p, i) => L.slice(0, i).some((q) => hit(p, q))), t = r(document.querySelector('.tac')), d = r(document.querySelector('.dock'));
         return { n: T.length, rows: new Set(T.map((q) => Math.round(q[1]))).size, on: [...T, d].every((q) => q[0] >= 0 && q[2] <= innerWidth && q[3] <= innerHeight), wide: Math.min(...T.map((q) => q[2] - q[0])), tiles: two(T), names: two(N), clear: t[3] <= d[1], tray: t[0] >= 0 && t[2] <= innerWidth && t[1] >= 0 }; }'''
-    for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 1), (768, 2), (700, 2), (621, 2), (600, 1), (390, 1), (360, 1)):
-        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; good = lambda q, n, rows, wide=40: q['n'] == n and q['rows'] == rows and q['on'] and q['wide'] >= wide and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q; o[str(w)] = good(q, 6 if w <= 620 else 15, rows)
-        if w <= 620: a.p.locator('.dock .ti[data-k=all]').click(); a.w(350); o[f'{w}, More'] = good(a.ev(J), 17, 2, 36); a.shot(f'SR131-{w}'); a.p.locator('.dock .ti[data-k=all]').click(); a.w(250)
+    for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 2), (768, 2), (700, 2), (621, 2), (600, 1), (390, 1), (360, 1)):
+        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; good = lambda q, n, rows, wide=40: q['n'] == n and q['rows'] == rows and q['on'] and q['wide'] >= wide and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q; o[str(w)] = good(q, 6 if w <= 620 else 16, rows)
+        if w <= 620: a.p.locator('.dock .ti[data-k=all]').click(); a.w(350); o[f'{w}, More'] = good(a.ev(J), 18, 2, 36); a.shot(f'SR131-{w}'); a.p.locator('.dock .ti[data-k=all]').click(); a.w(250)
     return yes(o)
 
 @test('SR132', 'In 3D a quick flick turns the building to the next corner, the other way brings it back, a small nudge turns nothing; a slow drag as long ends in the same place')
@@ -4487,6 +4556,98 @@ def _(a):
         o[k] = len(L) == 1 and bool(L[0].get('bulge')) and all(L[0].get(q) == v for q, v in more.items()) and (k != 'painted' or 'kind' not in L[0])
     return all(o.values()), f'{o}'
 
+@test('CS01', 'A section through the whole building: every wall it cuts is filled black, as thick as it is, plain or faced with brick; the room between them is not; the cut moves with the knob, turns to look the other way, and the view is as it was when it is put off')
+def _(a):
+    a.reset(ROOM + [W('m', (16, 0), (16, 32), look={'face': 'brick', 'color': '#b5654a', 'course': 2.67, 'trim': None, 'casing': 4})]); in3(a); a.w(500); o = {}
+    eye = "(() => { const v = __rg.v3d || __rg.studio.api.v3d; return [v.toClient([0, 0, 0]), v.toClient([240, 192, 108])].flat().map(Math.round); })()"; was = a.ev(eye); on = lambda: a.ev('__rg.studio.api.v3d.sectioned()')
+    def black(axis, h=4.5):
+        """stretches of black along the cut, in feet, at h feet up"""
+        c = on()['at']; pt = lambda t: a.ev(f"__rg.studio.api.v3d.toClient({[t * 12, c * 12, h * 12] if axis == 'x' else [c * 12, t * 12, h * 12]})"); a.w(500); (x0, y0), (x1, _) = pt(0), pt(10); s = (x1 - x0) / 10; R = []; shade = a.ev("""async ([src, x0, y, s]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth, d = g.getImageData(0, Math.round(y * k), i.width, 1).data; return Array.from({ length: 3200 }, (_, n) => { const p = Math.round((x0 + (n / 100 - 3) * s) * k) * 4; return (d[p] + d[p + 1] + d[p + 2]) / 3; }); }""", [base64.b64encode(a.p.screenshot()).decode(), x0, y0, s])
+        for i in range(-300, 2900):
+            t = i / 100
+            if shade[i + 300] < 45:
+                if R and t - R[-1][1] < 0.03: R[-1][1] = t
+                else: R.append([t, t])
+        return [[round((p + q) / 2, 1), round(q - p, 2)] for p, q in R if q - p > 0.1]
+    a.p.locator('[data-k=section]').click(); a.w(900); L = black('x'); a.shot('CS01'); o['three walls black, each about as thick as it is, nothing else'] = [q[0] for q in L] == [0, 8, 20] and all(0.3 < q[1] < 0.65 for q in L); one = on()['at']
+    H = a.ev('(() => { const h = __rg.studio.api.v3d.heights(); return { top: h.top, floors: h.floors.length, rooms: h.rooms.map((r) => r.h && r.h.ends.map((x) => Math.round(x * 12))) }; })()'); clear = a.ev('__rg.state.clearH || __rg.stack.levels[0].height - __rg.stack.levels[0].over'); o['two rooms, each with its ceiling as high as it is built'] = len(H['rooms']) == 2 and all(q and abs(q[0] - clear) <= 1 and q[0] == q[1] for q in H['rooms'])
+    marks = lambda: a.ev("(() => { const c = document.querySelector('.cut-heights'); if (c.hidden) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) n++; return n; })()"); drawn = marks(); a.p.locator('.tx[data-k=off]').click(); a.w(400); note = marks(); a.p.locator('.tx[data-k=nobase]').click(); a.w(400); hid = marks(); a.p.locator('.tx[data-k=base]').click(); o['what is a guess goes on saying so'] = 500 < note < drawn; a.p.locator('.tx[data-k=on]').click(); a.w(400); o['the heights are drawn, hidden and shown again'] = drawn > 500 and hid == 0 and marks() > 500
+    a.p.locator('.kn[aria-label="Cut at"]').focus(); [a.key('ArrowRight') for _ in range(4)]; a.w(400); o['the knob moves the cut'] = abs(on()['at'] - one - 1) < 0.01
+    a.p.locator('.tx[data-k=right]').click(); a.w(900); M = black('y'); o['turned: the two outside walls'] = [q[0] for q in M] == [0, 16]
+    a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
+    return all(o.values()), f'{o}; {H} {clear}; {drawn} {hid}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
+
+@test('CS03', 'A painted house of two storeys cut through: the floors and the roof are filled black as the walls are, though each is drawn face by face in its paint; no two words beside the levels lie on each other')
+def _(a):
+    a.reset([]); a.key('/'); a.w(300); a.p.keyboard.type('a house'); a.w(500); a.key('Enter'); a.w(900); a.p.get_by_text('Foursquare', exact=True).first.click(); a.w(500); a.p.get_by_text('Lay it out').first.click(); a.w(2500); a.key('Escape'); in3(a); a.w(1500)
+    a.ev("(() => { window.__words = []; const P = CanvasRenderingContext2D.prototype, f = P.fillText; P.fillText = function (t, x, y) { if (this.canvas.className === 'cut-heights' && this.textAlign === 'left') { const m = this.getTransform(), q = this.measureText(t); window.__words.push([t, x, y - q.actualBoundingBoxAscent, x + q.width, y]); } return f.apply(this, arguments); }; })()")
+    a.p.locator('[data-k=section]').click(); a.w(1500); a.ev('(() => { window.__words.length = 0; })()'); a.p.locator('.kn[aria-label="Cut at"]').focus(); a.key('ArrowRight'); a.w(900); o = {}; c = a.ev('__rg.studio.api.v3d.sectioned().at'); B = a.ev("(() => { const X = Object.values(__rg.state.walls).flatMap((w) => [w.x1, w.x2]); return [Math.min(...X) / 2, Math.max(...X) / 2]; })()"); x = B[0] + (B[1] - B[0]) * 0.3; T = a.ev('__rg.studio.api.v3d.heights().top')
+    pt = lambda h: a.ev(f"__rg.studio.api.v3d.toClient({[x * 12, c * 12, h * 12]})"); (u, y0), (_, y1) = pt(0), pt(10); s = (y0 - y1) / 10; a.shot('CS03')
+    D = a.ev("""async ([src, u, y0, s, T]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth, d = g.getImageData(Math.round(u * k), 0, 1, i.height).data; return Array.from({ length: Math.round((T + 2) * 20) }, (_, n) => { const p = Math.round((y0 - (n / 20) * s) * k) * 4; return (d[p] + d[p + 1] + d[p + 2]) / 3; }); }""", [base64.b64encode(a.p.screenshot()).decode(), u, y0, s, T]); R = []
+    for i, v in enumerate(D):
+        if v < 45: R[-1].append(i / 20) if R and i / 20 - R[-1][-1] < 0.06 else R.append([i / 20])
+    R = [[q[0], q[-1]] for q in R if q[-1] - q[0] > 0.25]; F = [f['y'] for f in a.ev('__rg.studio.api.v3d.heights().floors.map((f) => ({ y: f.y }))')]; o['the floor between the storeys'] = any(abs(q[1] - F[1]) < 0.15 and 0.6 < q[1] - q[0] < 1.6 for q in R) or [R, F]; o['and the roof'] = any(q[0] > F[1] + 8 for q in R) or R; o['nothing else'] = len([q for q in R if q[0] > 0.1]) == 2 or R
+    L = list({tuple(q) for q in a.ev('window.__words')}); hit = [(p[0], q[0]) for i, p in enumerate(L) for q in L[:i] if p[0] != q[0] and p[1] < q[3] and q[1] < p[3] and p[2] < q[4] and q[2] < p[4]]; o['no word on another'] = len(L) >= 6 and not hit or [hit, L]; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('CS02', 'A section saved as a PDF is at its scale: on the page two walls 20 ft apart stand 5 in apart at a quarter inch to the foot, 2 1/2 in at an eighth, the page is a real sheet, it is not to be fitted to the paper, and its words are words')
+def _(a):
+    import zlib
+    a.reset(ROOM); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}; said = []
+    for i, k, sheet in ((1, 1 / 4, (1224, 792)), (0, 1 / 8, (792, 612))):
+        with a.p.expect_download(timeout=60000) as d: a.p.locator(f'.tx[data-k=pdf{i}]').click()
+        f = SHOTS / f'CS02-{i}.pdf'; d.value.save_as(f); b = f.read_bytes(); flat = lambda q: zlib.decompress(b[q.end():q.end() + int(q.group('n'))])
+        box = re.search(rb'/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]', b); pic = re.search(rb'/Subtype /Image /Width (?P<w>\d+) /Height (?P<h>\d+)[^>]*?/Length (?P<n>\d+) >>\nstream\n', b); W, H = int(pic['w']), int(pic['h']); px = flat(pic); body = flat(re.search(rb'<< /Filter /FlateDecode /Length (?P<n>\d+) >>\nstream\n', b)).decode('latin1'); wide, high = (float(x) for x in re.search(r'q ([\d.]+) 0 0 ([\d.]+) ', body).groups())
+        row = int(H * 0.45); L = [x for x in range(W) if sum(px[(row * W + x) * 3:(row * W + x) * 3 + 3]) < 135]; runs = []
+        for x in L:
+            if runs and x - runs[-1][1] < 3: runs[-1][1] = x
+            else: runs.append([x, x])
+        mid = [(p + q) / 2 * wide / W / 72 for p, q in runs]; gap = mid[-1] - mid[0]; o[f'{k} in to the foot'] = len(mid) == 2 and abs(gap - 20 * k) < 0.01; o[f'{k}: square points'] = abs(wide / W - high / H) < 0.001; page = tuple(round(float(x)) for x in box.groups()); o[f'{k}: a real sheet'] = page in ((792, 612), (1224, 792)); said.append([mid, page])
+        o[f'{k}: words, and its own size'] = 'SCALE'.encode().hex() in body and b'/PrintScaling /None' in b
+    was = a.ev('[__rg.studio.api.v3d.canvas.width / __rg.studio.api.v3d.canvas.clientWidth, document.querySelector(".cut-heights").hidden]'); o['the view is as it was'] = 0.9 < was[0] <= 3 and not was[1]; o['no error'] = not a.errors
+    return all(o.values()), f'{o}; {said}; {was}; {a.errors[:1]}'
+
+@test('LG24', 'The foundation in a section, by hand: under a room of 20 by 16 ft a cut meets three beams, 30 in deep, and a 4 in slab between them; it says that it is a guess; a depth typed from an engineer shows; hidden, the plain floor is back; on the PDF it stands clear of the foot; its switch is in reach')
+def _(a):
+    a.reset(ROOM); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}; F = lambda: a.ev('(() => { const s = __rg.studio.api.v3d.sectioned(), F = s.base(s); return F && { runs: F.runs, say: F.say[0] }; })()'); q = F(); D = [r for r in q['runs'] if r['d'] == 30]; T = [r for r in q['runs'] if r['d'] == 4]
+    o['three beams'] = len(D) == 3 and all(abs((r['a'] + r['b']) / 2 - c) < 0.1 and abs(r['b'] - r['a'] - 10 / 12) < 0.18 for r, c in zip(D, (0.17, 10, 19.83))) or q; o['slab between'] = len(T) == 2 and len(q['runs']) == 5 or q; o['a guess'] = 'a guess' in q['say'] or q['say']
+    def dark(y):
+        """is it black at x feet along the cut, y feet up"""
+        at = a.ev('__rg.studio.api.v3d.sectioned().at'); P = [a.ev(f'__rg.studio.api.v3d.toClient({[x * 12, at * 12, y * 12]})') for x in (0.17, 5, 10, 15, 19.83)]
+        return a.ev("""async ([src, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return P.map(([x, y]) => { const d = g.getImageData(Math.round(x * k) - 1, Math.round(y * k), 3, 1).data; return Math.max(d[0], d[4], d[8]) < 45; }); }""", [base64.b64encode(a.p.screenshot()).decode(), P])
+    a.shot('CS03'); o['seen: beams at 2 ft down'] = dark(-2) == [True, False, True, False, True] or dark(-2); o['seen: the slab'] = all(dark(-0.17)) or dark(-0.17)
+    a.p.locator('.tx[data-k=nobase]').click(); a.w(500); o['hidden'] = F() is None and not any(dark(-2)) or dark(-2); a.p.locator('.tx[data-k=base]').click(); a.w(400)
+    a.ev("(localStorage.setItem('stroom-lab-takeoff', JSON.stringify({ 'eng-deep': 48 })), 0)"); q = F(); o['typed'] = any(r['d'] == 48 for r in q['runs']) and 'Partly sizes you typed' in q['say'] or q
+    with a.p.expect_download(timeout=60000) as d: a.p.locator('.tx[data-k=pdf1]').click()
+    d.value.save_as(SHOTS / 'CS03.pdf'); o['a PDF'] = (SHOTS / 'CS03.pdf').stat().st_size > 5000; R = {}
+    for w in (1280, 1100, 900):
+        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(600); b = a.p.locator('.tx[data-k=nobase]').bounding_box(); R[w] = bool(b) and b['x'] >= 0 and b['x'] + b['width'] <= w
+    o['in reach'] = all(R.values()) or R; o['no errors'] = not a.errors or a.errors; return yes(o)
+
+@test('GM01', 'The building saved as a 3D model is at its true size in metres, with its colours and its faces turned outward')
+def _(a):
+    import struct
+    a.reset(ROOM); in3(a); a.w(900)
+    with a.p.expect_download(timeout=60000) as d: a.ev('__rg.studio.api.model3d()')
+    f = SHOTS / 'GM01.glb'; d.value.save_as(f); b = f.read_bytes(); magic, ver, size, n = struct.unpack('<4I', b[:16]); J = json.loads(b[20:20 + n]); body = b[28 + n:]; walls = [m for m in J['meshes'] if m['name'].startswith('wall') and 'glass' not in m['name']]; P = []; out = 0; faces = 0
+    for m in walls:
+        q = m['primitives'][0]['attributes']; g = [struct.unpack_from(f"<{J['accessors'][i]['count'] * 3}f", body, J['bufferViews'][J['accessors'][i]['bufferView']]['byteOffset']) for i in (q['POSITION'], q['NORMAL'])]; P += [g[0][i:i + 3] for i in range(0, len(g[0]), 3)]
+        for i in range(0, len(g[0]), 9):
+            v = [g[0][i + k:i + k + 3] for k in (0, 3, 6)]; u, w = ([v[k][j] - v[0][j] for j in range(3)] for k in (1, 2)); c = (u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]); faces += 1; out += sum(c[j] * g[1][i + j] for j in range(3)) >= -1e-6
+    wide = (max(p[0] for p in P) - min(p[0] for p in P)) / 0.3048; o = {'a GLB of the length it says': magic == 0x46546C67 and ver == 2 and size == len(b), 'as wide as it is': 20 <= wide <= 21.1, 'faces outward': faces > 10 and out == faces, 'a material for each': len(J['materials']) == len(J['meshes']), 'no error': not a.errors}
+    return all(o.values()), f'{o}; {wide}; {out}/{faces}; {[m["name"] for m in J["materials"]]}; {a.errors[:1]}'
+
+@test('SH126', 'The plan of a building on a lot saves as a sheet: a real picture of 17 x 11 in, and no error')
+def _(a):
+    a.reset(ROOM); a.ev('''async () => { const S = await import('/src/site.js'), sq = (x, y, r) => [[x - r, y - r], [x + r, y - r], [x + r, y + r], [x - r, y + r]];
+      const data = { format: 'stroom.site/1', query: { at: 'now', text: 'LABELLED TEST DATA' }, origin: { lat: 40, lon: -83, tz: 'America/New_York' }, radius_m: 100, lot: { id: 'TEST-LOT', outline: sq(0, 0, 8), area_m2: 256 }, parcels: [], buildings: [], surfaces: [], roads: [], walks: [], pavement_edges: [], sources: {}, warnings: [], summary: {}, assumptions: { storey_m: 3 } };
+      S.siteCommit(__rg.project, { t: 'loadSite', data, label: 'test' }); S.siteCommit(__rg.project, { t: 'placeUnit', x: 0, y: 0 }); __rg.recompute(); return 0 }''')
+    a.w(500)
+    try:
+        with a.p.expect_download(timeout=15000) as d: a.p.evaluate("(document.querySelector('#bShot').click(), 0)")
+        f = SHOTS / 'SH126.png'; d.value.save_as(f); b = f.read_bytes(); size = [int.from_bytes(b[i:i + 4], 'big') for i in (16, 20)]
+    except Exception as e: b, size = b'', [0, 1]
+    return len(b) > 20000 and abs(size[0] / size[1] - 17 / 11) < 0.01 and not a.errors, f'{size}, {len(b)} bytes; {a.errors[:1]}'
+
 @test('SR136', 'Furnishing with the plan in sight: a piece put down leaves a low bar with the last five on it, whichever way it was taken; one click on one of them and one on the plan is the same again, as large and turned the same way; the box brings all of them back')
 def t(a):
     o = {}; P = "document.querySelector('.shelf-p')"; H = lambda: a.ev(f'{P}.offsetHeight'); names = lambda: a.p.locator('.ag').evaluate_all('L => L.map((e) => e.dataset.tip)')
@@ -4569,7 +4730,8 @@ def _(a):
     a.reset()
     q = a.ev("""import('/src/goods.js').then(async (m) => { const { CATALOG } = await import('/src/catalog.js'), { SYMBOLS } = await import('/src/symbolset.js'), bad = [], ids = new Set(); let most = 0, sum = 0, colors = 0;
       for (const g of m.GOODS) { if (ids.has(g.id) || SYMBOLS[g.id] || CATALOG[g.id]) bad.push(`${g.id} twice`); ids.add(g.id); if (!CATALOG[g.base]) bad.push(`${g.id} base`); if (!['floor', 'top', 'any', 'wall', 'ceiling'].includes(g.sits || 'floor')) bad.push(`${g.id} sits`);
-        colors = Math.max(colors, Object.keys(g.colors).length); for (const [, w, d, h] of g.sizes) { const n = m.trianglesOf(g.id, w, d, h); most = Math.max(most, n); if (n > 1500) bad.push(`${g.id} heavy`); let lo = 1e9; for (const p of m.builtGood(g.id, w, d, h).parts) for (const [u, v, z] of m.meshOf(p).v) { lo = Math.min(lo, z); if (![u, v, z].every(Number.isFinite) || u < -0.8 || v < -0.8 || u > w + 0.8 || v > d + 0.8 || z < -0.8 || z > h + 0.8) { bad.push(`${g.id} out`); break; } } } sum += m.trianglesOf(g.id, ...g.sizes[0].slice(1)); }
+        colors = Math.max(colors, Object.keys(g.colors).length); for (const [, w, d, h] of g.sizes) { const n = m.trianglesOf(g.id, w, d, h); most = Math.max(most, n); if (n > 4500) bad.push(`${g.id} heavy`);      // 1500 until 2026-12-26: round things are smooth now, as the owner asked
+        let lo = 1e9; for (const p of m.builtGood(g.id, w, d, h).parts) for (const [u, v, z] of m.meshOf(p).v) { lo = Math.min(lo, z); if (![u, v, z].every(Number.isFinite) || u < -0.8 || v < -0.8 || u > w + 0.8 || v > d + 0.8 || z < -0.8 || z > h + 0.8) { bad.push(`${g.id} out`); break; } } } sum += m.trianglesOf(g.id, ...g.sizes[0].slice(1)); }
       const files = await Promise.all(['living', 'sleep', 'wet', 'small', 'public'].map((f) => fetch(`/src/goods/${f}.js`).then((r) => r.text()))), z = await new Response(new Blob([files.join('')]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer();
       return { n: m.GOODS.length, bad: [...new Set(bad)].slice(0, 8), most, mean: Math.round(sum / m.GOODS.length), kb: Math.round(z.byteLength / 1024), colors }; })""")
     return q['n'] > 330 and not q['bad'] and q['kb'] < 90 and q['colors'] >= 3 and not a.errors, f'{q}'
@@ -4736,7 +4898,7 @@ def _(a):
       const E = K.edgesWorn(S.slabs[1], { geo: A.geo, clear: c }, { geo: S.levels[1].A.geo, clear: c }), R = K.edgesWorn(S.roof, { geo: S.levels[1].A.geo, clear: c }, null); return { painted: n(true), plain: n(false), floor: [E.length, E.filter((e) => e.worn && e.look && e.low && e.high).length], roof: [R.length, R.filter((e) => e.worn && !e.high).length] }; })()"""
     q = a.ev(look); o['inside the holes'] = q['painted'] >= 128 and q['plain'] == 0 or q; o['every edge of the floor'] = q['floor'][0] == q['floor'][1] or q; o['and of the roof'] = q['roof'][0] == q['roof'][1] or q
     a.p.locator('.tac [data-k=glass]:visible').first.click(); a.w(500); q = a.ev(look); o['with glass its sides stay plain'] = q['painted'] == 0 and q['plain'] > 0 or q; a.key('Escape'); a.key('Escape'); a.key('3'); a.w(1200); a.shot('BW04')
-    low = a.ev("""(async () => { const L = await import('/src/levels.js'), W = await import('/src/walls.js'), M = await import('/src/model.js'); let s = M.cloneState(__rg.state); s = M.applyOp(s, { t: 'addWall', id: 'g', x1: -20, y1: 60, x2: 60, y2: 60, height: 80, thick: 8 }); const g = W.solveWalls(s), fp = L.footprint(g); return L.aloneLow(s, g, fp); })()"""); o['nothing is carried over a garden wall'] = low == ['g'] or low; return yes(o)
+    low = a.ev("""(async () => { const L = await import('/src/levels.js'), W = await import('/src/walls.js'), M = await import('/src/model.js'); let s = M.cloneState(__rg.state); s = M.applyOp(s, { t: 'addWall', id: 'g', x1: -20, y1: 60, x2: 60, y2: 60, height: 80, thick: 8 }); const g = W.solveWalls(s), fp = L.footprint(g); const under = L.underCover(s, g, fp), in_ = (p) => under.some((r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < ((r[j][0] - r[i][0]) * (p[1] - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; }); return { garden: in_([-10, 60]), any: under.length > 0 }; })()"""); o['nothing is carried over a garden wall'] = (not low['garden'] and low['any']) or low; return yes(o)
 
 @test('BW05', 'A wall runs past the floor and back with one tick; a wall with a height of its own is not asked; nothing changes in a drawing that does not use it')
 def _(a):
@@ -4900,9 +5062,9 @@ def _(a):
 @test('PH1', 'On a phone: six tools in one row, More brings all of them and takes them away; a tap picks and one line of sizes lies over the tools, clear of what is picked; 3D without readings')
 def _(a):
     a.reset(); a.p.set_viewport_size({'width': 390, 'height': 844}); a.w(700); V = lambda q: a.p.locator(q).evaluate_all('L => L.filter(e => e.offsetParent).length'); r = {'six tools': V('.dock .ti') == 6, 'no wall view, no find': V('#sElev, #sFind') == 0}
-    a.p.click('.dock [data-k=all]'); a.w(400); r['more: all'] = V('.dock .ti') == 17 and V('#sElev, #sFind') == 2; a.p.click('.dock [data-k=all]'); a.w(400); r['less'] = V('.dock .ti') == 6
+    a.p.click('.dock [data-k=all]'); a.w(400); r['more: all'] = V('.dock .ti') == 18 and V('#sElev, #sFind') == 2; a.p.click('.dock [data-k=all]'); a.w(400); r['less'] = V('.dock .ti') == 6
     at = a.ev("(() => { const w = Object.values(__rg.state.walls)[0]; return __rg.toScreen((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2); })()"); a.p.mouse.click(*at); a.w(700); c = a.p.locator('.ctx').bounding_box(); d = a.p.locator('.dock').bounding_box(); r['picked'] = len(a.ev('[...__rg.studio.api.ui.selSet]')) == 1; r['a low card on the tools'] = c['height'] < 135 and abs(c['y'] + c['height'] - d['y']) < 14
-    a.p.click('#s3d'); a.w(2500); r['3D, no cards'] = V('.rd') == 0 and V('.tac') == 0; a.p.click('#s3d'); a.w(500); r['3D again: its tray'] = V('.tac-view') == 1; a.p.click('#sPlan'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(600); r['wide again: as ever'] = V('.dock .ti') == 15 and V('#sElev') == 1
+    a.p.click('#s3d'); a.w(2500); r['3D, no cards'] = V('.rd') == 0 and V('.tac') == 0; a.p.click('#s3d'); a.w(500); r['3D again: its tray'] = V('.tac-view') == 1; a.p.click('#sPlan'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(600); r['wide again: as ever'] = V('.dock .ti') == 16 and V('#sElev') == 1
     return all(r.values()), json.dumps(r)
 
 @test('PH2', 'What changed: counted from the first change on, one by one with numbers, on the plan, in 3D and as one picture; undone and done another way the before stays; Count from here starts anew')
@@ -4924,5 +5086,168 @@ def _(a):
     o['opens with it'] = bool(a.ev('!!__rg.studio.api.elev')); go('plan'); go('elev', 'e'); go('plan'); go('elev', 's'); o['again from the plan'] = bool(a.ev('!!__rg.studio.api.elev')); a.tap(90, 50); o['and it can be picked'] = a.ids() == ['n1'] or a.ids()
     a.key('Escape'); go('axon'); a.w(1200); go('elev', 's'); o['again from 3D'] = bool(a.ev('!!__rg.studio.api.elev')); o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+# ---------- what to order ----------
+@test('TK01', 'Materials: the drywall of a room, by hand: 302.25 sq ft of ceiling and 630 of wall are 33 sheets of 4 by 8; a door drawn while the sheet is open comes off; a typed price, the size and the crew count at once and are kept; nothing in the drawing changes')
+def _(a):
+    a.reset(); o = {}; T = lambda q: a.p.inner_text(q); was = a.ev('__rg.studio.api.steps[1]'); a.p.click('#sMore') if not a.p.locator('#mTakeoff').count() and a.p.locator('#sMore').count() else None
+    if not a.p.locator('#mTakeoff').count(): a.key('Escape'); a.ev("(__rg.studio.menu('job'), 0)"); a.w(300)
+    a.p.click('#mTakeoff'); a.w(500); o['33 sheets'] = T('#toSheets') == '33' or T('#toSheets'); o['cost'] = T('#toCost') == '$471' or T('#toCost')
+    a.p.fill('[data-price=plain]', '10'); a.p.press('[data-price=plain]', 'Enter'); a.w(200); o['my price'] = T('#toCost') == '$330' or T('#toCost'); o['no step in the drawing'] = a.ev('__rg.studio.api.steps[1]') == was
+    a.p.click('[data-size=twelve]'); a.w(200); o['longer sheets, no price made up'] = (T('#toSheets'), T('#toCost')) == ('22', '') or (T('#toSheets'), T('#toCost')); a.p.click('[data-size=eight]'); a.w(200)
+    a.p.click('[aria-label="One person more"]'); a.w(200); o['crew'] = T('#toCrew').startswith('4 people, 1 to 2 ') or T('#toCrew')
+    a.ev("(__rg.commit({ t: 'addDoor', id: 'd', wall: 's', s: 14, width: 6 }), 0)"); a.w(400); o['less a door'] = T('#toSheets') == '32' or T('#toSheets'); a.shot('TK01')
+    a.p.click('.s-takeoff [aria-label=Close]'); a.w(300); a.ev("(__rg.studio.takeoff(), 0)"); a.w(400); o['kept'] = (T('#toCost'), T('#toCrew')[:8]) == ('$320', '4 people') or (T('#toCost'), T('#toCrew')); return yes(o)
+
+@test('TK02', 'Materials: bathrooms get damp-room board and a garage under rooms gets Type X on its ceiling only; a drawing with no rooms says so')
+def _(a):
+    B = """(tag) => Promise.all([import('/src/takeoff.js')]).then(([T]) => { const L = __rg.studio.api.building(); for (const l of L) for (const r of l.rooms) r.tag = tag; return T.drywall([...L, ...(tag === 'Parking' ? [{ ...L[0], rooms: [] }] : [])]).kinds.map((k) => [k.k, Math.round(k.sf)]); })"""
+    a.reset(); o = {}; q = a.ev(B, 'Bath'); o['bath'] = q == [['damp', 932]] or q; a.reset(); q = a.ev(B, 'Parking'); o['garage'] = q == [['plain', 630], ['fire', 302]] or q
+    a.reset(ops=None); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['empty'] = 'No rooms yet' in a.p.inner_text('.s-takeoff') or a.p.inner_text('.s-takeoff'); return yes(o)
+
+@test('TK03', 'No button of a tray lies outside the window, from 870 to 1440 px wide, with nothing chosen')
+def _(a):
+    bad = []
+    for w, h in ((870, 700), (900, 620), (1024, 768), (1194, 834), (1280, 800), (1440, 900)):
+        a.reset(size=(w, h))
+        for k in ('select', 'wall', 'opening', 'stairs', 'lifts', 'closet'):
+            a.tool(k); bad += a.ev("""k => { const inner = (e) => { for (let p = e.parentElement; p && !p.classList.contains('tac'); p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+              return [...document.querySelectorAll('.tac button')].filter((e) => e.offsetParent && !inner(e)).filter((e) => { const b = e.getBoundingClientRect(); return b.right > innerWidth + 1 || b.left < -1 || b.top < -1 || b.bottom > innerHeight + 1; }).map((e) => `${innerWidth} ${k}: ${e.getAttribute('aria-label') || e.textContent}`); }""", k)
+            if k == 'select' and a.p.locator('.tac').count() == 0: a.tool('wall')
+    return not bad, f'out of reach: {bad}'
+
+@test('TK04', 'Outside too: one press puts the boards round a window on the outer face as well, the next takes them off; each is one undo')
+def _(a):
+    a.reset(); put_ops(a, {'t': 'addWin', 'id': 'v', 'wall': 's', 's': 14, 'width': 8, 'sill': 36, 'head': 84}); a.w(200); a.ev("(__rg.studio.api.select(['v']), 0)"); a.w(300); a.tool('opening'); a.w(300); o = {}; out = lambda: ((a.st('wins')['v'].get('make') or {}).get('trim') or {}).get('out'); b = a.p.locator('#sTrimOut')
+    o['there and in reach'] = b.is_visible() or 'hidden'; b.click(); a.w(250); o['on'] = out() is True and b.get_attribute('aria-pressed') == 'true' or [a.st('wins')['v'], b.get_attribute('aria-pressed')]; a.shot('TK04')
+    b.click(); a.w(250); o['off'] = not out() and b.get_attribute('aria-pressed') == 'false' or a.st('wins')['v']; a.key('Meta+z'); a.w(200); o['undo'] = out() is True or a.st('wins')['v']; return yes(o)
+# ---------- lights ----------
+LROOMS = [W('n', (0, 0), (56, 0)), W('e', (56, 0), (56, 32)), W('s', (56, 32), (0, 32)), W('w', (0, 32), (0, 0)), W('m', (36, 0), (36, 32)), {'t': 'addDoor', 'id': 'd1', 'wall': 'm', 's': 22, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addDoor', 'id': 'd2', 'wall': 's', 's': 40, 'width': 6, 'swing': 1, 'hinge': 0}]
+LAMP = lambda i, sym, w, d, h, x, y, r=0, **k: {'t': 'addFurn', 'id': i, 'type': 'block', 'sym': sym, 'name': sym, 'w': w, 'd': d, 'h': h, 'x': x - (d if r % 2 else w) / 12, 'y': y - (w if r % 2 else d) / 12, 'rot': r, **k}
+LIT = LROOMS + [LAMP('c1', 'light_can', 6, 6, 1, 8, 8, leg='a'), LAMP('c2', 'light_can', 6, 6, 1, 26, 8, leg='a'), LAMP('p1', 'lamp_pendant_dome', 16, 16, 30, 16, 20, leg='b'), LAMP('f', 'lamp_flush', 13, 13, 4.5, 46, 16, leg='c'), LAMP('s1', 'switch_wall', 2.75, .5, 4.5, 35.46, 29, 1, leg='a', z=45.75), LAMP('s2', 'switch_wall', 2.75, .5, 4.5, 35.46, 29.5, 1, leg='b', z=45.75, sw='dim'), LAMP('s3', 'switch_wall', 2.75, .5, 4.5, 36.54, 4, 3, leg='c', z=45.75)]
+def ltile(a, k): a.p.click(f'.tac [data-k={k}]'); a.w(200)
+# how bright the middle of the picture is, 0 to 255
+def bright(a):
+    v = a.p.viewport_size; b = base64.b64encode(a.p.screenshot(clip={'x': v['width'] * .3, 'y': v['height'] * .25, 'width': v['width'] * .4, 'height': v['height'] * .4}, timeout=30000)).decode()
+    return a.ev("async (u) => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += (d[k] + d[k + 1] + d[k + 2]) / 3; return Math.round(n / d.length * 40) / 10; }", b)
+
+@test('LT01', 'Lights: take a downlight and click it into a room twice, then a switch on the wall: it works both; every step is undone on its own')
+def _(a):
+    o = {}; a.reset(LROOMS); n = a.ev('__rg.studio.api.steps[1]'); a.tool('lights'); ltile(a, 'light_can'); a.click(8, 10); a.click(24, 10); F = [f for f in a.st('furn').values() if f['sym'] == 'light_can']; o['two lights'] = len(F) == 2 or F
+    ltile(a, 'switch_wall'); q = a.at(35.4, 28); a.still(); q = a.at(35.4, 28); a.p.mouse.move(q[0] - 3, q[1], steps=4); a.p.mouse.click(q[0] - 3, q[1]); a.w(250); a.key('Escape'); S = [f for f in a.st('furn').values() if f['sym'] == 'switch_wall']; F = [f for f in a.st('furn').values() if f['sym'] == 'light_can']; a.shot('LT01')
+    o['one switch, for both'] = len(S) == 1 and {f.get('leg') for f in F} == {S[0].get('leg')} and bool(S[0].get('leg')) or [S, [f.get('leg') for f in F]]; k = a.ev('__rg.studio.api.steps[1]') - n; o['three steps'] = k == 3 or k
+    for _ in range(3): a.p.click('#sUndo'); a.w(120)
+    o['undone'] = not a.st('furn') or list(a.st('furn')); return yes(o)
+
+@test('LT02', 'Lights: laid out for a room it is only shown until it is used; left, nothing is there; used, it is one step')
+def _(a):
+    o = {}; a.reset(LROOMS); a.tool('lights'); ltile(a, 'lay'); a.click(18, 16); n = a.ev('__rg.studio.api.steps[1]'); ltile(a, 'grid'); a.shot('LT02'); say = a.p.inner_text('.tac'); o['it says what it would give'] = ' fc' in say or say[:200]; o['nothing placed yet'] = a.n('furn') == 0 and a.ev('__rg.studio.api.steps[1]') == n
+    a.p.click('#ltNo'); a.w(200); o['left alone'] = a.n('furn') == 0; ltile(a, 'grid'); a.p.click('#ltUse'); a.w(300); m = a.n('furn'); o['used: lights'] = m >= 4 or m; ltile(a, 'switch'); a.p.click('#ltUse'); a.w(300); S = [f for f in a.st('furn').values() if f['sym'] == 'switch_wall']; o['and its switch'] = len(S) == 1 or S; o['two steps'] = a.ev('__rg.studio.api.steps[1]') == n + 2; a.p.click('#sUndo'); a.p.click('#sUndo'); a.w(200); o['undone'] = a.n('furn') == 0; return yes(o)
+
+@test('LT03', 'Lights: pick two, put them on another switch, make them warmer and stronger; the card says the same')
+def _(a):
+    o = {}; a.reset(LIT); a.tool('lights'); a.ev("(__rg.studio.api.select(['c1', 'c2']), 0)"); a.w(250); a.p.click('.lt-legs [data-leg=b]'); a.w(200); F = a.st('furn'); o['on switch b'] = [F[i]['leg'] for i in ('c1', 'c2')] == ['b', 'b'] or [F[i]['leg'] for i in ('c1', 'c2')]
+    a.knob('Lumens', ['ArrowUp'] * 2); a.knob('Warmth', ['ArrowUp']); F = a.st('furn'); o['stronger, both'] = F['c1']['light']['lm'] == F['c2']['light']['lm'] and F['c1']['light']['lm'] > 700 or F['c1'].get('light'); o['whiter'] = F['c1']['light'].get('k', 0) > 2700 or F['c1']['light']; a.shot('LT03')
+    a.p.click('.lt-legs [data-leg=New]'); a.w(200); L = a.st('furn'); o['a letter of their own'] = L['c1']['leg'] == L['c2']['leg'] and L['c1']['leg'] not in 'abc' or L['c1']['leg']; return yes(o)
+
+@test('LT04', 'Lights: the light map: the room with lights has a number, the wall keeps it in, a typed aim stays; the list counts what is there')
+def _(a):
+    o = {}; a.reset([q for q in LIT if q.get('id') != 'f']); a.w(300); a.tool('lights'); ltile(a, 'see'); a.click(18, 26); R = a.ev("[...__rg.studio.api.lights.map().rooms.values()].map((r) => [r.n, r.fc])"); a.shot('LT04a'); lit = [r for r in R if r[0]]; o['one room is lit'] = len(lit) == 1 and lit[0][1] > 1 and all(r[1] == 0 for r in R if not r[0]) or R
+    a.p.fill('.lt-aim', '25'); a.p.press('.lt-aim', 'Enter'); a.w(250); o['the aim is kept'] = any(q.get('fc') == 25 for q in a.st('rooms').values()) or a.st('rooms'); a.p.click('#sUndo'); a.w(150); a.p.click('#ltList'); a.w(300); t = a.p.inner_text('.lt-t'); a.shot('LT04b'); o['the list'] = t.count('\n') >= 2 and 'Dome' in t or t[:300]
+    a.key('Escape'); a.w(200); a.key('Escape'); a.w(200)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]')
+    a.w(500); a.ev("(__rg.studio.api.select([]), 0)"); a.p.mouse.move(700, 20); a.w(400); o['tool closed'] = not a.p.is_visible('.lt-do'); return yes(o)
+
+@test('LT05', 'Lights: the house at night: lit by its lamps, darker with a switch off, dark with all off; day again when the tool is closed; no step is made of it')
+def _(a):
+    o = {}; a.reset(LIT); n = a.ev('__rg.studio.api.steps[1]'); a.tool('lights'); a.p.click('#ltNight'); a.w(2500); on = bright(a); a.shot('LT05a'); a.p.click('.lt-cs [data-leg=a]'); a.w(700); less = bright(a)
+    for k in 'bc': a.p.click(f'.lt-cs [data-leg={k}]'); a.w(300)
+    a.w(500); off = bright(a); a.shot('LT05b'); o['each switch counts'] = on > less > off or [on, less, off]; o['dark without them'] = off < on * .75 or [on, off]; o['not a step'] = a.ev('__rg.studio.api.steps[1]') == n
+    a.key('Escape'); a.w(300)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]')
+    a.w(1200); day = bright(a); a.shot('LT05c'); o['day again'] = day > on or [day, on]; return yes(o)
+
+@test('LT09', 'Lights: a painted house has one kind of window glass, on the floor under its roof as on the floors below, and at night every floor with lights glows through it')
+def _(a):
+    a.reset([]); a.key('/'); a.w(300); a.p.keyboard.type('a house'); a.w(500); a.key('Enter'); a.w(900); a.p.get_by_text('City brick row house', exact=True).first.click(); a.w(500); a.p.get_by_text('Lay it out').first.click(); a.w(2500); a.key('Escape'); o = {}
+    for n in ('Ground floor', 'Floor 2', 'Floor 3'):
+        a.p.click('#sLevel'); a.w(400); a.p.get_by_text(n, exact=True).last.click(); a.w(700); a.key('Escape'); a.tool('lights'); ltile(a, 'lay'); a.p.mouse.click(720, 330); a.w(400); ltile(a, 'grid'); a.w(300); a.p.click('#ltUse'); a.w(500); a.key('Escape'); a.w(300); a.key('Escape'); a.w(300)
+    N = a.ev("__rg.stack.levels.map((l) => Object.values((l.st || __rg.state).furn || {}).filter((f) => f.sym === 'light_can').length)"); o['lights on every floor'] = len(N) == 3 and min(N) > 4 or N
+    in3(a); a.w(1500); G = a.ev("""(() => { const R = []; __rg.studio.api.v3d.scene.traverse((m) => { const q = m.isMesh && [m.material].flat()[0]; if (!q || !q.transparent || q.isShaderMaterial || !(q.opacity > 0.3)) return; m.geometry.computeBoundingBox(); const b = m.geometry.boundingBox, c = m.localToWorld(b.getCenter(b.min.clone())); if (b.max.y - b.min.y > 6) R.push([q.color.getHexString(), c.toArray().map((x) => x * 12)]); }); return R; })()"""); H = sorted({round(c[1] / 12) for h, c in G if h == '5f6c72'}); o['one glass on three floors'] = len(H) == 3 and len({h for h, c in G}) <= 2 or G
+    a.tool('lights'); a.p.click('#ltNight'); a.w(2500); a.shot('LT09'); P = a.ev("(L) => L.map(([h, c]) => [Math.round(c[1] / 12), __rg.studio.api.v3d.toClient([c[0], c[2], c[1] - __rg.stack.levels[2].elev])])", [q for q in G if q[0] == '5f6c72']); V = a.ev("""async ([src, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return P.map(([y, [u, v]]) => { const d = g.getImageData(Math.round((u - 8) * k), Math.round((v - 12) * k), Math.round(16 * k), Math.round(24 * k)).data; let m = 0; for (let j = 0; j < d.length; j += 4) m = Math.max(m, d[j]); return [y, m]; }); }""", [base64.b64encode(a.p.screenshot()).decode(), P]); by = {y: max(v for q, v in V if q == y) for y in H}; o['every floor glows'] = all(v > 80 for v in by.values()) or by; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('LT06', 'Lights: stand inside at night, and out again; the Sun tool works after it')
+def _(a):
+    o = {}; a.reset(LIT); a.click(18, 26); a.tool('lights'); a.p.click('#ltNight'); a.w(2000); a.p.click('#ltStand'); a.w(2000); o['inside'] = a.ev('!!__rg.studio.api.v3d?.standing?.()'); a.shot('LT06'); a.key('Escape'); a.w(900); o['out'] = not a.ev('!!__rg.studio.api.v3d?.standing?.()'); a.key('Escape'); a.w(400)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]'); a.w(500)
+    k = 'sun' if a.p.locator('.dock .ti[data-k=sun]').count() else 'light'; a.tool(k); a.w(600); a.shot('LT06b'); o['the sun tool opens'] = a.p.locator('.tac').count() > 0 and not a.p.is_visible('.lt-do'); return yes(o)
+
+@test('LT07', 'Lights: on paper the lighting plan has its list beside it; without the tool the sheet is the plan as before; they go into the IFC file')
+def _(a):
+    o = {}; a.reset(LIT); PIX = "(() => { const p = __rg.printPlan(), c = p.page, k = c.width / p.w, g = c.getContext('2d').getImageData(c.width - 3.4 * k, .7 * k, 3 * k, 3 * k).data; let n = 0; for (let i = 0; i < g.length; i += 4) if (g[i] < 120) n++; return n; })()"; plain = a.ev(PIX); a.tool('lights'); a.w(300); L = a.ev(PIX); o['the list is on the sheet'] = L > plain + 1500 or [plain, L]; a.key('Escape'); a.w(200)
+    f = SHOTS / 'LT07.ifc'; a.ev("(document.querySelector('#bIfc').click(), 0)"); a.p.wait_for_selector('#ifcDlg'); a.w(300); a.shot('LT07'); says = a.p.inner_text('.ifc-lists'); o['the dialog says so'] = 'light' in says or says[:300]
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    d.value.save_as(str(f)); t = f.read_text(); o['four lights, three switches'] = [t.count('IFCLIGHTFIXTURE('), t.count('IFCSWITCHINGDEVICE(')] == [4, 3] or [t.count('IFCLIGHTFIXTURE('), t.count('IFCSWITCHINGDEVICE(')]; py = Path.home() / '.venvs/stroom-ifc/bin/python'
+    if py.exists():
+        code = "import sys, json, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.validate as V, ifcopenshell.util.element as U, logging, numpy as np\nf = ifcopenshell.open(sys.argv[1]); lg = logging.getLogger('v'); L = []; h = logging.Handler(); h.emit = lambda r: L.append(r.getMessage()); lg.addHandler(h); lg.propagate = False; V.validate(f, lg); s = G.settings(); s.set('use-world-coords', True); p = [q for q in f.by_type('IfcLightFixture') if q.Tag == 'c1'][0]; v = np.array(G.create_shape(s, p).geometry.verts).reshape(-1, 3); print(json.dumps([L[:3], float(v[:, 2].max()), U.get_psets(p)['Stroom_Source']]))"
+        e = subprocess.run([str(py), '-c', code, str(f)], capture_output=True, text=True); r = json.loads(e.stdout.strip().splitlines()[-1]) if e.stdout.strip() else [[e.stderr[-300:]], 0, {}]; o['another library reads it without a complaint'] = r[0] == [] or r[0]; o['at the ceiling, 9 ft up'] = abs(r[1] - 108 * .0254) < .01 or r[1]; o['with its numbers'] = r[2].get('SwitchLeg') == 'a' and r[2].get('Lumens', 0) > 100 or r[2]
+    return yes(o)
+
+@test('LT08', 'Lights: the wall under a switch can be deleted, and it is said; a drawing with lights comes back the same after a reload')
+def _(a):
+    o = {}; a.reset(LIT); a.ev("(__rg.commit({ t: 'delWall', id: 'm' }), 0)"); a.w(300); F = a.st('furn'); o['the lights are still there'] = len(F) == 7 or len(F); o['and it says what hangs on nothing'] = a.ev("__rg.A.checks.some((c) => c.rule === 'hangs')"); a.p.click('#sUndo'); a.w(1200); was = json.dumps(a.st('furn'), sort_keys=True); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); a.w(800); now = json.dumps(a.st('furn'), sort_keys=True); o['the same after a reload'] = now == was or [len(now), len(was)]; return yes(o)
+
+@test('TK05', 'Framing by hand: a room 20 by 16 ft is 66 studs, 216 ft of plates and 648 sq ft of outside wall; a 3 ft door and a 4 ft window take five studs out and put four in, with 15 ft of header; a wall upstairs with none under it, a tall wall and a glass wall are said')
+def _(a):
+    F = "import('/src/takeoffframe.js').then((m) => { const D = m.framing(__rg.studio.api.building()); return { ...D, need: Object.fromEntries(D.rows.map((r) => [r.k, Math.round(r.need * 10) / 10])) }; })"; o = {}; near = lambda x, y: abs(x - y) < .6
+    a.reset(); q = a.ev(F); n = q['need']; o['66 studs of 10 ft'] = n.get('stud-2x4-10') == 66 or n; o['plates'] = near(n['flat-2x4'], 216) or n; o['outside wall'] = near(q['skin'], 648) or q['skin']; o['nothing to say of beams'] = not any('beam and posts' in s or 'wider' in s for s in q['not']) or q['not']
+    put_ops(a, {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 14, 'width': 6}, {'t': 'addWin', 'id': 'v', 'wall': 'n', 's': 14, 'width': 8, 'sill': 36, 'head': 84}); a.w(200); q = a.ev(F); n = q['need']; o['door and window'] = (n['stud-2x4-10'], n['stud-2x4-8']) == (65, 4) and near(n['2x10'], 15) and near(q['skin'], 612) or [n, q['skin']]
+    a.reset(); U = """import('/src/takeoffframe.js').then((m) => { const L = __rg.studio.api.building()[0], up = { ...L, id: 'up', name: 'Up' }, low = { ...L, id: 'low', name: 'Low', height: L.clear + 12, geo: { ...L.geo, walls: new Map([...L.geo.walls].filter(([k]) => k !== 'n')) } }; return m.framing([low, up]).loose; })"""; o['20 ft with nothing under it'] = 18.5 < a.ev(U) < 20.6 or a.ev(U)
+    T = "import('/src/takeoffframe.js').then((m) => { const L = __rg.studio.api.building()[0]; const D = m.framing([{ ...L, clear: 168, height: 168 }]); return [D.tall, D.rows.map((r) => r.k)]; })"; q = a.ev(T); o['tall walls are 2 x 6'] = near(q[0], 72) and 'stud-2x6-14' in q[1] and not any('2x4' in k for k in q[1]) or q
+    a.ev("(__rg.commit({ t: 'editWall', id: 'n', set: { kind: 'glass' } }), 0)"); a.w(200); q = a.ev(F); o['glass is not studs'] = any('not made of studs' in s for s in q['not']) and near(q['length'], 52) or [q['not'], q['length']]; return yes(o)
+
+@test('TK06', 'The cost sheet: framing beside drywall, each with a low, a likely and a high figure that add up; a price typed for a stud narrows them and is kept')
+def _(a):
+    a.reset(); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; s = V('#toSum'); a.p.click('[data-trade=framing]'); a.w(300); m, w = V('#toWood'), V('#toFrameWork')
+    o['three figures, in order'] = len(s) == 3 and s[0] < s[1] < s[2] or s; o['studs'] = a.p.inner_text('#toStuds') == '73' or a.p.inner_text('#toStuds'); o['framing is part of the sum'] = all(m[i] + w[i] < s[i] for i in range(3)) or [m, w, s]
+    a.p.fill('[data-price="stud-2x4-10"]', '6'); a.p.press('[data-price="stud-2x4-10"]', 'Enter'); a.w(300); z = V('#toWood'); o['narrower'] = z[2] - z[0] < m[2] - m[0] or [m, z]; a.shot('TK06'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toWood') == z or V('#toWood')
+    with a.p.expect_download() as d: a.p.click('#toCsv')
+    o['a list to save'] = 'Labor' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'framing.csv'; return yes(o)
+
+@test('TK07', 'Foundation by hand: under a room of 20 by 16 ft a slab of 338 sq ft with 89 ft of beams is 9.9 yards of concrete and 874 lb of steel; an inside wall that carries another gets a beam under it, one that carries nothing does not; sizes typed by an engineer count in all three figures')
+def _(a):
+    F = "(o) => import('/src/takeoffslab.js').then((m) => { const D = m.foundation(__rg.studio.api.building(), o || {}); return { area: D.area, edge: D.edge, cases: D.cases.map(({ beams, across, dug, yards, steel, deep, lines }) => ({ beams, across, dug, yards, steel, deep, n: lines.length })), not: D.not }; })"; o = {}; near = lambda x, y, d=.06: abs(x - y) <= d
+    a.reset(); q = a.ev(F); L, M, H = q['cases']; o['slab'] = near(q['area'], 338.25) and near(q['edge'], 74) or q; o['beams'] = near(M['beams'], 89, .3) and M['n'] == 1 or M; o['concrete'] = near(M['yards'], 9.9) and near(L['yards'], 8.58) or q['cases']; o['steel'] = near(M['steel'], 874, 4) or M; o['in order'] = L['yards'] < M['yards'] < H['yards'] and L['steel'] < M['steel'] < H['steel'] or q['cases']
+    q = a.ev(F, {'typed': {'deep': 48, 'apart': 8}}); o['typed'] = all(c['deep'] == 48 and c['n'] == 3 for c in q['cases']) or q['cases']
+    U = """import('/src/takeoffslab.js').then((m) => { const L = __rg.studio.api.building()[0], W = { ...L.st.walls.w, id: 'mid', x1: L.st.walls.w.x1 + 12, x2: L.st.walls.w.x2 + 12 }, st = { ...L.st, walls: { ...L.st.walls, mid: W } }, g = { ...L.geo.walls.get('w'), w: W }, geo = { ...L.geo, walls: new Map([...L.geo.walls, ['mid', g]]) }, low = { ...L, id: 'low', st, geo }, up = { ...low, id: 'up' }; const at = (B) => m.foundation(B).cases[1].lines.some(([p, q]) => Math.abs(p[0] - W.x1) < .1 && Math.abs(q[0] - W.x1) < .1); return [at([low]), at([low, up])]; })"""; r = a.ev(U); o['under the wall that carries'] = r == [False, True] or r; return yes(o)
+
+@test('TK08', 'The foundation sheet: seen from above, its cost is part of the sum; the depth an engineer gives and the price of piers are typed and kept; piers without a price are said to be missing')
+def _(a):
+    a.reset(); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; a.p.click('[data-trade=foundation]'); a.w(300); s, m = V('#toSum'), V('#toMix')
+    def put(k, v): a.p.fill(k, v); a.p.press(k, 'Enter'); a.w(300)
+    o['three figures'] = len(m) == 3 and m[0] < m[1] < m[2] < s[2] or [m, s]; o['11 yards'] = a.p.inner_text('#toYards') == '11' or a.p.inner_text('#toYards'); o['seen'] = a.p.locator('svg.to-plan:not(.hold)').count() == 1
+    put('[data-eng=deep]', '48'); z = V('#toMix'); o['deeper costs more'] = z[1] > m[1] and '48 in deep' in a.p.inner_text('#toSlabSay') or [m, z]; put('[data-eng=piers]', '10'); o['no price, said'] = V('#toMix') == z and 'not in the sum' in a.p.inner_text('.s-takeoff') or V('#toMix')
+    put('[data-price=pier]', '500'); y = V('#toMix'); o['ten piers at $500'] = all(abs(y[i] - z[i] - 5000) <= 100 for i in range(3)) or [z, y]; a.shot('TK08'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toMix') == y or V('#toMix')
+    with a.p.expect_download() as d: a.p.click('#toCsv')
+    o['a list to save'] = 'Concrete' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'foundation.csv'; return yes(o)
+
+@test('TK09', 'Which walls hold a floor up, by hand: over a room of 20 by 16 ft the two long walls do, and an inside wall that is not needed is let go; over 36 by 36 ft the wall down the middle is needed; marked, they bring 16,000 lb of floor down, or 9,600 lb of flat roof, and none of it twice when all four are marked')
+def _(a):
+    o = {}; H = """(q) => Promise.all([import('/src/holdfloor.js'), import('/src/takeoffslab.js')]).then(([m, F]) => { const L = __rg.studio.api.building(), h = m.holders(L, q || {}), say = (i, ids) => L.map((l, n) => n !== i ? l : { ...l, st: { ...l.st, walls: Object.fromEntries(Object.entries(l.st.walls).map(([k, w]) => [k, ids.includes(k) ? { ...w, bears: true } : w])) } }), w0 = F.foundation(L).weight, add = (i, ids) => F.foundation(say(i, ids)).weight - w0; return { h: h.map((x) => x && { on: x.walls.filter((w) => w.hold).map((w) => w.id).sort(), far: x.far / 12, long: x.long, none: x.none }), two: add(0, ['n', 's']), four: add(0, ['n', 's', 'e', 'w']), top: L.length > 1 ? add(1, ['n', 's']) : 0 }; })"""
+    mid = [{'t': 'addWall', 'id': 'm', 'kind': 'wall', 'x1': 20, 'y1': 0, 'x2': 20, 'y2': 32}]; a.reset(ROOM + mid); q = a.ev(H); o['a flat roof: the long walls'] = q['h'][0]['on'] == ['n', 's'] or q; o['30 lb a square foot'] = abs(q['two'] - 9600) < 100 or q
+    a.ev('(__rg.addLevelAbove(), __rg.repeatFloor && 0, 0)'); a.w(500); a.ev("(ops => { for (const op of ops) __rg.commit(op); return 0 })", [x for x in ROOM if x['t'] == 'addWall']) if not a.ids() else None; a.w(500)
+    q = a.ev(H); o['a floor: the long walls'] = q['h'][0]['on'] == ['n', 's'] and abs(q['h'][0]['far'] - 16) < .3 or q; o['16,000 lb'] = abs(q['two'] - 16000) < 100 or q; o['none of it twice'] = abs(q['four'] - 16000) < 100 or q
+    q = a.ev(H, {'reach': 120}); o['short joists: the inside wall too'] = 'm' in q['h'][0]['on'] and q['h'][0]['long'] == 0 or q; q = a.ev(H, {'reach': 96}); o['too short a reach is said'] = q['h'][0]['long'] > 200 or q
+    big = [{'t': 'addWall', 'id': k, 'kind': 'wall', 'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2} for k, x1, y1, x2, y2 in [('n', 0, 0, 72, 0), ('e', 72, 0, 72, 72), ('s', 72, 72, 0, 72), ('w', 0, 72, 0, 0), ('m', 0, 36, 72, 36)]]
+    a.reset(big); q = a.ev(H); o['the wall down the middle'] = q['h'][0]['on'] == ['m', 'n', 's'] or q; return yes(o)
+
+@test('TK10', 'Marking them: nothing in the drawing changes until the button is pressed; a tap takes a wall out and puts it back; the marks add to the weight, one step back takes them away; Simulate leads there')
+def _(a):
+    a.reset(); o = {}; B = lambda: a.ev("Object.values(__rg.state.walls).filter((w) => w.bears === true).map((w) => w.id).sort()"); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); a.p.click('[data-trade=foundation]'); a.w(400); T = lambda: a.p.inner_text('.s-takeoff'); K = lambda i: a.p.locator(f'[data-hold={i}]').get_attribute('aria-checked')
+    o['offered'] = 'Mark these 2 walls' in T() and B() == [] or [T(), B()]; a.p.locator('[data-hold=n]').dispatch_event('click'); a.w(300); o['taken out'] = K('n') == 'false' and 'Mark this wall' in T() and B() == [] or [K('n'), B()]; a.p.locator('[data-hold=n]').dispatch_event('click'); a.w(300); o['put back'] = K('n') == 'true' or K('n')
+    o['said to be missing'] = 'is not in the weight yet' in T() or T(); a.p.click('[data-mark]'); a.w(500); o['marked'] = B() == ['n', 's'] or B(); o['said'] = '2 walls marked' in T() and 'is not in the weight yet' not in T() and a.p.locator('[data-mark]').count() == 0 or T(); a.shot('TK10')
+    a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.undo(), 0)'); a.w(300); o['one step back'] = B() == [] or B()
+    a.reset(); a.ev("(__rg.studio.use('sim'), 0)"); a.w(3500); n = a.p.locator('#simHold').count(); o['Simulate leads there'] = n == 1 or a.p.inner_text('#studio')[-600:]
+    if n: a.p.click('#simHold'); a.w(600); o['the sheet'] = a.p.locator('#toHold').count() == 1
+    o['no errors'] = not a.errors or a.errors; return yes(o)
 
 if __name__ == '__main__': main()

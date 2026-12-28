@@ -1,5 +1,5 @@
 // finish.js: what a wall and a roof wear outside (2026-12-23). Paint and boards are a property of the wall, set by a step like any other; everything here is worked out from it.
-//   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
+//   wall.look = { face: 'lap' | 'board' | 'brick' | 'plain' | 'panel', color: '#rrggbb', course: inches between its lines, trim: '#rrggbb' or null, casing: inches }
 //   roof.look = { color, trim, course: inches of each shingle showing }
 // A colour is '#rrggbb' or one of the plan's own materials (materials.js). wall.look.inside is the paint of its faces that look into rooms; a wall can have that and nothing outside.
 // It is worn on the side that faces outdoors only: a room inside keeps its plain walls. The white boards round the openings and at the corners are made from the openings and
@@ -13,7 +13,7 @@ import { piecesOf, hasPieces, openingsOf } from './bay.js';
 import { solved, underAt } from './roof.js';
 import { isHue, hue, nameOf } from './materials.js';
 
-export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, tile: { t: 'Upright tiles', course: 10, way: 4 }, plain: { t: 'Smooth', course: 0, way: 0 } };      // course: a usual size, recalled, to verify
+export const FACES = { lap: { t: 'Lap siding', course: 6, way: 1 }, board: { t: 'Upright boards', course: 16, way: 2 }, brick: { t: 'Brick', course: 2.67, way: 3 }, tile: { t: 'Upright tiles', course: 10, way: 9 }, plain: { t: 'Smooth', course: 0, way: 0 }, panel: { t: 'Fiber cement panels', course: 48, way: 4 } };      // course: a usual size, recalled, to verify
 export const PAINTS = [['White', '#f4f3ee'], ['Cream', '#e9e4c9'], ['Pale green', '#cfd9c0'], ['Sage', '#9fb09a'], ['Pale blue', '#a9c4d6'], ['Blue', '#5f8fb4'], ['Deep blue', '#2f4f6f'], ['Pale grey', '#cfd2d1'], ['Grey', '#8f9698'], ['Charcoal', '#4a4f52'], ['Tan', '#cbb692'], ['Terracotta', '#b5654a'], ['Brick red', '#8f4336'], ['Black', '#26282a'], ['Oak', '#c9a77c'], ['Walnut', '#7a563c']];
 export const ROOF_LOOK = { color: '#5b5f63', trim: '#f4f3ee', course: 5 }, WALL_LOOK = { face: 'lap', color: '#5f8fb4', course: 6, trim: '#f4f3ee', casing: 4 };
 export const paintName = (c) => { const n = nameOf(c); if (n) return n; const h = isHue(c) ? hue(c) : String(c || ''); return PAINTS.find(([, x]) => x === h.toLowerCase())?.[0] || h.toUpperCase(); };
@@ -44,16 +44,44 @@ function holesIn(W, fp) {
 // is a level face at c, z inches up, the sill or the head of an opening in this wall?
 const spans = new WeakMap(), spanOf = (g) => { if (!spans.has(g)) { const F = frame(g.w); spans.set(g, { F, L: g.openings.map((o) => [(o.cut || o.rings?.flat() || []).map((p) => F.along(p)), o]).filter(([u]) => u.length).map(([u, o]) => [Math.min(...u) - 0.02, Math.max(...u) + 0.02, (o.sill ?? 0) - 0.1, (o.head ?? 0) + 0.1]) }); } return spans.get(g); };
 const edgeOf = (g, c, z) => { const { F, L } = spanOf(g); if (!L.length) return false; const s = F.along(c); return L.some((q) => s >= q[0] && s <= q[1] && z >= q[2] && z <= q[3]); };
-// a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face
-export function dress(m, geo, fp) {
-  const W = [...dressed(geo, (k) => isHue(k?.inside)), ...framesOf(geo)], all = (geo.solids || []).filter((b) => b.body && b.foot && b.z), R = (geo.niches || []).filter((b) => b.body && b.foot && b.z), S = [...all, ...R].some((b) => b.look) || (W.length && R.length) ? all : []; if (!W.length && !S.length && !R.some((b) => b.look)) return [{ look: null, mesh: m }]; const N = normals(m), by = new Map(), holes = holesIn(W.filter((q) => !q.glass), fp);
+// two walls in one straight line that wear different things (siding, then panels) are one surface in the solid, and its triangles run across the place where they meet: cut them there, or each would wear the face of the wall its middle happens to be on
+const wears = (g) => JSON.stringify(g.w.look || null);
+function meets(W) {
+  const S = W.filter(({ g }) => !isCurved(g.w)).map(({ g, P, t }) => { const a = P[0], b = P[P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { g, a, b, t, u: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }; }), out = [];
+  S.forEach((p, i) => { for (const q of S.slice(i + 1)) if (Math.abs(p.u[0] * q.u[1] - p.u[1] * q.u[0]) < 1e-4 && wears(p.g) !== wears(q.g)) for (const e of [p.a, p.b]) for (const f of [q.a, q.b]) if (Math.hypot(e[0] - f[0], e[1] - f[1]) < 0.02) out.push({ e, u: p.u, t: Math.max(p.t, q.t) }); });
+  return out;
+}
+export function cutAtMeets(m, W) {
+  const J = meets(W); if (!J.length) return m; const v = [...m.v]; let t = m.t;
+  for (const { e, u, t: th } of J) {
+    const s = (k) => (v[k][0] / CELL_IN - e[0]) * u[0] + (v[k][1] / CELL_IN - e[1]) * u[1], off = (k) => Math.abs((v[k][1] / CELL_IN - e[1]) * u[0] - (v[k][0] / CELL_IN - e[0]) * u[1]), next = [];
+    for (const T of t) {
+      const d = T.map(s); if (Math.min(...d) > -1e-3 || Math.max(...d) < 1e-3 || T.some((k) => off(k) > th)) { next.push(T); continue; }
+      for (const side of [1, -1]) { const ring = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3, a = d[i] * side, b = d[j] * side; if (a >= 0) ring.push(T[i]); if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const f = a / (a - b); ring.push(v.push(v[T[i]].map((x, n) => x + (v[T[j]][n] - x) * f)) - 1); } }
+        for (let i = 2; i < ring.length; i++) { const q = [ring[0], ring[i - 1], ring[i]]; q.s = T.s; next.push(q); } }
+    } t = next;
+  }
+  return { ...m, v, t };
+}
+// a wall that goes on up past the ceiling to a slanted roof has a room beside it below and the sky above, over the flat roof of that room: cut its faces at the ceiling
+export function cutAtHeight(m, z) {
+  const v = [...m.v], t = []; for (const T of m.t) { const d = T.map((k) => v[k][2] - z); if (Math.min(...d) > -1e-3 || Math.max(...d) < 1e-3) { t.push(T); continue; }
+    for (const side of [1, -1]) { const ring = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3, a = d[i] * side, b = d[j] * side; if (a >= 0) ring.push(T[i]); if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const f = a / (a - b); ring.push(v.push(v[T[i]].map((x, n) => x + (v[T[j]][n] - x) * f)) - 1); } } for (let i = 2; i < ring.length; i++) { const q = [ring[0], ring[i - 1], ring[i]]; q.s = T.s; t.push(q); } } }
+  return t.length === m.t.length ? m : { ...m, v, t };
+}
+// high.on: the walls that go on up. Above the ceiling only they are there
+// where the slanted roofs of a level cover it, without what stands out past the walls, in cells
+export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => s.slope && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
+// a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face. high: { top, under }, the ceiling in inches and what the slanted roofs cover
+export function dress(m, geo, fp, high = null) {
+  const W = [...dressed(geo, (k) => isHue(k?.inside)), ...framesOf(geo)], all = (geo.solids || []).filter((b) => b.body && b.foot && b.z), R = (geo.niches || []).filter((b) => b.body && b.foot && b.z), S = [...all, ...R].some((b) => b.look) || (W.length && R.length) ? all : []; if (!W.length && !S.length && !R.some((b) => b.look)) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W.filter((q) => !q.glass)); if (high?.under.length) m = cutAtHeight(m, high.top); const N = normals(m), by = new Map(), holes = holesIn(W.filter((q) => !q.glass), fp);
   // a face of a body that stands on a wall: a hair's breadth behind it one is inside that body
   const worn = (T, n) => { const c = [0, 1, 2].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 - n[k] * 0.12), at = (L, c) => { const on = L.filter((b) => c[2] > b.z[0] - 1e-3 && c[2] < b.z[1] + 1e-3 && isIn([c[0] / CELL_IN, c[1] / CELL_IN], b.foot)); return on.find((b) => b.form.o.held) || on.find((b) => b.look) || on[0]; }, b = at(S, c);      // a shelf in a niche of a panel is within the outline of that panel too
     if (!R.length || b?.form.o.held) return b?.look || null;
     // and a hair's breadth before it one is in a niche: that wears its own, else that of the panel it is cut in, else that of its wall
     const q = at(R, c.map((v, k) => v + n[k] * 0.24)); if (!q || q.look || b?.look) return (q || b)?.look || b?.look || null; const w = geo.walls.get(q.wall)?.w?.look, sd = q.form.o.side === -1 ? -1 : 1; if (b || !w) return null; const room = isIn([q.mid[0] + q.n[0] * sd * 0.6, q.mid[1] + q.n[1] * sd * 0.6], fp); return room ? (isHue(w.inside) ? { face: 'plain', color: w.inside, course: 0 } : null) : okLook(w) ? { face: 'plain', color: w.color, course: 0 } : null; };
   m.t.forEach((T, i) => {
-    const n = N[i]; let look = holes.length && n ? holes.find((h) => h.on(T.map((k) => m.v[k])))?.look || null : null; if (!look && n && (S.length || R.length)) look = worn(T, n); if (!look && n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const room = isIn([c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], fp); for (const { P, t, look: q, glass } of W) { if (!glass && !(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = glass ? q : room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
+    const n = N[i]; let look = holes.length && n ? holes.find((h) => h.on(T.map((k) => m.v[k])))?.look || null : null; if (!look && n && (S.length || R.length)) look = worn(T, n); if (!look && n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const up = high?.under.length && Math.min(...T.map((k) => m.v[k][2])) > high.top - 0.01, by1 = [c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], room = isIn(by1, fp) && !(up && !high.under.some((r) => isIn(by1, [r]))); for (const { g, P, t, look: q, glass } of W) { if (up && high.on?.length && !high.on.includes(g.w.id)) continue; if (!glass && !(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = glass ? q : room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
       if (!look && !room) { const e = W.find(({ P, t, look: q, glass }) => (glass || okLook(q)) && [[P[0], P[1]], [P.at(-1), P.at(-2)]].some(([p, q]) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, u = [(p[0] - q[0]) / l, (p[1] - q[1]) / l]; return n[0] * u[0] + n[1] * u[1] > 0.99 && Math.abs((c[0] - p[0]) * u[0] + (c[1] - p[1]) * u[1]) < 0.1 && Math.hypot(c[0] - p[0], c[1] - p[1]) < t / 2; })); if (e) look = e.look; } }
     // its top and its foot (not the sill or the head of an opening) are the wall's own too: the top of a garden wall, and of one the next storey stands on
     if (!look && n && Math.abs(n[2]) > 0.99) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const z = m.v[T[0]][2]; for (const { g, P, t, look: q, glass } of W) if (glass || okLook(q)) { const d = across(P, c, t); if (d != null && Math.abs(d) < t / 2 + 0.02 && !edgeOf(g, c, z)) { look = glass ? q : { face: 'plain', color: q.color, course: 0 }; break; } } }

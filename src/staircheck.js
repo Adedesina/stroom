@@ -12,7 +12,7 @@ const mids = (f) => Array.from({ length: Math.max(0, f.n - 1) }, (_, j) => (f.n 
 // every step and landing as a place in the plan with the heights it is solid between
 export function bodies(pl) {
   const lay = pl.build && !pl.say ? layoutOf(pl) : null, out = [];
-  for (const x of pl.steps) { const f = lay?.flights.find((q) => x.i > q.i0 && x.i <= q.i0 + q.n), t = f && f.ts[x.i - f.i0 - 1]; out.push({ poly: x.poly, hi: x.top, lo: f ? Math.min(f.under(t), f.under(t + f.T)) : pl.soffit && pl.body !== 'blocks' ? Math.max(0, x.top - pl.soffit) : 0 }); }
+  for (const x of pl.steps) { const f = lay?.flights.find((q) => x.i > q.i0 && x.i <= q.i0 + q.n), t = f && f.ts[x.i - f.i0 - 1]; out.push({ poly: x.poly, hi: x.top, lo: f ? Math.min(f.under(t), f.under(Math.min(t + f.T, f.L + f.e - 1e-3))) : pl.soffit && pl.body !== 'blocks' ? Math.max(0, x.top - pl.soffit) : 0 }); }
   for (const l of pl.landings) { const q = lay?.lands.find((z) => z.l === l); out.push({ poly: l.poly, hi: l.top, lo: q ? q.level : pl.soffit && pl.body !== 'blocks' ? Math.max(0, l.top - pl.soffit) : 0 }); }
   return out;
 }

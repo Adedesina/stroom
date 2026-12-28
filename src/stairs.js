@@ -12,6 +12,7 @@
 // riser lands on the floor above). L and U split the risers into two flights with a square landing between.
 // The opening in the slab above is the stair's whole outline (the stairwell), so the headroom over every tread is the
 // full height of the level above it.
+import { common } from './overlap.js';
 import { RULES } from './rules.js';
 import { intersect, ringArea, union } from './walls.js';
 import { liftPlan } from './lifts.js';
@@ -106,9 +107,9 @@ export function stairPlan(st, rise, slab = RULES.slabDepth.value, opts = {}) {
 // how much of a set of rings a polygon covers (sq cells): walls over the stair, the landings, the opening
 const boxR = (r) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; };
 const near = (rings, poly) => { const p = boxR(poly); return rings.filter((r) => { const q = boxR(r); return q[0] < p[2] && p[0] < q[2] && q[1] < p[3] && p[1] < q[3]; }); };
-export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
+export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? common(rings, poly).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
 // how far a polygon reaches into a set of rings (cells): the narrow side of the widest piece they share, so a sliver along an edge counts as its thickness
-export const overlapDepth = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => { const b = boxR(r); return Math.abs(ringArea(r)) > 1e-9 ? Math.max(a, Math.min(b[2] - b[0], b[3] - b[1])) : a; }, 0) : 0);
+export const overlapDepth = (all, poly, rings = near(all, poly)) => (rings.length ? common(rings, poly).reduce((a, r) => { const b = boxR(r); return Math.abs(ringArea(r)) > 1e-9 ? Math.max(a, Math.min(b[2] - b[0], b[3] - b[1])) : a; }, 0) : 0);
 
 // a short description for the inspector and the label: "16 risers of 7½ in, 15 treads of 11 in"
 export function stairSummary(pl) {
@@ -148,7 +149,7 @@ function unbroken(counts, steps) {
 // nothing drifts apart. A landing is the smallest shape that joins the end of one run to the start of the next: where the
 // way turns it also reaches a stair's width past the end, so an L or a U landing is square to the runs.
 export const MATS = { concrete: 'Concrete', wood: 'Wood', steel: 'Steel', stone: 'Stone' }, RAIL_MATS = { steel: 'Steel', wood: 'Wood' };
-export const BODIES = { solid: 'Solid', beam: 'On a beam', blocks: 'Blocks' }, RAIL_KINDS = { posts: 'Posts', glass: 'Glass', solid: 'Solid side', slats: 'Slats' };
+export const BODIES = { solid: 'Solid', beam: 'On a beam', blocks: 'Blocks' }, RAIL_KINDS = { posts: 'Posts', bars: 'Bars', glass: 'Glass', solid: 'Solid side', slats: 'Slats' };
 export const runsDefaults = () => ({ mat: 'concrete', body: 'solid', rail: { l: true, r: true, h: 36, mat: 'steel', kind: 'posts' } });
 // how many risers each run gets: the drawn counts, the last one taking the rest (at least 2 per run)
 export function fitRuns(counts, N) {
@@ -282,7 +283,8 @@ function finished(pl, st, slab) {
   const big = (R) => R.filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a)), all = outsideOf(pl), o = big(all); if (o.length) { pl.outline = o[0]; pl.wells = o; pl.pieces = o.length; }
   const z = lay.flights[lay.flights.length - 1], t = z.L + z.e, a = z.edge[0](t), b = z.edge[1](t), d = z.way(t), D = RULES.stairLanding.value / CELL; pl.arrive = { a, b, dir: d, mid: z.at(t) }; pl.top = [a, b, [b[0] + d[0] * D, b[1] + d[1] * D], [a[0] + d[0] * D, a[1] + d[1] * D]];
   // a stair that goes all the way round comes up over its own foot. There the floor stays wherever a person below has the headroom under it: it is what one steps off on. (It opens as far before the first step without as a nosing stands out)
-  if (o.length && onto(pl, o)) {
+  // over: the same, asked for: the floor above goes on over the first steps, so there can be a room over them
+  if (o.length && (st.over || onto(pl, o))) {
     const low = [...pl.steps, ...pl.landings].filter((x) => pl.rise - slab - x.top < RULES.stairHead.value).sort((p, q) => p.top - q.top)[0], fl = low && lay.flights.find((f) => (low.i ? low.i > f.i0 && low.i <= f.i0 + f.n : f.land === low)), t = fl && Math.max(0, (low.i ? fl.ts[low.i - fl.i0 - 1] : fl.L) - ((st.build.finish?.nose ?? 1) + 0.25) / CELL);
     if (fl && (fl.k || t)) { const w = big(outsideOf(pl, 0, { run: fl.k, t })); if (w.length && onto(pl, w, [0.05, 0.15, 0.3]) < 0.3) { pl.wells = w; pl.from = { run: fl.k, t }; } }
     if (onto(pl, pl.wells, [0.05, 0.15, 0.3]) >= 0.3) pl.noFloor = true;      // staircheck.js says it
@@ -342,14 +344,14 @@ export function railMesh(r, size = 1.5) {
   } };
   if (kind === 'glass') { along(0.5, 3, r.h - 2, 'glass'); along(2, r.h - 1, r.h + 1, 'rail'); return out; }
   if (kind === 'solid') { along(3, 0, r.h - 1, 'panel', true); along(3.5, r.h - 1, r.h + 1, 'rail'); return out; }   // a cap rail along its top, of the railing's material
-  if (kind === 'slats') {
-    along(2.5, r.h - 0.75, r.h + 0.75, 'rail'); const se = 0.75 / CELL;
+  if (kind === 'slats' || kind === 'bars') {      // bars: thin ones from a lower rail to the handrail, closer than 4 in
+    const bars = kind === 'bars'; along(bars ? 2 : 2.5, r.h - 0.75, r.h + 0.75, 'rail'); if (bars) along(1, 3, 4, 'rail'); const se = (bars ? 0.3125 : 0.75) / CELL;
     let acc = 0; for (let i = 1; i < r.pts.length; i++) { const A = r.pts[i - 1], B = r.pts[i], L = Math.hypot(B[0] - A[0], B[1] - A[1]) * CELL; let t = acc === 0 && i === 1 ? 0 : 4 - acc;
-      for (; t <= L + 1e-9; t += 4) { const k = L ? t / L : 0, x = A[0] + (B[0] - A[0]) * k, y = A[1] + (B[1] - A[1]) * k, z = A[2] + (B[2] - A[2]) * k; const v = [[x - se, y - se], [x + se, y - se], [x + se, y + se], [x - se, y + se]]; out.push(solidOf({ v: [...v.map((p) => [...p, Math.max(0, z - r.low)]), ...v.map((p) => [...p, z + r.h - 0.75])], t: BOX_T, part: 'slat' })); }
+      for (; t <= L + 1e-9; t += 4) { const k = L ? t / L : 0, x = A[0] + (B[0] - A[0]) * k, y = A[1] + (B[1] - A[1]) * k, z = A[2] + (B[2] - A[2]) * k; const v = [[x - se, y - se], [x + se, y - se], [x + se, y + se], [x - se, y + se]]; out.push(solidOf({ v: [...v.map((p) => [...p, bars ? z + 3.5 : Math.max(0, z - r.low)]), ...v.map((p) => [...p, z + r.h - 0.75])], t: BOX_T, part: 'slat' })); }
       acc = (acc + L) % 4; }
-    return out;
+    if (!bars) return out;
   }
-  for (let i = 1; i < r.pts.length; i++) {   // the top rail, a square bar following the slope
+  if (kind !== 'bars') for (let i = 1; i < r.pts.length; i++) {   // the top rail, a square bar following the slope
     const A = r.pts[i - 1], B = r.pts[i], d = [B[0] - A[0], B[1] - A[1]], n = Math.hypot(...d); if (n < 1e-9) continue; const s = [-d[1] / n * e, d[0] / n * e];
     box([[A[0] - s[0], A[1] - s[1], A[2]], [B[0] - s[0], B[1] - s[1], B[2]], [B[0] + s[0], B[1] + s[1], B[2]], [A[0] + s[0], A[1] + s[1], A[2]]], r.h - ez, r.h + ez);
   }

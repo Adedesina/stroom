@@ -2,7 +2,7 @@
 <script type="module">
 import { goodOf, builtGood, meshOf, trianglesOf, MATS, seeThrough } from '../src/goods.js';
 import { goodPicture } from '../src/studio/goodpic.js';
-const q = new URLSearchParams(location.search), file = q.get('file') || 'living', L = (await import(`../src/goods/${file}.js`)).default, bad = [], ids = new Set(), KINDS = new Set(['Seating', 'Beds', 'Tables', 'Storage', 'Kitchen', 'Bath', 'Laundry', 'Lighting', 'Decor', 'On the table', 'Wall', 'Rugs', 'Plants in pots', 'Electronics', 'Kids', 'Office', 'Outdoor', 'Gym and play', 'Shop and restaurant', 'Health', 'Pets']), pages = [];
+const q = new URLSearchParams(location.search), file = q.get('file') || 'living', L = (await import(`../src/goods/${file}.js`)).default, bad = [], ids = new Set(), KINDS = new Set(['Seating', 'Beds', 'Tables', 'Storage', 'Kitchen', 'Bath', 'Laundry', 'Lighting', 'Switches', 'Decor', 'On the table', 'Wall', 'Rugs', 'Plants in pots', 'Electronics', 'Kids', 'Office', 'Outdoor', 'Gym and play', 'Shop and restaurant', 'Health', 'Pets']), pages = [];
 for (const f of L) {
   const say = (t) => bad.push(`${f.id}: ${t}`); if (!/^[a-z][a-z0-9_]+$/.test(f.id || '')) say('id: small letters, digits and _'); if (ids.has(f.id)) say('id used twice'); ids.add(f.id); if (goodOf(f.id) !== f) say('not registered, or its id is used in another file');
   if (!f.n || !f.sizes?.length || !f.make || !f.colors) { say('n, sizes, colors and make are needed'); continue; } if (!KINDS.has(f.kind)) say(`kind "${f.kind}" is not one of the kinds`); if (!f.rooms) say('rooms missing'); if (!['floor', 'top', 'any', 'wall', 'ceiling'].includes(f.sits || 'floor')) say('sits'); if (f.sits === 'wall' && f.z == null) say('sits on a wall: z missing');

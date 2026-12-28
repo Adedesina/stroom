@@ -4,10 +4,14 @@
 //   shut   it stands in its frame, flush with the side it opens to
 //   open   square to the wall, where the plan draws it: used when the walls are cut open at 4 ft, so that the rooms still read as joined
 // Pieces are { id, m, ring: four plan corners in cells, z0, z1 in inches, bare?, lines? }, the shape closets have too (casework.js):
+// A piece of a door with a curved top also has mesh: the solid itself, in the plan's inches (ring, z0 and z1 are then the box round it)
 //   m = 'frame' | 'leaf' | 'glass' | 'metal'; bare = drawn without its edges; lines = the panels on its two faces, [[x, y, z], [x, y, z]]
 import { RULES, CELL_IN } from './rules.js';
 import { DOOR_H, CUT } from './prisms.js';
-import { designOf } from './joinery.js';
+import { designOf, archParts, solids } from './joinery.js';
+import { riseOf } from './profile.js';
+import { plate, mapped } from './loft.js';
+import { difference, intersect } from './walls.js';
 
 const mid = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
 
@@ -27,6 +31,8 @@ export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {})
   }
   const way = [o.tip[0] - o.hingeP[0], o.tip[1] - o.hingeP[1]], pair = o.twin, A = side(o.hingeP, pair ? pair.hingeP : o.otherP, way);
   if (A.L < 4 * f + 6) return out;
+  const H0 = o.head ?? DOOR_H * 12, round = o.shape && !o.how?.match(/^(slide|pocket|barn|fold)$/) ? riseOf({ width: A.L / CELL_IN, head: H0, shape: o.shape }) : 0;
+  if (round > 0.01 && top > H0 - round + 0.05) return arched(o, { A, B: pair && side(pair.hingeP, o.hingeP, way), H0, top, half, open, out });
   box(A, 'frame', 0, f, -half, half, 0, H); box(A, 'frame', A.L - f, A.L, -half, half, 0, H); if (!cut || top >= H) box(A, 'frame', f, A.L - f, -half, half, H - f, H);
   // where the leaf is that slides: from: its start along the opening, deep: the middle of it across the wall
   const how = o.how && o.how !== 'swing' ? o.how : null, leaf = (F, end, { from = f, deep = null, start = 0, bent = null, plain = false } = {}) => {      // end: how far from the hinge the leaf reaches
@@ -55,5 +61,19 @@ export function doorOf(o, g, { open = false, cut = false, clearIn = null } = {})
       if (how === 'fold') { const m = w / 2, c = Math.max(half - 1.2, 1), S = Math.sin(open ? 1.35 : 0), C = Math.cos(open ? 1.35 : 0); leaf(F, m + f, { plain: true, bent: (u, d) => F.at(f + 1 * S + u * C - (d - c) * S, c + u * S + (d - c) * C) }); leaf(F, m + f, { bent: (u, d) => F.at(f + 1 * S + m * C + u * C + (d - c) * S + 2 * S, c + (m - u) * S + (d - c) * C) }); } } return out;
   }
   if (pair) { leaf(A, A.L / 2); leaf(side(pair.hingeP, mid(o.hingeP, pair.hingeP), way), A.L / 2); } else leaf(A, A.L - f);
+  return out;
+}
+
+// a door with a curved top: its frame, its leaf or its pair, and what is on them
+function arched(o, { A, B, H0, top, half, open, out }) {
+  const R = RULES.doorLeaf, f = R.lining, t = R.value, Q = archParts({ L: A.L, head: H0, shape: o.shape, two: !!B, glazed: o.glazed, style: o.make?.style }), low = [[-1e4, -1e4], [1e4, -1e4], [1e4, top], [-1e4, top]], d1 = Math.max(half - 0.25, t / 2), d0 = d1 - t, dm = (d0 + d1) / 2;
+  const put = (at, m, rings, a, b, x = {}) => { for (const r of solids(intersect(rings, [low]))) { const p = plate(r.outer, r.holes, a, b); if (p.say) continue; const U = r.outer.map((q) => q[0]), Z = r.outer.map((q) => q[1]), u0 = Math.min(...U), u1 = Math.max(...U); out.push({ id: o.id, m, mesh: mapped(p, ([u, d, z]) => { const q = at(u, d); return [q[0] * CELL_IN, q[1] * CELL_IN, z]; }), ring: [at(u0, a), at(u1, a), at(u1, b), at(u0, b)], z0: Math.min(...Z), z1: Math.max(...Z), ...(o.look?.color && m === 'leaf' ? { color: o.look.color } : {}), ...x }); x = { ...x, lines: undefined }; } };
+  put(A.at, 'frame', Q.frame, -half, half);
+  for (const F of B ? [A, B] : [A]) {
+    const at = open ? (u, d) => F.at(f + (d1 - d), u - f) : F.at, lines = [], end = f + Q.w, k = R.handle; for (const P of [...Q.panels, ...Q.panes]) for (const r of intersect(P, [low])) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; if (p[1] > top - 1e-6 && q[1] > top - 1e-6) return; for (const d of [d0 - 0.06, d1 + 0.06]) lines.push([[...at(p[0], d), p[1]], [...at(q[0], d), q[1]]]); });
+    put(at, 'leaf', Q.panes.length ? difference(Q.body, Q.panes.flat()) : Q.body, d0, d1, { lines }); for (const P of Q.panes) put(at, 'glass', P, dm - 0.25, dm + 0.25, { bare: true });
+    const box = (u0, u1, a, b) => { if (k + 0.45 < top) out.push({ id: o.id, m: 'metal', ring: [at(u0, a), at(u1, a), at(u1, b), at(u0, b)], z0: k - 0.45, z1: k + 0.45, bare: true }); };
+    for (const [a, b, c] of [[d1, d1 + 1.6, d1 + 2.2], [d0, d0 - 1.6, d0 - 2.2]]) { box(end - 3.2, end - 2.3, Math.min(a, b), Math.max(a, b)); box(end - 7, end - 2.3, Math.min(b, c), Math.max(b, c)); }
+  }
   return out;
 }

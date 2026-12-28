@@ -15,9 +15,11 @@ const CELL_IN = 6;
 export const widthIn = (o) => o.width * CELL_IN;
 export const shaped = (o) => !!(o.shape && (o.shape.k === 'cut' || o.shape.k === 'free' || riseOf(o) > 0.01));
 // the rise it can really have: never more than the opening is high
-export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.rise, o.head - (o.sill || 0))) : 0; }
+// half: true instead of a rise: always a half circle, whatever width it gets (a door with a round top)
+export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.half ? widthIn(o) / 2 : o.shape.rise, o.head - (o.sill || 0))) : 0; }
 export const springOf = (o) => o.head - riseOf(o);
 export function nameOf(o) {
+  if (o.shape?.round) return 'Round window';
   if (o.shape?.k === 'free') return 'Own outline';
   const r = riseOf(o), h = widthIn(o) / 2; if (r < 0.01) return 'Flat head';
   return Math.abs(r - h) < 0.05 ? 'Semicircular arch' : r < h ? 'Segmental arch' : 'Elliptical arch';
@@ -34,6 +36,15 @@ export function outline(o) {
   const straight = zs - z0 > 1e-6; if (!straight) v.length = 0;      // springing from the floor itself: no jambs
   if (r <= h + 1e-6) return [...v, { p: [W, zs], mid: [h, o.head] }, { p: [0, zs] }];
   const n = 48; return [...v, ...Array.from({ length: n + 1 }, (_, i) => ({ p: [h + h * Math.cos((Math.PI * i) / n), zs + r * Math.sin((Math.PI * i) / n)], ...(i && i < n ? { soft: true } : {}) }))];      // soft: a point on a curve, not a corner
+}
+// A round window: an outline of two half circles that says it is round, so that it stays a circle. Its width is how far it is across.
+export const ROUND = { k: 'free', round: true, a: 1, v: [{ id: 'c1', p: [0, 0.5], mid: [0.5, 0] }, { id: 'c2', p: [1, 0.5], mid: [0.5, 1] }] };
+// after set was put on it: a new width goes both ways from its middle, a new sill or head moves it. All three given: they are meant
+export function keepRound(o, set, top = Infinity) {
+  if (!o.shape?.round) return o; const d = widthIn(o), has = (k) => set[k] != null, r = (n) => Math.round(n * 1e6) / 1e6;
+  if (has('sill') && !has('head')) o.head = o.sill + d; else if (has('head') && !has('sill')) o.sill = o.head - d; else { const m = (o.sill + o.head) / 2; o.sill = m - d / 2; o.head = m + d / 2; }
+  if (o.head > top) { o.sill -= o.head - top; o.head = top; }      // never out over the wall
+  if (o.sill < 0) { o.head -= o.sill; o.sill = 0; } o.sill = r(o.sill); o.head = r(o.head); return o;
 }
 // An outline ready for its corners to be moved: a curve kept as many points (half an ellipse) becomes a few true arcs, through the same points
 export function editable(v) {

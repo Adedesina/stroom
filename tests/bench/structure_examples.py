@@ -53,7 +53,7 @@ def _(a):
         beam(a, c(x, 3), c(x, 189)); a.drag(c(x, 189), c(x, 237)); R.fpage(a, 'Load'); a.p.locator('.tac-frame').get_by_role('radio', name='Balcony', exact=True).click(); a.w(200); typed(a, 'Floor strip' if a.p.locator('.tac').get_by_role('slider', name='Floor strip', exact=True).count() else 'Floor, found', "4'"); a.key('Escape')
     openings(a, 'Door', [c(96, 189)]); openings(a, 'Window', [c(144, 189)]); print('lintels', lintels(a)); a.p.click('#sLevel'); a.w(300); a.p.click('#mAddLevel'); a.w(800); R.away(a, 2)      # the level on top brings the outside walls and their windows along; a door out is put in
     openings(a, 'Door', [c(96, 189)])
-    a.tool('wall'); a.tile('Guard (low wall)'); a.p.mouse.move(720, 110)
+    a.tool('wall'); a.tile('Railing'); a.p.mouse.move(720, 110)
     for _ in range(20): a.p.mouse.wheel(0, 60) if a.ev('__rg.view.scale') > 11 else None; a.w(60)      # out, until the balcony is clear of the tray
     # a guard round the balcony, over the ends of the beams
     for q in ((18, 189), (18, 237), (222, 237), (222, 189)): a.click(*c(*q))

@@ -22,6 +22,8 @@ state.site.loads  = { snow?, wind?, open?: 'B' | 'C' | 'D', quake? }   on the lo
 sec  = { mat, grade, b, d, n? } wood · { mat: 'steel', grade, name } · { mat: 'concrete', grade, b, d, bars }
 out  = { k: 'wrap', t, mat } boards round it · { k: 'drawn', pts, mat } a drawn outline round it
 walls[id].bears = true: said to hold weight · false: said not to
+  suggested by src/holdfloor.js (Materials and cost, Foundation), never set without a tap. A wall that is said to hold carries the floor over it half way to the next that holds, each side;
+  joists lie the shorter way, so a piece of floor belongs to one pair of walls only. Over the top level it is a flat roof's load. Under a slanted roof nothing is added: that comes down by itself
 ```
 Places are in cells of 6 in, heights and sizes in inches. `on` is the column, wall or beam that an end follows. `over` is how far it runs on past that. `of` is the opening a lintel stands over.
 Edits are the ops `addMember`, `setMember`, `delMember` and `editWall { bears }`; moving, copying, mirroring, hiding, locking and undo are the ones every element has.

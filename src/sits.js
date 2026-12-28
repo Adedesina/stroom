@@ -19,7 +19,7 @@ const caseTops = (c) => (c.c.hide || c.Q.say ? [] : c.Q.built.map((r) => ({ id: 
 export const under = (tops, at, not = null) => tops.filter((t) => t.id !== not && inside(at, t.ring)).sort((a, b) => b.z - a.z);
 // gives every piece its height, p.z, and p.host, the id of what it stands on. Large ones first, so that a tray on a table can carry a cup. Returns all the tops
 export function seat(p, T, clear = 96) {
-  const s = (p.sits = sitsOf(p.f.sym)); p.z = 0; p.host = null; p.on = null; if (s === 'wall') p.z = p.f.z ?? goodOf(p.f.sym).z ?? 48; if (s === 'ceiling') p.z = Math.max(0, clear - p.def.h);
+  const s = (p.sits = sitsOf(p.f.sym)); p.z = 0; p.host = null; p.on = null; if (s === 'wall') p.z = p.f.z ?? goodOf(p.f.sym).z ?? 48; if (s === 'ceiling') p.z = Math.max(0, (typeof clear === 'function' ? clear(p) : clear) - p.def.h);      // clear: how high the ceiling is, or what says so for this piece (lighting/ceiling.js)
   if ((s === 'top' || s === 'any') && p.f.lv !== 'floor') { const L = under(T, middle(p), p.f.id), t = L[Math.min(p.f.lv || 0, L.length - 1)]; if (t) { p.z = t.z; p.host = t.id; p.on = t.name; } } return p;
 }
 export function seatAll(furn, cases = [], clear = 96) {

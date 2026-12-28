@@ -23,6 +23,8 @@ addEventListener('pointerdown', (e) => { finger.on = e.pointerType === 'touch'; 
   addEventListener('dblclick', (e) => { if (!finger.on || !pair) return; if (said === pair) { e.stopImmediatePropagation(); e.preventDefault(); } said = pair; }, true);
 }
 
+// a pinch on a trackpad comes as a wheel with Control. Over the drawing it zooms the drawing; over a card or a bar the browser would blow up the whole page and push the tools off the screen. A page that is blown up already may go back
+window.addEventListener('wheel', (e) => { if (e.ctrlKey && (globalThis.visualViewport?.scale ?? 1) < 1.01) e.preventDefault(); }, { capture: true, passive: false });
 // a finger that stays where it is; whoever asked calls the answer off when it moves
 export function held(f) { const t = setTimeout(f, HOLD); return () => clearTimeout(t); }
 

@@ -15,6 +15,7 @@ import SLEEP from './goods/sleep.js';
 import WET from './goods/wet.js';
 import SMALL from './goods/small.js';
 import PUBLIC from './goods/public.js';
+import LIGHTS from './goods/lights.js';
 
 // the materials: name, color, and glass where one looks through
 export const MATS = {
@@ -31,25 +32,31 @@ export const colorOf = (m) => MATS[m] || (/^#[0-9a-f]{6}$/i.test(m || '') ? m : 
 const TAU = Math.PI * 2, ringAt = (R, z) => R.map(([x, y]) => [x, y, z]);
 function rounded(x0, y0, x1, y1, r) {
   const q = Math.max(0, Math.min(r, (x1 - x0) / 2, (y1 - y0) / 2)); if (q < 0.05) return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]];
-  const n = 2, out = []; for (const [cx, cy, a] of [[x0 + q, y0 + q, Math.PI], [x1 - q, y0 + q, 1.5 * Math.PI], [x1 - q, y1 - q, 0], [x0 + q, y1 - q, Math.PI / 2]]) for (let i = 0; i <= n; i++) { const b = a + (i / n) * (Math.PI / 2); out.push([cx + q * Math.cos(b), cy + q * Math.sin(b)]); } return out;
+  const n = 4, out = []; for (const [cx, cy, a] of [[x0 + q, y0 + q, Math.PI], [x1 - q, y0 + q, 1.5 * Math.PI], [x1 - q, y1 - q, 0], [x0 + q, y1 - q, Math.PI / 2]]) for (let i = 0; i <= n; i++) { const b = a + (i / n) * (Math.PI / 2); out.push([cx + q * Math.cos(b), cy + q * Math.sin(b)]); } return out;
 }
 const circle = (u, v, r, n, ry = r) => Array.from({ length: n }, (_, i) => [u + r * Math.cos((i / n) * TAU), v + ry * Math.sin((i / n) * TAU)]);
+// how many sides something round gets: a few where it was meant to have few, more the larger it is
+const fine = (n, r) => (n < 8 ? n : Math.max(n, Math.min(48, Math.round((10 + r * 2) / 4) * 4)));
 function hull(P) { const Q = [...P].sort((a, b) => a[0] - b[0] || a[1] - b[1]), half = (L) => { const h = []; for (const p of L) { while (h.length > 1 && (h.at(-1)[0] - h.at(-2)[0]) * (p[1] - h.at(-2)[1]) - (h.at(-1)[1] - h.at(-2)[1]) * (p[0] - h.at(-2)[0]) <= 1e-9) h.pop(); h.push(p); } h.pop(); return h; }; return [...half(Q), ...half(Q.reverse())]; }
 
 export class Build {
   constructor(w, d, h) { Object.assign(this, { w, d, h, parts: [], tops: [], lines: [] }); }
-  #add(slot, rings, outline = null, flat = null) { const z = rings.flat().map((p) => p[2]); this.parts.push({ slot, rings, flat, outline: outline || hull(rings.flat().map((p) => [p[0], p[1]])), z0: Math.min(...z), z1: Math.max(...z) }); return this; }
+  #add(slot, rings, outline = null, flat = null, loop = false) { const z = rings.flat().map((p) => p[2]); this.parts.push({ slot, rings, flat, ...(loop ? { loop } : {}), outline: outline || hull(rings.flat().map((p) => [p[0], p[1]])), z0: Math.min(...z), z1: Math.max(...z) }); return this; }
   // an upright block between two corners. r: rounded corners seen from above. soft: its edges over and under are rounded too, as of a cushion
   box(slot, u0, v0, z0, u1, v1, z1, { r = 0, soft = 0 } = {}) {
     const e = Math.min(soft, (z1 - z0) / 2 - 0.01, (u1 - u0) / 2 - 0.01, (v1 - v0) / 2 - 0.01), R = (k) => rounded(u0 + k, v0 + k, u1 - k, v1 - k, Math.max(r, e) - k * 0.5);
     return e > 0.05 ? this.#add(slot, [ringAt(R(e * 0.8), z0), ringAt(R(0), z0 + e), ringAt(R(0), z1 - e), ringAt(R(e * 0.8), z1)].map((q, i, L) => (q.length === L[0].length ? q : ringAt(rounded(u0, v0, u1, v1, e), q[0][2]))), R(0)) : this.#add(slot, [ringAt(R(0), z0), ringAt(R(0), z1)], R(0));
   }
   // a post, or a cone where r2 (at its top) is another
-  cyl(slot, u, v, z0, z1, r, r2 = r, n = 12) { return this.#add(slot, [ringAt(circle(u, v, r, n), z0), ringAt(circle(u, v, r2, n), z1)], circle(u, v, Math.max(r, r2), n)); }
+  cyl(slot, u, v, z0, z1, r, r2 = r, n = 12) { n = fine(n, Math.max(r, r2)); return this.#add(slot, [ringAt(circle(u, v, r, n), z0), ringAt(circle(u, v, r2, n), z1)], circle(u, v, Math.max(r, r2), n)); }
   // turned round an upright line: [[radius, height], ...] from below to above. sq: how deep for its width (1 round)
-  turn(slot, u, v, profile, { n = 14, sq = 1 } = {}) { const P = profile.map(([r, z]) => [Math.max(r, 0.02), z]), m = Math.max(...P.map((p) => p[0])); return this.#add(slot, P.map(([r, z]) => ringAt(circle(u, v, r, n, r * sq), z)), circle(u, v, m, n, m * sq)); }
+  turn(slot, u, v, profile, { n = 14, sq = 1 } = {}) { const P = profile.map(([r, z]) => [Math.max(r, 0.02), z]), m = Math.max(...P.map((p) => p[0])); n = fine(n, m); return this.#add(slot, P.map(([r, z]) => ringAt(circle(u, v, r, n, r * sq), z)), circle(u, v, m, n, m * sq)); }
   // any outline seen from above, [[u, v], ...], between two heights
   slab(slot, ring, z0, z1) { return this.#add(slot, [ringAt(ring, z0), ringAt(ring, z1)], ring, true); }
+  // rings of as many points each, one after the other from its underside, over its rim and down to what lies inside: a tub, a bowl. rim: how the plan draws it
+  loft(slot, rings, rim = null) { return this.#add(slot, rings, rim); }
+  // the same with nothing in the middle: the last ring meets the first again
+  hoop(slot, rings, rim = null) { return this.#add(slot, rings, rim, null, true); }
   // any outline seen from the front, [[u, z], ...], between two depths: a headboard, a frame, a leaf-shaped panel
   panel(slot, ring, v0, v1) { return this.#add(slot, [ring.map(([u, z]) => [u, v0, z]), ring.map(([u, z]) => [u, v1, z])], null, 'uz'); }
   // any outline seen from the side, [[v, z], ...], between two u: the side of a chair, a ramp, a sloping back
@@ -70,7 +77,7 @@ export class Build {
   line(pts, closed = false) { this.lines.push({ p: pts, c: closed }); return this; }
 }
 
-export const GOODS = [...LIVING, ...SLEEP, ...WET, ...SMALL, ...PUBLIC];
+export const GOODS = [...LIVING, ...SLEEP, ...WET, ...SMALL, ...PUBLIC, ...LIGHTS];
 const BY = new Map(GOODS.map((g) => [g.id, g])), MEMO = new Map(), empty = { parts: [], tops: [], lines: [], w: 1, d: 1, h: 1 };
 export const goodOf = (id) => BY.get(id) || null;
 export const sitsOf = (id) => BY.get(id)?.sits || 'floor';
@@ -88,10 +95,17 @@ const meshes = new WeakMap();
 export function meshOf(q) {
   const had = meshes.get(q); if (had) return had; const R = q.rings, n = R[0].length, v = R.flat(), t = [];
   for (let i = 1; i < R.length; i++) for (let j = 0; j < n; j++) { const a = (i - 1) * n + j, b = (i - 1) * n + ((j + 1) % n), c = i * n + j, e = i * n + ((j + 1) % n); t.push([a, b, e], [a, e, c]); }
+  if (q.loop) for (let j = 0, i = R.length - 1; j < n; j++) { const a = i * n + j, b = i * n + ((j + 1) % n), c = j, e = (j + 1) % n; t.push([a, b, e], [a, e, c]); }
   const on = q.flat === 'uz' ? [0, 2] : q.flat === 'vz' ? [1, 2] : [0, 1], fan = () => Array.from({ length: n - 2 }, (_, i) => [0, i + 1, i + 2]), cap = q.flat && n > 4 ? capOf(R[0].map((p) => [p[on[0]], p[on[1]]])) || fan() : fan(), last = (R.length - 1) * n;
-  for (const [a, b, c] of cap) t.push([a, c, b], [last + a, last + b, last + c]);
+  if (!q.loop) for (const [a, b, c] of cap) t.push([a, c, b], [last + a, last + b, last + c]);
   let s = 0; for (const [a, b, c] of t) { const [p, r, u] = [v[a], v[b], v[c]]; s += p[0] * (r[1] * u[2] - r[2] * u[1]) - p[1] * (r[0] * u[2] - r[2] * u[0]) + p[2] * (r[0] * u[1] - r[1] * u[0]); }
   const m = { v, t: s < 0 ? t.map(([a, b, c]) => [a, c, b]) : t }; meshes.set(q, m); return m;
+}
+// the direction of its surface at each corner of each triangle, so that round things look round: faces that meet at less than 47 degrees are one surface. [[n, n, n], ...]
+const smooth = new WeakMap();
+export function normalsOf(m) {
+  const had = smooth.get(m); if (had) return had; const { v, t } = m, at = v.map(() => []), N = t.map(([a, b, c], f) => { const u = v[b].map((x, i) => x - v[a][i]), w = v[c].map((x, i) => x - v[a][i]), n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); if (l > 1e-9) for (const i of [a, b, c]) at[i].push(f); return { n: l > 1e-9 ? n.map((x) => x / l) : null, l }; });
+  const out = t.map((T, f) => T.map((i) => { const k = N[f].n; if (!k) return [0, 0, 1]; const s = [0, 0, 0]; for (const g of at[i]) { const q = N[g].n; if (q[0] * k[0] + q[1] * k[1] + q[2] * k[2] > 0.68) for (let j = 0; j < 3; j++) s[j] += q[j] * N[g].l; } const l = Math.hypot(...s) || 1; return s.map((x) => x / l); })); smooth.set(m, out); return out;
 }
 // the triangles of an outline that may turn inward: ear by ear
 function capOf(P) {

@@ -7,6 +7,7 @@
 // Every test builds a state from ops, solves it with the real engine (walls.js through analyze), and checks the
 // evaluated geometry with exact numbers: no overlap between walls, the junction outline, where trimmed ends land,
 // and that the 3D solids are the plan outlines extruded. Pictures are rendered with the app's own renderer.
+import { ROUND, keepRound, outline, facets, nameOf, riseOf } from './src/profile.js';
 import { OPEN_SITE, TEST_SHELL, baseState, applyOp, cloneState } from './src/model.js';
 import { analyze } from './src/analyze.js';
 import { draw } from './src/render.js';
@@ -16,7 +17,7 @@ import { doorPieces } from './src/doors.js';
 import { partsOf as levelParts, project } from './src/built.js';
 import * as THREE from './vendor/three.module.js';
 import * as hist from './src/history.js';
-import { frame, placeOn, JAMB, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit } from './src/openings.js';
+import { frame, placeOn, stretchTo, JAMB, tangentBulge, tangentOptions, travelAt, filletOps, filletLimit } from './src/openings.js';
 
 const out = document.getElementById('out'); let fails = 0, passes = 0; const results = {};
 let cur = '';
@@ -276,6 +277,8 @@ sec('W17', 'curved and angled walls close rooms; their doors connect them');
 // ---------- W18 placing and dragging openings ----------
 sec('W18', 'openings slide along their wall, snap, keep clear of joined walls and each other');
 { const s = build([W('h', 10, 20, 50, 20), W('t', 30, 20, 30, 40), W('l', 10, 15, 10, 20)]);
+  { const q = cloneState(s); applyOp(q, { t: 'addDoor', id: 'dd', wall: 'h', s: 6, width: 5, swing: 1, hinge: 0 }); const r = stretchTo(q, 'dd', 1, 14), l = stretchTo(q, 'dd', 0, 4), wide = stretchTo(q, 'dd', 1, 90), thin = stretchTo(q, 'dd', 1, 6.2, { min: 3 });
+    ok('a side of a door pulled: it is wider, and its other side stays', near(r.s, 6, 1e-9) && near(r.width, 8, 1e-6) && near(l.s + l.width, 11, 1e-9) && near(l.width, 7, 1e-6)); ok('it stops 2 in short of the tee', near(wide.s + wide.width, 20 - t4 - JAMB, 1e-9)); ok('and at its least width', near(thin.width, 3, 1e-9)); }
   const pl = placeOn(s, 'h', 15, 5, {});
   ok('placed by its middle, on the free stretch before the tee', pl && pl.s + 5 <= 30 - t4 - JAMB + 1e-9 && pl.s >= t4 + JAMB - 1e-9);
   ok('measured from the face: the dimensions add up to the stretch', near(pl.dims[0] + 5 + pl.dims[1], pl.b - pl.a, 1e-9) && near(pl.a, t4, 1e-9) && near(pl.b, 20 - t4, 1e-9));
@@ -400,6 +403,17 @@ sec('PERF', 'fast enough to solve on every drag frame');
   const s2 = build(ops); const t0 = performance.now(); const g2 = analyze(s2).geo; const ms2 = performance.now() - t0;
   ok('16 walls, 64 crossings: solved', ms2 < 120, `${ms2.toFixed(0)} ms, ${g2.joins.length} joins`); common(g2, 'grid of 16'); }
 
+// ---------- W27 a round window ----------
+sec('W27', 'a round window: a true circle that stays one');
+{ const mk = (...more) => build([W('w', 10, 40, 50, 40), { t: 'addWin', id: 'n', wall: 'w', s: 15, width: 6, sill: 42, head: 78, shape: ROUND }, ...more]), at = (s) => [s.wins.n.width * 6, s.wins.n.sill, s.wins.n.head].map((v) => Math.round(v * 100) / 100).join(), set = (q) => ({ t: 'setWin', id: 'n', set: q });
+  const v = facets(outline(mk().wins.n), 0.001); ok('every point of it lies 18 in from its middle', v.length > 20 && v.every(([x, z]) => near(Math.hypot(x - 18, z - 60), 18, 0.01)));
+  ok('typed wider, it grows from its middle', at(mk(set({ width: 8 }))) === '48,36,84'); ok('a new sill moves it', at(mk(set({ sill: 50 }))) === '36,50,86'); ok('a new head moves it', at(mk(set({ head: 90 }))) === '36,54,90'); ok('it never goes under the floor', at(mk(set({ width: 24 }))) === '144,0,144');
+  { const q = keepRound({ width: 8, sill: 60, head: 90, shape: ROUND }, { sill: 80 }, 108); ok('and never out over the top of its wall', q.sill === 60 && q.head === 108); }
+  ok('put in with sizes that are not round, it is made round', at(build([W('w', 10, 40, 50, 40), { t: 'addWin', id: 'n', wall: 'w', s: 15, width: 6, sill: 30, head: 84, shape: ROUND }])) === '36,39,75');
+  ok('turned into a round one, and back to square', at(mk(set({ shape: null }), set({ sill: 30, head: 84 }), set({ shape: ROUND }))) === '36,39,75' && !mk(set({ shape: null })).wins.n.shape);
+  const solid = 20 * (4.5 / 12) * 8, g = geoOf(mk()), hole = Math.PI * 1.5 * 1.5 * (4.5 / 12), got = solid - wallPrisms(g).filter((p) => p.id === 'w' && !['glass', 'frame'].includes(p.part)).reduce((a, p) => a + prismGeometry(p).reduce((b, x) => b + meshVolume(x), 0), 0); ok('in 3D the wall loses that circle', Math.abs(got - hole) / hole < 0.03, `${got.toFixed(3)} of ${hole.toFixed(3)} cu ft`);
+  ok('its name says so', nameOf(mk().wins.n) === 'Round window'); }
+
 // ---------- picture sheet ----------
 { const CW = 300, CH = 240, cols = 4, rows = Math.ceil(sheet.length / cols);
   const outC = document.createElement('canvas'); outC.width = CW * cols; outC.height = (CH + 28) * rows;
@@ -436,6 +450,29 @@ sec('W26', 'doors are there in 3D: a frame, a leaf and a handle');
   ok('in a wall 5 ft high it is no higher than the wall', box(go({}, [{ t: 'editWall', id: 's', set: { height: 60 } }]).P).z1 === 60);
   const v = go({}, [{ t: 'delDoor', id: 'd' }, W('arc', 5, 10, 25, 10, { bulge: 4, thick: 6 }), { t: 'addDoor', id: 'k', wall: 'arc', s: 8, width: 6 }]); { const L = of(v.P, 'leaf'), F = box(of(v.P, 'frame')), g = v.A.doors[0], m = L.length ? L[0].ring.reduce((q, p) => [q[0] + p[0] / 4, q[1] + p[1] / 4], [0, 0]) : [99, 99]; ok('in a curved wall it stands straight from jamb to jamb', L.length === 1 && Math.hypot(m[0] - (g.hingeP[0] + g.otherP[0]) / 2, m[1] - (g.hingeP[1] + g.otherP[1]) / 2) < 0.6, JSON.stringify(m)); void F; }
   const plain = go({ make: { trim: false, lintel: false } }), E = project(levelParts(plain.A, { clearIn: 96 }).filter((p) => p.mat === 'frame'), { o: [0, 600, 0], r: [1, 0, 0], u: [0, 0, 1], d: [0, -1, 0] }, { cut: false }), ex = E.lines.flatMap((q) => [q.a[0], q.b[0]]), ez = E.lines.flatMap((q) => [q.a[1], q.b[1]]); ok('an elevation shows it, 36 in wide and 80 in high', E.lines.length > 4 && near(Math.max(...ex) - Math.min(...ex), 36, 0.05) && near(Math.max(...ez), 80, 0.05), `${E.lines.length} lines`); }
+
+sec('W27', 'a round top on a door, a copy of a door, and smooth furniture');
+{ const { archDoor, doorTopOp } = await import('./src/joinery.js'), { openingCopyOp } = await import('./src/edit.js'), { goodOf, builtGood, meshOf, normalsOf } = await import('./src/goods.js');
+  const go = (d = {}, more = []) => { const s = baseState(OPEN_SITE); [W('n', 0, 0, 40, 0, { thick: 6 }), W('e', 40, 0, 40, 30, { thick: 6 }), W('s', 40, 30, 0, 30, { thick: 6 }), W('w', 0, 30, 0, 0, { thick: 6 }), { t: 'addDoor', id: 'd', wall: 's', s: 12, width: 6, head: 90, ...d }, ...more].forEach((o) => applyOp(s, structuredClone(o))); return s; };
+  const s = go(), op = doorTopOp(s.doors.d); applyOp(s, op); ok('its top is a half circle', archDoor(s.doors.d) && s.doors.d.shape.half === true); applyOp(s, { t: 'setDoor', id: 'd', set: { width: 7 } }); ok('and stays one when it is made wider', near(riseOf(s.doors.d), 21), `${riseOf(s.doors.d)}`);
+  const P = doorPieces(analyze(s).geo).filter((p) => p.mesh), top = Math.max(...P.flatMap((p) => p.mesh.v.map((v) => v[2]))); ok('the leaf and the frame are cut to it, no higher than its head', P.length > 1 && top <= 90 + 1e-6 && top > 88, `${P.length}, ${top}`);
+  const vol = (m) => m.t.reduce((q, [a, b, c]) => { const [x, y, z] = [m.v[a], m.v[b], m.v[c]]; return q + (x[0] * (y[1] * z[2] - y[2] * z[1]) - x[1] * (y[0] * z[2] - y[2] * z[0]) + x[2] * (y[0] * z[1] - y[1] * z[0])) / 6; }, 0), shut = (m) => { const E = new Map(); for (const [a, b, c] of m.t) for (const [i, j] of [[a, b], [b, c], [c, a]]) E.set(`${i},${j}`, (E.get(`${i},${j}`) || 0) + 1); return [...E].every(([k, n]) => { const [i, j] = k.split(','); return E.get(`${j},${i}`) === n; }); };
+  ok('flat again takes the curve off', (() => { const q = structuredClone(s); applyOp(q, doorTopOp(q.doors.d, 0)); return !q.doors.d.shape; })()); ok('a door with glass beside it says why not', !!doorTopOp({ id: 'x', width: 10, head: 90, make: { sides: [12, 0] } }).say); ok('one too low for the curve says so', !!doorTopOp({ id: 'x', width: 12, head: 80, make: {} }, 60).say || doorTopOp({ id: 'x', width: 12, head: 80, make: {} }, 60).set.shape.rise <= 56);
+  const c = structuredClone(s); applyOp(c, openingCopyOp(c, 'd', { wall: 'n', s: 5 }, 'd2')); ok('a copy goes to the other wall with the same width, height and top; the first stays', c.doors.d2.wall === 'n' && c.doors.d2.width === 7 && c.doors.d2.head === 90 && c.doors.d2.shape.half && c.doors.d.wall === 's' && c.doors.d.s === s.doors.d.s);
+  for (const id of ['tub_alcove_2', 'tub_oval', 'tub_slipper', 'tub_clawfoot', 'toilet_one', 'toilet_two', 'toilet_square', 'toilet_wall', 'bidet_floor']) { const g = goodOf(id); for (const [n, w, d, h] of g.sizes) { const L = builtGood(id, w, d, h).parts, B = L.flatMap((q) => meshOf(q).v), big = L.filter((q) => q.rings.length > 3).map(meshOf); ok(`${id} ${n}: closed, right side out, inside its size`, L.length > 1 && big.length > 0 && big.every((m) => shut(m) && vol(m) > 0 && normalsOf(m).length === m.t.length) && B.every((v) => v[0] > -0.2 && v[0] < w + 0.2 && v[1] > -0.2 && v[1] < d + 0.2 && v[2] > -0.01 && v[2] < h + 0.2), JSON.stringify([0, 1, 2].map((k) => [Math.min(...B.map((v) => v[k])).toFixed(1), Math.max(...B.map((v) => v[k])).toFixed(1)]))); } } }
+
+sec('W28', 'a door set back in its wall');
+{ const { partsOf } = await import('./src/joinery.js'), q = (trim) => ({ s: 0, width: 6, sill: 24, head: 84, make: { trim } }), sides = (trim, out) => [...new Set(partsOf(q(trim), 6, { sort: 'window', out, room: [30, 30], free: null, top: 120 }).filter((p) => p.kind === 'trim').map((p) => p.id.slice(0, 5)))].sort().join();
+  for (const [out, indoor] of [[1, 'trimB'], [-1, 'trimA']]) { ok(`boards round a window, outdoors on side ${out}: indoors only when nothing is said`, sides({ w: 3.5 }, out).split(',').filter((k) => k.startsWith('trim')).join() === indoor, sides({ w: 3.5 }, out)); ok(`boards round a window, outdoors on side ${out}: on both faces with Outside too`, sides({ w: 3.5, out: true }, out).split(',').filter((k) => k.startsWith('trim')).join() === 'trimA,trimB', sides({ w: 3.5, out: true }, out)); } }
+{ const { setInOf, setInOp } = await import('./src/edit.js'), { partsOf } = await import('./src/joinery.js'), { outOf } = await import('./src/joinery.js'), { frame: fr } = await import('./src/openings.js');
+  for (const turned of [false, true]) for (const up of [false, true]) {
+    const s = baseState(OPEN_SITE), w = turned ? W('s', 0, 30, 40, 30, { thick: 6 }) : W('s', 40, 30, 0, 30, { thick: 6 }); [W('n', 0, 0, 40, 0, { thick: 6 }), W('e', 40, 0, 40, 30, { thick: 6 }), w, W('w', 0, 30, 0, 0, { thick: 6 }), { t: 'addDoor', id: 'd', wall: 's', s: 12, width: 8, head: 90, ...(up ? { up: 'sectional' } : {}) }].forEach((o) => applyOp(s, structuredClone(o)));
+    const geo = analyze(s).geo, F = fr(s.walls.s), out = outOf(geo, F, 1, 16), name = `${up ? 'garage door' : 'door'}, wall drawn ${turned ? 'one way' : 'the other'}`; s.doors.d.swing = out; ok(`${name}: opening outward it stands at the outside face`, setInOf(s, 'd', out).inches === 0);
+    const x0 = s.doors.d.s, r = setInOp(s, 'd', 18, out); applyOp(s, r.op); ok(`${name}: set in 18 in, it opens inward and the wall is just thick enough`, near(setInOf(s, 'd', out).inches, 18) && s.doors.d.swing === -out && s.walls.s.thick === (up ? 18 : 20));
+    ok(`${name}: the outside face has not moved`, near(s.walls.s.y1 * 6 + s.walls.s.thick / 2, 183, 0.01) && near(s.walls.s.y2, s.walls.s.y1) && near(s.doors.d.s, x0, 1e-4), `${s.walls.s.y1 * 6 + s.walls.s.thick / 2}`); common(analyze(s).geo, name);
+    applyOp(s, setInOp(s, 'd', 4, out).op); ok(`${name}: and out again`, near(setInOf(s, 'd', out).inches, up ? 4.5 : 4) && near(s.walls.s.y1 * 6 + s.walls.s.thick / 2, 183, 0.01));
+    ok(`${name}: too deep says so`, !!setInOp(s, 'd', 90, out).error); ok(`${name}: no outdoors, no setting in`, setInOf(s, 'd', 0) === null); }
+  const Q = { width: 6, sill: 0, head: 90, shape: { k: 'arch', half: true, rise: 18 } }, L = (make) => partsOf({ ...Q, make }, 6, { sort: 'door', out: 1 }).filter((p) => p.kind === 'lintel').length; ok('the band over a door can be taken off', L({}) > 0 && L({ lintel: false }) === 0); }
 
 const ids = Object.keys(results);
 document.getElementById('sum').innerHTML = `<p class="${fails ? 'f' : 'p'}">${passes} checks passed, ${fails} failed · ${ids.filter((k) => results[k]).length}/${ids.length} tests pass: ${ids.map((k) => `${k} ${results[k] ? '✓' : '✗'}`).join(' · ')}</p>`;

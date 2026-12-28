@@ -27,7 +27,7 @@ export const occupants = (area, use) => { const u = useOf(use); return u?.load ?
 // What the wall tool draws. A guard is a low wall: it closes a floor's edge, so it bounds a room like any wall.
 export const WALL_KINDS = {
   wall: { name: 'Wall', set: {} },
-  guard: { name: 'Guard (low wall)', set: { kind: 'guard', height: 42, thick: 2 } },
+  guard: { name: 'Railing', set: { kind: 'guard', rail: 'bars', height: 42, thick: 2 } },
   glass: { name: 'Glass partition', set: { kind: 'glass', thick: 0.5 } },
   curtain: { name: 'Curtain wall', set: { kind: 'curtain', thick: 6 } },
 };

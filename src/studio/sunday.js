@@ -6,6 +6,7 @@ import { h, read, write, clamp } from './dom.js';
 import { icon } from './icons.js';
 import { tick } from './sound.js';
 import { SEASONS, sunAt, sunTimes, clock } from '../sun.js';
+import { intersect, ringArea } from '../walls.js';
 import { neighboursOf, shadowsOf, shadedBy } from '../shade.js';
 
 const STEP = 15, FROM = 240, TO = 1320;      // the day is read every 15 minutes; the strip runs from 4 am to 10 pm
@@ -56,7 +57,7 @@ export class SunDay {
 // ---- the four reading cards ----
 export class Readings {
   constructor(s) { this.s = s; this.S = s.api; this.els = []; this.day = s.sunday; this.day.on.add(() => this.paint()); }
-  get wanted() { return this.s.mode === 'axon' && !this.s.solo && !this.s.sheetP && !['job', 'level'].includes(this.s.menuK) && read('readings', !this.s.slim); }      // a panel or a menu that opens in their corner has it to itself
+  get wanted() { return this.s.mode === 'axon' && !this.s.night && !this.s.solo && !this.s.sheetP && !['job', 'level'].includes(this.s.menuK) && read('readings', !this.s.slim); }      // a panel or a menu that opens in their corner has it to itself
   sync() {
     if (!this.wanted) return this.hide();
     if (!this.els.length) this.build();
@@ -90,7 +91,7 @@ export class Readings {
     // the lot and the neighbours, when there is a site
     const G = u.siteGeo, lot = G?.lot?.P;
     if (!lot) { this.set(2, ['–'], '', true); this.set(3, ['–'], '', true); this.place(); return; }
-    const lotA = area(lot) * SQFT, fp = S.footprint(), built = fp.reduce((s, P) => s + area(P), 0) * SQFT;
+    const lotA = area(lot) * SQFT, fp = S.footprint(), on = G.others?.length ? intersect(fp, [lot]) : fp, built = Math.abs(on.reduce((s, P) => s + (G.others?.length ? ringArea(P) : area(P)), 0)) * SQFT;
     this.set(2, [`${Math.round((built / lotA) * 100)}`, '%'], `${sf(built)} of ${sf(lotA)} SF`);
     const nb = neighboursOf(G), top = nb.reduce((x, b) => (b.hFt > (x?.hFt || 0) ? b : x), null), k = this.noon(G, nb, lot, SE);
     this.set(3, [`${nb.length}`], `${top ? `Tallest ${top.storeys ? `${top.storeys} storeys` : `${Math.round(top.hFt)} ft`}` : 'None'} · ${k ? `${k} shade${k === 1 ? 's' : ''} the lot at noon` : 'none shade the lot at noon'}`);
