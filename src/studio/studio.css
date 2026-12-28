@@ -716,6 +716,7 @@ body.studio-on.beside .elev { right: 50%; border-right: 1px solid rgba(17,18,17,
   .studio.ph .ctx:not(.more):not(.full) .fs { display: flex; flex-wrap: nowrap; gap: 14px; overflow-x: auto; scrollbar-width: none; margin: 2px 0 4px; } .studio.ph .ctx:not(.more):not(.full) .fs > * { flex: none; display: flex; align-items: center; gap: 6px; width: auto; } .studio.ph .ctx:not(.more) .fi { width: 74px; }
 }
 .studio.ph .tac-opening > .tr-in > .made > :not(.ty):not(:has(.ty)), .studio.ph .tac-opening .who { display: none; }      /* on a phone an opening is put in and sized; how it is made is chosen with every tool in sight */
+.studio.ph .tac-opening .kept:not([hidden]) ~ .ev-under .ev-h:has(.ev-tip) { display: none; }      /* your own pieces stand where that hint would */
 .studio .pins { position: absolute; inset: 0; pointer-events: none; overflow: hidden; } .studio .pins i { position: absolute; left: 0; top: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 11px; border: 1.5px solid #fff; color: #fff; font: 700 12px/1 var(--sans); }
 /* your lot: the one thing to press on its card */
 .studio .works .lotb { display: inline-flex; align-items: center; justify-content: center; height: 34px; padding: 0 18px; border-radius: 99px; line-height: 1; box-shadow: inset 0 0 0 1px var(--hair); color: var(--ink); } .studio .works #lotSet { justify-self: start; background: #111211; color: #fff; box-shadow: none; text-shadow: none !important; }
