@@ -684,10 +684,10 @@ export function openElevation(app, wallId, sel = null) {
   }
   const clash = (s, id) => { const l = opens(s), T = tees(s), o = s.wins[id], c = { opens: 0, walls: 0, top: 0 }; for (const q of l.filter((x) => x.id === id || (o?.row && !only && x.row === o.row))) { const k = inWay(q, l, T); c.opens += k.opens; c.walls += k.walls; c.top += k.top; c.slab ||= k.slab; c.gap ||= k.gap; } return c; };
   // a piece that was kept, put on this wall: where there is room for it, in the room one looks at, and narrower when it has to be
-  function lay(P) {
+  function lay(P, also = []) {      // also: steps that go with it, such as the one that keeps it in this drawing
     const w = wall(), side = flip ? -1 : 1, R = rooms(), here = zoom?.room ? [zoom.room] : R.length ? R.map((r) => [r.from, r.to]) : [[0, frame(w).L]], spans = here.map(([a, b]) => [(a + (R.length ? 0.25 : 0)) * CELL_IN, (b - (R.length ? 0.25 : 0)) * CELL_IN]), top = builtH(st(), w); if (w.bulge || !(frame(w).L > 0)) return app.toast('It goes on a straight wall');
     const q = { wall: wallId, side, spans, top }, f = roomFor(st(), P, q), have = f ? f[1] - f[0] : 0; if (have < P.w * SHORT) return app.toast(f ? `No room for it here: the widest free place is ${fmtIn(have)}, and it is ${fmtIn(P.w)}` : 'No room for it on this wall');
-    const W = Math.min(P.w, have), ids = P.parts.map(() => rid('n')), ops = layPiece(st(), P, { ...q, at: Math.round((f[0] + (have - W) / 2) * 4) / 4, w: W }, (i) => ids[i]); if (!keep({ t: 'batch', ops, label: `Put ${P.name || 'a piece'} on a wall` })) return false; app.select(ids[0]); refresh(); if (W < P.w - 0.5) app.toast(`Made ${fmtIn(W)} wide to fit. It was ${fmtIn(P.w)}`); return true;
+    const W = Math.min(P.w, have), ids = P.parts.map(() => rid('n')), ops = layPiece(st(), P, { ...q, at: Math.round((f[0] + (have - W) / 2) * 4) / 4, w: W }, (i) => ids[i]); if (!keep({ t: 'batch', ops: [...ops, ...also], label: `Put ${P.name || 'a piece'} on a wall` })) return false; app.select(ids[0]); refresh(); if (W < P.w - 0.5) app.toast(`Made ${fmtIn(W)} wide to fit. It was ${fmtIn(P.w)}`); return true;
   }
   const knobs = {
     get piece() { return takePiece(st(), cur()); }, lay,

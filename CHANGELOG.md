@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · your wall pieces go with the drawing
+- **A piece you save from a wall is kept in the drawing itself.** Save the drawing to a file, open it on another computer or on your phone, and your pieces are there, ready to tap onto a wall.
+- They are still in this browser too, for every other drawing you make here. Put one of those on a wall and it is kept with that drawing from then on.
+- **Undo** knows them: saving a piece, giving it a name and forgetting it can each be taken back.
+- A piece you saved before this is still only in the browser you made it in. Put it on a wall once and the drawing has it.
+
 ## 28 Dec 2026 · what a house costs: framing and foundation
 - **What it costs so far: framing.** Beside the drywall, Stroom now counts the wood: studs by length, as tall as the ceiling or roof over each place, plates, headers, floor and roof joists, and panels. Every cost has a low, a likely and a high figure, and a price you type replaces ours. It checks its stud count against the trade's rule of thumb. It says where an engineer has to decide: walls upstairs with nothing under them, openings over 6 ft, outside walls over 10 ft. It is a list to order by, not a structural design, and these trades are not the whole house.
 - **What it costs so far: the foundation.** Stroom draws a slab with beams under your ground floor and counts its concrete, steel and plastic, with a low, a likely and a high cost. Inside walls that carry weight from above, by the same count Simulate uses, get a beam first. Type the sizes from your engineer's sheet, or a number of piers, and they replace ours. It is a budget to plan with, not a foundation design: that takes a soil test and an engineer.

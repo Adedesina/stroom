@@ -64,6 +64,8 @@ import { roofOf } from './roofbuilt.js';
 import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, START as caseStart, asKind as caseKind, solve as solveCase, lineOf as caseLine, onFace, along as alongFace, wayRound, freeSide, stretched as caseStretched, shifted as caseShifted, nameOf as caseName, sidesOf as caseSides } from './casework.js';
 import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName, okLook } from './finish.js';
 import * as mt from './materials.js';
+import { piecesIn, pieceStep, pieceSteps, putPieces } from './wallpiece.js';
+import { shelve } from './studio/pieces.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
 import { READY as BUILT, partsOf, builtLevel } from './built.js';
@@ -779,7 +781,7 @@ const fmtDeg = (d) => `${d > 0 ? '+' : ''}${Math.round(d * 10) / 10}°`;
 // A wall can slide past the point a room's name hangs on. When an edit would leave a tag in another room (or in none),
 // the same edit also moves the tag back into its room.
 function keepTags(op) {
-  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite', 'addShape', 'setShape', 'delShape', 'setMat'].includes(op.t)) return op;
+  const tagged = A.rooms.filter((r) => r.said); if (!tagged.length || ['setRoom', 'addFurn', 'moveFurn', 'setFurn', 'setDoor', 'addDoor', 'setSite', 'addShape', 'setShape', 'delShape', 'setMat', 'setPiece'].includes(op.t)) return op;
   const s = cloneState(state); applyOp(s, op); const B = analyze(s), fix = [];
   const at = (x, y) => { const i = Math.floor(x) - B.ox, j = Math.floor(y) - B.oy; return i >= 0 && j >= 0 && i < B.W && j < B.H ? B.roomOf[j * B.W + i] : -1; };
   for (const r of tagged) {
@@ -822,10 +824,13 @@ function commit(op, first = null, how = null) {
   const u = upset(state, h.s, op); if (u) { ask(op, u, h.s, first); return false; }
   const was_ = state.shapes && Object.keys(state.shapes).length ? cloneState(state) : null; first?.(); put(op, h); if (was_ && !lost.length) { const n = leftBehind(was_, state).length; if (n) toast(`${n > 1 ? 'The roofs' : 'The roof'} beside this wall stand${n > 1 ? '' : 's'} on no walls, so ${n > 1 ? 'they stay' : 'it stays'} where ${n > 1 ? 'they were' : 'it was'} drawn. Drag ${n > 1 ? 'their edges' : 'its edge'} to follow`); } if (lost.length) { const n = lost.reduce((a, q) => a + q.n, 0); toast(n > 1 ? `${n} sides of the roof had settings of their own and no longer exist` : 'One side of the roof had a setting of its own and no longer exists'); } return true;
 }
+// the pieces kept with the building (wallpiece.js), and this browser's own list where the step says so
+const putKept = (op, to, from) => pieceSteps(op).reduce((n, q) => { const k = putPieces(project, q[to], q[from]); if (q.shelf && !k) shelve(q[to]); return n + k; }, 0);
 function put(op, h = gated(op)) {
   op = h.op;
   const born = state.rows ? freshIds(state, applyOp(cloneState(state), op)) : []; if (born.length) op = { t: 'batch', ops: [op, ...born], label: describeOp(op, names) };
   for (const q of mt.matSteps(op)) mt.putMats(project, q.set, q.was);      // the building's materials change with the step that says so
+  putKept(op, 'set', 'was');
   if (state.grids) { const t = cloneState(state); applyOp(t, structuredClone(op)); const u = shapesUnder(t); if (u) op.grids = u; }      // walls that follow a grid from the level below: which shape it has now
   const forked = hist.commit(L(), op);
   if (forked) toast(`You edited the past, so a new branch started: ${forked.name}`);
@@ -2440,7 +2445,7 @@ function settle(op, to, from) {
     return levelsMoved(ok ? `${names([op.id])} shows the same floor again` : `${names([op.id])} stays its own: the other was drawn on since`);
   }
   if (op?.t === 'setName') { if ((project.name || '') === (op[from] || '')) { if (op[to]) project.name = op[to]; else delete project.name; } recompute(); studio?.sync(); return; }
-  if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : mt.matSteps(op).reduce((n, q) => n + mt.putMats(project, q[to], q[from]), 0); recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since');
+  if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : mt.matSteps(op).reduce((n, q) => n + mt.putMats(project, q[to], q[from]), putKept(op, to, from)); recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since');
 }
 function setTool(t) {
   disarm(); ground?.drop(); if (catalog?.open) catalog.show(false);
@@ -3312,7 +3317,7 @@ const api = {
   // a dormer: the wall of the side that is picked, else its front
   setBeside, get beside() { return ui.beside || ''; },
   facing: () => { const up = state.shapes?.[one()]; if (standsOn(up)) return shapes.wallOf?.() || up.slope.on[0]; const w = state.walls[one()], o = state.wins[one()] || state.doors[one()], ok = (x) => x && !x.kind; return ok(w) ? w.id : o && ok(state.walls[o.wall]) ? o.id : Object.values(floorOf(state).walls).filter(ok).map((x) => [pathLength(centerline(x)), x.id]).sort((a, b) => b[0] - a[0])[0]?.[1] || null; },
-  floorsAll, caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook, materials: () => mt.list(), newMaterial, matSet, openMaterials, paintMenu, paintName, shapeLook, shapeFace, shapeFaces,
+  floorsAll, caseSet, caseFit, caseSide, caseText, caseLook, caseKindTo: (c, k) => caseKind(c, k), addRoof, roofSet, roofText: (id) => roofText(id), wallLook, levelLook, materials: () => mt.list(), get pieces() { return piecesIn(project.pieces); }, pieceStep: (id, set, label, shelf) => pieceStep(project.pieces, id, set, label, shelf), newMaterial, matSet, openMaterials, paintMenu, paintName, shapeLook, shapeFace, shapeFaces,
   sizeAll, brush: (set) => { ui.brush = { on: false, ft: 20, near: 'touch', mix: [], ...(ui.brush || {}), ...(set || {}) }; if (set) { if (set.ft) brushSize(ui.brush.ft); preview = null; ui.hover = null; paint(); } return ui.brush; }, ids: selIds, entity, select: selectIds, held: (k) => { const id = one(); return id && PICKS[k](id) ? id : null; }, flag: toggleFlag, builtIn, showAll, hidden: () => [...Object.values(state.furn), ...Object.values(state.doors), ...Object.values(state.shapes || {}), ...Object.values(state.columns || {}), ...Object.values(state.beams || {}), ...Object.values(state.roofs || {}), ...Object.values(state.cases || {})].some((x) => x.hide), del: delSelected, spin: rotateSelected, group: (on) => (on ? groupSel() : ungroupSel()), furnSize, wallKind, connected: connectedWalls, resize: resizeOpening,
   offset: () => { const id = one(); if (!state.walls[id]) return; ui.numPrompt = 'Offset'; ui.numeric = ''; ui.numAt = midOf(A.geo.walls.get(id)); paint(); studio.sync(); },
   chainAgain: () => { renderDraw(); if (chain && lastMove) chainPreview(lastMove); paint(); }, hand: () => { preview = null; tryingIn = ''; cv.style.cursor = cursorFor(); paint(); }, turnOp: turned,

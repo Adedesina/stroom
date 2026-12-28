@@ -32,9 +32,10 @@ export function matStep(M, id, set, label) {
 }
 /** Every step about materials inside a step. */
 export const matSteps = (op) => (op?.t === 'setMat' ? [op] : op?.t === 'batch' ? (op.ops || []).flatMap(matSteps) : []);
-/** The same step without them, for a copy of a floor: undoing on the copy must not change the building's materials. null: nothing is left of it. */
+const theirs = (op) => op.t === 'setMat' || op.t === 'setPiece' || (op.t === 'batch' && (op.ops || []).some(theirs));      // of the building: its materials, and the pieces kept with it (wallpiece.js)
+/** The same step without them, for a copy of a floor: undoing on the copy must not change what is the building's. null: nothing is left of it. */
 export function bare(op) {
-  if (op.t === 'setMat') return null; if (op.t !== 'batch' || !matSteps(op).length) return op; const ops = op.ops.map(bare).filter(Boolean); return ops.length ? { ...op, ops } : null;
+  if (!theirs(op)) return op; if (op.t !== 'batch') return null; const ops = op.ops.map(bare).filter(Boolean); return ops.length ? { ...op, ops } : null;
 }
 // From what a step says (undo: was, redo: set). A value somebody changed since, from another level, is left as it is; the answer is how many.
 export function putMats(p, to, from) {

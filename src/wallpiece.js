@@ -41,3 +41,27 @@ export function stretched(s, op) {
   const ops = [op, ...rows.map((id) => { const r = s.rows[id], a = r.a, b = L - r.b, w = r.width; return { t: 'setRow', id, set: { a: r4(n.s + (a - o.s) * ku), b: r4(L - (n.s + (b - o.s) * ku)), ...(w < F ? {} : { width: r4(w * ku) }), ...up(r) } }; }), ...R.filter((q) => !rows.includes(q.row)).map((q) => { const [x, w] = along(q.s, q.width), sh = fitShape(q.shape, q.width, w); return { t: 'setWin', id: q.id, set: { s: r4(x), width: r4(w), ...up(q), ...(sh ? { shape: sh } : {}) } }; })];
   return { t: 'batch', ops, label: op.label };
 }
+
+// ---------- kept in the drawing (2026-12-28) ----------
+//   project.pieces = { id: { name, w, h, sill, parts } }
+// Like its materials (materials.js) they belong to the whole building, go wherever the drawing goes, and change only through a step of the open level,
+//   { t: 'setPiece', set: { id: { field: value or null } }, was: { the same fields as they were }, shelf? }, alone or inside a batch.
+// shelf: the list in this browser (studio/pieces.js) goes along with the step, and back with undo. A piece brought in from that list says nothing of it.
+const ID = /^[a-z0-9][a-z0-9_-]*$/i, same = (a, b) => JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+export const NONE = { name: null, w: null, h: null, sill: null, parts: null };
+/** Can it be drawn and put on a wall? A drawing may come from anywhere, so this is asked before anything is done with it. */
+export const sound = (p) => !!p && [p.w, p.h].every((v) => Number.isFinite(v) && v > 0) && Number.isFinite(p.sill) && Array.isArray(p.parts) && p.parts.length > 0 && p.parts.length <= 400 && p.parts.every((q) => q && [q.u, q.v].every(Number.isFinite) && [q.w, q.h].every((v) => Number.isFinite(v) && v > 0) && isSolid(q));
+/** The ones in a drawing, the newest first. */
+export const piecesIn = (M) => Object.entries(M || {}).filter(([id, p]) => ID.test(id) && sound(p)).map(([id, p]) => ({ ...p, id, name: String(p.name || 'A piece').slice(0, 40) })).reverse();
+/** The step that gives a piece these fields; null when they are what it has. */
+export function pieceStep(M, id, set, label, shelf = false) {
+  const m = M?.[id] || {}, to = {}, was = {}; for (const [k, v] of Object.entries(set)) if (k in NONE && !same(m[k], v)) { to[k] = v ?? null; was[k] = m[k] ?? null; }
+  return Object.keys(to).length ? { t: 'setPiece', set: { [id]: to }, was: { [id]: was }, ...(shelf ? { shelf: true } : {}), label } : null;
+}
+export const pieceSteps = (op) => (op?.t === 'setPiece' ? [op] : op?.t === 'batch' ? (op.ops || []).flatMap(pieceSteps) : []);
+// From what a step says (undo: was, redo: set). One that was changed since, from another level, is left as it is; the answer is how many fields
+export function putPieces(p, to, from) {
+  let kept = 0; const M = (p.pieces ||= {});
+  for (const [id, v] of Object.entries(to || {})) { if (!ID.test(id)) continue; const m = Object.hasOwn(M, id) ? M[id] : (M[id] = {}); for (const [k, x] of Object.entries(v)) if (!same(m[k], from?.[id]?.[k])) kept++; else if (x == null) delete m[k]; else m[k] = x; if (!Object.keys(m).length) delete M[id]; }
+  if (!Object.keys(M).length) delete p.pieces; return kept;
+}
