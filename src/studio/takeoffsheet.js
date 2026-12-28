@@ -4,6 +4,7 @@ import { icon } from './icons.js';
 import { drywall, order, work, csvOf, spread } from '../takeoff.js';
 import { framing, orderFrame, csvFrame } from '../takeoffframe.js';
 import { foundation, orderSlab, slabPlan } from '../takeoffslab.js';
+import { holdPick } from './holdpick.js';
 import { TAKEOFF as R, FRAMING as W2, SLAB as S2 } from '../takeoffrules.js';
 
 const num = (x) => Math.round(x).toLocaleString('en-US'), usd = (x) => `$${num(x)}`, span = ([a, b], f = num) => (f(a) === f(b) ? f(a) : `${f(a)} to ${f(b)}`);
@@ -28,7 +29,7 @@ export function takeoffSheet(S, close, again) {
     h('p', { id: 'toSlabSay' }, `A ${M.slab} in slab of ${num(F.area)} sq ft, with ${num(M.beams)} ft of beams ${M.wide} in wide and ${M.deep} in deep.`), h('div', { html: slabPlan(F) }), quiet(`From above. Dark bands are the beams in the ground, thin lines are the walls. ${told ? 'Drawn with the sizes you typed; where the beams lie is still our guess.' : 'A common layout, not your engineer\'s.'}`),
     h('h4', {}, 'Material'), three(E.cost, 'toMix'), h('h4', {}, 'Labor'), three(E.labor, 'toPour'), quiet(`${S2.labor.text}. ${S2.labor.source}. Ask foundation crews for a real price.`),
     quiet(`A check on the sum: ${all.map((c) => `$${(c / F.area).toFixed(2)}`).join(', ')} a sq ft for low, likely and high. ${S2.whole.source[0].toUpperCase()}${S2.whole.source.slice(1)} say ${S2.whole.text}.`),
-    h('h4', {}, 'From your engineer'), quiet('Type what the foundation sheet says. It replaces our guess in all three figures.'), h('div', { class: 'to-es' }, size_('slab', S2.slab.value[1], 'Slab', 'in thick', 24), size_('wide', S2.wide.value[1], 'Beam width', 'in', 60), size_('deep', S2.deep.value[1], 'Beam depth', 'in', 120), size_('apart', S2.apart.value[1], 'Between beams', 'ft at most', 40), size_('piers', 0, 'Piers', 'how many', 500)),
+    ...holdPick(S, B, { reach: said.reach ? said.reach * 12 : null, again, box: size_('reach', 17.5, 'Joists reach', 'ft, if you know', 60) }), h('h4', {}, 'From your engineer'), quiet('Type what the foundation sheet says. It replaces our guess in all three figures.'), h('div', { class: 'to-es' }, size_('slab', S2.slab.value[1], 'Slab', 'in thick', 24), size_('wide', S2.wide.value[1], 'Beam width', 'in', 60), size_('deep', S2.deep.value[1], 'Beam depth', 'in', 120), size_('apart', S2.apart.value[1], 'Between beams', 'ft at most', 40), size_('piers', 0, 'Piers', 'how many', 500)),
     h('table', { class: 'pl to' }, head('', 'What', 'Each', 'Likely'), h('tbody', {}, ...E.rows.map((r) => plank(r, 'slab')))), quiet(`${S2.from}. ${S2.waste.text}. Sales tax is not in it. Type your own supplier's price over any of them.`), E.rows.some((r) => !r.cost) ? quiet('The piers have no price yet, so they are not in the sum. Type what one costs.') : null, quiet(`About ${num(M.dug)} cubic yards of soil come out of the ground for the beams.`),
     h('h4', {}, 'What an engineer decides, and what is missing'), ...F.not.map(quiet), h('div', { class: 'pl-a' }, h('button', { class: 'tx', id: 'toCsv', onclick: save }, 'Save for a spreadsheet'))]; };
   const frame = () => [

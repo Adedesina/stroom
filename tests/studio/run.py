@@ -4857,10 +4857,30 @@ def _(a):
 def _(a):
     a.reset(); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; a.p.click('[data-trade=foundation]'); a.w(300); s, m = V('#toSum'), V('#toMix')
     def put(k, v): a.p.fill(k, v); a.p.press(k, 'Enter'); a.w(300)
-    o['three figures'] = len(m) == 3 and m[0] < m[1] < m[2] < s[2] or [m, s]; o['11 yards'] = a.p.inner_text('#toYards') == '11' or a.p.inner_text('#toYards'); o['seen'] = a.p.locator('svg.to-plan').count() == 1
+    o['three figures'] = len(m) == 3 and m[0] < m[1] < m[2] < s[2] or [m, s]; o['11 yards'] = a.p.inner_text('#toYards') == '11' or a.p.inner_text('#toYards'); o['seen'] = a.p.locator('svg.to-plan:not(.hold)').count() == 1
     put('[data-eng=deep]', '48'); z = V('#toMix'); o['deeper costs more'] = z[1] > m[1] and '48 in deep' in a.p.inner_text('#toSlabSay') or [m, z]; put('[data-eng=piers]', '10'); o['no price, said'] = V('#toMix') == z and 'not in the sum' in a.p.inner_text('.s-takeoff') or V('#toMix')
     put('[data-price=pier]', '500'); y = V('#toMix'); o['ten piers at $500'] = all(abs(y[i] - z[i] - 5000) <= 100 for i in range(3)) or [z, y]; a.shot('TK08'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toMix') == y or V('#toMix')
     with a.p.expect_download() as d: a.p.click('#toCsv')
     o['a list to save'] = 'Concrete' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'foundation.csv'; return yes(o)
+
+@test('TK09', 'Which walls hold a floor up, by hand: over a room of 20 by 16 ft the two long walls do, and an inside wall that is not needed is let go; over 36 by 36 ft the wall down the middle is needed; marked, they bring 16,000 lb of floor down, or 9,600 lb of flat roof, and none of it twice when all four are marked')
+def _(a):
+    o = {}; H = """(q) => Promise.all([import('/src/holdfloor.js'), import('/src/takeoffslab.js')]).then(([m, F]) => { const L = __rg.studio.api.building(), h = m.holders(L, q || {}), say = (i, ids) => L.map((l, n) => n !== i ? l : { ...l, st: { ...l.st, walls: Object.fromEntries(Object.entries(l.st.walls).map(([k, w]) => [k, ids.includes(k) ? { ...w, bears: true } : w])) } }), w0 = F.foundation(L).weight, add = (i, ids) => F.foundation(say(i, ids)).weight - w0; return { h: h.map((x) => x && { on: x.walls.filter((w) => w.hold).map((w) => w.id).sort(), far: x.far / 12, long: x.long, none: x.none }), two: add(0, ['n', 's']), four: add(0, ['n', 's', 'e', 'w']), top: L.length > 1 ? add(1, ['n', 's']) : 0 }; })"""
+    mid = [{'t': 'addWall', 'id': 'm', 'kind': 'wall', 'x1': 20, 'y1': 0, 'x2': 20, 'y2': 32}]; a.reset(ROOM + mid); q = a.ev(H); o['a flat roof: the long walls'] = q['h'][0]['on'] == ['n', 's'] or q; o['30 lb a square foot'] = abs(q['two'] - 9600) < 100 or q
+    a.ev('(__rg.addLevelAbove(), __rg.repeatFloor && 0, 0)'); a.w(500); a.ev("(ops => { for (const op of ops) __rg.commit(op); return 0 })", [x for x in ROOM if x['t'] == 'addWall']) if not a.ids() else None; a.w(500)
+    q = a.ev(H); o['a floor: the long walls'] = q['h'][0]['on'] == ['n', 's'] and abs(q['h'][0]['far'] - 16) < .3 or q; o['16,000 lb'] = abs(q['two'] - 16000) < 100 or q; o['none of it twice'] = abs(q['four'] - 16000) < 100 or q
+    q = a.ev(H, {'reach': 120}); o['short joists: the inside wall too'] = 'm' in q['h'][0]['on'] and q['h'][0]['long'] == 0 or q; q = a.ev(H, {'reach': 96}); o['too short a reach is said'] = q['h'][0]['long'] > 200 or q
+    big = [{'t': 'addWall', 'id': k, 'kind': 'wall', 'x1': x1, 'y1': y1, 'x2': x2, 'y2': y2} for k, x1, y1, x2, y2 in [('n', 0, 0, 72, 0), ('e', 72, 0, 72, 72), ('s', 72, 72, 0, 72), ('w', 0, 72, 0, 0), ('m', 0, 36, 72, 36)]]
+    a.reset(big); q = a.ev(H); o['the wall down the middle'] = q['h'][0]['on'] == ['m', 'n', 's'] or q; return yes(o)
+
+@test('TK10', 'Marking them: nothing in the drawing changes until the button is pressed; a tap takes a wall out and puts it back; the marks add to the weight, one step back takes them away; Simulate leads there')
+def _(a):
+    a.reset(); o = {}; B = lambda: a.ev("Object.values(__rg.state.walls).filter((w) => w.bears === true).map((w) => w.id).sort()"); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); a.p.click('[data-trade=foundation]'); a.w(400); T = lambda: a.p.inner_text('.s-takeoff'); K = lambda i: a.p.locator(f'[data-hold={i}]').get_attribute('aria-checked')
+    o['offered'] = 'Mark these 2 walls' in T() and B() == [] or [T(), B()]; a.p.locator('[data-hold=n]').dispatch_event('click'); a.w(300); o['taken out'] = K('n') == 'false' and 'Mark this wall' in T() and B() == [] or [K('n'), B()]; a.p.locator('[data-hold=n]').dispatch_event('click'); a.w(300); o['put back'] = K('n') == 'true' or K('n')
+    o['said to be missing'] = 'is not in the weight yet' in T() or T(); a.p.click('[data-mark]'); a.w(500); o['marked'] = B() == ['n', 's'] or B(); o['said'] = '2 walls marked' in T() and 'is not in the weight yet' not in T() and a.p.locator('[data-mark]').count() == 0 or T(); a.shot('TK10')
+    a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.undo(), 0)'); a.w(300); o['one step back'] = B() == [] or B()
+    a.reset(); a.ev("(__rg.studio.use('sim'), 0)"); a.w(3500); n = a.p.locator('#simHold').count(); o['Simulate leads there'] = n == 1 or a.p.inner_text('#studio')[-600:]
+    if n: a.p.click('#simHold'); a.w(600); o['the sheet'] = a.p.locator('#toHold').count() == 1
+    o['no errors'] = not a.errors or a.errors; return yes(o)
 
 if __name__ == '__main__': main()

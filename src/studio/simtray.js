@@ -1,5 +1,5 @@
 // The Simulate tray: press it and see what would fall, why, and what could go under it. It never says that a building is safe.
-import { h } from './dom.js';
+import { h, read, write } from './dom.js';
 import { tick } from './sound.js';
 import { icon } from './icons.js';
 import { Tray, inches } from './trays.js';
@@ -21,10 +21,13 @@ export class SimTray extends Tray {
       this.key = key; const b = (k, t, ic, go) => h('button', { class: 'b', 'data-st': k, html: icon(ic, { size: 20 }), 'aria-label': t, 'data-tip': t, onclick: () => { tick(); this.step(go); this.row.querySelector(`[data-st=${k}]`)?.focus(); } });
       const where = f && (T.many() ? `${{ floor: 'The floor over', roof: 'The roof of', member: 'On', shape: 'On' }[f.kind]} ${T.levelName(f.level)}` : { floor: 'The floor', roof: 'The roof', member: 'A part of the frame', shape: 'The roof' }[f.kind]);
       this.who.replaceChildren(h('b', {}, bare ? 'Nothing to try yet' : f ? where : 'Nothing fell'), h('span', { class: f ? 'warn' : 'quiet' }, bare ? 'Draw some walls first' : f ? `${f.why}${/[.]$/.test(f.why) ? '' : '.'}` : 'With the weight Stroom counts. That is not proof: an engineer decides'), ...(n > 1 ? [h('div', { class: 'steps' }, b('b', 'The one before', 'back', -1), b('n', 'The next one', 'next', 1))] : []));
-      this.fix.replaceChildren(...(f ? [h('span', { class: 'quiet' }, 'Looking for something to put under it')] : bare ? [] : [h('span', { class: 'quiet' }, this.held())])); clearTimeout(this.wait); if (f) this.wait = setTimeout(() => { if (this.T.on && this.key === key) this.offer(at, f); }, 60);
+      this.fix.replaceChildren(...(f ? [h('span', { class: 'quiet' }, 'Looking for something to put under it')] : bare ? [] : [h('span', { class: 'quiet' }, this.held()), ...(this.free() ? [h('button', { class: 'go', id: 'simHold', onclick: () => this.which() }, 'Which walls hold them?')] : [])])); clearTimeout(this.wait); if (f) this.wait = setTimeout(() => { if (this.T.on && this.key === key) this.offer(at, f); }, 60);
     }
     this.tell(bare ? 'Simulate shows what would fall in what is drawn' : this.taken(R, N));
   }
+  // a floor over a level where no wall is said to hold it: its weight is not on its way down yet
+  free() { const T = this.T.now; return T.R.levels.some((r, i) => T.R.over[i]?.length && !Object.values(r.s.walls).some((w) => w.bears === true) && !Object.keys(r.s.beams || {}).length); }
+  which() { tick(); write('takeoff', { ...(read('takeoff', {}) || {}), trade: 'foundation' }); this.s.takeoff(); document.querySelector('#toHold')?.scrollIntoView({ block: 'start' }); }
   held() { const Q = this.T.now, m = Q.R.notes.framed; return m ? 'Walls, columns and beams hold every floor and roof that was tried' : 'The walls hold every floor and roof that was tried'; }
   taken(R, N) { return `${R.typed ? `Floors are taken to reach ${fmtIn(Math.round(R.reach))}` : 'Where no joists are drawn, floors are taken as ordinary wood ones, 2 × 12. Trusses, steel and concrete reach farther: set it at the right'}. ${N.lintels ? `${N.lintels} opening${N.lintels > 1 ? 's' : ''} without a lintel ${N.lintels > 1 ? 'are' : 'is'} not tried. ` : ''}${N.unsure ? `${N.unsure} part${N.unsure > 1 ? 's' : ''} could not be worked out and ${N.unsure > 1 ? 'are' : 'is'} taken to hold. ` : ''}Wind and shaking are not in it`; }
   offer(n, f) {
