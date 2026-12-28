@@ -4846,4 +4846,21 @@ def _(a):
     with a.p.expect_download() as d: a.p.click('#toCsv')
     o['a list to save'] = 'Labor' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'framing.csv'; return yes(o)
 
+@test('TK07', 'Foundation by hand: under a room of 20 by 16 ft a slab of 338 sq ft with 89 ft of beams is 9.9 yards of concrete and 874 lb of steel; an inside wall that carries another gets a beam under it, one that carries nothing does not; sizes typed by an engineer count in all three figures')
+def _(a):
+    F = "(o) => import('/src/takeoffslab.js').then((m) => { const D = m.foundation(__rg.studio.api.building(), o || {}); return { area: D.area, edge: D.edge, cases: D.cases.map(({ beams, across, dug, yards, steel, deep, lines }) => ({ beams, across, dug, yards, steel, deep, n: lines.length })), not: D.not }; })"; o = {}; near = lambda x, y, d=.06: abs(x - y) <= d
+    a.reset(); q = a.ev(F); L, M, H = q['cases']; o['slab'] = near(q['area'], 338.25) and near(q['edge'], 74) or q; o['beams'] = near(M['beams'], 89, .3) and M['n'] == 1 or M; o['concrete'] = near(M['yards'], 9.9) and near(L['yards'], 8.58) or q['cases']; o['steel'] = near(M['steel'], 874, 4) or M; o['in order'] = L['yards'] < M['yards'] < H['yards'] and L['steel'] < M['steel'] < H['steel'] or q['cases']
+    q = a.ev(F, {'typed': {'deep': 48, 'apart': 8}}); o['typed'] = all(c['deep'] == 48 and c['n'] == 3 for c in q['cases']) or q['cases']
+    U = """import('/src/takeoffslab.js').then((m) => { const L = __rg.studio.api.building()[0], W = { ...L.st.walls.w, id: 'mid', x1: L.st.walls.w.x1 + 12, x2: L.st.walls.w.x2 + 12 }, st = { ...L.st, walls: { ...L.st.walls, mid: W } }, g = { ...L.geo.walls.get('w'), w: W }, geo = { ...L.geo, walls: new Map([...L.geo.walls, ['mid', g]]) }, low = { ...L, id: 'low', st, geo }, up = { ...low, id: 'up' }; const at = (B) => m.foundation(B).cases[1].lines.some(([p, q]) => Math.abs(p[0] - W.x1) < .1 && Math.abs(q[0] - W.x1) < .1); return [at([low]), at([low, up])]; })"""; r = a.ev(U); o['under the wall that carries'] = r == [False, True] or r; return yes(o)
+
+@test('TK08', 'The foundation sheet: seen from above, its cost is part of the sum; the depth an engineer gives and the price of piers are typed and kept; piers without a price are said to be missing')
+def _(a):
+    a.reset(); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; a.p.click('[data-trade=foundation]'); a.w(300); s, m = V('#toSum'), V('#toMix')
+    def put(k, v): a.p.fill(k, v); a.p.press(k, 'Enter'); a.w(300)
+    o['three figures'] = len(m) == 3 and m[0] < m[1] < m[2] < s[2] or [m, s]; o['11 yards'] = a.p.inner_text('#toYards') == '11' or a.p.inner_text('#toYards'); o['seen'] = a.p.locator('svg.to-plan').count() == 1
+    put('[data-eng=deep]', '48'); z = V('#toMix'); o['deeper costs more'] = z[1] > m[1] and '48 in deep' in a.p.inner_text('#toSlabSay') or [m, z]; put('[data-eng=piers]', '10'); o['no price, said'] = V('#toMix') == z and 'not in the sum' in a.p.inner_text('.s-takeoff') or V('#toMix')
+    put('[data-price=pier]', '500'); y = V('#toMix'); o['ten piers at $500'] = all(abs(y[i] - z[i] - 5000) <= 100 for i in range(3)) or [z, y]; a.shot('TK08'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toMix') == y or V('#toMix')
+    with a.p.expect_download() as d: a.p.click('#toCsv')
+    o['a list to save'] = 'Concrete' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'foundation.csv'; return yes(o)
+
 if __name__ == '__main__': main()
