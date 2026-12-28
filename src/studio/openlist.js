@@ -22,7 +22,7 @@ export function thumb(t, w = 46, H = 44) {
   return `<svg viewBox="0 0 ${w} ${H}" width="${w}" height="${H}" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round">${s}</svg>`;
 }
 const HOW = { hung: 'Double hung', casement: 'Casement', pair: 'Pair', slide: 'Sliding', awning: 'Awning', fixed: 'Fixed' };
-export const madeName = (o, door) => (door ? (o.up ? 'Garage door' : [o.glass ? 'Glass' : DOORS[o.make?.style || 'panels'], o.make?.opens && o.make.opens !== 'swing' ? WAYS[o.make.opens].toLowerCase() : '', besideOf(o).some((x) => x) ? 'with glass round it' : ''].filter(Boolean).join(', ')) : o.fill === 'none' ? 'Open' : HOW[o.make?.opens || 'fixed']);
+export const madeName = (o, door) => (door ? (o.up ? 'Garage door' : [o.glass ? 'Glass' : o.make?.cut ? 'Patterned' : DOORS[o.make?.style || 'panels'], o.make?.opens && o.make.opens !== 'swing' ? WAYS[o.make.opens].toLowerCase() : '', besideOf(o).some((x) => x) ? 'with glass round it' : ''].filter(Boolean).join(', ')) : o.fill === 'none' ? (o.make?.cut ? 'Patterned panel' : 'Open') : HOW[o.make?.opens || 'fixed']);
 // which room each is in: a door the one it opens into, a window the one behind it
 export function byRoom(S) {
   const s = S.now, A = S.solved, out = new Map(), at = (p) => { const W = A.W, x = Math.floor(p[0]) - (A.ox || 0), y = Math.floor(p[1]) - (A.oy || 0); return x >= 0 && y >= 0 && x < W && y < A.H ? A.rooms[A.roomOf[y * W + x]] : null; };

@@ -3,6 +3,7 @@
 // Furniture may stand against a wall, exactly on its face, but no part of it may be inside one (owner). Everything here works on the
 // walls as they are solved (walls.js: thickness, joins, curves, angles), never on their centre lines or on the 6 in grid, and on a
 // piece's true size (catalog.js, draw). Units: plan cells. The gate every edit passes is field.js; the red problem is in analyze.js.
+import { isOpen } from './pattern.js';
 import { GEO_EPS, boxOf, union, intersect, difference, ringArea, area } from './walls.js';
 
 export const TOL = GEO_EPS;      // 0.006 in: numbers are rounded, a design allowance it is not
@@ -18,7 +19,7 @@ export function bodiesOf(geo, doors = []) {
     lines.push({ id: g.id, P: g.P, t: g.t, box: boxOf(g.P) }); put(g.id, g.rings); put(g.id, g.jambs);
     for (const o of g.openings) {
       if (!o.rings?.length) continue;
-      if (o.kind !== 'window' || (o.fill === 'none' && !(o.sill > 0))) { gaps.push(...o.rings); continue; }
+      if (o.kind !== 'window' || (isOpen(o.of || o) && !(o.sill > 0))) { gaps.push(...o.rings); continue; }
       const d = o.door && doors.find((x) => x.inside === o.id && x.valid); if (d) gaps.push(...intersect(o.rings, [d.cut]));      // the entrance in a glazed opening
       put(g.id, d ? difference(o.rings, [d.cut]) : o.rings);
     }

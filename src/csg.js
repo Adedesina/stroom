@@ -2,7 +2,7 @@
 // this is asked only where one solid has to be cut by, joined to or trimmed against another one. Meshes are those of loft.js: { v: [[x, y, z]...], t: [[i, j, k]...] }.
 // Nothing comes back unchecked: a result that is not closed is { say }. If the library could not be loaded, READY is false and callers say what they can't do.
 import Module from '../vendor/manifold/manifold.js';
-import { closed, volume, named } from './loft.js';
+import { closed, volume, named, plate, areaOf } from './loft.js';
 
 let M = null;
 try { M = await Promise.race([Module({ locateFile: () => new URL('../vendor/manifold/manifold.wasm', import.meta.url).href }), new Promise((_, no) => setTimeout(() => no(new Error('timed out')), 15000))]); M.setup(); } catch (e) { M = null; console.warn('Joining and cutting solids is not available:', e?.message || e); }
@@ -39,3 +39,14 @@ export function shadow(m) { let r = []; run([m], (S, keep) => { r = keep(S[0].pr
 export function further(ring, d, round) { if (!M) return null; let C = null, D = null; try { C = new M.CrossSection([ring], 'Positive'); D = C.offset(d, round ? 'Round' : 'Miter', 12, 96); return D.toPolygons().map((p) => p.map(([x, y]) => [x, y])); } finally { C?.delete(); D?.delete(); } }
 // the closed surface where fn(p) is 0, solid where it is above, inside a box, in faces about e long
 export function blobOf(fn, box, e) { if (!M) return null; let s = null; try { s = M.Manifold.levelSet(fn, box, e, 0); return out(s); } catch { return null; } finally { s?.delete(); } }
+// The same as plate (loft.js), for a sheet with hundreds of holes: the library fills the two flat faces, from the very points of the outlines. Closed, or { say }
+export function pierced(outer, holes, a, b) {
+  if (!M || holes.length < 12) return plate(outer, holes, a, b);
+  const turn = (r, s) => (areaOf(r) * s < 0 ? [...r].reverse() : r), R = [turn(outer, 1), ...holes.map((h) => turn(h, -1))], v = [], t = [], tag = (q, s) => { q.s = s; t.push(q); }; let F; try { F = M.triangulate(R, 1e-7); } catch { return { say: 'a sheet with holes could not be closed' }; }
+  for (const d of [a, b]) for (const r of R) for (const [u, z] of r) v.push([u, d, z]); const n = v.length / 2;
+  for (const [i, j, k] of F) { tag([i, j, k], 0); tag([k + n, j + n, i + n], 1); }
+  let at = 0; R.forEach((r, h) => { const m = r.length, bend = (i) => { const p = r[(i + m - 1) % m], q = r[i], o = r[(i + 1) % m]; return Math.abs(Math.atan2((q[0] - p[0]) * (o[1] - q[1]) - (q[1] - p[1]) * (o[0] - q[0]), (q[0] - p[0]) * (o[0] - q[0]) + (q[1] - p[1]) * (o[1] - q[1]))) > 0.6; }, id = []; let s = 0;
+    for (let i = 0; i < m; i++) { if (i && bend(i)) s++; id.push(s); } if (s && !bend(0)) for (let i = 0; i < m; i++) if (id[i] === s) id[i] = 0;
+    for (let i = 0; i < m; i++) { const p = at + i, q = at + ((i + 1) % m); tag([q, p, p + n], 10 + h * 40 + id[i]); tag([q, p + n, q + n], 10 + h * 40 + id[i]); } at += m; });
+  const w = { v, t }, V = closed(w) ? volume(w) : 0; if (!V) return { say: 'a sheet with holes could not be closed' }; if (V < 0) for (const q of t) q.reverse(); return w;
+}

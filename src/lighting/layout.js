@@ -1,4 +1,5 @@
 // layout.js: lights and switches laid out for a room (2026-12-27). It only offers: every function gives { ops, say, ids } or { no: why }, and nothing is placed until a person takes it.
+import { isOpen } from '../pattern.js';
 import { RULES, CELL_FT, CELL_IN } from '../rules.js';
 import { rid, applyOp, cloneState } from '../model.js';
 import { place } from '../catalog.js';
@@ -96,7 +97,7 @@ export function besideDoor(s, A, rm, g, n = 1) {
 // the doors and open ways into a room, the one people come through first: from outside, a hall or the largest room beyond
 export function doorsInto(A, rm) {
   const side = (g) => { if (!g.P || g.entry || g.valid === false) return null; const a = g.P[0], b = g.P[g.P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], q = [1, -1].map((k) => cellOf(A, m[0] + n[0] * k * 1.1, m[1] + n[1] * k * 1.1)); return q.includes(rm.id) ? { g, m, to: A.rooms[q.find((r) => r !== rm.id)] || null } : null; }, rank = (q) => (/Hall|Corridor|Entry|Foyer|Living/.test(q.to?.tag || '') ? 0 : !q.to ? 1 : /Closet|Storage|Pantry|Bath|Shower|bath/.test(q.to.tag) ? 3 : 2);
-  return [...A.doors, ...(A.wins || []).filter((g) => g.fill === 'none' && !(g.sill > 0.5))].map(side).filter(Boolean).map((q) => ({ ...q, rank: rank(q) })).sort((a, b) => a.rank - b.rank || (b.to?.span || 0) - (a.to?.span || 0));
+  return [...A.doors, ...(A.wins || []).filter((g) => isOpen(g) && !(g.sill > 0.5))].map(side).filter(Boolean).map((q) => ({ ...q, rank: rank(q) })).sort((a, b) => a.rank - b.rank || (b.to?.span || 0) - (a.to?.span || 0));
 }
 // one switch for every leg of the room that has none, at the door nearest to its lights; the lights outside a door are switched inside it. both: at the second way in as well
 export function switchOps(s, A, rm, { S = {}, both = false } = {}) {

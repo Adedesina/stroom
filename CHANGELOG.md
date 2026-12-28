@@ -1,5 +1,14 @@
 # Changelog
 
+## 28 Dec 2026 · patterned panels and gates
+- **Pattern** is new beside Glass, Open and Solid when you see a wall square on: a sheet with a design cut through it, again and again. Draw it on the wall and it fills what you drew, under a curved top as well.
+- **A door can be cut the same way.** Pick Pattern as its leaf, for doors that swing, slide or fold. Make it as high as a garden wall and it is a gate: two posts, and no bar over it.
+- **Seven shapes, or your own.** Flower, star, leaves, circle, diamond, square and slot. Or press Draw, draw round one petal, and have it repeated up to 12 times round the middle.
+- Type how big a shape is, how far apart they are, how far apart the rows are, and how wide the solid border is. Shift every other row, or put a line of small slots between the rows. Change the size of the panel and the design fits itself again: a shape that does not go in whole is left out, never cut in half.
+- The holes are real: you see through them in 3D, and they are out of the solid in the IFC file. The tray says how many shapes there are and how much of the sheet is open.
+- Nobody walks through a patterned panel, so it is not counted as a way between two rooms.
+- Known gaps: garage doors, railings and sunshades cannot be cut like this yet. A gate stands on the level of the floor, not down on lower ground. How strong a cut sheet is, is not worked out.
+
 ## 28 Dec 2026 · what a house costs: framing and foundation
 - **What it costs so far: framing.** Beside the drywall, Stroom now counts the wood: studs by length, as tall as the ceiling or roof over each place, plates, headers, floor and roof joists, and panels. Every cost has a low, a likely and a high figure, and a price you type replaces ours. It checks its stud count against the trade's rule of thumb. It says where an engineer has to decide: walls upstairs with nothing under them, openings over 6 ft, outside walls over 10 ft. It is a list to order by, not a structural design, and these trades are not the whole house.
 - **What it costs so far: the foundation.** Stroom draws a slab with beams under your ground floor and counts its concrete, steel and plastic, with a low, a likely and a high cost. Inside walls that carry weight from above, by the same count Simulate uses, get a beam first. Type the sizes from your engineer's sheet, or a number of piers, and they replace ours. It is a budget to plan with, not a foundation design: that takes a soil test and an engineer.

@@ -12,7 +12,7 @@ import { minus, joined, shadow, READY } from './csg.js';
 import { closed, volume, clipMesh, plate, areaOf, normals, named, oneSurface } from './loft.js';
 import { cutSolid, spanOf, bends, inWall, mapped, formOf } from './form.js';
 import { frame } from './openings.js';
-import { doorPieces } from './doors.js';
+import { doorPieces, isGate } from './doors.js';
 import { union, shutRings, ringArea, intersect, CELL_IN, centerline, builtTo } from './walls.js';
 import { isCurved } from './curve.js';
 import { wallPrisms, shapesOf, allGlass, doorTop, CUT } from './prisms.js';
@@ -249,10 +249,10 @@ export function fittings(geo, clearIn, K = null) {
   const parts = [], face = [], tints = new Map(), given = new Map(), own = (color) => (given.has(color) || given.set(color, []), given.get(color)); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const n0 = [parts.length, face.length]; const F = frame(g.w), H = builtTo(g, clearIn), T = g.t * CELL_IN;
     for (const { of: o } of g.openings) {
       const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const c = K ? K.piece(mesh, g.id) : mesh; if (c.t.length) to.push(c); };
-      for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim', 'mold'].includes(p.kind) ? face : p.kind === 'iron' || o.make?.color ? own(o.make?.color || IRON) : parts);
+      for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim', 'mold'].includes(p.kind) ? face : p.kind === 'iron' || p.kind === 'cut' || o.make?.color ? own(o.make?.color || IRON) : parts);
       const V = /^#[0-9a-f]{6}$/i.test(g.w.look?.color || '') && revealOf(J); if (V) for (const p of solidsOf(V, F, H)) add(p.mesh, own(g.w.look.color));
       // a threshold where a door leads outside
-      if (J.sort === 'door' && J.out) for (const m of solidsOf({ ...J, list: [{ id: 'threshold', kind: 'sill', outer: [[0, 0], [widthIn(J.q), 0], [widthIn(J.q), 0.75], [0, 0.75]], holes: [], d: [-0.25, T + 0.25] }] }, F, H)) add(m.mesh);
+      if (J.sort === 'door' && J.out && !isGate(J.q, g.w, clearIn)) for (const m of solidsOf({ ...J, list: [{ id: 'threshold', kind: 'sill', outer: [[0, 0], [widthIn(J.q), 0], [widthIn(J.q), 0.75], [0, 0.75]], holes: [], d: [-0.25, T + 0.25] }] }, F, H)) add(m.mesh);
     } const tint = /^#[0-9a-f]{6}$/i.test(g.w.look?.trim || '') ? g.w.look.trim : ''; if (!tints.has(tint)) tints.set(tint, [[], []]); tints.get(tint)[0].push(...parts.slice(n0[0])); tints.get(tint)[1].push(...face.slice(n0[1])); }
   const one = (L) => { const v = [], t = []; let s = 0; for (const m of L) { const n = v.length; let most = 0; for (const p of m.v) v.push(p); for (const q of m.t) { const r = q.map((i) => i + n); r.s = s + (q.s || 0); most = Math.max(most, q.s || 0); t.push(r); } s += most + 1; } return { v, t }; };
   const r = one(parts); r.face = one(face); r.tints = [...tints].map(([color, [p, f]]) => ({ color, parts: one(p), face: one(f) })).concat([...given].map(([color, p]) => ({ color, given: true, parts: one(p), face: one([]) }))); by.set(key, r); return r;      // face: what stands on the faces of the wall, in a paler tone. tints: the same, wall by wall, in the color its trim was given ('': none)

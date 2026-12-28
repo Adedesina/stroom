@@ -3,6 +3,7 @@
 //   ground.on = { wall, side: 1 | -1, pts: [[end: 0 | 1, along, off]...] }   cells; side is the hand of the wall it lies on, looking from its first end to its second
 // A walk starts at a door and goes with it:
 //   ground.on = { door, side, wide, len }   inches; with to: 'lot' it runs as far as the lot does (ground.js), len is how far that was when it was laid
+import { isOpen } from './pattern.js';
 import { frameOf } from './shapes.js';
 import { wallT, CELL_IN } from './walls.js';
 import { isCurved } from './curve.js';
@@ -20,7 +21,7 @@ export function rulerAt(w, side, s) {
 export const midOf = (o) => o.s + (o.width || 6) / 2;
 // the four corners of a walk that starts at a door, in cells: along the face, then out. off: how far its middle lies from the door's
 // a way through a wall at its foot: a door, or an opening with nothing in it, such as a gap in a railing
-export const throughAt = (o) => !!o && o.fill === 'none' && !((o.sill || 0) > 6), wayBy = (state, id) => state.doors?.[id] || (throughAt(state.wins?.[id]) ? state.wins[id] : null);
+export const throughAt = (o) => isOpen(o) && !((o.sill || 0) > 6), wayBy = (state, id) => state.doors?.[id] || (throughAt(state.wins?.[id]) ? state.wins[id] : null);
 // how far behind that line a strip h cells wide to either side has to begin, so that no gap is left at a wall that bends away
 export const backOf = (R, h) => (R.face ? Math.min(0, R.face(-h), R.face(h)) : 0);
 export function walkOf(state, on, len = on.len) { const d = wayBy(state, on.door), w = d && state.walls[d.wall], R = w && rulerAt(w, on.side, midOf(d)); if (!R) return null; const s = midOf(d) + (on.off || 0), h = on.wide / CELL_IN / 2, l = len / CELL_IN, b = backOf(R, h); return [R.to(s - h, b), R.to(s + h, b), R.to(s + h, l), R.to(s - h, l)]; }

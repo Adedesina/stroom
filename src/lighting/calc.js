@@ -2,6 +2,7 @@
 // The straight light is worked out point by point: E = I cos(i) / d2, from every light to every point it can see. What it takes for granted, and says so (docs/lighting.md):
 //   the light of a lamp is given by its lumens and its beam, not by a measured file of its maker; walls stop light, and so do doors, which are taken as closed; openings without a door, glass walls and railings let it
 //   through; furniture stops nothing. What walls and ceiling send back is one figure for the whole room (Sumpner's rule), not a true picture of it.
+import { isOpen } from '../pattern.js';
 import { RULES, CELL_FT } from '../rules.js';
 import { centerline, wallHs, shellWalls, floorOf } from '../walls.js';
 import { lampOf, isLamp, midOf, headsOf } from './lamps.js';
@@ -38,7 +39,7 @@ export function fcAt(s, x, y, z) { const dx = x - s.x, dy = y - s.y, dz = z - s.
 // ---------- what stops light ----------
 // the walls as lines in the plan, feet, with what is open in them left out: [[x1, y1, x2, y2]...]
 export function blockers(s, A) {
-  const st = floorOf(s), out = [], open = new Map(); for (const g of A.wins || []) if (g.valid !== false && g.fill === 'none' && !(g.sill > 12) && g.P) (open.get(g.wall) || open.set(g.wall, []).get(g.wall)).push(g.P);
+  const st = floorOf(s), out = [], open = new Map(); for (const g of A.wins || []) if (g.valid !== false && isOpen(g) && !(g.sill > 12) && g.P) (open.get(g.wall) || open.set(g.wall, []).get(g.wall)).push(g.P);
   for (const w of [...(s.shell?.open ? [] : shellWalls(s.shell)), ...Object.values(st.walls)]) {
     if (w.hide || w.kind === 'guard' || w.kind === 'glass' || w.kind === 'curtain' || (st.walls[w.id] && wallHs(s, w) < 60)) continue; const P = centerline(w), gaps = open.get(w.id) || [];
     for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], L2 = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2; if (L2 < 1e-9) continue; const t = (q) => Math.max(0, Math.min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / L2)); let left = [[0, 1]];

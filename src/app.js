@@ -876,7 +876,7 @@ function showElevation(id = ui.sel) {
   const top = 70, room = innerHeight * 0.46 - top - 24, x0 = 14, x1 = innerWidth - parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--R')) - 28, P = centerline(w), bw = Math.max(...P.map((p) => p[0])) - Math.min(...P.map((p) => p[0])), bh = Math.max(...P.map((p) => p[1])) - Math.min(...P.map((p) => p[1]));
   if (!studio) { view.scale = Math.min(view.scale, (x1 - x0 - 330) / Math.max(bw, 1), (room - 30) / Math.max(bh, 1)); view.ox = (x0 + x1) / 2 - m[0] * view.scale; view.oy = top + room * (bh > bw ? 0.5 : 0.62) - m[1] * view.scale; v3d?.resize(); }
   let late = 0; const show3d = () => { if (!ui.in3d || !v3d) return; if (!studio) return show3(); clearTimeout(late); late = setTimeout(() => { if (elev && ui.in3d && v3d) show3(); }, 60); };      // beside the wall 3D follows a moment later, so a pull stays light
-  elev = openElevation({ nextMade: () => (studio ? nextMade('window') : {}), studio: studio?.facade, house: (LA) => ui.model(LA), lift: (p) => { const art = furnArt(p); return art && ui.pieceBodies ? ui.pieceBodies(p, art) : null; }, state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
+  elev = openElevation({ ui, nextMade: () => (studio ? nextMade('window') : {}), studio: studio?.facade, house: (LA) => ui.model(LA), lift: (p) => { const art = furnArt(p); return art && ui.pieceBodies ? ui.pieceBodies(p, art) : null; }, state: () => state, A: () => A, sel: () => ui.sel, toast, commit,
     // quiet: the op that makes it comes next, so nothing is redrawn yet
     select: (x, quiet) => { if (quiet) { ui.selSet.clear(); if (x) { ui.selSet.add(x); ui.sel = x; } else ui.sel = null; } else selectIds(x ? [x] : []); },
     preview: (op) => { if (op) { previewOp(op); show3d(); return preview.s; } if (preview) { preview = null; paint(); renderTop(); show3d(); } return null; },
@@ -2559,7 +2559,7 @@ function panelBody() {
   }
   if (id && state.wins[id]) {
     const o = state.wins[id], g = (A.wins || []).find((x) => x.id === id), w = state.walls[o.wall], curved = w && isCurved(w);
-    el.innerHTML = `<h3>${o.into ? 'Niche' : o.fill === 'solid' ? 'Solid on a wall' : shaped(o) ? nameOf(o) : o.fill === 'none' ? 'Opening' : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
+    el.innerHTML = `<h3>${o.into ? 'Niche' : o.fill === 'solid' ? 'Solid on a wall' : shaped(o) ? nameOf(o) : o.fill === 'none' ? (o.make?.cut ? 'Patterned panel' : 'Opening') : 'Window'} · ${Math.round(o.width * CELL_IN)} in${curved ? ' · in a curved wall' : ''}</h3>
       ${g && !g.valid ? '<ul><li class="hard">It runs into a wall that joins this one, or off the end. Drag it clear.</li></ul>' : ''}
       <div class="props">
         <label>Width<input id="nW" type="number" min="12" max="240" step="2" value="${Math.round(o.width * CELL_IN)}"><em>in</em></label>

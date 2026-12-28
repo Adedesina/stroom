@@ -8,6 +8,7 @@ import { RULES, CELL_FT, cellsFor, kindOf, inOhio } from './rules.js';
 import { CATALOG, place } from './catalog.js';
 import { seatAll, sameHeight } from './sits.js';
 import { besideOf, leafIn } from './joinery.js';
+import { isOpen } from './pattern.js';
 import { wallRange } from './model.js';
 import { boxOf, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
@@ -369,7 +370,7 @@ export function analyze(s, opts = {}) {
   };
   // An arch or a wide opening with no glass, standing on the floor between two rooms, is a way from one to the other, as a door is. One in an outside
   // wall is left as it was: the entrance is the door a person places.
-  const ways = wins.filter((g) => { if (!g.valid || g.fill !== 'none' || g.from || g.sill > 0.05 || g.head < RULES.wayTall.value) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
+  const ways = wins.filter((g) => { if (!g.valid || !isOpen(g) || g.from || g.sill > 0.05 || g.head < RULES.wayTall.value) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
   ways.forEach(walkThrough);
   const windowPts = [];
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {

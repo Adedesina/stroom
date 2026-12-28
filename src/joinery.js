@@ -18,6 +18,8 @@ import { fmtIn } from './units.js';
 import { outline, facets, riseOf, springOf, widthIn } from './profile.js';
 import { inset, boxIn, mapped, plate, split, areaOf } from './loft.js';
 import { moldParts } from './molding.js';
+import { holesOf, asCut } from './pattern.js';
+import { pierced } from './csg.js';
 import { endOutline, glassAt, inWall, bends, kept, isSolid } from './form.js';
 
 export const OPENS = { fixed: 'Fixed', casement: 'Casement', pair: 'Pair', hung: 'Double hung', slide: 'Sliding', awning: 'Awning' };
@@ -59,6 +61,7 @@ export function partsOf(q, T, c) {
         }
       }
     }
+    if (M.cut && c.sort === 'hole') { const h = Math.min(asCut(M.cut).thick, T) / 2; list.push({ id: 'cut', kind: 'cut', outer: P, holes: holesOf(P, M.cut).holes.map((r) => [...r].reverse()), d: [T / 2 - h, T / 2 + h] }); }      // a patterned panel fills it (pattern.js)
     if (door) {      // glass beside the leaf and over it, each in a frame of its own
       const [l, r, over] = besideOf(q), top = hi - over, pane = (id, a, b, z0, z1) => { const R = [strip(a, b, z0, z1)], I = [strip(a + f, b - f, z0 + f * (z0 > 1 ? 1 : 2.5), z1 - f)]; if (b - a < 3 * f || z1 - z0 < 4 * f) return; put(`${id}-frame`, 'frame', difference(R, I), at(-dep, dep)); put(`${id}-glass`, 'glass', I, at(-0.25, 0.25)); };
       if (l) pane('left', 0, l, 0, top); if (r) pane('right', W - r, W, 0, top); if (over) pane('over', 0, W, top, hi);
@@ -98,7 +101,7 @@ export function revealOf(J) { if (J.sort === 'door' || !J.out) return null; cons
 // as solids in the plan, inches: [{ id, kind, mesh }], not over top. off: how far what stands on a face is kept from it, so that on a screen its back edge is not in the wall
 export function solidsOf(J, F, top = Infinity, off = 0) {
   const W = widthIn(J.q), to = inWall(F, J.place, J.T), more = bends(F, J.place, -24, W + 24);
-  return J.list.flatMap((p) => { const c = p.outer.every((r) => r[1] <= top + 1e-6) ? [p] : solids(intersect([p.outer, ...p.holes], [strip(-BIG, BIG, -BIG, top)])); return c.flatMap((r) => { const [a, b_] = p.d, m = plate(r.outer, r.holes, a >= J.T - 1e-6 ? a + off : a, b_ <= 1e-6 ? b_ - off : b_); if (m.say) return []; const b = more.length ? split(m, 0, more) : m; return [{ id: p.id, kind: p.kind, mesh: mapped(b, (v) => { const w = to(v); return [w[0] * CELL_IN, w[1] * CELL_IN, w[2]]; }) }]; }); });
+  return J.list.flatMap((p) => { const c = p.outer.every((r) => r[1] <= top + 1e-6) ? [p] : solids(intersect([p.outer, ...p.holes], [strip(-BIG, BIG, -BIG, top)])); return c.flatMap((r) => { const [a, b_] = p.d, m = (p.kind === 'cut' ? pierced : plate)(r.outer, r.holes, a >= J.T - 1e-6 ? a + off : a, b_ <= 1e-6 ? b_ - off : b_); if (m.say) return []; const b = more.length ? split(m, 0, more) : m; return [{ id: p.id, kind: p.kind, mesh: mapped(b, (v) => { const w = to(v); return [w[0] * CELL_IN, w[1] * CELL_IN, w[2]]; }) }]; }); });
 }
 // where a level line crosses flat rings: [from, to] pairs
 const across = (rings, z) => { const x = []; for (const r of rings) r.forEach(([a, b], i) => { const [c, d] = r[(i + 1) % r.length]; if (b > z !== d > z) x.push(a + ((c - a) * (z - b)) / (d - b)); }); x.sort((a, b) => a - b); return Array.from({ length: x.length >> 1 }, (_, i) => [x[2 * i], x[2 * i + 1]]); };
@@ -107,7 +110,7 @@ export function planOf(J, F) {
   const { q, T } = J, W = widthIn(q), to = inWall(F, J.place, T), more = bends(F, J.place, -24, W + 24), run = (a, b, d) => [a, ...more.filter((u) => u > a && u < b), b].map((u) => to([u, d, 0]).slice(0, 2)), ring = (a, b, c, d) => [...run(a, b, c), ...run(a, b, d).reverse()], lo = q.sill ?? 0;
   const in_ = Math.min(6, (q.head - lo) / 3); let z = Math.max(lo + in_, Math.min(48, q.head - in_)); const rail = J.list.find((p) => p.id === 'upper'); if (rail && z > boxIn(rail.outer)[1] - 1) z = Math.max(lo + 4, boxIn(rail.outer)[1] - 3);      // a cut through the meeting rail would hide the glass
   const out = { cut: [], glass: [], below: [], over: [] };
-  for (const p of J.list) { if (p.kind === 'iron') { if (p.id === 'rail-floor') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'mold') { if (/^mold\d*$|^mold-stones$/.test(p.id) && p.d) { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'lintel') { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); continue; } const I = across([p.outer, ...p.holes], z); if (p.kind === 'sill') { if (p.id === 'sill') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } } else if (p.kind === 'glass') for (const [a, b] of I) out.glass.push(run(a, b, (p.d[0] + p.d[1]) / 2)); else if (p.kind !== 'bar' || I.length < 4) for (const [a, b] of I) out.cut.push({ kind: p.kind, ring: ring(a, b, ...p.d) }); }
+  for (const p of J.list) { if (p.kind === 'iron') { if (p.id === 'rail-floor') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'mold') { if (/^mold\d*$|^mold-stones$/.test(p.id) && p.d) { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); } continue; } if (p.kind === 'lintel') { const b = boxIn(p.outer); out.over.push(ring(b[0], b[2], ...p.d)); continue; } const I = across(p.kind === 'cut' ? [p.outer] : [p.outer, ...p.holes], z); if (p.kind === 'sill') { if (p.id === 'sill') { const b = boxIn(p.outer); out.below.push(ring(b[0], b[2], ...p.d)); } } else if (p.kind === 'glass') for (const [a, b] of I) out.glass.push(run(a, b, (p.d[0] + p.d[1]) / 2)); else if (p.kind !== 'bar' || I.length < 4) for (const [a, b] of I) out.cut.push({ kind: p.kind, ring: ring(a, b, ...p.d) }); }
   if (J.sort === 'door') for (const [a, b] of (([l, r]) => [[l, l + LINING], [W - r - LINING, W - r]])(besideOf(q))) out.cut.push({ kind: 'frame', ring: ring(a, b, 0, T) });
   out.faces = [run(0, W, 0), run(0, W, T)]; return out;
 }
