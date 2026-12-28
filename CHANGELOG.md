@@ -27,6 +27,17 @@
 - The wall is fitted again as soon as the tools below it grow or shrink. It used to jump at the next touch.
 - Fixed the same day: facing a wall that already has a niche in it opened nothing. It opens as it was.
 
+## 27 Dec 2026 · lights
+- **A Lights tool in the bar.** Take a downlight, pendant, chandelier, fan, track, strip, sconce, bath bar, soffit light or outside wall light and click it into a room. It finds the ceiling, also a sloped one or the underside of a roof outside. Set how strong, how wide and how warm it is with three knobs.
+- **Switches.** Pick lights, take Switch and click a wall. A dashed line runs from the switch to its lights, and they share a letter. Two switches for the same lights become three-way by themselves, also when one is on another floor.
+- **Lay out.** Tap a room and Stroom offers downlights evenly apart, pendants over the island, sconces at the mirror, or a switch at the door. It is shown first and says how much light it gives. Nothing is placed until you press Use it.
+- **See the light.** A colored map of how much light falls where, with a number for every room beside what it is meant to have. Type your own aim. It says what it leaves out.
+- **At night.** The house in 3D lit by its own lamps, with every switch on, off or dimmed. Stand inside to see a room as somebody in it does. Shadows are left out.
+- **The list.** Every kind of light with its count, lumens, watts and warmth, to print beside the lighting plan or save for a spreadsheet.
+- **Advice, only when Code is on:** rooms, stairs and outside doors without a light on a switch, and lights too close to what is stored in a closet or to a tub.
+- **Lights and switches go into the IFC file** with their numbers.
+- Drawings from before open as they were. The lamps already in Furniture count as lights too.
+
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **What to order: drywall.** Open the drawing's menu and press Materials. Stroom measures every wall of every room up to the ceiling that is really over it, slanted ones too, takes the doors and windows off, and says how many sheets to buy: plain, damp-room board for bathrooms, and fire-rated board over a garage with rooms above. It adds screws, joint compound and tape, how long a crew of any size needs, and what the labor may cost. It counts again as you draw. Type your own store's prices and save the list for a spreadsheet. The prices it starts with are listings from one store, with their date; the times and labor are ranges from public guides, and it says so.
 - **Every button is in reach.** In windows narrower than a tray, the last buttons of the wall, select, lift, stair and 3D trays lay outside the window. They now fold together or go on in a second row, and the 3D tools stay low enough to leave the middle of the picture free. The counter's Dishwasher and Gap buttons no longer run off their panel.

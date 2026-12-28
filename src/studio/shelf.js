@@ -19,7 +19,7 @@ export const TWIN = new Set(['bed_queen', 'bed_twin', 'wardrobe', 'desk', 'toile
 // what a piece is, in the words of the chips, from the kinds the list already has
 export const GROUPS = [
   ['Seating', ['Seating']], ['Beds', ['Beds']], ['Tables', ['Tables', 'Dining tables', 'Meeting tables', 'Desks']], ['Bath', ['Bath', 'Toilets', 'Sinks', 'Showers and tubs', 'Laundry']],
-  ['Kitchen', ['Kitchen', 'Appliances', 'Counters']], ['Storage', ['Storage']], ['Lights', ['Lighting', 'Lanterns']], ['Decor', ['Decor', 'On the table', 'Plants in pots']], ['On the wall', ['Wall']], ['Rugs', ['Rugs']], ['Electronics', ['Electronics']], ['Kids', ['Kids']], ['Office', ['Office']], ['Outdoor', ['Outdoor']], ['Gym and play', ['Gym and play']], ['Shop', ['Shop and restaurant']], ['Health', ['Health']], ['Pets', ['Pets']], ['Trees', ['Trees']], ['Planting', ['Planting']], ['Cars', ['Cars and bikes']], ['Signs', ['Lift signs']],
+  ['Kitchen', ['Kitchen', 'Appliances', 'Counters']], ['Storage', ['Storage']], ['Lights', ['Lighting', 'Switches', 'Lanterns']], ['Decor', ['Decor', 'On the table', 'Plants in pots']], ['On the wall', ['Wall']], ['Rugs', ['Rugs']], ['Electronics', ['Electronics']], ['Kids', ['Kids']], ['Office', ['Office']], ['Outdoor', ['Outdoor']], ['Gym and play', ['Gym and play']], ['Shop', ['Shop and restaurant']], ['Health', ['Health']], ['Pets', ['Pets']], ['Trees', ['Trees']], ['Planting', ['Planting']], ['Cars', ['Cars and bikes']], ['Signs', ['Lift signs']],
 ];
 const groupOf = (kind) => GROUPS.find(([, k]) => k.includes(kind))?.[0] || 'Other';
 const STANDS = { top: 'Stands on a table, a shelf or a counter', any: 'Stands on the floor or on something', wall: 'Hangs on a wall', ceiling: 'Hangs from the ceiling' };

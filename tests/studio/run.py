@@ -2287,7 +2287,7 @@ def t(a):
 def t(a):
     a.reset(size=PHONE); f = Hand(a); o = {}; box = "(q) => [...document.querySelectorAll(q)].filter(e => e.getClientRects().length).map(e => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })"; hit = lambda p, q: p[0] < q[2] and q[0] < p[2] and p[1] < q[3] and q[1] < p[3]
     o['no closed door'] = 'needs a computer' not in a.p.inner_text('body') and a.ev("document.elementFromPoint(195, 400).id") == 'plan'; T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['six tools, on the screen'] = len(T) == 6 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['the level is there'] = a.p.is_visible('#sLevel') and 'Level 1' in a.p.inner_text('#sLevel'); o['nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
-    f.tool('all'); T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['More: every tool, on the screen'] = len(T) == 17 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['still nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
+    f.tool('all'); T = a.ev(box, '.dock .ti'); V = a.ev(box, '.home button, .views button'); o['More: every tool, on the screen'] = len(T) == 18 and all(q[0] >= 0 and q[2] <= 390 and q[2] - q[0] >= 36 for q in T) or T; o['still nothing on anything else'] = not [1 for i, p in enumerate(T + V) for q in (T + V)[:i] if hit(p, q)] and all(q[2] <= 390 for q in V) or V
     f.tool('wall'); f.on(8, 8); f.on(24, 8); f.press('.fing .go'); f.tool('select'); f.on(16, 8); o['picked'] = len(a.ids()) == 1 or a.ids(); c = a.ev(box, '.ctx')[0]; w = [*a.at(8, 8), *a.at(24, 8)]; o['its card leaves it in sight'] = not hit(c, [w[0] - 8, w[1] - 8, w[2] + 8, w[3] + 8]) and c[0] >= 0 and c[2] <= 390 or [c, w]; f.tool('wall'); q = a.p.locator('.tac .tray-r').bounding_box(); y = q['y'] + 14; f.slide((q['x'] + q['width'] - 90, y), (q['x'] + 40, y)); o['the tray slides'] = a.ev("document.querySelector('.tac .tray-r').scrollLeft") > 60 or a.ev("document.querySelector('.tac .tray-r').scrollLeft")
     f.press('#sOffset'); o['asks for the number'] = a.ev("document.activeElement.closest('.fing') !== null"); a.p.keyboard.type("4'"); a.shot('SR95-offset'); f.press('.fing .go'); L = [q for q in a.st('walls').values() if q['id'] not in 'nesw']; o['4 ft off'] = len(L) == 2 and abs(abs(L[0]['y1'] - L[1]['y1']) - 8) < .01 or L; w = L[1]['id']; f.tool('stairs'); f.tool('stairs'); a.shot('SR95')
     f.tool('opening'); k = a.p.locator('.tac').get_by_role('slider', name='Width', exact=True); f.press(k.locator('.kn-v')); a.p.keyboard.type('48'); f.press('.tac .tr-f'); o['a knob\'s number is tapped and typed'] = k.get_attribute('aria-valuenow') == '48' or k.get_attribute('aria-valuenow'); o['no errors'] = not a.errors or a.errors; return yes(o)
@@ -4415,8 +4415,8 @@ def _(a):
 def t(a):
     a.reset(); a.tool('wall'); a.w(400); o = {}; J = '''() => { const B = [...document.querySelectorAll('.dock .ti')].filter((b) => b.getClientRects().length), r = (e) => { const q = e.getBoundingClientRect(); return [q.left, q.top, q.right, q.bottom]; }, T = B.map(r), N = B.map((b) => { const g = document.createRange(); g.selectNodeContents(b.lastElementChild); return r(g); }), hit = (p, q) => p[0] < q[2] - .5 && q[0] < p[2] - .5 && p[1] < q[3] - .5 && q[1] < p[3] - .5, two = (L) => L.some((p, i) => L.slice(0, i).some((q) => hit(p, q))), t = r(document.querySelector('.tac')), d = r(document.querySelector('.dock'));
         return { n: T.length, rows: new Set(T.map((q) => Math.round(q[1]))).size, on: [...T, d].every((q) => q[0] >= 0 && q[2] <= innerWidth && q[3] <= innerHeight), wide: Math.min(...T.map((q) => q[2] - q[0])), tiles: two(T), names: two(N), clear: t[3] <= d[1], tray: t[0] >= 0 && t[2] <= innerWidth && t[1] >= 0 }; }'''
-    for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 1), (768, 2), (700, 2), (621, 2), (600, 1), (390, 1), (360, 1)):
-        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; good = lambda q, n, rows, wide=40: q['n'] == n and q['rows'] == rows and q['on'] and q['wide'] >= wide and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q; o[str(w)] = good(q, 6 if w <= 620 else 15, rows)
+    for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 2), (768, 2), (700, 2), (621, 2), (600, 1), (390, 1), (360, 1)):
+        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; good = lambda q, n, rows, wide=40: q['n'] == n and q['rows'] == rows and q['on'] and q['wide'] >= wide and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q; o[str(w)] = good(q, 6 if w <= 620 else 16, rows)
         if w <= 620: a.p.locator('.dock .ti[data-k=all]').click(); a.w(350); o[f'{w}, More'] = good(a.ev(J), 17, 2, 36); a.shot(f'SR131-{w}'); a.p.locator('.dock .ti[data-k=all]').click(); a.w(250)
     return yes(o)
 
@@ -5091,5 +5091,71 @@ def _(a):
     a.reset(); put_ops(a, {'t': 'addWin', 'id': 'v', 'wall': 's', 's': 14, 'width': 8, 'sill': 36, 'head': 84}); a.w(200); a.ev("(__rg.studio.api.select(['v']), 0)"); a.w(300); a.tool('opening'); a.w(300); o = {}; out = lambda: ((a.st('wins')['v'].get('make') or {}).get('trim') or {}).get('out'); b = a.p.locator('#sTrimOut')
     o['there and in reach'] = b.is_visible() or 'hidden'; b.click(); a.w(250); o['on'] = out() is True and b.get_attribute('aria-pressed') == 'true' or [a.st('wins')['v'], b.get_attribute('aria-pressed')]; a.shot('TK04')
     b.click(); a.w(250); o['off'] = not out() and b.get_attribute('aria-pressed') == 'false' or a.st('wins')['v']; a.key('Meta+z'); a.w(200); o['undo'] = out() is True or a.st('wins')['v']; return yes(o)
+# ---------- lights ----------
+LROOMS = [W('n', (0, 0), (56, 0)), W('e', (56, 0), (56, 32)), W('s', (56, 32), (0, 32)), W('w', (0, 32), (0, 0)), W('m', (36, 0), (36, 32)), {'t': 'addDoor', 'id': 'd1', 'wall': 'm', 's': 22, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addDoor', 'id': 'd2', 'wall': 's', 's': 40, 'width': 6, 'swing': 1, 'hinge': 0}]
+LAMP = lambda i, sym, w, d, h, x, y, r=0, **k: {'t': 'addFurn', 'id': i, 'type': 'block', 'sym': sym, 'name': sym, 'w': w, 'd': d, 'h': h, 'x': x - (d if r % 2 else w) / 12, 'y': y - (w if r % 2 else d) / 12, 'rot': r, **k}
+LIT = LROOMS + [LAMP('c1', 'light_can', 6, 6, 1, 8, 8, leg='a'), LAMP('c2', 'light_can', 6, 6, 1, 26, 8, leg='a'), LAMP('p1', 'lamp_pendant_dome', 16, 16, 30, 16, 20, leg='b'), LAMP('f', 'lamp_flush', 13, 13, 4.5, 46, 16, leg='c'), LAMP('s1', 'switch_wall', 2.75, .5, 4.5, 35.46, 29, 1, leg='a', z=45.75), LAMP('s2', 'switch_wall', 2.75, .5, 4.5, 35.46, 29.5, 1, leg='b', z=45.75, sw='dim'), LAMP('s3', 'switch_wall', 2.75, .5, 4.5, 36.54, 4, 3, leg='c', z=45.75)]
+def ltile(a, k): a.p.click(f'.tac [data-k={k}]'); a.w(200)
+# how bright the middle of the picture is, 0 to 255
+def bright(a):
+    v = a.p.viewport_size; b = base64.b64encode(a.p.screenshot(clip={'x': v['width'] * .3, 'y': v['height'] * .25, 'width': v['width'] * .4, 'height': v['height'] * .4}, timeout=30000)).decode()
+    return a.ev("async (u) => { const i = new Image(); i.src = 'data:image/png;base64,' + u; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, c.width, c.height).data; let n = 0; for (let k = 0; k < d.length; k += 4) n += (d[k] + d[k + 1] + d[k + 2]) / 3; return Math.round(n / d.length * 40) / 10; }", b)
+
+@test('LT01', 'Lights: take a downlight and click it into a room twice, then a switch on the wall: it works both; every step is undone on its own')
+def _(a):
+    o = {}; a.reset(LROOMS); n = a.ev('__rg.studio.api.steps[1]'); a.tool('lights'); ltile(a, 'light_can'); a.click(8, 10); a.click(24, 10); F = [f for f in a.st('furn').values() if f['sym'] == 'light_can']; o['two lights'] = len(F) == 2 or F
+    ltile(a, 'switch_wall'); q = a.at(35.4, 28); a.still(); q = a.at(35.4, 28); a.p.mouse.move(q[0] - 3, q[1], steps=4); a.p.mouse.click(q[0] - 3, q[1]); a.w(250); a.key('Escape'); S = [f for f in a.st('furn').values() if f['sym'] == 'switch_wall']; F = [f for f in a.st('furn').values() if f['sym'] == 'light_can']; a.shot('LT01')
+    o['one switch, for both'] = len(S) == 1 and {f.get('leg') for f in F} == {S[0].get('leg')} and bool(S[0].get('leg')) or [S, [f.get('leg') for f in F]]; k = a.ev('__rg.studio.api.steps[1]') - n; o['three steps'] = k == 3 or k
+    for _ in range(3): a.p.click('#sUndo'); a.w(120)
+    o['undone'] = not a.st('furn') or list(a.st('furn')); return yes(o)
+
+@test('LT02', 'Lights: laid out for a room it is only shown until it is used; left, nothing is there; used, it is one step')
+def _(a):
+    o = {}; a.reset(LROOMS); a.tool('lights'); ltile(a, 'lay'); a.click(18, 16); n = a.ev('__rg.studio.api.steps[1]'); ltile(a, 'grid'); a.shot('LT02'); say = a.p.inner_text('.tac'); o['it says what it would give'] = ' fc' in say or say[:200]; o['nothing placed yet'] = a.n('furn') == 0 and a.ev('__rg.studio.api.steps[1]') == n
+    a.p.click('#ltNo'); a.w(200); o['left alone'] = a.n('furn') == 0; ltile(a, 'grid'); a.p.click('#ltUse'); a.w(300); m = a.n('furn'); o['used: lights'] = m >= 4 or m; ltile(a, 'switch'); a.p.click('#ltUse'); a.w(300); S = [f for f in a.st('furn').values() if f['sym'] == 'switch_wall']; o['and its switch'] = len(S) == 1 or S; o['two steps'] = a.ev('__rg.studio.api.steps[1]') == n + 2; a.p.click('#sUndo'); a.p.click('#sUndo'); a.w(200); o['undone'] = a.n('furn') == 0; return yes(o)
+
+@test('LT03', 'Lights: pick two, put them on another switch, make them warmer and stronger; the card says the same')
+def _(a):
+    o = {}; a.reset(LIT); a.tool('lights'); a.ev("(__rg.studio.api.select(['c1', 'c2']), 0)"); a.w(250); a.p.click('.lt-legs [data-leg=b]'); a.w(200); F = a.st('furn'); o['on switch b'] = [F[i]['leg'] for i in ('c1', 'c2')] == ['b', 'b'] or [F[i]['leg'] for i in ('c1', 'c2')]
+    a.knob('Lumens', ['ArrowUp'] * 2); a.knob('Warmth', ['ArrowUp']); F = a.st('furn'); o['stronger, both'] = F['c1']['light']['lm'] == F['c2']['light']['lm'] and F['c1']['light']['lm'] > 700 or F['c1'].get('light'); o['whiter'] = F['c1']['light'].get('k', 0) > 2700 or F['c1']['light']; a.shot('LT03')
+    a.p.click('.lt-legs [data-leg=New]'); a.w(200); L = a.st('furn'); o['a letter of their own'] = L['c1']['leg'] == L['c2']['leg'] and L['c1']['leg'] not in 'abc' or L['c1']['leg']; return yes(o)
+
+@test('LT04', 'Lights: the light map: the room with lights has a number, the wall keeps it in, a typed aim stays; the list counts what is there')
+def _(a):
+    o = {}; a.reset([q for q in LIT if q.get('id') != 'f']); a.w(300); a.tool('lights'); ltile(a, 'see'); a.click(18, 26); R = a.ev("[...__rg.studio.api.lights.map().rooms.values()].map((r) => [r.n, r.fc])"); a.shot('LT04a'); lit = [r for r in R if r[0]]; o['one room is lit'] = len(lit) == 1 and lit[0][1] > 1 and all(r[1] == 0 for r in R if not r[0]) or R
+    a.p.fill('.lt-aim', '25'); a.p.press('.lt-aim', 'Enter'); a.w(250); o['the aim is kept'] = any(q.get('fc') == 25 for q in a.st('rooms').values()) or a.st('rooms'); a.p.click('#sUndo'); a.w(150); a.p.click('#ltList'); a.w(300); t = a.p.inner_text('.lt-t'); a.shot('LT04b'); o['the list'] = t.count('\n') >= 2 and 'Dome' in t or t[:300]
+    a.key('Escape'); a.w(200); a.key('Escape'); a.w(200)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]')
+    a.w(500); a.ev("(__rg.studio.api.select([]), 0)"); a.p.mouse.move(700, 20); a.w(400); o['tool closed'] = not a.p.is_visible('.lt-do'); return yes(o)
+
+@test('LT05', 'Lights: the house at night: lit by its lamps, darker with a switch off, dark with all off; day again when the tool is closed; no step is made of it')
+def _(a):
+    o = {}; a.reset(LIT); n = a.ev('__rg.studio.api.steps[1]'); a.tool('lights'); a.p.click('#ltNight'); a.w(2500); on = bright(a); a.shot('LT05a'); a.p.click('.lt-cs [data-leg=a]'); a.w(700); less = bright(a)
+    for k in 'bc': a.p.click(f'.lt-cs [data-leg={k}]'); a.w(300)
+    a.w(500); off = bright(a); a.shot('LT05b'); o['each switch counts'] = on > less > off or [on, less, off]; o['dark without them'] = off < on * .75 or [on, off]; o['not a step'] = a.ev('__rg.studio.api.steps[1]') == n
+    a.key('Escape'); a.w(300)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]')
+    a.w(1200); day = bright(a); a.shot('LT05c'); o['day again'] = day > on or [day, on]; return yes(o)
+
+@test('LT06', 'Lights: stand inside at night, and out again; the Sun tool works after it')
+def _(a):
+    o = {}; a.reset(LIT); a.click(18, 26); a.tool('lights'); a.p.click('#ltNight'); a.w(2000); a.p.click('#ltStand'); a.w(2000); o['inside'] = a.ev('!!__rg.studio.api.v3d?.standing?.()'); a.shot('LT06'); a.key('Escape'); a.w(900); o['out'] = not a.ev('!!__rg.studio.api.v3d?.standing?.()'); a.key('Escape'); a.w(400)
+    if a.p.is_visible('.lt-do'): a.p.click('.dock .ti[data-k=lights]'); a.w(500)
+    k = 'sun' if a.p.locator('.dock .ti[data-k=sun]').count() else 'light'; a.tool(k); a.w(600); a.shot('LT06b'); o['the sun tool opens'] = a.p.locator('.tac').count() > 0 and not a.p.is_visible('.lt-do'); return yes(o)
+
+@test('LT07', 'Lights: on paper the lighting plan has its list beside it; without the tool the sheet is the plan as before; they go into the IFC file')
+def _(a):
+    o = {}; a.reset(LIT); PIX = "(() => { const p = __rg.printPlan(), c = p.page, k = c.width / p.w, g = c.getContext('2d').getImageData(c.width - 3.4 * k, .7 * k, 3 * k, 3 * k).data; let n = 0; for (let i = 0; i < g.length; i += 4) if (g[i] < 120) n++; return n; })()"; plain = a.ev(PIX); a.tool('lights'); a.w(300); L = a.ev(PIX); o['the list is on the sheet'] = L > plain + 1500 or [plain, L]; a.key('Escape'); a.w(200)
+    f = SHOTS / 'LT07.ifc'; a.ev("(document.querySelector('#bIfc').click(), 0)"); a.p.wait_for_selector('#ifcDlg'); a.w(300); a.shot('LT07'); says = a.p.inner_text('.ifc-lists'); o['the dialog says so'] = 'light' in says or says[:300]
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    d.value.save_as(str(f)); t = f.read_text(); o['four lights, three switches'] = [t.count('IFCLIGHTFIXTURE('), t.count('IFCSWITCHINGDEVICE(')] == [4, 3] or [t.count('IFCLIGHTFIXTURE('), t.count('IFCSWITCHINGDEVICE(')]; py = Path.home() / '.venvs/stroom-ifc/bin/python'
+    if py.exists():
+        code = "import sys, json, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.validate as V, ifcopenshell.util.element as U, logging, numpy as np\nf = ifcopenshell.open(sys.argv[1]); lg = logging.getLogger('v'); L = []; h = logging.Handler(); h.emit = lambda r: L.append(r.getMessage()); lg.addHandler(h); lg.propagate = False; V.validate(f, lg); s = G.settings(); s.set('use-world-coords', True); p = [q for q in f.by_type('IfcLightFixture') if q.Tag == 'c1'][0]; v = np.array(G.create_shape(s, p).geometry.verts).reshape(-1, 3); print(json.dumps([L[:3], float(v[:, 2].max()), U.get_psets(p)['Stroom_Source']]))"
+        e = subprocess.run([str(py), '-c', code, str(f)], capture_output=True, text=True); r = json.loads(e.stdout.strip().splitlines()[-1]) if e.stdout.strip() else [[e.stderr[-300:]], 0, {}]; o['another library reads it without a complaint'] = r[0] == [] or r[0]; o['at the ceiling, 9 ft up'] = abs(r[1] - 108 * .0254) < .01 or r[1]; o['with its numbers'] = r[2].get('SwitchLeg') == 'a' and r[2].get('Lumens', 0) > 100 or r[2]
+    return yes(o)
+
+@test('LT08', 'Lights: the wall under a switch can be deleted, and it is said; a drawing with lights comes back the same after a reload')
+def _(a):
+    o = {}; a.reset(LIT); a.ev("(__rg.commit({ t: 'delWall', id: 'm' }), 0)"); a.w(300); F = a.st('furn'); o['the lights are still there'] = len(F) == 7 or len(F); o['and it says what hangs on nothing'] = a.ev("__rg.A.checks.some((c) => c.rule === 'hangs')"); a.p.click('#sUndo'); a.w(1200); was = json.dumps(a.st('furn'), sort_keys=True); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio', timeout=20000); a.w(800); now = json.dumps(a.st('furn'), sort_keys=True); o['the same after a reload'] = now == was or [len(now), len(was)]; return yes(o)
 
 if __name__ == '__main__': main()

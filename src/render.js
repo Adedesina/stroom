@@ -1,3 +1,4 @@
+import { isLighting } from './lighting/lamps.js';
 import { drawGround, nameGround, drawSiteEdge, drawFence, tagBeds, cutGround, drawLand } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
@@ -296,7 +297,7 @@ export function draw(cv, view, s, A, ui) {
   // furniture
   const soft = ui.look?.treeA ?? 1, faint = (p, f) => { if (soft > 0.995 || !isGrown(p.f)) return f(); const was = g.globalAlpha; g.save(); g.globalAlpha = was * soft; f(); g.restore(); };
   for (const p of bedPieces(s)) faint(p, () => drawFurn(g, p, X, Y, S, false, false));
-  for (const p of [...byHeight(A.furn)].sort((a, b) => (b.flat && !isHung(b)) - (a.flat && !isHung(a)))) if (!p.f.hide) faint(p, () => drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap')));
+  for (const p of [...byHeight(A.furn)].sort((a, b) => (b.flat && !isHung(b)) - (a.flat && !isHung(a)))) if (!p.f.hide && !(ui.lights?.on && isLighting(p.f))) faint(p, () => drawFurn(g, p, X, Y, S, isSel(p.f.id), !ui.unmarked && A.checks.some((c) => c.furn === p.f.id && c.level === 'hard' && c.rule === 'overlap')));
 
   // closets and cabinets drawn as one run, those that hang over the others last
   for (const p of [...(A.cases || [])].sort((a, b) => (a.c.z || 0) - (b.c.z || 0))) if (!p.c.hide) drawCase(g, p, X, Y, S, isSel(p.id), !ui.unmarked && A.checks.some((c) => c.case === p.id && c.kind === 'geometry'));
