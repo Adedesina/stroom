@@ -4794,4 +4794,39 @@ def _(a):
     o = {'forty kinds and more': r['n'] >= 40 or r['n'], 'inside its place, on the floor': r['wrong'] == [] or r['wrong'], 'light': r['most'] < 13000 or r['most']}
     put_ops(a, FURN('b', 'bed_queen', 4, 2), FURN('t', 'dining4', 6, 18)); a.key('3'); a.w(1500); a.shot('FN09'); o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+# ---------- what to order ----------
+@test('TK01', 'Materials: the drywall of a room, by hand: 302.25 sq ft of ceiling and 630 of wall are 33 sheets of 4 by 8; a door drawn while the sheet is open comes off; a typed price, the size and the crew count at once and are kept; nothing in the drawing changes')
+def _(a):
+    a.reset(); o = {}; T = lambda q: a.p.inner_text(q); was = a.ev('__rg.studio.api.steps[1]'); a.p.click('#sMore') if not a.p.locator('#mTakeoff').count() and a.p.locator('#sMore').count() else None
+    if not a.p.locator('#mTakeoff').count(): a.key('Escape'); a.ev("(__rg.studio.menu('job'), 0)"); a.w(300)
+    a.p.click('#mTakeoff'); a.w(500); o['33 sheets'] = T('#toSheets') == '33' or T('#toSheets'); o['cost'] = T('#toCost') == '$471' or T('#toCost')
+    a.p.fill('[data-price=plain]', '10'); a.p.press('[data-price=plain]', 'Enter'); a.w(200); o['my price'] = T('#toCost') == '$330' or T('#toCost'); o['no step in the drawing'] = a.ev('__rg.studio.api.steps[1]') == was
+    a.p.click('[data-size=twelve]'); a.w(200); o['longer sheets, no price made up'] = (T('#toSheets'), T('#toCost')) == ('22', '') or (T('#toSheets'), T('#toCost')); a.p.click('[data-size=eight]'); a.w(200)
+    a.p.click('[aria-label="One person more"]'); a.w(200); o['crew'] = T('#toCrew').startswith('4 people, 1 to 2 ') or T('#toCrew')
+    a.ev("(__rg.commit({ t: 'addDoor', id: 'd', wall: 's', s: 14, width: 6 }), 0)"); a.w(400); o['less a door'] = T('#toSheets') == '32' or T('#toSheets'); a.shot('TK01')
+    a.p.click('.s-takeoff [aria-label=Close]'); a.w(300); a.ev("(__rg.studio.takeoff(), 0)"); a.w(400); o['kept'] = (T('#toCost'), T('#toCrew')[:8]) == ('$320', '4 people') or (T('#toCost'), T('#toCrew')); return yes(o)
+
+@test('TK02', 'Materials: bathrooms get damp-room board and a garage under rooms gets Type X on its ceiling only; a drawing with no rooms says so')
+def _(a):
+    B = """(tag) => Promise.all([import('/src/takeoff.js')]).then(([T]) => { const L = __rg.studio.api.building(); for (const l of L) for (const r of l.rooms) r.tag = tag; return T.drywall([...L, ...(tag === 'Parking' ? [{ ...L[0], rooms: [] }] : [])]).kinds.map((k) => [k.k, Math.round(k.sf)]); })"""
+    a.reset(); o = {}; q = a.ev(B, 'Bath'); o['bath'] = q == [['damp', 932]] or q; a.reset(); q = a.ev(B, 'Parking'); o['garage'] = q == [['plain', 630], ['fire', 302]] or q
+    a.reset(ops=None); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['empty'] = 'No rooms yet' in a.p.inner_text('.s-takeoff') or a.p.inner_text('.s-takeoff'); return yes(o)
+
+@test('TK03', 'No button of a tray lies outside the window, from 870 to 1440 px wide, with nothing chosen')
+def _(a):
+    bad = []
+    for w, h in ((870, 700), (900, 620), (1024, 768), (1194, 834), (1280, 800), (1440, 900)):
+        a.reset(size=(w, h))
+        for k in ('select', 'wall', 'opening', 'stairs', 'lifts', 'closet'):
+            a.tool(k); bad += a.ev("""k => { const inner = (e) => { for (let p = e.parentElement; p && !p.classList.contains('tac'); p = p.parentElement) if (/(auto|scroll)/.test(getComputedStyle(p).overflowX)) return true; return false; };
+              return [...document.querySelectorAll('.tac button')].filter((e) => e.offsetParent && !inner(e)).filter((e) => { const b = e.getBoundingClientRect(); return b.right > innerWidth + 1 || b.left < -1 || b.top < -1 || b.bottom > innerHeight + 1; }).map((e) => `${innerWidth} ${k}: ${e.getAttribute('aria-label') || e.textContent}`); }""", k)
+            if k == 'select' and a.p.locator('.tac').count() == 0: a.tool('wall')
+    return not bad, f'out of reach: {bad}'
+
+@test('TK04', 'Outside too: one press puts the boards round a window on the outer face as well, the next takes them off; each is one undo')
+def _(a):
+    a.reset(); put_ops(a, {'t': 'addWin', 'id': 'v', 'wall': 's', 's': 14, 'width': 8, 'sill': 36, 'head': 84}); a.w(200); a.ev("(__rg.studio.api.select(['v']), 0)"); a.w(300); a.tool('opening'); a.w(300); o = {}; out = lambda: ((a.st('wins')['v'].get('make') or {}).get('trim') or {}).get('out'); b = a.p.locator('#sTrimOut')
+    o['there and in reach'] = b.is_visible() or 'hidden'; b.click(); a.w(250); o['on'] = out() is True and b.get_attribute('aria-pressed') == 'true' or [a.st('wins')['v'], b.get_attribute('aria-pressed')]; a.shot('TK04')
+    b.click(); a.w(250); o['off'] = not out() and b.get_attribute('aria-pressed') == 'false' or a.st('wins')['v']; a.key('Meta+z'); a.w(200); o['undo'] = out() is True or a.st('wins')['v']; return yes(o)
+
 if __name__ == '__main__': main()

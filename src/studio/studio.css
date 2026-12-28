@@ -638,7 +638,13 @@ html, body { touch-action: pan-x pan-y; }      /* two fingers zoom the drawing, 
 :where(.studio) .pl .n { text-align: right; font-variant-numeric: tabular-nums; font-weight: 600; }
 :where(.studio) .pl b { font-weight: 600; display: block; } :where(.studio) .pl em { display: block; } :where(.studio) .pl small { display: block; font-size: 11px; color: var(--quiet); }
 :where(.studio) .pl tfoot td { color: var(--quiet); } :where(.studio) .pl-a { display: flex; gap: 8px; margin: 10px 0 4px; } :where(.studio) .pl-b .quiet { font-size: 12px; margin: 0 0 6px; }
-.studio .sheet-p.s-plants { width: min(460px, calc(100vw - 28px)); }
+.studio .sheet-p.s-plants, .studio .sheet-p.s-takeoff { width: min(460px, calc(100vw - 28px)); }
+/* a tray that is wider than the window goes on in a second row: no button may end up outside it (2026-12-27) */
+.studio .tac-wall .made .wds.threes { display: grid; } .studio .tac-wall .tls.wds[aria-label='Your line is'] { display: grid; grid-template-columns: auto; }
+@media (min-width: 861px) { .studio .tac:is(.tac-view, .tac-select, .tac-lifts, .tac-wall, .tac-closet, .tac-stairs, .tac-opening) .tray-r { flex-wrap: wrap; row-gap: 8px; } .studio.low .tac .tray-r { row-gap: 12px; } }
+/* in a small window the 3D tray stays one low row, so that the middle of the picture is free to click, drag and walk */
+@media (min-width: 861px) and (max-width: 1100px) { .studio .tac-view .tray-r { column-gap: 11px; } .studio .tac-view .tray-r > .tls { gap: 0; } .studio .tac-view .tile { width: 51px; padding-inline: 0; } .studio .tac-view .tile .tl-t { font-size: 10px; } .studio .tac-view .eyes canvas { zoom: .8; } .studio .tac-view .eyes .kn { width: 74px; } .studio .tac-view .wds.three, .studio .tac-view .wds.threes { grid-template-columns: repeat(2, auto); } }
+/* what to order */ .studio .to-h { display: flex; align-items: baseline; gap: 7px; } .studio .to-h .big { font-size: 34px; line-height: 40px; font-weight: 600; letter-spacing: -.02em; } .studio .to-s { display: flex; gap: 4px; margin: 4px 0 10px; } .studio .to-p { display: inline-flex; align-items: center; gap: 3px; } .studio .to-p .fi { width: 62px; } .studio .to-c { display: flex; align-items: center; gap: 10px; } .studio .to-c .b { font-size: 18px; } .studio .s-takeoff h4 { margin: 18px 0 4px; font-size: 13px; font-weight: 600; } .studio .s-takeoff p { margin: 4px 0; } .studio .s-takeoff :is(td.n, .rm th:not(:first-child), .to th:last-child) { text-align: right; }
 
 .studio :is(.rd, .ctx).under { visibility: hidden; }
 .studio .menu-b { overflow-y: auto; scrollbar-width: none; border-radius: 12px; }
@@ -658,7 +664,7 @@ html, body { touch-action: pan-x pan-y; }      /* two fingers zoom the drawing, 
 /* Simulate: what falls, why, and what could go under it */
 .studio .tac-sim { width: 730px; } .studio .tac-sim .who { width: 186px; } .studio .tac-sim .fix { gap: 7px; } .studio .tac-sim .go { height: auto; min-height: 34px; padding: 7px 14px; line-height: 1.25; text-align: center; white-space: normal; } .studio .tac-sim .tr-f { white-space: normal; height: 32px; }
 /* closets and cabinets: on a screen as wide as a tablet the small front drawing goes, so that every button is in reach */
-.studio .tac-closet .who { width: 196px; } .studio .tac-closet .mid { min-width: 0; }
+.studio .tac-closet .who { width: 196px; } .studio .tac-closet .who .tls { flex-wrap: wrap; width: 196px; row-gap: 0; } .studio .tac-closet .mid { min-width: 0; }
 @media (max-width: 1360px) { .studio .tac-closet .sh, .studio .tac-closet .sh + .vr { display: none; } }
 @media (max-width: 1100px) { .studio .tac-closet .tile { width: 55px; } }
 
