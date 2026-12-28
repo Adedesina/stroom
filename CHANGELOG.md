@@ -37,6 +37,7 @@
 - **Advice, only when Code is on:** rooms, stairs and outside doors without a light on a switch, and lights too close to what is stored in a closet or to a tub.
 - **Lights and switches go into the IFC file** with their numbers.
 - Drawings from before open as they were. The lamps already in Furniture count as lights too.
+- Fixed 28 Dec: the windows of a brick or painted house stayed dark at night although its lights were on. Every lit floor glows now, and the glass under a roof is the same as on the floors below.
 
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **What to order: drywall.** Open the drawing's menu and press Materials. Stroom measures every wall of every room up to the ceiling that is really over it, slanted ones too, takes the doors and windows off, and says how many sheets to buy: plain, damp-room board for bathrooms, and fire-rated board over a garage with rooms above. It adds screws, joint compound and tape, how long a crew of any size needs, and what the labor may cost. It counts again as you draw. Type your own store's prices and save the list for a spreadsheet. The prices it starts with are listings from one store, with their date; the times and labor are ranges from public guides, and it says so.
