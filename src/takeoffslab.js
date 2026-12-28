@@ -52,6 +52,12 @@ export function orderSlab(D, { price = {}, piers = {} } = {}) {
   if (piers.n > 0) rows.push({ k: 'pier', name: 'Piers', where: 'as your engineer says', unit: 'pier', n: piers.n, span: [piers.n, piers.n, piers.n], each: piers.each || null, mine: true, cost: piers.each ? [1, 1, 1].map(() => piers.n * piers.each) : null });
   return { rows, cost: [0, 1, 2].map((i) => rows.reduce((t, r) => t + (r.cost?.[i] || 0), 0)), labor: R.labor.value.map((v) => v * D.area) };
 }
+// the foundation as an upright cut goes through it: stretches [{ a, b, d }] along the cut in feet, d: how deep the concrete goes there under the top of the slab, inches. side: the plane stands at one x of the plan, else at one y; at: feet
+export function slabCut(D, side, at) {
+  const M = D.cases[1], k = side ? 1 : 0, P = D.rings.flat().map((p) => p[k] * FT), lo = Math.min(...P), n = Math.ceil((Math.max(...P) - lo) * 12), out = []; let now = null;
+  for (let i = 0; i <= n; i++) { const u = lo + (i + 0.5) / 12, p = side ? [at / FT, u / FT] : [u / FT, at / FT], on = i < n && odd(D.rings, ...p), d = !on ? 0 : toEdge(D.rings, p) < M.wide / 12 || M.lines.some((l) => closest(l, p).d * FT < M.wide / 24) ? Math.max(M.deep, M.slab) : M.slab; if (d === (now?.d || 0)) continue; if (now) { now.b = lo + i / 12; out.push(now); } now = d ? { a: lo + i / 12, d } : null; }
+  return out;
+}
 // the foundation from above: its edge, its beams, and the walls over them, thin
 export function slabPlan(D) {
   const M = D.cases[1], P = D.rings.flat(), x0 = Math.min(...P.map((p) => p[0])), x1 = Math.max(...P.map((p) => p[0])), y0 = Math.min(...P.map((p) => p[1])), y1 = Math.max(...P.map((p) => p[1])), w = M.wide / CELL_IN, f = (v) => v.toFixed(2), path = D.rings.map((r) => `M${r.map((p) => `${f(p[0])} ${f(p[1])}`).join('L')}Z`).join('');

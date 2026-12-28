@@ -4534,7 +4534,7 @@ def _(a):
         return [[round((p + q) / 2, 1), round(q - p, 2)] for p, q in R if q - p > 0.1]
     a.p.locator('[data-k=section]').click(); a.w(900); L = black('x'); a.shot('CS01'); o['three walls black, each about as thick as it is, nothing else'] = [q[0] for q in L] == [0, 8, 20] and all(0.3 < q[1] < 0.65 for q in L); one = on()['at']
     H = a.ev('(() => { const h = __rg.studio.api.v3d.heights(); return { top: h.top, floors: h.floors.length, rooms: h.rooms.map((r) => r.h && r.h.ends.map((x) => Math.round(x * 12))) }; })()'); clear = a.ev('__rg.state.clearH || __rg.stack.levels[0].height - __rg.stack.levels[0].over'); o['two rooms, each with its ceiling as high as it is built'] = len(H['rooms']) == 2 and all(q and abs(q[0] - clear) <= 1 and q[0] == q[1] for q in H['rooms'])
-    marks = lambda: a.ev("(() => { const c = document.querySelector('.cut-heights'); if (c.hidden) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) n++; return n; })()"); drawn = marks(); a.p.locator('.tx[data-k=off]').click(); a.w(400); hid = marks(); a.p.locator('.tx[data-k=on]').click(); a.w(400); o['the heights are drawn, hidden and shown again'] = drawn > 500 and hid == 0 and marks() > 500
+    marks = lambda: a.ev("(() => { const c = document.querySelector('.cut-heights'); if (c.hidden) return 0; const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) n++; return n; })()"); drawn = marks(); a.p.locator('.tx[data-k=off]').click(); a.w(400); note = marks(); a.p.locator('.tx[data-k=nobase]').click(); a.w(400); hid = marks(); a.p.locator('.tx[data-k=base]').click(); o['what is a guess goes on saying so'] = 500 < note < drawn; a.p.locator('.tx[data-k=on]').click(); a.w(400); o['the heights are drawn, hidden and shown again'] = drawn > 500 and hid == 0 and marks() > 500
     a.p.locator('.kn[aria-label="Cut at"]').focus(); [a.key('ArrowRight') for _ in range(4)]; a.w(400); o['the knob moves the cut'] = abs(on()['at'] - one - 1) < 0.01
     a.p.locator('.tx[data-k=right]').click(); a.w(900); M = black('y'); o['turned: the two outside walls'] = [q[0] for q in M] == [0, 16]
     a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
@@ -4556,6 +4556,23 @@ def _(a):
         o[f'{k}: words, and its own size'] = 'SCALE'.encode().hex() in body and b'/PrintScaling /None' in b
     was = a.ev('[__rg.studio.api.v3d.canvas.width / __rg.studio.api.v3d.canvas.clientWidth, document.querySelector(".cut-heights").hidden]'); o['the view is as it was'] = 0.9 < was[0] <= 3 and not was[1]; o['no error'] = not a.errors
     return all(o.values()), f'{o}; {said}; {was}; {a.errors[:1]}'
+
+@test('CS03', 'The foundation in a section, by hand: under a room of 20 by 16 ft a cut meets three beams, 30 in deep, and a 4 in slab between them; it says that it is a guess; a depth typed from an engineer shows; hidden, the plain floor is back; on the PDF it stands clear of the foot; its switch is in reach')
+def _(a):
+    a.reset(ROOM); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}; F = lambda: a.ev('(() => { const s = __rg.studio.api.v3d.sectioned(), F = s.base(s); return F && { runs: F.runs, say: F.say[0] }; })()'); q = F(); D = [r for r in q['runs'] if r['d'] == 30]; T = [r for r in q['runs'] if r['d'] == 4]
+    o['three beams'] = len(D) == 3 and all(abs((r['a'] + r['b']) / 2 - c) < 0.1 and abs(r['b'] - r['a'] - 10 / 12) < 0.18 for r, c in zip(D, (0.17, 10, 19.83))) or q; o['slab between'] = len(T) == 2 and len(q['runs']) == 5 or q; o['a guess'] = 'a guess' in q['say'] or q['say']
+    def dark(y):
+        """is it black at x feet along the cut, y feet up"""
+        at = a.ev('__rg.studio.api.v3d.sectioned().at'); P = [a.ev(f'__rg.studio.api.v3d.toClient({[x * 12, at * 12, y * 12]})') for x in (0.17, 5, 10, 15, 19.83)]
+        return a.ev("""async ([src, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return P.map(([x, y]) => { const d = g.getImageData(Math.round(x * k) - 1, Math.round(y * k), 3, 1).data; return Math.max(d[0], d[4], d[8]) < 45; }); }""", [base64.b64encode(a.p.screenshot()).decode(), P])
+    a.shot('CS03'); o['seen: beams at 2 ft down'] = dark(-2) == [True, False, True, False, True] or dark(-2); o['seen: the slab'] = all(dark(-0.17)) or dark(-0.17)
+    a.p.locator('.tx[data-k=nobase]').click(); a.w(500); o['hidden'] = F() is None and not any(dark(-2)) or dark(-2); a.p.locator('.tx[data-k=base]').click(); a.w(400)
+    a.ev("(localStorage.setItem('stroom-lab-takeoff', JSON.stringify({ 'eng-deep': 48 })), 0)"); q = F(); o['typed'] = any(r['d'] == 48 for r in q['runs']) and 'Partly sizes you typed' in q['say'] or q
+    with a.p.expect_download(timeout=60000) as d: a.p.locator('.tx[data-k=pdf1]').click()
+    d.value.save_as(SHOTS / 'CS03.pdf'); o['a PDF'] = (SHOTS / 'CS03.pdf').stat().st_size > 5000; R = {}
+    for w in (1280, 1100, 900):
+        a.p.set_viewport_size({'width': w, 'height': 900}); a.w(600); b = a.p.locator('.tx[data-k=nobase]').bounding_box(); R[w] = bool(b) and b['x'] >= 0 and b['x'] + b['width'] <= w
+    o['in reach'] = all(R.values()) or R; o['no errors'] = not a.errors or a.errors; return yes(o)
 
 @test('GM01', 'The building saved as a 3D model is at its true size in metres, with its colours and its faces turned outward')
 def _(a):

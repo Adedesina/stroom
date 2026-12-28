@@ -49,6 +49,11 @@ export const words = (h) => (!h ? 'open to the sky' : say(h.ends[0]) === say(h.e
 // the middle of a room as it is cut: of a slanted one, the middle of what is under the slope
 function middle(r) { if (!r.h || r.h.mixed) return [(r.a + r.b) / 2, r.y + (r.h ? r.h.ends[0] : 9) / 2]; const [p, q] = r.h.ends, n = 3 * (p + q); return [r.a + ((r.b - r.a) * (p + 2 * q)) / n, r.y + (p * p + p * q + q * q) / n]; }
 const wrap = (g, t, w) => { if (g.measureText(t).width <= w) return [t]; const W = t.split(' '); for (let i = Math.ceil(W.length / 2); i > 0; i--) { const L = [W.slice(0, i).join(' '), W.slice(i).join(' ')]; if (L[1] && L.every((q) => g.measureText(q).width <= w)) return L; } return []; };
+// what the foundation is, under the longest stretch of it: always there while it is drawn, since a guess has to say that it is one
+export function paintBase(g, F, at, { ink, paper, k = 1 }) {
+  if (!F?.runs.length) return; const a = Math.min(...F.runs.map((r) => r.a)), b = Math.max(...F.runs.map((r) => r.b)), low = Math.max(...F.runs.map((r) => r.d)) / 12, [x0, y] = at(a, F.y - low), [x1] = at(b, F.y - low);
+  g.save(); g.font = `500 ${11 * k}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const t = F.say.find((q) => g.measureText(q).width < Math.abs(x1 - x0) * 1.3) || F.say.at(-1); g.lineWidth = 4 * k; g.strokeStyle = paper; g.lineJoin = 'round'; g.strokeText(t, (x0 + x1) / 2, y + 15 * k); g.fillStyle = ink; g.fillText(t, (x0 + x1) / 2, y + 15 * k); g.restore();
+}
 // g: a 2D canvas; at(u, y): where a point of the cut is on it, in its own pixels; k: how large a pixel of the screen is on it
 export function paint(g, H, at, { ink, paper, k = 1 }) {
   const font = (n, w = 500) => { g.font = `${w} ${n * k}px "Helvetica Neue", Arial, sans-serif`; }, put = (t, x, y) => { g.lineWidth = 3 * k; g.strokeStyle = paper; g.lineJoin = 'round'; g.strokeText(t, x, y); g.fillStyle = ink; g.fillText(t, x, y); };
