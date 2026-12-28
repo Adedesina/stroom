@@ -55,7 +55,7 @@ import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary
 import { planned, whenReady } from './stairdraw.js';
 import { wallSeat } from './stairseat.js';
 import { StairPull, treadSet, widthSet, shapesNear } from './stairpull.js';
-import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, BODIES, RAIL_KINDS } from './stairs.js';
+import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, landingLeast, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
 import { parseLength, fmtIn, asTyped } from './units.js';
 import * as lv from './levels.js';
@@ -1249,7 +1249,7 @@ const stairLook = () => ({ ...stairDefaults(), ...runsDefaults(), ...(ui.stairLa
 // a stair drawn run by run beside a wall, or between two, stands against their faces (stairseat.js). Alt: just where it is drawn. With sides of its own, those stand against them
 function wallFit(st) {
   if (!st || altDown || !A?.geo) return st; const full = { id: 'ghost', ...(ui.stairLast?.build && !st.build ? pull.dressed(st).st : st) }, q = wallSeat(state, A.geo, full, curHeight(), curOver()); if (!q) return st;
-  const { runs, ...set } = q.set; return { ...st, ...set, ...(runs ? { runs: st.runs.map((r, k) => ({ ...r, a: runs[k].a, b: runs[k].b })) } : {}), fits: q.sides };
+  const { runs, ...set } = q.set; return { ...st, ...set, ...(runs ? { runs: st.runs.map((r, k) => ({ ...r, a: runs[k].a, b: runs[k].b, ...(runs[k].wide ? { wide: runs[k].wide } : {}) })) } : {}), fits: q.sides };
 }
 const fitSay = (st) => (st?.fits ? `, ${st.fits > 1 ? `${fmtIn(st.width)} between the walls` : 'against the wall'}` : '');
 const stairNeed = () => { const d = stairLook(); return Math.max(2, Math.ceil(curHeight() / (d.riser || RULES.stairRiser.value) - 1e-9)); };
@@ -1832,7 +1832,7 @@ cv.addEventListener('pointermove', (e) => {
   }
   if (drag.mode === 'landing') {     // the far edge of a landing: deeper or shallower along the way in, the runs after it follow
     const st = state.stairs[drag.id], pl = (A.stairs || []).find((x) => x.id === drag.id), f = pl?.frames[drag.k], l = pl?.landings.find((x) => x.run === drag.k); if (!l) return;
-    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? st.width : 12, altDown ? raw : Math.round(raw / g) * g);
+    const g = gridStep() * CELL_IN, raw = l.depth + ((p.x - l.grip[0]) * f.we[0] + (p.y - l.grip[1]) * f.we[1]) * CELL_IN, want = Math.max(l.turn ? landingLeast(st, pl, drag.k) : 12, altDown ? raw : Math.round(raw / g) * g);
     const runs = landingRuns(st, pl, drag.k, want);
     ui.hover = { x: l.grip[0], y: l.grip[1], text: `landing ${ftIn(Math.round(want))} deep` };
     drag.op = { t: 'setStair', id: drag.id, set: { runs }, label: `Landing ${drag.k + 1} of a stair ${Math.round(want)} in deep` }; previewOp(drag.op); return;

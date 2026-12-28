@@ -9,7 +9,7 @@ import { isGrown, kindOf, sizesOf, TALL } from '../trees.js';
 import { gridOfWall, gridOfFloor, drawnFloor } from '../gridwalls.js';
 import { floorOp } from '../gridtool.js';
 import { MADE } from '../loads.js';
-import { sizeOk, sizeSay, asRuns, MATS, bendRun, landingRuns } from '../stairs.js';
+import { sizeOk, sizeSay, asRuns, MATS, bendRun, landingRuns, landingLeast, SIZES } from '../stairs.js';
 import { RULES } from '../rules.js';
 // the suggestion being looked at: Esc anywhere puts the plan back as it is
 let scrubbing = null; addEventListener('keydown', (e) => { if (e.key !== 'Escape' || !scrubbing) return; e.preventDefault(); e.stopImmediatePropagation(); scrubbing(); }, true);      // Esc while a number is dragged
@@ -19,7 +19,7 @@ let peeking = null; addEventListener('keydown', (e) => { if (e.key === 'Escape' 
 import { h } from './dom.js';
 import { makeGroups, groupsOn } from './stairmake.js';
 import { openDetail } from './stairdetail.js';
-import { seatOffer } from '../stairseat.js';
+import { seatOffer, flightWidths, flightWidth } from '../stairseat.js';
 import { underOffer, heightText, heightSet } from '../stairwalls.js';
 import { icon } from './icons.js';
 import { fmtIn, parseLength, taken } from '../units.js';
@@ -149,7 +149,7 @@ export class Card {
   // (a deeper landing moves the runs after it on, the way they leave it)
   runFields(id, q, F, len) {
     if (q.shape !== 'runs') return []; const S = this.s.api, pl = (S.A.stairs || []).find((x) => x.id === id); if (!pl) return [];
-    const out = [], last = q.runs.length - 1, put = (runs, label) => S.commit({ t: 'setStair', id, set: { runs }, label });
+    const out = [], last = q.runs.length - 1, wides = last > 0 ? flightWidths(q) : null, put = (runs, label) => S.commit({ t: 'setStair', id, set: { runs }, label });
     pl.frames.forEach((f, k) => {
       out.push(F(`Run ${k + 1} risers`, String(f.n), (t) => {
         const n = Math.round(+t); if (!(n >= 2)) return S.toast('Type a whole number of risers, 2 or more'); { const on = [k, k - 1].find((j) => q.runs[j]?.line && pl.landings.some((x) => x.run === j && x.flow)); if (on != null) return S.pull.cut(id, on, { riser: pl.frames[on].i0 + (on === k ? n : pl.flights[on] + f.n - n) }, `Run ${k + 1} of a stair with ${n} risers`); } const runs = q.runs.map((r, j) => ({ ...r, n: pl.flights[j] }));
@@ -164,9 +164,10 @@ export class Card {
         if (!(Math.abs(v) > 0 && Math.abs(v) < 345)) return S.toast('Type how far the run turns, like 90 right or 180 left (under 345°)');
         put(bendRun(q, f, k, dir * Math.sign(v) * Math.abs(v) * Math.PI / 180 / f.L), `Run ${k + 1} of a stair turns ${Math.abs(v)}°`);
       })); }
+      if (wides) out.push(len(`Run ${k + 1} width`, Math.round(wides[k] * 8) / 8, (i) => { if (!(i >= SIZES.width[0] && i <= SIZES.width[1])) return S.toast(`Type a width from ${fmtIn(SIZES.width[0])} to ${fmtIn(SIZES.width[1])}`); if (Math.abs(i - wides[k]) > 1e-3) S.commit({ t: 'setStair', id, set: flightWidth(q, k, i), label: `Run ${k + 1} of a stair ${fmtIn(i)} wide` }); }));
       const l = pl.landings.find((x) => x.run === k); if (!l) return;
       out.push(len(`Landing ${k + 1} depth`, Math.round(l.depth * 8) / 8, (i) => {
-        if (!(i >= 12 && i <= 600)) return S.toast('Type a depth from 1 ft to 50 ft'); const least = l.turn ? (f.half ? f.half.l(1) + f.half.r(1) : q.width / 6) * 6 : 0; if (i < least - 0.01) return S.toast(`A landing that turns is as deep as the stair is wide at least: ${fmtIn(Math.round(least * 8) / 8)}`);
+        if (!(i >= 12 && i <= 600)) return S.toast('Type a depth from 1 ft to 50 ft'); const least = landingLeast(q, pl, k); if (i < least - 0.01) return S.toast(`A landing that turns is as deep as the stair is wide at least: ${fmtIn(Math.round(least * 8) / 8)}`);
         if (l.flow && q.runs[k].line) return S.pull.cut(id, k, { D: i / 6 }, `Landing ${k + 1} of a stair ${Math.round(i)} in deep`); put(landingRuns(q, pl, k, i), `Landing ${k + 1} of a stair ${Math.round(i)} in deep`);
       }));
     });

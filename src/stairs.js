@@ -167,6 +167,8 @@ const hull = (pts) => {
 };
 // has it anything of STAIRS.md section 1: a line of its own, widths that change, or a way it is made? Without, it is planned as it always was
 export const made = (st) => !!st.build || (st.runs || []).some((r) => r.line || r.wide || r.flow);
+// how wide a straight run is that is as wide all along, both sides of its line alike (in), or null
+export const evenWide = (st, k) => { const r = st.runs[k], W = r.wide, h = st.width / 2; if (r.c || r.flow || (r.line && r.line.pts.some((p) => Math.abs(p[1]) > 1e-4))) return null; if (!W?.length) return st.width; const w = W[0].l ?? h; return W.every((q) => Math.abs((q.l ?? h) - w) < 1e-6 && Math.abs((q.r ?? h) - w) < 1e-6) ? 2 * w : null; };
 // the frame of each run, in plan cells: start s, way w, right-hand side v, length L, risers n, height of its floor h0
 export function runFrames(st, counts, R) {
   const U = [Math.cos(st.a), Math.sin(st.a)], V = [-U[1], U[0]], T = st.tread / CELL; let done = 0;
@@ -210,6 +212,11 @@ export function arcRun(s, e, m) {
   const th = 4 * Math.atan(2 * h / cl), r = cl / (2 * Math.sin(Math.abs(th) / 2)), w = rot(u, th / 2);
   return { w, c: -Math.sign(th) / r, L: r * Math.abs(th) };
 }
+// how shallow the landing after run k may be (in): one that turns takes the width of what lies across it. Round a square corner that is the next flight, else the one that arrives
+export function landingLeast(st, pl, k) {
+  const l = pl.landings.find((x) => x.run === k), f = pl.frames[k], g = pl.frames[k + 1]; if (!l?.turn) return 0; const square = g && Math.abs(f.we[0] * g.w[0] + f.we[1] * g.w[1]) < 1e-6, h = square ? g.half : f.half, e = square ? 0 : 1;
+  return h ? (h.l(e) + h.r(e)) * CELL : st.width;
+}
 // the runs of a stair whose landing after run k is to be so many inches deep. Where the way turns or goes on, what follows moves with it; between two flights side by side the landing alone grows, and they stay where they are
 export function landingRuns(st, pl, k, inches) {
   const f = pl.frames[k], g = pl.frames[k + 1], l = pl.landings.find((x) => x.run === k), w = f.we, back = w[0] * g.w[0] + w[1] * g.w[1] < -0.999, plain = ({ deep, ...r }) => r;
@@ -241,10 +248,12 @@ function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
     const flow = own && st.runs[f.k].flow ? flowOf(f.e, fw, hE, g.s, g.w, hS, ...[[f, f.L - 1e-3, f.L], [g, 0, 1e-3]].map(([q, a, b]) => [0, 1].map((x) => (q.half.same || q.L < 1 ? 0 : (halfAt(q, b)[x] - halfAt(q, a)[x]) / 1e-3)))) : null;
     if (flow) { const poly = [...flow.l, ...[...flow.r].reverse()].map((p) => [...p]); if (ringArea(poly) < 0) poly.reverse(); landings.push({ poly, top, run: f.k, depth: flow.L * CELL, turn: false, flow, grip: [...g.s] }); for (const p of flow.pts.slice(1, -1)) line.push({ p, z: top, run: f.k, land: true }); continue; }
     const turn = dot < 0.999, pts = [...E, ...S, ...(turn ? [...E.map((p) => [p[0] + fw[0] * WE, p[1] + fw[1] * WE]), ...S.map((p) => [p[0] - g.w[0] * WS, p[1] - g.w[1] * WS])] : [])];
+    // round a square corner into a flight of another width the landing is as deep as that flight is wide, and as wide as the one that arrives: no more, or it would stand out past one of the two
+    if (own && turn && Math.abs(dot) < 1e-6 && Math.abs(WE - WS) > 1e-6 && evenWide(st, f.k) && evenWide(st, g.k)) { const far = Math.max(...S.map((p) => (p[0] - f.e[0]) * fw[0] + (p[1] - f.e[1]) * fw[1])), out = Math.max(...E.map((p) => (g.s[0] - p[0]) * g.w[0] + (g.s[1] - p[1]) * g.w[1])); if (far > 1e-6 && out > 1e-6) pts.splice(4, 4, ...E.map((p) => [p[0] + fw[0] * far, p[1] + fw[1] * far]), ...S.map((p) => [p[0] - g.w[0] * out, p[1] - g.w[1] * out])); }
     let poly = hull(pts); if (ringArea(poly) < 0) poly.reverse();
     // two flights side by side, the second one back the other way and not starting level with the end of the first: each lane reaches to its own flight
     if (own && dot < -0.999) { const along = (p) => (p[0] - f.e[0]) * fw[0] + (p[1] - f.e[1]) * fw[1], over = (p) => (p[0] - f.e[0]) * fv[0] + (p[1] - f.e[1]) * fv[1], z = over(S[0]) + over(S[1]) > over(E[0]) + over(E[1]) ? 1 : 0, mine = Math.max(...pts.map(along)), far = Math.max(mine, (st.runs[f.k].deep || 0) / CELL), to = (p) => [p[0] + fw[0] * (far - along(p)), p[1] + fw[1] * (far - along(p))], gap = (over(S[z]) - over(E[z])) * (z ? 1 : -1);
-      if ((Math.abs(along(S[0]) - along(E[0])) > 1e-3 || far > mine + 1e-3) && gap > -1e-6 && far > along(S[0]) + 1e-3) { poly = [E[z], E[1 - z], to(E[1 - z]), to(S[1 - z]), S[1 - z], ...(gap > 1e-6 ? [S[z]] : [])].map((p) => [...p]); if (ringArea(poly) < 0) poly.reverse(); } }
+      if ((Math.abs(along(S[0]) - along(E[0])) > 1e-3 || far > mine + 1e-3 || (Math.abs(WE - WS) > 1e-6 && evenWide(st, f.k) && evenWide(st, g.k))) && gap > -1e-6 && far > along(S[0]) + 1e-3) { poly = [E[z], E[1 - z], to(E[1 - z]), to(S[1 - z]), S[1 - z], ...(gap > 1e-6 ? [S[z]] : [])].map((p) => [...p]); if (ringArea(poly) < 0) poly.reverse(); } }
     const depth = Math.max(...poly.map((p) => (p[0] - f.e[0]) * fw[0] + (p[1] - f.e[1]) * fw[1]));
     // the middle of its far edge (the side the incoming run heads for): dragging it makes the landing deeper
     const acr = poly.map((p) => (p[0] - f.e[0]) * fv[0] + (p[1] - f.e[1]) * fv[1]), mc = (Math.min(...acr) + Math.max(...acr)) / 2;
@@ -258,8 +267,10 @@ function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
   }
   for (const q of line) if (!path.length || Math.hypot(q.p[0] - path[path.length - 1][0], q.p[1] - path[path.length - 1][1]) > 1e-6) path.push(q.p);
   const last = F[F.length - 1], first = F[0];
-  const parts = [...steps.map((x) => x.ring || x.poly), ...landings.map((x) => x.poly), rect(last, Math.max(0, last.L - (last.T ?? T)), last.L)].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r));
-  const u = union(parts).filter((r) => Math.abs(ringArea(r)) > 1e-6), outer = u.filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a));
+  const even = own && st.runs.some((r) => r.wide) && st.runs.every((r, k) => evenWide(st, k));      // straight flights, each as wide all along: whole rectangles, joined as they lie along the first of them. At an odd angle edges that lie on each other are a hair apart, and the join now and then lost a piece
+  const parts = [...(even ? [...F.filter((f) => f.L > 1e-9).map((f) => rect(f, 0, f.L)), ...steps.filter((x) => x.join).map((x) => x.ring || x.poly)] : steps.map((x) => x.ring || x.poly)), ...landings.map((x) => x.poly), rect(last, Math.max(0, last.L - (last.T ?? T)), last.L)].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r));
+  const spin = (r, k) => r.map(([x, y]) => [x * first.w[0] + k * y * first.w[1], y * first.w[0] - k * x * first.w[1]]);
+  const u = (even ? union(parts.map((r) => spin(r, 1))).map((r) => spin(r, -1)) : union(parts)).filter((r) => Math.abs(ringArea(r)) > 1e-6), outer = u.filter((r) => ringArea(r) > 0).sort((a, b) => ringArea(b) - ringArea(a));
   const outline = outer[0] || rect(first, 0, Math.max(T, first.L)), pieces = outer.length;
   const hL = half(last, last.L), hF = half(first, 0), arrive = { a: at(last, last.L, -hL[0]), b: at(last, last.L, hL[1]), dir: last.we, mid: last.e };
   const D = RULES.stairLanding.value / CELL, d = arrive.dir;
@@ -268,7 +279,7 @@ function runsPlan(st, rise, opts = {}, slab = RULES.slabDepth.value) {
   const rail = { ...runsDefaults().rail, kind: 'posts', ...(st.rail || {}) }, rails = [], kR = R / st.tread, H = R + 6 * Math.sqrt(1 + kR * kR);
   // a solid or slatted guard stands at the very edge, from the underside up; a handrail or glass sits 2 in in from it
   const inset = (rail.kind === 'solid' || rail.kind === 'slats' ? 2 : 2) / CELL;
-  for (const [side, on, k] of [['l', rail.l, -1], ['r', rail.r, 1]]) if (on) { const pts = offsetLine(line, k * (hw - inset)); if (pts.length > 1) rails.push({ side, pts, h: rail.h, kind: rail.kind, low: H }); }
+  for (const [side, on, k] of [['l', rail.l, -1], ['r', rail.r, 1]]) if (on) { const pts = offsetLine(line, k * (hw - inset), own && st.runs.some((r) => r.wide) && st.runs.every((r, j) => evenWide(st, j)) ? (q) => k * (evenWide(st, q.run) / CELL / 2 - inset) : null); if (pts.length > 1) rails.push({ side, pts, h: rail.h, kind: rail.kind, low: H }); }
   const pl = { id: st.id, n: N, R, T: st.tread, width: st.width, shape: 'runs', rise, steps, landings, outline, arrive, path, foot, top: topPad, flights: counts, u: first.w, v: first.v, turns: 1, near: null, clear: null, wells: [outline],
     walk: line.reduce((a, q) => { const l = a[a.length - 1]; if (l && Math.hypot(q.p[0] - l[0], q.p[1] - l[1]) < 1e-6) l[2] = Math.max(l[2], q.z); else a.push([q.p[0], q.p[1], q.z]); return a; }, []),
     run: steps.length * st.tread, flightRise: unbroken(counts, steps) * R, frames: F, rails, mat: st.mat || 'concrete', railMat: rail.mat, railKind: rail.kind, body: st.body || 'blocks', soffit: H, pieces, short: !opts.draft && drawn.reduce((a, b) => a + b, 0) !== N, draft: !!opts.draft };
@@ -315,13 +326,15 @@ export function movedRuns(st, j0, p, w, q, z) {
 // clear: so many inches more along the sides
 export function wellOf(pl, openings = [], clear = 0) { const W = pl.build ? (clear ? outsideOf(pl, clear, pl.from) : pl.wells) : pl.wells || [pl.outline]; return union([...W, ...openings].map((r) => (ringArea(r) < 0 ? [...r].reverse() : r))).filter((r) => ringArea(r) > 1e-6); }
 // the walking line moved sideways by o cells (o > 0 to the right going up), corners mitred; each point keeps its height
-function offsetLine(line, o) {
+// by: how far for each piece of the line, where the flights of a stair are not all as wide
+function offsetLine(line, o, by = null) {
   const P = [];
   for (const q of line) { const l = P[P.length - 1]; if (l && Math.hypot(q.p[0] - l.p[0], q.p[1] - l.p[1]) < 1e-6) { l.z = Math.max(l.z, q.z); continue; } P.push({ ...q }); }
   const out = [], dir = (a, b) => { const x = b.p[0] - a.p[0], y = b.p[1] - a.p[1], n = Math.hypot(x, y) || 1; return [x / n, y / n]; };
   for (let i = 0; i < P.length; i++) {
     const a = i > 0 ? dir(P[i - 1], P[i]) : null, b = i < P.length - 1 ? dir(P[i], P[i + 1]) : null, na = a && [-a[1], a[0]], nb = b && [-b[1], b[0]];
     let m; if (!a) m = nb; else if (!b) m = na; else { const s = [na[0] + nb[0], na[1] + nb[1]], c = (s[0] * na[0] + s[1] * na[1]); m = Math.abs(c) < 1e-6 ? na : [s[0] / c, s[1] / c]; }
+    if (by) { const oa = by(P[i]), ob = by(P[Math.min(i + 1, P.length - 1)]), x = a && b ? na[0] * nb[1] - na[1] * nb[0] : 0; m = Math.abs(x) > 1e-6 ? [(oa * nb[1] - ob * na[1]) / x / o, (ob * na[0] - oa * nb[0]) / x / o] : (na || nb).map((v) => (v * (a ? oa : ob)) / o); }
     const p = P[i].f?.c ? runPoint(P[i].f, P[i].t, o) : [P[i].p[0] + m[0] * o, P[i].p[1] + m[1] * o], l = out[out.length - 1];   // on a bent run: square off its own arc
     if (l && Math.hypot(p[0] - l[0], p[1] - l[1]) < 1e-6) { l[2] = Math.max(l[2], P[i].z); continue; } out.push([p[0], p[1], P[i].z]);
   }

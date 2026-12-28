@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · every flight as wide as its hall
+- **Each flight of a stair now has its own width.** Where the hall after a turn is wider or narrower than the one before it, the last steps fill it from wall to wall. A gap used to stay beside them. The landing in the corner takes the two widths.
+- Type it yourself on the stair's card: Run 1 width, Run 2 width. The other flights stay as wide as they are.
+- Railings follow each flight, and so does the IFC file.
+- Known gaps: two flights side by side are fitted with one width for both. Bent stairs are not fitted yet.
+
 ## 28 Dec 2026 · what a house costs: framing and foundation
 - **What it costs so far: framing.** Beside the drywall, Stroom now counts the wood: studs by length, as tall as the ceiling or roof over each place, plates, headers, floor and roof joists, and panels. Every cost has a low, a likely and a high figure, and a price you type replaces ours. It checks its stud count against the trade's rule of thumb. It says where an engineer has to decide: walls upstairs with nothing under them, openings over 6 ft, outside walls over 10 ft. It is a list to order by, not a structural design, and these trades are not the whole house.
 - **What it costs so far: the foundation.** Stroom draws a slab with beams under your ground floor and counts its concrete, steel and plastic, with a low, a likely and a high cost. Inside walls that carry weight from above, by the same count Simulate uses, get a beam first. Type the sizes from your engineer's sheet, or a number of piers, and they replace ours. It is a budget to plan with, not a foundation design: that takes a soil test and an engineer.

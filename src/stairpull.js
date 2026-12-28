@@ -9,7 +9,7 @@
 //   warnings  what passes through what (stairclash.js), worked out on a processor core of its own (stairwork.js) after an edit, and kept for each stair as it was asked about
 import { RULES } from './rules.js';
 import { fmtIn, parseLength } from './units.js';
-import { stairPlan, wellOf } from './stairs.js';
+import { stairPlan, wellOf, evenWide } from './stairs.js';
 import { partsFor } from './stairdraw.js';
 import { curveOf, layoutOf, lineFrom, nearest, runPoint, halfAt, wayAt, stretched } from './stairline.js';
 import { builtLevel } from './built.js';
@@ -71,7 +71,7 @@ export class StairPull {
   get in3d() { return !!this.S.ui.in3d; } get free() { return this.S.ui.tool === 'stair' && !!this.S.ui.stairFree; } get px() { return 1 / this.S.view.scale; }
   get id() { const L = this.S.ids(); return L.length === 1 && this.S.state.stairs?.[L[0]]?.shape === 'runs' ? L[0] : null; } get st() { return this.S.state.stairs[this.id]; }
   plan(now = true) { const id = this.id; return (id && ((now ? this.S.solved : this.S.A)?.stairs || []).find((x) => x.id === id)) || null; }
-  get mine() { const id = this.id, q = id && this.S.now.stairs?.[id]; return !!q && (!!q.build || q.runs.some((r) => r.line || r.wide || r.flow)); }      // a stair as they always were keeps the handles it had
+  get mine() { const id = this.id, q = id && this.S.now.stairs?.[id]; return !!q && (!!q.build || q.runs.some((r, k) => r.line || (r.wide && !(r.wide.length === 1 && evenWide(q, k))) || r.flow)); }      // a stair as they always were keeps the handles it had, also where one flight is wider than another
   tell() { this.S.trayStair?.(); } saying(pl) { return wrongWith(pl); }
   // once a frame, however fast the pointer goes
   soon(f) { this.job = f; this.raf ||= requestAnimationFrame(() => { this.raf = 0; const g = this.job; this.job = null; g?.(); }); }

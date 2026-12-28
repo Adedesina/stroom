@@ -78,7 +78,8 @@ A wall with `under: true` ends 1/2 in under whatever stair of its level passes o
 - Drawn run by run within 6 in of a wall that runs along it (`stairSeat` in `src/rules.js`), a stair stands against that wall. Between two it takes the room there is, and its width follows. Alt puts it just where it is drawn. Its steps never change.
 - A stair that was there before its walls is offered its place on its card: "Fit it between the walls" or "Stand it against the wall". It is only offered where the stair stands better there.
 - Every way to stand it is tried, and the one that leaves least of it in a wall is kept, so it never stands worse than before.
-- **Limits.** A stair has one width: where the passage after a turn is wider than the one before it, a gap stays at one side. Bent stairs, and flights that open out, are left where they are drawn.
+- **Each flight its own width (2026-12-28).** A flight with a wall on both sides goes from face to face of those two, so the passage after a turn may be wider or narrower than the one before it. The data is `runs[k].wide` with one entry: `[{ t: 0, l, r }]`, half the width each side, in inches; `width` is that of the longest flight. The landing at a square turn is as wide as the flight that arrives and as deep as the one that leaves. Railings, underside and IFC follow each flight. On the card: Run 1 width, Run 2 width; a flight grows away from the one before it, and what comes after moves along.
+- **Limits.** Two flights side by side keep one width between them when they are fitted. Bent stairs, and flights that open out, are left where they are drawn.
 
 `goesUnder` in `src/stairwalls.js`: only a wall whose whole thickness lies under the stair somewhere is cut. A wall beside it never is, and an outer wall is never offered to be ended.
 

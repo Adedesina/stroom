@@ -2326,7 +2326,7 @@ def tries(a): return [t.replace('Try: ', '') for t in a.p.locator('.ctx .sug').a
 
 @test('SR138', 'A stair drawn between two walls stands from face to face: not in the outer wall, no gap; only the wall that goes under it is ended there, the outer wall stays whole, and the level above has nothing wrong')
 def t(a):
-    shut_house(a); shut_walls(a, BESIDE + [((22, 0), (22, 7)), ((38, 0), (38, 7))]); shut_stair(a); q = a.ev(SITS); o = {}; o['face to face'] = abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 and q[5] == 20 or q; o['it says what is in it'] = a.ev(WRONG) == ['A wall stands in the stair'] or a.ev(WRONG); o['one thing to do'] = tries(a) == ['End the walls under the stair'] or tries(a)
+    shut_house(a); shut_walls(a, BESIDE + [((22, 0), (22, 7)), ((38, 0), (38, 7))]); shut_stair(a); q = a.ev(SITS); o = {}; o['face to face'] = abs(q[1] - 45.625) < .002 and abs(q[2] - .5) < .002 and abs(q[4] - 36.75) < .01 and q[5] == 20 or q; o['it says what is in it'] = a.ev(WRONG) == ['A wall stands in the stair'] or a.ev(WRONG); o['one thing to do'] = tries(a) == ['End the walls under the stair'] or tries(a)
     a.p.locator('.ctx .sug').first.click(); a.w(800); W = a.st('walls'); o['two walls end under it, across it'] = sorted(w['x1'] for w in W.values() if w.get('under')) == [22, 38] and not W['n'].get('under') or {i: w.get('under') for i, w in W.items()}; o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG)
     R = a.ev('__rg.studio.api.rooms().filter((r) => r.under && r.under.share > .5).map((r) => [Math.floor(r.under.lo), Math.floor(r.under.hi), Math.round(r.under.under), Math.round(r.under.high)])'); o['the store under the flight, and how high it is'] = R == [[37, 97, 28, 19]] or R
     [a.key('Escape') for _ in range(4)]; a.w(300); L = a.ev("__rg.ui.names.list.map((q) => q.rows.join('/'))"); o['the plan says it, in the store'] = any(x.startswith('Closet') and x.endswith('high') for x in L) and len(L) == 3 or L; a.shot('SR138'); lvl(a, 1); a.w(500); o['the level above'] = a.ev(WRONG) == [] or a.ev(WRONG); return yes(o)
@@ -2354,6 +2354,16 @@ def t(a):
     F = lambda x: one({'t': 'addFurn', 'id': 'q', 'type': 'toilet', 'x': x, 'y': 1, 'rot': 0}, {'t': 'delFurn', 'id': 'q'}); D = lambda w, s: one({'t': 'addDoor', 'id': 'd', 'wall': w, 's': s, 'width': 5, 'swing': 1, 'hinge': 0}, {'t': 'delDoor', 'id': 'd'})
     for k, x in (('under the landing', 41), ('under the high half', 33)): m = F(x); o[k] = m == [] or m
     m = F(11); o['at the low end'] = any('stair' in x for x in m) or m; m = D(side, 22); o['a door into the high part'] = m == [] or m; m = D(bath, 8); o['the bathroom door'] = m == [] or m; m = D(side, 2); o['a door the stair closes'] = any('closes this door' in x for x in m) or m; return yes(o)
+
+
+LANES = "() => { const p = __rg.A.stairs[0], X = (r) => r.map((q) => q[0]), Y = (r) => r.map((q) => q[1]), box = (r) => [Math.min(...X(r)), Math.max(...X(r)), Math.min(...Y(r)), Math.max(...Y(r))].map((v) => +v.toFixed(3)); return [...p.frames.map((f) => box(p.steps.filter((s) => s.run === f.k).flatMap((s) => s.poly))), box(p.landings[0].poly)]; }"
+def field(a, name, v): i = a.p.locator('.ctx label', has_text=name).locator('input').first; i.fill(v); i.press('Enter'); a.w(600)
+@test('SR142', 'The passage after the turn is wider than the one before it: each flight fills its own, the landing fills the corner between them, also while it is drawn; a width typed for one flight leaves the other as it is, one step each')
+def t(a):
+    shut_house(a); shut_walls(a, [((10, 7), (39, 7)), ((46.5, 0), (46.5, 22)), ((39, 7), (39, 22)), ((39, 22), (46.5, 22))]); shut_stair(a); o = {}; near = lambda p, q: all(abs(x - y) < .003 for x, y in zip(p, q)); q = a.ev(LANES)
+    o['the long flight'] = near(q[0][2:], [.5, 6.625]) or q; o['the last steps'] = near(q[1][:2], [39.375, 46.125]) or q; o['the landing'] = near(q[2], [39.375, 46.125, .5, 6.625]) or q; o['nothing wrong'] = a.ev(WRONG) == [] or a.ev(WRONG); o['nothing more to offer'] = tries(a) == [] or tries(a); a.shot('SR142')
+    field(a, 'Run 2 width', '36'); p = a.ev(LANES); o['typed: the last steps narrower, from the same corner'] = near(p[1][:2], [39.375, 45.375]) or p; o['the long flight stays'] = near(p[0], q[0]) or p; a.shot('SR142b')
+    a.p.mouse.click(700, 780); a.key('Control+z'); a.w(400); o['one step back'] = near(a.ev(LANES)[1], q[1]) or a.ev(LANES); return yes(o)
 
 
 @test('SR97', 'A drawing that is opened from a file is shown whole, also on a narrow screen')
