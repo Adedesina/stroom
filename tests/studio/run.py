@@ -5295,6 +5295,13 @@ def _(a):
     a.reset(); a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); a.p.locator('.tac-opening .made').get_by_role('radio', name='Pattern', exact=True).click(); a.w(300); a.p.locator('.ctx [aria-label="Make its top round"]').click(); a.w(500)
     q = a.ev("async () => { const D = await import('/src/doors.js'), L = await import('/src/loft.js'), P = await import('/src/pattern.js'), d = Object.values(__rg.state.doors)[0], C = D.cutLeaf(d, false), H = P.holesOf(C.ring, d.make.cut), p = D.doorPieces(__rg.A.geo, { clearIn: 108 }).filter((x) => x.m === 'leaf'); return [p.length, Math.abs(L.volume(p[0].mesh)), (Math.abs(L.areaOf(C.ring)) - H.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * 1.75, H.n, C.arch]; }"); o['a door with a round top: its leaf less the holes'] = q[0] == 1 and abs(q[1] - q[2]) < 0.01 and q[3] > 3 and q[4] is True or q; a.shot('PN05b'); o['no error'] = a.errors == [] or a.errors; return yes(o)
 
+@test('PN07', 'However a door opens, its leaves are cut: the holes counted in the tray are the ones that are gone from every leaf')
+def _(a):
+    a.reset(); o = {}; a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); M = a.p.locator('.tac-opening .made'); M.get_by_role('radio', name='Pattern', exact=True).click(); a.w(300)
+    for name, n in (('Slides past', 2), ('Into the wall', 1), ('On a rail', 1), ('Folds', 2), ('Swings', 1)):
+        M.get_by_role('radio', name=name, exact=True).click(); a.w(400); r = a.ev("async () => { const D = await import('/src/doors.js'), P = await import('/src/pattern.js'), L = await import('/src/loft.js'), d = Object.values(__rg.state.doors)[0], q = D.doorPieces(__rg.A.geo, { clearIn: 108 }).filter((p) => p.m === 'leaf'), C = D.cutLeaf(d, false), H = P.holesOf(C.ring, d.make.cut); return [q.length, C.n, q.map((p) => Math.abs(L.volume(p.mesh))), (Math.abs(L.areaOf(C.ring)) - H.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * 1.75, H.n]; }"); o[name] = r[0] == r[1] == n and r[4] > 0 and all(abs(v - r[3]) < 0.01 for v in r[2]) or r
+    a.shot('PN07'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 @test('PN06', 'IFC: a panel is a plate in its opening and a gate is a door, each with the holes really out of it; read back with another library')
 def _(a):
     a.face(); o = {}; a.tile('Pattern'); a.tile('Flat'); a.pull((60, 12), (132, 84)); a.w(400); a.key('Escape'); a.key('1'); a.w(500); a.tool('opening'); a.tile('Door'); a.click(20, 0); a.w(300); a.p.locator('.tac-opening .made').get_by_role('radio', name='Pattern', exact=True).click(); a.w(400); f = SHOTS / 'PN06.ifc'
