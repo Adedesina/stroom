@@ -17,7 +17,7 @@ import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
 import { stairCuts } from './stairwalls.js';
 import { askedOf, answered } from './fitted.js';
-import { HOUSE } from './model.js';
+import { HOUSE } from './shellwalls.js';
 import { grow } from './flat.js';
 import { softCuts } from './softedge.js';
 import { landOf } from './ground.js';

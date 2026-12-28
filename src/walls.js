@@ -11,6 +11,7 @@
 // at an angle it now and then went on for ever, and of 40,383 outlines of random houses it got 117 wrong, where Manifold got none wrong (tests/bench/outlines.js, 28 Dec 2026).
 import { isSpline, isCurved, splinePath } from './curve.js';
 import { M } from './csg.js';
+import { skinWalls } from './shellwalls.js';
 import { Clipper, Path64, Paths64, Point64, FillRule } from '../vendor/clipper2.js';
 
 export const CELL_IN = 6;
@@ -210,7 +211,7 @@ export function solveWalls(s, doorGeoms = []) {
   const byId = new Map(items.map((it) => [it.id, it]));
   // priority: the shell, then thicker walls, then older walls. The higher one wins any shared area.
   const prio = (it) => (it.shell ? 1e6 : 0) + it.t * 1000 - it.order;
-  const joins = [];
+  const joins = [], skin = skinWalls(s);      // skin: the walls that are a shell on its straight side (shellwalls.js)
 
   // 1. detect: ends that meet ends (nodes), ends that land on a body (T), bodies that cross (X)
   const endsAt = [];
@@ -304,7 +305,7 @@ export function solveWalls(s, doorGeoms = []) {
     const q1 = lineX(add(p, mul(nA, tA / 2)), a.d, sub(p, mul(nB, tB / 2)), b.d);
     const q2 = lineX(sub(p, mul(nA, tA / 2)), a.d, add(p, mul(nB, tB / 2)), b.d);
     const sharp = Math.acos(Math.max(-1, Math.min(1, c))) < 20 * Math.PI / 180;   // walls folding back on each other
-    let mode = a.mode === 'butt' ? 'butt-a' : b.mode === 'butt' ? 'butt-b' : a.mode === 'miter' || b.mode === 'miter' ? 'miter' : 'auto';
+    let mode = a.mode === 'butt' ? 'butt-a' : b.mode === 'butt' ? 'butt-b' : a.mode === 'miter' || b.mode === 'miter' ? 'miter' : skin.has(A.id) !== skin.has(B.id) ? (skin.has(A.id) ? 'butt-b' : 'butt-a') : 'auto';
     if (mode === 'auto') mode = sharp || !q1 || !q2 ? 'butt' : 'miter';
     if (mode === 'miter' && (!q1 || !q2 || sharp)) mode = 'butt';
     if (mode === 'miter') {

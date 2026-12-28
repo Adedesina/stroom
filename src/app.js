@@ -9,6 +9,7 @@ import { Stroke, SIZES as BRUSH } from './brush.js';
 import { joinOp, bedAtPoint, rowOp, plantingOf, bedPieces, saidOfKind } from './planting.js';
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
+import { sharing, shareSay } from './sharing.js';
 import { ABOVE, HOUSE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
@@ -199,7 +200,7 @@ function recompute({ keepForks = false } = {}) {
   refreshAxes();
   stack = levelStack(); state[ABOVE] = stack.levels[stack.cur + 1]?.fp || null;      // a roof here covers only what no floor covers (follow.js)
   const t0 = performance.now(); A = analyze(state, aopts()); ui.slow = performance.now() - t0;
-  finishStack(); passing(); ui.rev = (ui.rev || 0) + 1;
+  finishStack(); passing(); sharingNow(); ui.rev = (ui.rev || 0) + 1;
   for (const id of [...ui.selSet]) if (!entity(id)) ui.selSet.delete(id);
   startBand();
   ui.rounds = roundHandles();
@@ -208,6 +209,11 @@ function recompute({ keepForks = false } = {}) {
   renderAll();
 }
 
+// solids that take up the same space (sharing.js): asked when the floor under this level is known, after an edit and not while one is drawn
+function sharingNow() {
+  const L = sharing(state, A.geo, { foot: ui.floor?.rings, slab: stack?.cur > 0 ? ui.floor?.slab || 0 : 0 }); if (!L.length) return; const { a, at } = L[0], own = L.flatMap((q) => [q.a, q.b]).filter((q) => q.kind === 'shape' && q.here).map((q) => q.id);
+  A.checks = [...A.checks, { key: `sharing:${a.id}`, level: 'soft', rule: 'sharing', kind: 'note', n: L.length, msg: shareSay(L), at: { x: at[0] / 6, y: at[1] / 6 }, ...(own.length ? { shape: own[0], shapes: [...new Set(own)] } : {}) }]; A.counts.note = (A.counts.note || 0) + 1; A.soft += 1;
+}
 // what a stair passes through (stairpull.js, stairwork.js): worked out on another processor core after an edit, and put with the other checks when it is known
 let passingT = 0; const passingLater = () => { clearTimeout(passingT); if (api.busy() || pull.p3 || studio?.tray?.knobs?.some((k) => k.held)) { passingT = setTimeout(passingLater, 300); return; } passing(); renderAll(); };
 function passing() {
