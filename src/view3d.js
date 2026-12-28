@@ -273,7 +273,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   let site = {}, kept = null, last = null, running = false, framed = false, eyeY = 0, aspect = 1, bounds = { x0: 0, x1: 1, z0: 0, z1: 1 }, near = null; const eyeV = new THREE.Vector3();
   let ex = 0, exV = 0, exTarget = 0, shot = null;      // shot: a clip being filmed (below)
   const lineMats = [], toolMats = [];      // toolMats: the lines a tool shows, which stay while the building is drawn again
-  let targets = [], extent = null;      // what can be pointed at, and how far the building reaches (feet)
+  let targets = [], core = null, extent = null;      // what can be pointed at, and how far the building reaches (feet)
   const hatchU = { value: 0 }, spU = { value: 4.2 };
   const labMixHex = (a, b, t) => labMix(a, b, t);
   const lineMat = (hex, cls = 'crease', turn = '') => {      // turn: a line that knows its two faces. 'edge': seen unless both face away. 'curve': only where one faces the eye and the other does not
@@ -609,6 +609,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // the unit's footprint, for the exploded guides and the ground
     let x0 = 1e9, x1 = -1e9, z0 = 1e9, z1 = -1e9;
     for (const rm of A.rooms) { x0 = Math.min(x0, (rm.minI + ox) * FT); x1 = Math.max(x1, (rm.maxI + 1 + ox) * FT); z0 = Math.min(z0, (rm.minJ + oy) * FT); z1 = Math.max(z1, (rm.maxJ + 1 + oy) * FT); }
+    { const W = [...(A.geo?.walls.values() || [])].flatMap((g) => [[g.w.x1, g.w.y1], [g.w.x2, g.w.y2]]), x = W.map((p) => p[0] * FT), z = W.map((p) => p[1] * FT); core = W.length ? { x0: Math.min(...x), x1: Math.max(...x), z0: Math.min(...z), z1: Math.max(...z) } : null; }      // the walls alone, for a phone (frameUp)
     if (reached.x1 > reached.x0) bounds = { x0: Math.min(x0, reached.x0), x1: Math.max(x1, reached.x1), z0: Math.min(z0, reached.z0), z1: Math.max(z1, reached.z1) }; else if (x1 > x0) bounds = { x0, x1, z0, z1 };
     // base slab (plinth) under the unit: gives the floor layer weight, and the exploded stack its bottom plate
     if (!ST && x1 > x0) {
@@ -635,10 +636,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
 
   // The building whole in the picture. again: from where one looks now, else from the front corner
   function frameUp(again = false) {
-    if (!extent) return; const { x0, x1, z0, z1, top, lot } = extent, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+    if (!extent) return; const { x0, x1, z0, z1, top, lot } = innerWidth <= 620 && core && extent.x0 <= core.x0 + 1 && extent.x1 >= core.x1 - 1 ? { ...extent, ...core } : extent, cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
     // a building whose top would stand out of the picture is looked at with its whole height in the part of the picture above the tray: on paper a height is 0.816 of itself, the floor's diagonal 0.577
     const wide = Math.hypot(x1 - x0, z1 - z0) / 2, tall = extent.low || !lot && top * 0.816 + wide * 0.577 > Math.max(wide * 1.05, top * 0.75), half = top * 0.408 + wide * 0.577; reach = tall ? half * 1.35 : Math.max(wide * 1.05, top * 0.75);
-    const eye = tall ? top / 2 - half * 0.5 : 0, v = again ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3(-1, 1, 1).normalize(); eyeY = eye; controls.target.set(cx, eye, cz); fitFrustum(aspect);
+    const eye = tall ? top / 2 - half * (innerWidth <= 620 ? 0.85 : 0.5) : 0, v = again ? camera.position.clone().sub(controls.target).normalize() : new THREE.Vector3(-1, 1, 1).normalize(); eyeY = eye; controls.target.set(cx, eye, cz); fitFrustum(aspect);
     camera.position.copy(controls.target).add(v.multiplyScalar(reach * 3)); camera.zoom = 1; camera.updateProjectionMatrix(); framed = true; deep();      // true isometric
     ground.scale.set(reach * 9, reach * 9, 1); ground.position.x = cx; ground.position.z = cz;
   }

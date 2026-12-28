@@ -28,13 +28,20 @@ export function stateAt(p, n = p.head, up = null) {
 }
 
 export function commit(p, op) {
-  let forked = null;
+  let forked = null; if (!p.since) p.since = { b: p.current, n: p.head, lost: [] };      // the first change since the drawing was opened: what is shown as changed is counted from here
+  { const b = branch(p), q = p.since; if (q.b === b.id && b.ops.length < q.n) { q.lost = [...(b.redo || [])].reverse().slice(0, q.n - b.ops.length).concat(q.lost); q.n = b.ops.length; } }      // undone past that moment, and now another way: its steps are kept, or there would be no before
   if (p.head < branch(p).ops.length) forked = fork(p, `${branch(p).name} @ step ${p.head}`);
   branch(p).ops.push(op);
   p.head = branch(p).ops.length;
   branch(p).redo = [];          // a new edit ends the redo trail
   return forked;
 }
+
+// the drawing as it was at that moment, to be read with stateAt: null when nothing was changed since
+export function before(p) {
+  const q = p.since, b = q && p.branches[q.b]; if (!b) return null; const L = [...b.ops, ...[...(b.redo || [])].reverse()].slice(0, q.n).concat(q.lost); return { ...p, current: 'was', head: L.length, branches: { was: { id: 'was', ops: L } } };
+}
+export const countFrom = (p, now = true) => { if (now) p.since = { b: p.current, n: p.head, lost: [] }; else delete p.since; };
 
 export function fork(p, name) {
   const b = branch(p), id = rid('b');

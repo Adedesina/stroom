@@ -41,6 +41,16 @@ const KINDS = {
   rows: { name: () => 'row of openings', more: () => 'rows of openings', tell: () => [] },
 };
 
+// one by one, by its id: [{ k: the kind, id, name, words: what changed on it, p: as it was, q: as it is }] (changes.js puts them on the plan)
+export function partsOf(sa, sb) {
+  const out = []; for (const [k, K] of [...Object.entries(KINDS), ['shapes', { name: (s) => (s.ground ? low(s.name || s.ground.is || 'ground') : low(s.name || s.as || 'shape')), tell: () => [] }]]) {
+    const a = sa[k] || {}, b = sb[k] || {}; for (const id of new Set([...Object.keys(a), ...Object.keys(b)])) {
+      const p = a[id], q = b[id]; if (p && q && text(p) === text(q)) continue; const L = p && q ? K.tell(p, q, sa, sb).filter(([, w]) => w) : []; const told = new Set(L.flatMap(([f]) => f)), words = L.map(([, w]) => w);
+      if (p && q) { if (differ(p, q, ['lock']) && !differ({ ...p, lock: 0 }, { ...q, lock: 0 }, [...new Set([...Object.keys(p), ...Object.keys(q)])])) continue; if (differ(p, q, ['hide'])) words.push(q.hide ? 'hidden' : 'shown again'); if (!words.length && [...new Set([...Object.keys(p), ...Object.keys(q)])].some((f) => !told.has(f) && !LEFT[f] && text(p[f]) !== text(q[f]))) words.push('changed'); if (!words.length) continue; }
+      out.push({ k, id, name: K.name(q || p), words, p, q }); } }
+  return out;
+}
+
 export function partSentences(sa, sb) {
   if (!sa || !sb) return [];
   const out = [], seen = new Map(), put = (k, name, words) => { const key = `${k}|${name}|${words}`; if (!seen.has(key)) seen.set(key, { k, name, words, n: 0 }); seen.get(key).n++; };
