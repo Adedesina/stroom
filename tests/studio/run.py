@@ -4829,4 +4829,21 @@ def _(a):
     o['there and in reach'] = b.is_visible() or 'hidden'; b.click(); a.w(250); o['on'] = out() is True and b.get_attribute('aria-pressed') == 'true' or [a.st('wins')['v'], b.get_attribute('aria-pressed')]; a.shot('TK04')
     b.click(); a.w(250); o['off'] = not out() and b.get_attribute('aria-pressed') == 'false' or a.st('wins')['v']; a.key('Meta+z'); a.w(200); o['undo'] = out() is True or a.st('wins')['v']; return yes(o)
 
+@test('TK05', 'Framing by hand: a room 20 by 16 ft is 66 studs, 216 ft of plates and 648 sq ft of outside wall; a 3 ft door and a 4 ft window take five studs out and put four in, with 15 ft of header; a wall upstairs with none under it, a tall wall and a glass wall are said')
+def _(a):
+    F = "import('/src/takeoffframe.js').then((m) => { const D = m.framing(__rg.studio.api.building()); return { ...D, need: Object.fromEntries(D.rows.map((r) => [r.k, Math.round(r.need * 10) / 10])) }; })"; o = {}; near = lambda x, y: abs(x - y) < .6
+    a.reset(); q = a.ev(F); n = q['need']; o['66 studs of 10 ft'] = n.get('stud-2x4-10') == 66 or n; o['plates'] = near(n['flat-2x4'], 216) or n; o['outside wall'] = near(q['skin'], 648) or q['skin']; o['nothing to say of beams'] = not any('beam and posts' in s or 'wider' in s for s in q['not']) or q['not']
+    put_ops(a, {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 14, 'width': 6}, {'t': 'addWin', 'id': 'v', 'wall': 'n', 's': 14, 'width': 8, 'sill': 36, 'head': 84}); a.w(200); q = a.ev(F); n = q['need']; o['door and window'] = (n['stud-2x4-10'], n['stud-2x4-8']) == (65, 4) and near(n['2x10'], 15) and near(q['skin'], 612) or [n, q['skin']]
+    a.reset(); U = """import('/src/takeoffframe.js').then((m) => { const L = __rg.studio.api.building()[0], up = { ...L, id: 'up', name: 'Up' }, low = { ...L, id: 'low', name: 'Low', height: L.clear + 12, geo: { ...L.geo, walls: new Map([...L.geo.walls].filter(([k]) => k !== 'n')) } }; return m.framing([low, up]).loose; })"""; o['20 ft with nothing under it'] = 18.5 < a.ev(U) < 20.6 or a.ev(U)
+    T = "import('/src/takeoffframe.js').then((m) => { const L = __rg.studio.api.building()[0]; const D = m.framing([{ ...L, clear: 168, height: 168 }]); return [D.tall, D.rows.map((r) => r.k)]; })"; q = a.ev(T); o['tall walls are 2 x 6'] = near(q[0], 72) and 'stud-2x6-14' in q[1] and not any('2x4' in k for k in q[1]) or q
+    a.ev("(__rg.commit({ t: 'editWall', id: 'n', set: { kind: 'glass' } }), 0)"); a.w(200); q = a.ev(F); o['glass is not studs'] = any('not made of studs' in s for s in q['not']) and near(q['length'], 52) or [q['not'], q['length']]; return yes(o)
+
+@test('TK06', 'The cost sheet: framing beside drywall, each with a low, a likely and a high figure that add up; a price typed for a stud narrows them and is kept')
+def _(a):
+    a.reset(); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; s = V('#toSum'); a.p.click('[data-trade=framing]'); a.w(300); m, w = V('#toWood'), V('#toFrameWork')
+    o['three figures, in order'] = len(s) == 3 and s[0] < s[1] < s[2] or s; o['studs'] = a.p.inner_text('#toStuds') == '73' or a.p.inner_text('#toStuds'); o['framing is part of the sum'] = all(m[i] + w[i] < s[i] for i in range(3)) or [m, w, s]
+    a.p.fill('[data-price="stud-2x4-10"]', '6'); a.p.press('[data-price="stud-2x4-10"]', 'Enter'); a.w(300); z = V('#toWood'); o['narrower'] = z[2] - z[0] < m[2] - m[0] or [m, z]; a.shot('TK06'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toWood') == z or V('#toWood')
+    with a.p.expect_download() as d: a.p.click('#toCsv')
+    o['a list to save'] = 'Labor' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'framing.csv'; return yes(o)
+
 if __name__ == '__main__': main()
