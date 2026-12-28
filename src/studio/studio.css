@@ -187,7 +187,7 @@ body.studio-on > .say.on { opacity: 1; transform: translate(-50%, 0); }
 :where(.studio) .shelf .b.sm { width: 30px; height: 30px; border-radius: 15px; }
 :where(.studio) .shelf .pieces { padding: 6px 4px; gap: 16px; }
 :where(.studio) .shelf .pc:hover canvas { transform: scale(1.06); }
-:where(.studio) .shelf .now { font-size: 12px; min-height: 17px; line-height: 17px; gap: 8px; }
+:where(.studio) .shelf .now { font-size: 12px; height: 18px; line-height: 17px; gap: 8px; }
 /* one height, whatever is found, while it looks, and with one plant open */
 :where(.studio) .shelf.grid { height: min(62vh, 560px); } :where(.studio) .shelf.row .pieces { min-height: calc(var(--pc) + 12px); }
 .studio .shelf-p { transition: opacity var(--dur) var(--ease), translate var(--dur) var(--ease); }

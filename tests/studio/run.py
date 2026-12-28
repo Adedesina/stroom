@@ -4417,7 +4417,7 @@ def t(a):
         return { n: T.length, rows: new Set(T.map((q) => Math.round(q[1]))).size, on: [...T, d].every((q) => q[0] >= 0 && q[2] <= innerWidth && q[3] <= innerHeight), wide: Math.min(...T.map((q) => q[2] - q[0])), tiles: two(T), names: two(N), clear: t[3] <= d[1], tray: t[0] >= 0 && t[2] <= innerWidth && t[1] >= 0 }; }'''
     for w, rows in ((1440, 1), (1180, 1), (1024, 1), (834, 1), (820, 2), (768, 2), (700, 2), (621, 2), (600, 1), (390, 1), (360, 1)):
         a.p.set_viewport_size({'width': w, 'height': 900}); a.w(350); q = a.ev(J); a.shot(f'SR131-{w}') if w in (820, 768) else None; good = lambda q, n, rows, wide=40: q['n'] == n and q['rows'] == rows and q['on'] and q['wide'] >= wide and not q['tiles'] and not q['names'] and q['clear'] and q['tray'] or q; o[str(w)] = good(q, 6 if w <= 620 else 16, rows)
-        if w <= 620: a.p.locator('.dock .ti[data-k=all]').click(); a.w(350); o[f'{w}, More'] = good(a.ev(J), 17, 2, 36); a.shot(f'SR131-{w}'); a.p.locator('.dock .ti[data-k=all]').click(); a.w(250)
+        if w <= 620: a.p.locator('.dock .ti[data-k=all]').click(); a.w(350); o[f'{w}, More'] = good(a.ev(J), 18, 2, 36); a.shot(f'SR131-{w}'); a.p.locator('.dock .ti[data-k=all]').click(); a.w(250)
     return yes(o)
 
 @test('SR132', 'In 3D a quick flick turns the building to the next corner, the other way brings it back, a small nudge turns nothing; a slow drag as long ends in the same place')
