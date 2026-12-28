@@ -7,12 +7,12 @@ import { centerline, closest, CELL_IN } from './walls.js';
 import { carving } from './carve.js';
 import { TAKEOFF as R } from './takeoffrules.js';
 
-const FT = CELL_IN / 12, odd = (rings, x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
-const area = (rings) => Math.abs(rings.reduce((a, r) => a + r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0));
+const FT = CELL_IN / 12; export const odd = (rings, x, y) => { let c = false; for (const r of rings) for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+export const area = (rings) => Math.abs(rings.reduce((a, r) => a + r.reduce((s, p, i) => { const q = r[(i + 1) % r.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) / 2, 0));
 // what hangs over a level as a roof or a floor that was drawn: its triangles that face down, [a, b, c] in inches
-function undersides(L) {
+function undersides(L, only = ['roof', 'floor', 'mass']) {
   const K = carving(L.st, L.geo, L.clear), out = []; for (const b of K?.bodies || []) {
-    const as = L.st.shapes?.[b.id]?.as || 'mass'; if (!['roof', 'floor', 'mass'].includes(as) || b.hide) continue; const m = b.mesh; let vol = 0; const tri = m.t.map((t) => [m.v[t[0]], m.v[t[1]], m.v[t[2]]]);
+    const as = L.st.shapes?.[b.id]?.as || 'mass'; if (!only.includes(as) || b.hide) continue; const m = b.mesh; let vol = 0; const tri = m.t.map((t) => [m.v[t[0]], m.v[t[1]], m.v[t[2]]]);
     const nz = ([p, q, r]) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]); for (const [p, q, r] of tri) vol += p[0] * (q[1] * r[2] - q[2] * r[1]) - p[1] * (q[0] * r[2] - q[2] * r[0]) + p[2] * (q[0] * r[1] - q[1] * r[0]);
     for (const t of tri) if (nz(t) * Math.sign(vol) < -1e-6) out.push({ t, nz: nz(t), x: [Math.min(...t.map((p) => p[0])), Math.max(...t.map((p) => p[0]))], y: [Math.min(...t.map((p) => p[1])), Math.max(...t.map((p) => p[1]))] });
   }
@@ -26,9 +26,11 @@ export function ceilingOver(L) {
     return h === Infinity ? null : { h, k };
   };
 }
+// how many square feet of roof were drawn as roofs of their own, along their slope
+export const roofSkin = (L) => undersides(L, ['roof']).reduce((s, { t: [a, b, c] }) => { const p = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], q = [c[0] - a[0], c[1] - a[1], c[2] - a[2]]; return s + Math.hypot(p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]) / 2; }, 0) / 144;
 // a room under a stair has the stair for a ceiling. The room the stair climbs from has not: its walls go on up beside the steps. 10 in: what the steps are drawn deep (built.js)
 const FLIGHT = 10;
-function underStair(L, P) {
+export function underStair(L, P) {
   const S = (L.stairs || []).filter((pl) => !pl.lift && !pl.esc && pl.steps?.length).filter((pl) => { const a = [...pl.steps].sort((p, q) => p.top - q.top)[0].poly; return !odd(P, a.reduce((s, p) => s + p[0], 0) / a.length, a.reduce((s, p) => s + p[1], 0) / a.length); }).flatMap((pl) => [...pl.steps.map((q) => ({ ...q, k: pl.R && pl.T ? Math.hypot(1, pl.R / pl.T) : 1 })), ...(pl.landings || []).map((q) => ({ ...q, k: 1 }))]);
   return S.length ? (x, y) => { let c = null; for (const q of S) if (odd([q.poly], x, y) && (!c || q.top - FLIGHT < c.h)) c = { h: Math.max(0, q.top - FLIGHT), k: q.k }; return c; } : null;
 }
@@ -57,6 +59,8 @@ export function drywall(levels) {
   if (levels.some((L) => Object.keys(L.st?.stairs || {}).length)) say.add('The underside of a stair that stands in the open, and boxes built round pipes, ducts and beams, are not counted.');
   return { rooms, kinds, wall, ceiling: rooms.reduce((a, q) => a + q.ceiling, 0), sf: kinds.reduce((a, q) => a + q.sf, 0), not: [...say] };
 }
+// what the drywall may cost, [low, likely, high]: the boards by what was seen, or by the price typed, and the work. null: a size nobody gave a price for
+export function spread(O, W, mine = {}) { if (O.cost == null) return null; const m = [0, 1, 2].map((i) => O.rows.reduce((a, r) => a + r.sheets * (mine[r.k] || [R.price[r.k].seen[0], r.each, R.price[r.k].seen[1]][i]), 0)); return { cost: m, labor: [W.cost[0], (W.cost[0] + W.cost[1]) / 2, W.cost[1]] }; }
 // how long it takes and what the work costs, as ranges: [least, most]. Days are the working days of n people, without the days the compound dries
 export function work(D, n = R.crew.value) { const hours = R.hours.value.map((v) => (D.sf / 1000) * v); return { hours, days: hours.map((v) => Math.ceil(v / (n * R.crew.day))), cost: R.labor.value.map((v) => v * D.sf) }; }
 export function csvOf(D, O) {
