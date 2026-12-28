@@ -3,7 +3,7 @@
 //
 // How it is filled: for every point of the picture, count the backs of the solids behind the plane, less their fronts. Outside every solid that is nothing; inside one it is one, where two overlap it is two. So the plane is painted
 // where the count is not nothing. It needs solids that are closed: a rug or a sheet of floor finish has no inside, and is left out (closed()). A wall with a facing is drawn
-// face by face, each a sheet, which together are closed: those say so themselves (userData.shell).
+// face by face, each a sheet, which together are closed: those say so themselves (userData.shell). A floor whose edge is painted as part of the walls (skin.js) is drawn without its sides: the whole one, which is there but not shown, is counted for it.
 import * as THREE from '../vendor/three.module.js';
 
 const LAYER = { solid: 21, loose: 22 }, known = new WeakMap();
@@ -28,6 +28,7 @@ export function cutaway(renderer, scene, groups, { mist, paper, sun }) {
     draw(cam) {
       const o = me.at; if (!o) return renderer.render(scene, cam);
       const back = scene.background, auto = renderer.autoClear, shadows = renderer.shadowMap.autoUpdate, shone = sun.castShadow, seen = cam.layers.mask, front = cam.position.x * o.n[0] + cam.position.z * o.n[1] > o.at * (o.n[0] + o.n[1]);
+      const lent = [];
       try {
         // What is cut is the heaviest. Behind it lines get thinner and everything gets paler, the farther back the more, so that the eye reads the cut first. No sun in it: a patch of light on a far wall says nothing in a section
         if (front) { cam.getWorldDirection(w); v.set(o.n[0] ? o.at : o.mid[0], cam.position.y, o.n[1] ? o.at : o.mid[1]).sub(cam.position); const D = v.dot(w), deep = Math.max(12, (o.n[0] + o.n[1] > 0 ? o.at - o.low : o.high - o.at)); fog.near = D - deep * 0.55; fog.far = D + deep * 1.45; fog.color.set(o.paper); scene.fog = fog; mist.value.set(fog.near, fog.far); paper.value.set(...[16, 8, 0].map((k) => ((o.paper >> k) & 255) / 255)); sun.castShadow = false; }
@@ -35,11 +36,11 @@ export function cutaway(renderer, scene, groups, { mist, paper, sun }) {
         renderer.autoClear = false; renderer.shadowMap.autoUpdate = false; scene.background = null; const paint = (m) => { filled.visible = m === filled; earth.visible = m === earth; line.visible = m === line; renderer.clippingPlanes = none; cam.layers.mask = seen; renderer.render(page, cam); };
         scene.fog = null; for (const [q, c] of [['uInk', o.ink], ['uBack', o.paper]]) earth.material.uniforms[q].value.set(...[16, 8, 0].map((k) => ((c >> k) & 255) / 255)); paint(earth); paint(line);
         for (const k of ['loose', 'solid']) {
-          for (const g of groups[k]) g.traverse((m) => { if (!m.isMesh) return; const q = [m.material].flat()[0]; if (q && !q.isShaderMaterial && !q.transparent && m.geometry.attributes.position && (m.userData.shell || closed(m.geometry))) m.layers.enable(LAYER[k]); else m.layers.disable(LAYER[k]); });
-          renderer.clearStencil(); renderer.clippingPlanes = cutBy; cam.layers.set(LAYER[k]); for (const m of [backs, fronts]) { scene.overrideMaterial = m; renderer.render(scene, cam); } scene.overrideMaterial = null;
+          for (const g of groups[k]) g.traverse((m) => { if (!m.isMesh) return; if (m.userData.apart && !m.visible) { m.visible = true; lent.push(m); } const q = [m.material].flat()[0]; if (q && !q.isShaderMaterial && !q.transparent && m.geometry.attributes.position && !m.userData.shut && (m.userData.shell || closed(m.geometry))) m.layers.enable(LAYER[k]); else m.layers.disable(LAYER[k]); });
+          renderer.clearStencil(); renderer.clippingPlanes = cutBy; cam.layers.set(LAYER[k]); for (const m of [backs, fronts]) { scene.overrideMaterial = m; renderer.render(scene, cam); } scene.overrideMaterial = null; for (const m of lent.splice(0)) m.visible = false;
           filled.material.color.set(k === 'solid' ? o.ink : o.soft); paint(filled);
         }
-      } finally { scene.fog = null; mist.value.set(0, 0); sun.castShadow = shone; scene.overrideMaterial = null; scene.background = back; renderer.autoClear = auto; renderer.shadowMap.autoUpdate = shadows; renderer.clippingPlanes = none; cam.layers.mask = seen; }
+      } finally { for (const m of lent) m.visible = false; scene.fog = null; mist.value.set(0, 0); sun.castShadow = shone; scene.overrideMaterial = null; scene.background = back; renderer.autoClear = auto; renderer.shadowMap.autoUpdate = shadows; renderer.clippingPlanes = none; cam.layers.mask = seen; }
     } };
   return me;
 }

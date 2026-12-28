@@ -13,7 +13,7 @@ export function undersides(roots, side, at, skip = () => false) {
     const p = m.isMesh && m.userData.shape && m.geometry.attributes.position; if (!p) return; const ix = m.geometry.index, n = ix ? ix.count : p.count, get = (i, v) => v.fromBufferAttribute(p, ix ? ix.getX(i) : i).applyMatrix4(m.matrixWorld);
     const q = parts.get(m.userData.shape) || { vol: 0, geos: [] }; if (!q.geos.length) parts.set(m.userData.shape, q); for (let i = 0; i + 2 < n; i += 3) { get(i, P[0]); get(i + 1, P[1]); get(i + 2, P[2]); q.vol += P[0].dot(e.crossVectors(P[1], P[2])); } q.geos.push(m.geometry);
   }); }
-  for (const q of parts.values()) if (q.geos.length > 1) for (const g of q.geos) signs.set(g, q.vol < 0 ? -1 : 1);
+  for (const q of parts.values()) for (const g of q.geos) signs.set(g, q.vol < 0 ? -1 : 1);
   for (const r of roots) { r.traverse((m) => {
     const mt = [m.material].flat()[0], p = m.isMesh && m.geometry.attributes.position; if (!p || !mt || mt.isShaderMaterial || mt.transparent || skip(m)) return;
     const ix = m.geometry.index, n = ix ? ix.count : p.count, get = (i, v) => v.fromBufferAttribute(p, ix ? ix.getX(i) : i);
@@ -61,10 +61,11 @@ export function paint(g, H, at, { ink, paper, k = 1 }) {
   }
   // the levels: a line out from each floor to its mark, with how high it is over the lowest floor; between them how far it is from floor to floor, and beyond that the whole height from the ground up
   const [p, q] = [at(H.from, 0)[0], at(H.to, 0)[0]], e = Math.max(p, q), w = Math.min(p, q), a = e + 34 * k, b = a + 32 * k, m = b + 34 * k, base = H.floors[0]?.y || 0, L = [...(Math.abs(H.ground - base) > 0.04 ? [{ name: 'Ground', y: H.ground }] : []), ...H.floors, { name: 'Top of roof', y: H.top }], Y = (v) => at(H.to, v)[1];
+  let over = Infinity;      // the words of a level keep clear of those of the one under it: a floor a step above the ground
   for (const l of L) {
     const y = Y(l.y), R = 7 * k, d = Math.round((l.y - base) * 12), z = d ? `${d > 0 ? '+' : '−'}${fmtIn(Math.abs(d))}` : '0'; g.setLineDash([9 * k, 3 * k, 1.5 * k, 3 * k]); line(0.8, e + 8 * k, y, m - R, y, ...(l.y === H.top ? [] : [w - 40 * k, y, w - 8 * k, y])); g.setLineDash([]);
     g.beginPath(); g.arc(m, y, R, 0, 7); g.fillStyle = paper; g.fill(); g.fillStyle = ink; for (const s of [0, Math.PI]) { g.beginPath(); g.moveTo(m, y); g.arc(m, y, R, s, s + Math.PI / 2); g.fill(); } g.beginPath(); g.arc(m, y, R, 0, 7); g.lineWidth = k; g.strokeStyle = ink; g.stroke(); line(1, m - R - 3 * k, y, m + R + 3 * k, y, m, y - R - 3 * k, m, y + R + 3 * k);
-    g.textAlign = 'left'; font(11.5, 700); put(l.name, m + 14 * k, y - 18 * k); font(11); put(z, m + 14 * k, y - 5 * k);
+    g.textAlign = 'left'; const v = Math.min(y - 5 * k, over - 14 * k); over = v - 13 * k; font(11.5, 700); put(l.name, m + 14 * k, over); font(11); put(z, m + 14 * k, v);
   }
   const F = [...H.floors.map((f) => f.y), H.top]; font(11); F.forEach((v, i) => { tick(a, Y(v)); if (i) { line(0.8, a, Y(F[i - 1]), a, Y(v)); up(say(v - F[i - 1]), a, Y(F[i - 1]), Y(v)); } }); line(0.8, b, Y(H.ground), b, Y(H.top)); tick(b, Y(H.ground)); tick(b, Y(H.top)); font(11, 700); up(say(H.top - H.ground), b, Y(H.ground), Y(H.top)); g.restore();
 }

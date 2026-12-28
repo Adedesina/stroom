@@ -4577,6 +4577,18 @@ def _(a):
     a.p.locator('[data-k=section]').click(); a.w(700); o['put off, seen as before'] = on() is None and max(abs(p - q) for p, q in zip(a.ev(eye), was)) <= 2; o['no error'] = not a.errors
     return all(o.values()), f'{o}; {H} {clear}; {drawn} {hid}; {L}; {M}; {was} {a.ev(eye)}; {a.errors[:1]}'
 
+@test('CS03', 'A painted house of two storeys cut through: the floors and the roof are filled black as the walls are, though each is drawn face by face in its paint; no two words beside the levels lie on each other')
+def _(a):
+    a.reset([]); a.key('/'); a.w(300); a.p.keyboard.type('a house'); a.w(500); a.key('Enter'); a.w(900); a.p.get_by_text('Foursquare', exact=True).first.click(); a.w(500); a.p.get_by_text('Lay it out').first.click(); a.w(2500); a.key('Escape'); in3(a); a.w(1500)
+    a.ev("(() => { window.__words = []; const P = CanvasRenderingContext2D.prototype, f = P.fillText; P.fillText = function (t, x, y) { if (this.canvas.className === 'cut-heights' && this.textAlign === 'left') { const m = this.getTransform(), q = this.measureText(t); window.__words.push([t, x, y - q.actualBoundingBoxAscent, x + q.width, y]); } return f.apply(this, arguments); }; })()")
+    a.p.locator('[data-k=section]').click(); a.w(1500); a.ev('(() => { window.__words.length = 0; })()'); a.p.locator('.kn[aria-label="Cut at"]').focus(); a.key('ArrowRight'); a.w(900); o = {}; c = a.ev('__rg.studio.api.v3d.sectioned().at'); B = a.ev("(() => { const X = Object.values(__rg.state.walls).flatMap((w) => [w.x1, w.x2]); return [Math.min(...X) / 2, Math.max(...X) / 2]; })()"); x = B[0] + (B[1] - B[0]) * 0.3; T = a.ev('__rg.studio.api.v3d.heights().top')
+    pt = lambda h: a.ev(f"__rg.studio.api.v3d.toClient({[x * 12, c * 12, h * 12]})"); (u, y0), (_, y1) = pt(0), pt(10); s = (y0 - y1) / 10; a.shot('CS03')
+    D = a.ev("""async ([src, u, y0, s, T]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth, d = g.getImageData(Math.round(u * k), 0, 1, i.height).data; return Array.from({ length: Math.round((T + 2) * 20) }, (_, n) => { const p = Math.round((y0 - (n / 20) * s) * k) * 4; return (d[p] + d[p + 1] + d[p + 2]) / 3; }); }""", [base64.b64encode(a.p.screenshot()).decode(), u, y0, s, T]); R = []
+    for i, v in enumerate(D):
+        if v < 45: R[-1].append(i / 20) if R and i / 20 - R[-1][-1] < 0.06 else R.append([i / 20])
+    R = [[q[0], q[-1]] for q in R if q[-1] - q[0] > 0.25]; F = [f['y'] for f in a.ev('__rg.studio.api.v3d.heights().floors.map((f) => ({ y: f.y }))')]; o['the floor between the storeys'] = any(abs(q[1] - F[1]) < 0.15 and 0.6 < q[1] - q[0] < 1.6 for q in R) or [R, F]; o['and the roof'] = any(q[0] > F[1] + 8 for q in R) or R; o['nothing else'] = len([q for q in R if q[0] > 0.1]) == 2 or R
+    L = list({tuple(q) for q in a.ev('window.__words')}); hit = [(p[0], q[0]) for i, p in enumerate(L) for q in L[:i] if p[0] != q[0] and p[1] < q[3] and q[1] < p[3] and p[2] < q[4] and q[2] < p[4]]; o['no word on another'] = len(L) >= 6 and not hit or [hit, L]; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 @test('CS02', 'A section saved as a PDF is at its scale: on the page two walls 20 ft apart stand 5 in apart at a quarter inch to the foot, 2 1/2 in at an eighth, the page is a real sheet, it is not to be fitted to the paper, and its words are words')
 def _(a):
     import zlib
