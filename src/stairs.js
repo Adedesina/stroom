@@ -12,6 +12,7 @@
 // riser lands on the floor above). L and U split the risers into two flights with a square landing between.
 // The opening in the slab above is the stair's whole outline (the stairwell), so the headroom over every tread is the
 // full height of the level above it.
+import { common } from './overlap.js';
 import { RULES } from './rules.js';
 import { intersect, ringArea, union } from './walls.js';
 import { liftPlan } from './lifts.js';
@@ -106,9 +107,9 @@ export function stairPlan(st, rise, slab = RULES.slabDepth.value, opts = {}) {
 // how much of a set of rings a polygon covers (sq cells): walls over the stair, the landings, the opening
 const boxR = (r) => { let a = Infinity, b = Infinity, c = -Infinity, d = -Infinity; for (const [x, y] of r) { if (x < a) a = x; if (y < b) b = y; if (x > c) c = x; if (y > d) d = y; } return [a, b, c, d]; };
 const near = (rings, poly) => { const p = boxR(poly); return rings.filter((r) => { const q = boxR(r); return q[0] < p[2] && p[0] < q[2] && q[1] < p[3] && p[1] < q[3]; }); };
-export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
+export const overlapArea = (all, poly, rings = near(all, poly)) => (rings.length ? common(rings, poly).reduce((a, r) => a + Math.abs(ringArea(r)), 0) : 0);
 // how far a polygon reaches into a set of rings (cells): the narrow side of the widest piece they share, so a sliver along an edge counts as its thickness
-export const overlapDepth = (all, poly, rings = near(all, poly)) => (rings.length ? intersect(rings, [poly]).reduce((a, r) => { const b = boxR(r); return Math.abs(ringArea(r)) > 1e-9 ? Math.max(a, Math.min(b[2] - b[0], b[3] - b[1])) : a; }, 0) : 0);
+export const overlapDepth = (all, poly, rings = near(all, poly)) => (rings.length ? common(rings, poly).reduce((a, r) => { const b = boxR(r); return Math.abs(ringArea(r)) > 1e-9 ? Math.max(a, Math.min(b[2] - b[0], b[3] - b[1])) : a; }, 0) : 0);
 
 // a short description for the inspector and the label: "16 risers of 7½ in, 15 treads of 11 in"
 export function stairSummary(pl) {

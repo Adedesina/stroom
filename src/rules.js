@@ -82,7 +82,10 @@ export const RULES = {
   stairRest:    { text: 'A stair starts on a floor and arrives on a floor', source: 'Physical', status: 'physical' },
   doorTall:     { value: 80, text: 'A door with no height of its own is taken as 6 ft 8 in tall, for what its leaf can hit', source: 'Common door size (6 ft 8 in)', status: 'physical' },
   stairSize:    { value: 12, width: [12, 240], tread: [4, 36], riser: [4, 12], text: 'A typed stair width of 12 to 240 in, tread of 4 to 36 in and riser limit of 4 to 12 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
+  doorLow:      { value: 36, text: 'Under 3 ft of height a doorway is no way through, not even into a store', source: 'Stroom design note', status: 'design rule' },
   doorGraze:    { value: 2, text: 'A door leaf that reaches less than 2 in into a stair or stairwell only grazes its edge and is not flagged', source: 'Stroom tolerance (drawing precision, not code)', status: 'physical' },
+  stairSeat:    { value: 6, text: 'A stair drawn within 6 in of a wall that runs along it stands against that wall', source: 'Stroom tolerance: one step of the grid', status: 'design rule' },
+  underStair:   { value: 0, text: 'Nothing stands higher than the underside of the stair over it, and no door is higher than the stair lets it be', source: 'Physical', status: 'physical' },
   stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },
   // Stairs (2026-12-17). value is the model code's number (IRC 2021), ohio the one in Ohio's own house code, where it is another
   stairRiser:   r({ value: 7.75, ohio: 8.25, text: 'Riser height at most 7¾ in (a house in Ohio: 8¼ in)', source: `IRC 2021 R311.7.5.1, recalled; ${RCO('311.7.5.1')}`, status: 'Ohio verified, the other to verify' }),
@@ -219,7 +222,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'liftRoom', 'escalatorRoom', 'rests', 'pocketRoom'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'underStair', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'caseShape', 'caseDoorway', 'garageRoom', 'liftRoom', 'escalatorRoom', 'rests', 'pocketRoom'];
 const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'liftTravel', 'escalatorWay', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel', 'roofRest', 'caseWindow'];
 //   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');

@@ -6,6 +6,7 @@
 // The selected room is placed first and always keeps its name.
 // Everything here is measured in pixels from the plan's origin, not the screen, so panning never changes a label.
 // No drawing and no app state: render.js draws what this returns, and tests read the same boxes.
+import { fmtIn } from './units.js';
 export const DENSITIES = { auto: 'Auto', less: 'Fewer', more: 'More', none: 'None' };
 const PAD = 3;                          // clear space kept around every piece of text (px)
 const THIN = 0.38;                      // a room's edge runs down the middle of its walls: text keeps off half an ordinary wall (cells)
@@ -20,7 +21,9 @@ const areaSize = (n) => Math.max(8.5, Math.round(n * 0.77 * 2) / 2);
 function sayings(rm, n, mode) {
   const a = areaSize(n), sf = `${Math.round(rm.area)} SF`, name = { text: rm.name, size: n, kind: 'name' }, out = [];
   const area = rm.open ? (rm.name.startsWith('Open to below') ? sf : 'OPEN TO BELOW') : sf;
+  const low = rm.under && rm.under.share >= 0.5 && !rm.open ? rm.under : null;      // a room under a stair says how high it is (understair.js)
   if (mode !== 'less') {
+    if (low) out.push([name, { text: area, size: a, kind: 'area' }, { text: `${fmtIn(Math.floor(low.lo))} TO ${fmtIn(Math.floor(low.hi))} HIGH`, size: a, kind: 'area' }]);
     if (rm.people && !rm.open) out.push([name, { text: `${area} · ${rm.people} PEOPLE`, size: a, kind: 'area' }]);
     out.push([name, { text: area, size: a, kind: 'area' }]);
   }
@@ -91,7 +94,7 @@ export function layoutRooms(A, S, { mode = 'auto', sel = -1, blocks = [], soft =
   for (const rm of rooms) {
     const key = `${rm.name}|${Math.round(rm.label.x / 4)},${Math.round(rm.label.y / 4)}`, old = was.get(key), must = rm.id === sel;
     const all = spotsIn(rm, A, wall), spots = old ? [old.at, ...all] : all;
-    const pieces = [...(furnIn.get(rm.id) || []), ...over], span = Math.hypot(rm.maxI - rm.minI, rm.maxJ - rm.minJ) || 1;
+    const pieces = [...(furnIn.get(rm.id) || []), ...(rm.under?.share >= 0.5 ? [] : over)], span = Math.hypot(rm.maxI - rm.minI, rm.maxJ - rm.minJ) || 1;
     let got = null;
     for (const say of sayings(rm, n, mode === 'none' ? 'auto' : mode)) {
       const z = sized(say.lines, measure), grow = old && say.rank < old.rank ? 1.12 : 1;      // to say more than last time there must be room to spare

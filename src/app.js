@@ -44,6 +44,7 @@ import { isEsc, escDefaults, escPlan, escSummary } from './escalator.js';
 import { aimAt, canHost, hostAt, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
 import { planned, whenReady } from './stairdraw.js';
+import { wallSeat } from './stairseat.js';
 import { StairPull, treadSet, widthSet, shapesNear } from './stairpull.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
@@ -1158,7 +1159,13 @@ function stairGhostAt(foot, a) {
 // left. Then click where the next run starts (a landing forms between) and where it ends, and so on. When every riser the
 // level's height needs is drawn the stair is made; Enter makes it sooner (the last run takes the rest), Backspace takes the
 // last run back, Esc drops it all. ui.stairDraft = { runs: [{ s, w, n }], start, hint } in plan cells.
-const stairLook = () => ({ ...stairDefaults(), ...runsDefaults(), ...(ui.stairLast || {}) });
+const stairLook = () => ({ ...stairDefaults(), ...runsDefaults(), ...(ui.stairLast || {}), ...(ui.stairDraft?.width ? { width: ui.stairDraft.width } : {}) });
+// a stair drawn run by run beside a wall, or between two, stands against their faces (stairseat.js). Alt: just where it is drawn. With sides of its own, those stand against them
+function wallFit(st) {
+  if (!st || altDown || !A?.geo) return st; const full = { id: 'ghost', ...(ui.stairLast?.build && !st.build ? pull.dressed(st).st : st) }, q = wallSeat(state, A.geo, full, curHeight(), curOver()); if (!q) return st;
+  const { runs, ...set } = q.set; return { ...st, ...set, ...(runs ? { runs: st.runs.map((r, k) => ({ ...r, a: runs[k].a, b: runs[k].b })) } : {}), fits: q.sides };
+}
+const fitSay = (st) => (st?.fits ? `, ${st.fits > 1 ? `${fmtIn(st.width)} between the walls` : 'against the wall'}` : '');
 const stairNeed = () => { const d = stairLook(); return Math.max(2, Math.ceil(curHeight() / (d.riser || RULES.stairRiser.value) - 1e-9)); };
 function draftStair(runs, extra = null, fit = false) {
   const all = extra ? [...runs, extra] : runs; if (!all.length) return null; const d = stairLook(), o = all[0].s, a = Math.atan2(all[0].w[1], all[0].w[0]), U = all[0].w, V = [-U[1], U[0]];
@@ -1208,16 +1215,16 @@ function stairHover(p) {
     const n = Math.max(2, Math.min(left, Math.round((arc?.L || 0) / T) + 1)), Lr = (n - 1) * T;
     if (arc && c && !altDown) { const snapTo = Math.round((c * Lr) / (Math.PI / 12)) * (Math.PI / 12); if (snapTo) c = snapTo / Lr; }   // the turn of the risers it gets, in 15° steps (Alt: free)
     D.cur = { s: D.start, w: arc?.w || [1, 0], n, ...(c ? { c } : {}) }; ui.snap = null;
-    ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
+    ui.stairGhost = stairPlan({ id: 'ghost', ...wallFit(draftStair(D.runs, D.cur)) }, curHeight(), curOver(), { draft: true });
     const end = runEnd(D.start, D.cur.w, c, (n - 1) * T).e;
     ui.stairTip = { at: end, text: `${n} risers turning ${Math.round(Math.abs(c * (n - 1) * T) * 180 / Math.PI)}°${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
     paint(); return;
   }
   const w = dist(D.start, q) < 0.75 ? D.hint || D.runs.at(-1)?.w || [Math.cos(ui.cs?.a || 0), Math.sin(ui.cs?.a || 0)] : runWay(D.start, q), L = Math.max(0, (q[0] - D.start[0]) * w[0] + (q[1] - D.start[1]) * w[1]), n = Math.max(2, Math.min(left, Math.round(L / T) + 1));
   D.cur = { s: D.start, w, n }; ui.snap = null;
-  ui.stairGhost = stairPlan({ id: 'ghost', ...draftStair(D.runs, D.cur) }, curHeight(), curOver(), { draft: true });
+  const fit = wallFit(draftStair(D.runs, D.cur)); ui.stairGhost = stairPlan({ id: 'ghost', ...fit }, curHeight(), curOver(), { draft: true });
   const e = [D.start[0] + w[0] * (n - 1) * T, D.start[1] + w[1] * (n - 1) * T];
-  ui.stairTip = { at: e, text: ui.stairBent ? `${n} risers: click where the run ends, then bow it out` : `${n} risers${left - n > 0 ? `, ${left - n} to go` : ': the top'}` };
+  ui.stairTip = { at: e, text: ui.stairBent ? `${n} risers: click where the run ends, then bow it out` : `${n} risers${left - n > 0 ? `, ${left - n} to go` : ': the top'}${fitSay(fit)}` };
   paint();
 }
 function stairClick(p) {
@@ -1242,6 +1249,7 @@ function stairClick(p) {
   stairHover(p); if (!D.cur) return;
   if (ui.stairBent && !D.end && !D.hint) { const sn = snapPoint(p); D.end = [sn.x, sn.y]; stairHover(p); return; }   // a bent run: its end, then how far it bows
   D.runs.push(D.cur); D.start = null; D.cur = null; D.end = null;
+  if (D.runs.length === 1) { const q = wallFit(draftStair(D.runs)); if (q.fits) { D.runs[0] = { ...D.runs[0], s: [q.x, q.y] }; D.width = q.width; } }      // what comes next goes on from where it stands
   const left = runsLeft(); if (left < 2) { D.runs.at(-1).n += left; finishStair(); return; }
   stairHover(p);
 }
@@ -1264,13 +1272,13 @@ function circleClick(p) {
 // the stair as drawn so far becomes the stair: the last run takes any risers not drawn yet
 function finishStair() {
   const D = ui.stairDraft; if (!D?.runs.length) { ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); return false; }
-  const st = draftStair(D.runs), id = rid('st'); st.runs = st.runs.map((r, k, all) => (k === all.length - 1 ? { ...r, n: fitRuns(all.map((x) => x.n), stairNeed()).at(-1) } : r));
+  const st = draftStair(D.runs), id = rid('st'); st.runs = st.runs.map((r, k, all) => (k === all.length - 1 ? { ...r, n: fitRuns(all.map((x) => x.n), stairNeed()).at(-1) } : r)); const { fits, ...at } = wallFit(st); Object.assign(st, at);
   ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null;
   commit(ui.stairLast?.build ? pull.added(pull.dressed(st).st, id) : { t: 'addStair', id, ...st }); setTool('select'); selectIds([id]);
   const pl = (A.stairs || []).find((x) => x.id === id); const no = pl && pull.saying(pl); if (no) toast(no); else if (pl && !pl.esc) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
   studio?.tray?.say?.(); return true;
 }
-function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
+function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length) D.width = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
 // ---- closets and cabinets, drawn as one line along the walls (casework.js) ----
 // Press on a wall and drag, or click where it starts and where it ends: it follows the faces of the walls and turns every corner between them.
 // On open floor every click adds a side, and Enter, a double-click or a second click in the same place ends it. ui.caseDraft = { pts, on, was }: the
@@ -2603,6 +2611,7 @@ function roomCard() {
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.open ? '' : `<div class="props"><label class="wide">Floor<select id="rmF"><option value="">Bare</option>${Object.entries(FLOORS).map(([k, v]) => `<option value="${k}" ${k === t.floor ? 'selected' : ''}>${v.t}</option>`).join('')}</select></label></div><div class="row opts">${['boards'].includes(t.floor) ? `<button id="rmFt" title="Lays the boards the other way">Turn the boards</button>` : ''}<button id="rmFa" title="Boards in the rooms, tiles in the baths and kitchens. Rooms that have a floor keep it">Floors in every room</button></div>`}
     ${r.people && !r.open ? `<p class="muted">${r.people} people at ${u.load} sf each<small>${esc(u.basis)}. Counted on the area inside the walls.</small></p>` : ''}
+    ${r.under ? `<p class="muted" id="rmLow">Under the stair: ${fmtIn(Math.floor(r.under.lo))} to ${fmtIn(Math.floor(r.under.hi))} high<small>${r.under.high.toFixed(0)} of ${r.under.under.toFixed(0)} sf under it ${Math.round(r.under.high) === 1 ? 'is' : 'are'} 5 ft high or more.</small></p>` : ''}
     ${bathCard(r)}
     ${ground ? '' : `<div class="row opts"><button id="rmO" class="${t.open ? 'on' : ''}" title="Takes the floor out of this room: an atrium, a stair hall, a double-height room, a shaft">Open to below</button>`}${lv.activeLevel(project).index === lv.levelList(project).length - 1 ? `${ground ? '<div class="row opts">' : ''}<button id="rmS" class="${t.sky ? 'on' : ''}" title="Takes the roof off over this room: a skylight, an open court">Open to the sky</button></div>` : ground ? '' : '</div>'}${t.open && !ground ? `<div class="props"><label class="wide" title="The ceiling below turns up into the opening in a round this big. Empty: a square edge">Soft edge<input id="rmE" type="text" value="${t.soft ? esc(fmtIn(t.soft)) : ''}" placeholder="none"></label></div>` : ''}`;
 }
