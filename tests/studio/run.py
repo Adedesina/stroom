@@ -4903,24 +4903,25 @@ def _(a):
 @test('TE01', 'A terrace railing thinner than the walls: the floor under it ends on one line with the wall beside it and the wall under it, the same on the plan, in a section, in the 3D file and in IFC; the railing stands in from the edge')
 def _(a):
     import struct
-    a.reset(ROOM); a.ev('(__rg.addLevelAbove(), 0)'); a.w(500); ids = a.ev('__rg.project.levelOrder'); a.ev('i => (__rg.switchLevel(i), 0)', ids[1]); a.w(400); o = {}
+    PORCH = [W('n', (0, 0), (40, 0)), W('e', (40, 0), (40, 20)), W('p', (40, 20), (34, 20)), W('f', (34, 20), (34, 32)), W('s', (40.5, 32), (0, 32)), W('w', (0, 32), (0, 0))]      # the wall under the terrace's street edge is set back for a porch: only the walls in line hold the edge
+    a.reset(PORCH); a.ev('(__rg.addLevelAbove(), 0)'); a.w(500); ids = a.ev('__rg.project.levelOrder'); a.ev('i => (__rg.switchLevel(i), 0)', ids[1]); a.w(400); o = {}
     G = lambda i, p, q: {'t': 'addWall', 'id': i, 'kind': 'guard', 'thick': 2, 'height': 42, 'rail': 'bars', 'x1': p[0], 'y1': p[1], 'x2': q[0], 'y2': q[1]}
-    for op in [{'t': 'removeWall', 'id': i} for i in a.ids()] + [W('un', (0, 0), (40, 0)), W('ue', (40, 0), (40, 20)), W('um', (40, 20), (0, 20)), W('uw', (0, 20), (0, 0)), G('t1', (40, 20), (40, 32)), G('t2', (40, 32), (0, 32)), G('t3', (0, 32), (0, 20))]: a.ev('op => (__rg.commit(op), 0)', op)
+    for op in [{'t': 'delWall', 'id': i} for i in a.ev('Object.keys(__rg.state.walls)')] + [W('un', (0, 0), (40, 0)), W('ue', (40, 0), (40, 20)), W('um', (40, 20), (0, 20)), W('uw', (0, 20), (0, 0)), G('t1', (40, 20), (40, 32)), G('t2', (40, 32), (0, 32)), G('t3', (0, 32), (0, 20))]: a.ev('op => (__rg.commit(op), 0)', op)
     a.w(500); e = a.ev('__rg.A.geo.walls.get("ue").t / 2'); S = a.ev('__rg.stack.slabs'); up, low = [r for r in S[1]], [r for r in S[0]]; box = lambda R: [f(p[k] for r in R for p in r) for f, k in ((min, 0), (max, 0), (min, 1), (max, 1))]
-    want = [-e, 40 + e, -e, 32 + e]; o['plan'] = len(up) == 1 and len(up[0]) == 4 and all(abs(x - y) < 1e-3 for x, y in zip(box(up), want)) or up; o['as the floor under it'] = all(abs(x - y) < 1e-3 for x, y in zip(box(up), box(low))) or [box(up), box(low)]
-    o['the railing stands in'] = a.ev('__rg.A.geo.walls.get("t1").t / 2') < e - 0.1; L = a.ev('__rg.stack.levels.map((l) => [l.elev, l.slab])')[1]; mid = L[0] - L[1] / 2
+    want = [-e, 40 + e, -e, 32 + e]; o['plan'] = len(up) == 1 and len(up[0]) == 4 and all(abs(x - y) < 1e-3 for x, y in zip(box(up), want)) or up; o['as the walls under it'] = all(abs(x - y) < 1e-3 for x, y in zip(box(up), box(low))) or [box(up), box(low)]
+    o['the railing stands in'] = a.ev('__rg.A.geo.walls.get("t1").t / 2') < e - 0.1; L = a.ev('__rg.stack.levels.map((l) => [l.elev, l.slab])')[1]
     _t, f = ifc_of(a, 'TE01'); X = [p for V in f['slabs'] for p in V if L[0] - L[1] - 1 < p[2] < L[0] + 1]; got = [min(p[0] for p in X) / 6, max(p[0] for p in X) / 6, min(abs(p[1]) for p in X), (max(p[1] for p in X) - min(p[1] for p in X)) / 6] if X else None
-    o['IFC'] = bool(got) and abs(got[0] + e) < .01 and abs(got[1] - 40 - e) < .01 and abs(got[3] - 32 - 2 * e) < .01 or got
+    o['IFC'] = bool(got) and abs(got[0] + e) < .01 and abs(got[1] - 40 - e) < .01 and abs(got[3] - 32 - 2 * e) < .01 and not [p for p in X if 240.1 < p[0] < 6 * (40 + e) - .1] or [got, X]
     in3(a); a.ev("(__rg.studio.api.see3('whole'), 0)"); a.w(900)
     with a.p.expect_download(timeout=60000) as d: a.ev('(__rg.studio.api.model3d(), 0)')
     b = Path(d.value.path()).read_bytes(); n = struct.unpack_from('<I', b, 12)[0]; j = json.loads(b[20:20 + n]); B = 28 + n; far = []
-    for m in j['meshes']:
-        for q in m['primitives']:
+    for nd in [x for x in j['nodes'] if 'mesh' in x and x.get('name', '').startswith('floor')]:
+        for q in j['meshes'][nd['mesh']]['primitives']:
             A = j['accessors'][q['attributes']['POSITION']]; V = j['bufferViews'][A['bufferView']]; st = V.get('byteStride') or 12; o0 = B + V.get('byteOffset', 0) + A.get('byteOffset', 0); far += [struct.unpack_from('<3f', b, o0 + i * st) for i in range(A['count'])]
-    ft = [[v / .3048 for v in p] for p in far]; Z = [p for p in ft if abs(p[1] * 12 - L[0]) < .1 or abs(p[1] * 12 - L[0] + L[1]) < .1]; x1, z1 = max(p[0] for p in Z), max(p[2] for p in Z); o['3D file'] = abs(x1 - (40 + e) / 2) < 1e-3 and abs(z1 - (32 + e) / 2) < 1e-3 or [x1, z1, (40 + e) / 2, (32 + e) / 2]
+    ft = [[v / .3048 for v in p] for p in far]; Z = [p for p in ft if abs(p[1] * 12 - L[0]) < .1 or abs(p[1] * 12 - L[0] + L[1]) < .1]; x1, z1 = max(p[0] for p in Z), max(p[2] for p in Z); o['3D file'] = not [p for p in Z if 20.01 < p[0] < (40 + e) / 2 - .01] and abs(x1 - (40 + e) / 2) < 1e-3 and abs(z1 - (32 + e) / 2) < 1e-3 or [x1, z1, (40 + e) / 2, (32 + e) / 2]
     a.p.locator('[data-k=section]').click(); a.w(900); a.ev("(__rg.studio.api.v3d.section({ ...__rg.studio.api.v3d.sectioned(), look: 'up', at: 13 }), 0)"); a.w(900)
-    P = [a.ev('p => __rg.studio.api.v3d.toClient(p)', [x * 6, 156, z]) for z in (mid, mid - 40) for x in (40 + e - .15, 40 + e + .25)]
+    P = [a.ev('p => __rg.studio.api.v3d.toClient(p)', [x * 6, 156, z]) for z, x in ((-L[1] / 2, 40 + e - .15), (-L[1] / 2, 40 + e + .25), (-L[1] / 2, -e + .15), (-L[1] / 2, -e - .25), (-L[1] - 40, -e + .15), (-L[1] - 40, -e - .25))]
     ink = a.ev("""async ([src, P]) => { const i = new Image(); i.src = 'data:image/png;base64,' + src; await i.decode(); const c = document.createElement('canvas'); c.width = i.width; c.height = i.height; const g = c.getContext('2d'); g.drawImage(i, 0, 0); const k = i.width / innerWidth; return P.map(([x, y]) => { const d = g.getImageData(Math.round(x * k), Math.round(y * k), 1, 1).data; return Math.max(d[0], d[1], d[2]) < 60; }); }""", [base64.b64encode(a.p.screenshot()).decode(), P])
-    a.shot('TE01'); o['section: floor and wall under it end together'] = ink == [True, False, True, False] or [ink, P]; o['no errors'] = not a.errors or a.errors; return yes(o)
+    a.shot('TE01'); o['section: the floor goes out to the same line'] = ink == [True, False] * 3 or [ink, P]; o['no errors'] = not a.errors or a.errors; return yes(o)
 
 if __name__ == '__main__': main()
