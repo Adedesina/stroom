@@ -5033,9 +5033,9 @@ def _(a):
 @test('PH1', 'On a phone: six tools in one row, More brings all of them and takes them away; a tap picks and one line of sizes lies over the tools, clear of what is picked; 3D without readings')
 def _(a):
     a.reset(); a.p.set_viewport_size({'width': 390, 'height': 844}); a.w(700); V = lambda q: a.p.locator(q).evaluate_all('L => L.filter(e => e.offsetParent).length'); r = {'six tools': V('.dock .ti') == 6, 'no wall view, no find': V('#sElev, #sFind') == 0}
-    a.p.click('.dock [data-k=all]'); a.w(400); r['more: all'] = V('.dock .ti') == 17 and V('#sElev, #sFind') == 2; a.p.click('.dock [data-k=all]'); a.w(400); r['less'] = V('.dock .ti') == 6
+    a.p.click('.dock [data-k=all]'); a.w(400); r['more: all'] = V('.dock .ti') == 18 and V('#sElev, #sFind') == 2; a.p.click('.dock [data-k=all]'); a.w(400); r['less'] = V('.dock .ti') == 6
     at = a.ev("(() => { const w = Object.values(__rg.state.walls)[0]; return __rg.toScreen((w.x1 + w.x2) / 2, (w.y1 + w.y2) / 2); })()"); a.p.mouse.click(*at); a.w(700); c = a.p.locator('.ctx').bounding_box(); d = a.p.locator('.dock').bounding_box(); r['picked'] = len(a.ev('[...__rg.studio.api.ui.selSet]')) == 1; r['a low card on the tools'] = c['height'] < 135 and abs(c['y'] + c['height'] - d['y']) < 14
-    a.p.click('#s3d'); a.w(2500); r['3D, no cards'] = V('.rd') == 0 and V('.tac') == 0; a.p.click('#s3d'); a.w(500); r['3D again: its tray'] = V('.tac-view') == 1; a.p.click('#sPlan'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(600); r['wide again: as ever'] = V('.dock .ti') == 15 and V('#sElev') == 1
+    a.p.click('#s3d'); a.w(2500); r['3D, no cards'] = V('.rd') == 0 and V('.tac') == 0; a.p.click('#s3d'); a.w(500); r['3D again: its tray'] = V('.tac-view') == 1; a.p.click('#sPlan'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(600); r['wide again: as ever'] = V('.dock .ti') == 16 and V('#sElev') == 1
     return all(r.values()), json.dumps(r)
 
 @test('PH2', 'What changed: counted from the first change on, one by one with numbers, on the plan, in 3D and as one picture; undone and done another way the before stays; Count from here starts anew')
