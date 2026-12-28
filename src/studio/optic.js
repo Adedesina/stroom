@@ -21,6 +21,8 @@ export class Optic {
     // a panel moved by a CSS transition: its glass is drawn where it is now, until the transition ends
     this.moving = 0; for (const [k, d] of [['transitionrun', 1], ['transitionend', -1], ['transitioncancel', -1]]) stage.addEventListener(k, (e) => { if (!/transform|translate|scale|width|height|left|top|bottom|opacity/.test(e.propertyName) || !e.target.matches?.('.gl, .gl *')) return; this.moving = Math.max(0, this.moving + d); this.fresh = true; this.go(); }, s);
     for (const q of [plain, strong]) q.addEventListener('change', () => this.refresh(), s);
+    // in a tab one does not look at, nothing is drawn: what stands under the glass may be half of an older picture. Back in view it is taken again
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) this.changed(); }, s); addEventListener('focus', () => this.changed(), s);
   }
   moved(e) { const r = this.stage.getBoundingClientRect(), on = e.target.closest?.('.gl') || null; this.ptr = { x: e.clientX - r.left, y: e.clientY - r.top }; if (on !== this.over) { this.over = on; this.go(); } else if (on) this.touch(); }
   kind(P) { if (force.solid || plain.matches || strong.matches) return 'solid'; const k = P.impl || this.impl; return k === 'optic' && !this.sh.ok ? 'css' : k; }
@@ -30,7 +32,7 @@ export class Optic {
   refresh() { for (const P of this.panels.values()) this.dress(P); this.fresh = true; this.touch(); }
   changed() { this.fresh = true; this.touch(); clearTimeout(this.rest); this.rest = setTimeout(() => !this.dead && this.adapt(), 140); }
   // looked at only when the drawing has come to rest: reading pixels back makes the GPU wait
-  adapt() { const b = this.stage.getBoundingClientRect(); if (!b.width) return; sample(this.source(), b.width, b.height); this.reads = (this.reads || 0) + 1; const was = this.mode; this.mode = mood(this.params.mode, was); for (const P of this.panels.values()) this.dress(P, b); this.touch(); if (this.mode !== was) this.onmode?.(this.mode); this.onadapt?.(); }
+  adapt() { const b = this.stage.getBoundingClientRect(); if (!b.width) return; sample(this.source(), b.width, b.height, this.paper()); this.reads = (this.reads || 0) + 1; const was = this.mode; this.mode = mood(this.params.mode, was); for (const P of this.panels.values()) this.dress(P, b); this.touch(); if (this.mode !== was) this.onmode?.(this.mode); this.onadapt?.(); }
   // larger glass is thicker: it bends more and scatters more
   of(P) { const p = P.params ? { ...this.params, ...P.params } : this.params; if (!p.grow) return p; const s = Math.max(0, Math.min(1, (Math.min(P.el.offsetWidth, P.el.offsetHeight) - 64) / 120)); return s ? { ...p, frost: p.frost * (1 + 1.2 * s), depth: p.depth * (1 + 0.35 * s), bevel: p.bevel * (1 + 0.15 * s) } : p; }
   dress(P, b = this.stage.getBoundingClientRect()) {
@@ -47,7 +49,7 @@ export class Optic {
     const t0 = performance.now(), b = this.stage.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1), list = []; if (!b.width) return; this.frames++;
     for (const P of this.panels.values()) { if (P.kind !== 'optic' || P.el.hidden) continue; const r = P.el.getBoundingClientRect(); if (!r.width || r.right < b.left || r.bottom < b.top || r.left > b.right || r.top > b.bottom) continue; if (P.el.offsetWidth !== P.size[0] || P.el.offsetHeight !== P.size[1]) this.dress(P, b);
       const fade = P.fades ? +getComputedStyle(P.el).opacity : 1; if (fade <= 0.01) continue; const k = r.width / P.size[0]; list.push({ P, r: { x: r.left - b.left, y: r.top - b.top, w: r.width, h: r.height }, p: P.p, look: P.look, radius: P.radius * k, band: (P.band || 0) * k, live: this.over === P.el ? this.live : 0, press: this.over === P.el ? this.press : 0, form: (still() ? 1 : ease(Math.min(1, (t0 - P.born) / 220))) * fade }); }
-    if (this.sh.ok) { const set = list.map((q) => `${q.r.x | 0},${q.r.y | 0},${q.r.w | 0},${q.r.h | 0}`).join(); if (this.fresh || set !== this.placed) { if (list.length) { this.sh.source(list, this.source(), dpr, b.width); this.uploads++; for (const q of list) q.P.s = q.s; } this.fresh = false; this.placed = set; } else for (const q of list) q.s = q.P.s; if (list.length || this.drawn) { const a = (this.params.angle * Math.PI) / 180; this.sh.draw(list, b.width, b.height, dpr, this.ptr, [Math.cos(a), Math.sin(a)], this.paper()); } this.drawn = list.length; }
+    if (this.sh.ok) { const set = list.map((q) => `${q.r.x | 0},${q.r.y | 0},${q.r.w | 0},${q.r.h | 0}`).join(); if (this.fresh || set !== this.placed) { if (list.length) { this.sh.source(list, this.source(), dpr, b.width, this.paper()); this.uploads++; for (const q of list) q.P.s = q.s; } this.fresh = false; this.placed = set; } else for (const q of list) q.s = q.P.s; if (list.length || this.drawn) { const a = (this.params.angle * Math.PI) / 180; this.sh.draw(list, b.width, b.height, dpr, this.ptr, [Math.cos(a), Math.sin(a)], this.paper()); } this.drawn = list.length; }
     this.cpu = performance.now() - t0; this.onpaint?.(this.cpu);
   }
   destroy() { this.dead = true; this.off.abort(); this.ro.disconnect(); clearTimeout(this.rest); cancelAnimationFrame(this.raf); for (const el of [...this.panels.keys()]) this.remove(el); this.sh.gl?.getExtension('WEBGL_lose_context')?.loseContext(); this.cv.remove(); }

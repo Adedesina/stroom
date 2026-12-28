@@ -136,7 +136,9 @@ const F = {
   bidet(w, d) { return [O(ell(w / 2, d / 2, w / 2, d / 2, 0, TAU, 40)), H(ell(w / 2, d * 0.56, w * 0.3, d * 0.3)), D(w / 2, d * 0.6, 1), S([[w * 0.3, 0.8], [w * 0.7, 0.8]])]; },
   vanity(w, d, { basins = 1 } = {}) { const o = [O(rr(0, 0, w, d, 1)), S([[0, d - 0.6], [w, d - 0.6]])], k = w / basins; for (let i = 0; i < basins; i++) o.push(...basin(k * (i + 0.5), d * 0.52, Math.min(9, k * 0.32), Math.min(6.5, d * 0.3))); return o; },
   pedestal(w, d) { return [O(quad([0, 0], [w / 2, d * 1.45], [w, 0], 20)), S([[1, 0.6], [w - 1, 0.6]]), ...basin(w / 2, d * 0.42, w * 0.3, d * 0.26)]; },
-  shower(w, d, { seat = false } = {}) { const o = [O(rr(0, 0, w, d, 1)), H(rr(2, 2, w - 4, d - 4, 1), true), ...ring(seat ? w * 0.42 : w / 2, d * 0.5, 4), D(seat ? w * 0.42 : w / 2, d * 0.5, 1), S([[0, d - 0.6], [w * (seat ? 0.6 : 0.66), d - 0.6]])]; if (seat) o.push(Q(rr(w - 17, 2, 15, d - 4, 1))); return o; },
+  shower(w, d, { seat = false } = {}) { const o = [O(rr(0, 0, w, d, 1)), H(rr(2, 2, w - 4, d - 4, 1), true), ...ring(seat ? w * 0.42 : w / 2, d * 0.5, 4), D(seat ? w * 0.42 : w / 2, d * 0.5, 1), S([[0, d - 0.6], [w * (seat ? 0.6 : 0.66), d - 0.6]])], x = seat ? w * 0.42 : w / 2, y = d * 0.5, r = seat ? w - 17 : w - 2;
+    for (const [u, v] of [[2, 2], [r, 2], [r, d - 2], [2, d - 2]]) { const l = Math.hypot(x - u, y - v) || 1; o.push({ ...H([[u, v], [x - ((x - u) / l) * 4.6, y - ((y - v) / l) * 4.6]]), k: 'q', lv: 0 }); }      // the floor falls to the drain from its four corners (owner, 2026-12-27)
+    if (seat) o.push(Q(rr(w - 17, 2, 15, d - 4, 1))); return o; },
   tub(w, d, { free = false } = {}) { return free ? [O(ell(w / 2, d / 2, w / 2, d / 2, 0, TAU, 64)), H(ell(w / 2, d / 2, w / 2 - 3, d / 2 - 3, 0, TAU, 56)), D(w * 0.26, d / 2, 1.3), S(ell(w / 2, d / 2, w / 2 - 0.6, d / 2 - 0.6, Math.PI * 0.8, Math.PI * 1.2, 12))] : [O(rr(0, 0, w, d, 1.5)), H(rr(4, 3.5, w - 8, d - 7, Math.min(12, d / 2 - 4)), true), S([[0.6, 0], [0.6, d]]), D(9, d / 2, 1.3)]; },
 
   // ---------- kitchen ----------

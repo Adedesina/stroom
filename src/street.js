@@ -16,6 +16,7 @@ export const STREETS = {
 };
 // a street's own numbers, whole: { lanes, lane, park, strip, walk, road: carriageway, curb, half: from the middle to either edge }
 export function crossOf(g) {
+  if (g.is === 'fence') return { half: [2, 2] };      // a fence is a line as a street is one (fence.js), 4 in wide where it is taken hold of
   const lanes = Math.max(1, Math.min(8, Math.round(g.lanes || 2))), lane = g.lane || N.lane, park = two(g.park), strip = two(g.strip), walk = two(g.walk), road = lanes * lane + park[0] + park[1], curb = walk[0] || walk[1] || strip[0] || strip[1] ? N.curb : 0;
   return { lanes, lane, park, strip, walk, oneway: !!g.oneway, road, curb, half: [0, 1].map((k) => road / 2 + (walk[k] || strip[k] ? N.curb + strip[k] + walk[k] : 0)) };
 }
@@ -42,7 +43,7 @@ export function outlineOf(L, half, sg = 1) { const V = across(L).map((v) => [v[0
 // was, now: the street before and after. What cannot be read as a street stays as it was
 export function pulled(was, now) {
   // (its own plane, inches)
-  const A = was?.profile?.pts, B = now?.profile?.pts; if (!A || !B || was.ground?.is !== 'street' || now.ground?.is !== 'street' || A === B) return now; const n = A.length >> 1, { half } = crossOf(now.ground), w0 = crossOf(was.ground).half, stay = { ...now, profile: was.profile }, L = lineFrom(A.map((c) => c.p), w0), sg = hand(A.map((q) => q.p), L), W = across(L).map((v) => [v[0] * sg, v[1] * sg]), far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); if (B.some((c) => c.mid)) return stay; let M;
+  const A = was?.profile?.pts, B = now?.profile?.pts; if (!A || !B || !['street', 'fence'].includes(was.ground?.is) || now.ground?.is !== was.ground.is || A === B) return now; const n = A.length >> 1, { half } = crossOf(now.ground), w0 = crossOf(was.ground).half, stay = { ...now, profile: was.profile }, L = lineFrom(A.map((c) => c.p), w0), sg = hand(A.map((q) => q.p), L), W = across(L).map((v) => [v[0] * sg, v[1] * sg]), far = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1]); if (B.some((c) => c.mid)) return stay; let M;
   if (B.length === A.length) M = L.map((p, i) => { const D = [i, 2 * n - 1 - i].map((k) => [B[k].p[0] - A[k].p[0], B[k].p[1] - A[k].p[1]]).filter((d) => Math.hypot(...d) > 1e-6); return D.length ? [0, 1].map((k) => p[k] + D.reduce((s, d) => s + d[k], 0) / D.length) : p; });
   else if (B.length === A.length + 1) { const k = B.findIndex((c, i) => !A[i] || far(c.p, A[i].p) > 1e-6), i = k < n ? k : 2 * n - k; if (k < 1 || k === n || k >= 2 * n || i < 1 || i >= n) return stay; const v = W[i], s = k < n ? -w0[0] : w0[1]; M = [...L.slice(0, i), [B[k].p[0] + v[0] * s, B[k].p[1] + v[1] * s], ...L.slice(i)]; }
   else if (B.length === A.length - 1 && n > 2) { const k = A.findIndex((c, i) => !B[i] || far(c.p, B[i].p) > 1e-6), i = k < n ? k : 2 * n - 1 - k; M = L.filter((_, j) => j !== i); } else return stay;

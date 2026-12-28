@@ -4,7 +4,7 @@ import http.server, json, os, sys, importlib.util
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 APIS = {}
-for _n in ('site', 'parcels', 'geocode', 'tile'):
+for _n in ('site', 'parcels', 'geocode', 'tile', 'heights'):
     _spec = importlib.util.spec_from_file_location(f'api_{_n}', os.path.join(ROOT, 'api', f'{_n}.py'))
     APIS[_n] = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(APIS[_n])
 CACHE = {}

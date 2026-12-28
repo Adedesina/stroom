@@ -41,7 +41,7 @@ export function axesPref(p) { p.axes = { ...DEFAULT, ...(p.axes || {}) }; return
 // every edge that can carry axes: the lot's lines, the neighbouring parcels' lines, straight walls
 export function edgesOf(G, state) {
   const out = [];
-  if (G?.lot?.P) { const P = G.lot.P; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) out.push({ kind: 'lot', id: G.lot.id, i, a, b }); } }
+  for (const L of [G?.lot, ...(G?.others || [])]) if (L?.P) { const P = L.P; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) out.push({ kind: 'lot', id: L.id, i, a, b }); } }
   for (const pc of G?.parcels || []) { const P = pc.P; for (let i = 0; i < P.length; i++) { const a = P[i], b = P[(i + 1) % P.length]; if (Math.hypot(b[0] - a[0], b[1] - a[1]) > 0.5) out.push({ kind: 'parcel', id: pc.id, i, a, b }); } }
   for (const w of Object.values((state && floorOf(state).walls) || {})) if (!isCurved(w) && Math.hypot(w.x2 - w.x1, w.y2 - w.y1) > 0.5) out.push({ kind: 'wall', id: w.id, i: 0, a: [w.x1, w.y1], b: [w.x2, w.y2] });
   return out;
@@ -49,7 +49,7 @@ export function edgesOf(G, state) {
 function edgeOf(ref, G, state) {
   if (!ref) return null;
   if (ref.kind === 'wall') { const w = state?.walls?.[ref.id]; return w && !isCurved(w) ? { ...ref, a: [w.x1, w.y1], b: [w.x2, w.y2] } : null; }
-  const P = ref.kind === 'lot' ? (G?.lot?.id === ref.id ? G.lot.P : null) : G?.parcels?.find((x) => x.id === ref.id)?.P;
+  const P = ref.kind === 'lot' ? [G?.lot, ...(G?.others || [])].find((l) => l?.id === ref.id)?.P : G?.parcels?.find((x) => x.id === ref.id)?.P;
   if (!P || ref.i >= P.length) return null;
   return { ...ref, a: P[ref.i], b: P[(ref.i + 1) % P.length] };
 }

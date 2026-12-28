@@ -15,6 +15,8 @@ import { frame } from './openings.js';
 import { wallHs, union } from './walls.js';
 import { PLAN_CUT } from './carve.js';
 import { planKept } from './stairwalls.js';
+import { bodies } from './staircheck.js';
+import { RULES } from './rules.js';
 import { READY, trimmed, shadow } from './csg.js';
 
 const CELL = 6, HARD = Math.cos(32 * Math.PI / 180);
@@ -26,7 +28,7 @@ export const LOOKS = {
   soil: { cut: 'hatch', color: 0x4a4038, rough: 1, grit: 0.75, fine: 5 }, gravel: { cut: 'hatch', color: 0xa39d92, rough: 1, grit: 0.6, fine: 9 }, water: { cut: 'paper', color: 0x7f9aa0, rough: 0.12 },
   // what the ground is laid of (ground.js)
   grass: { cut: 'hatch', color: 0x66824a, rough: 1, turf: 0.8 }, mulch: { cut: 'hatch', color: 0x5d4334, rough: 1, grit: 0.95, fine: 7 }, paver: { cut: 'paper', color: 0xb9b4a9, rough: 0.9, slabs: 1 }, sand: { cut: 'hatch', color: 0xc9b78f, rough: 1, grit: 0.3, fine: 14 }, base: { cut: 'hatch', color: 0x8f8b84, rough: 1, grit: 0.6, fine: 7 },
-  asphalt: { cut: 'hatch', color: 0x55565a, rough: 1, grit: 0.28, fine: 16 }, curb: { cut: 'hatch', color: 0xb4b1a9, rough: 0.95, grit: 0.08, fine: 9 }, walk: { cut: 'hatch', color: 0xc6c3bb, rough: 0.95, scored: 0.5 }, linewhite: { cut: 'paper', color: 0xeeeeea, rough: 0.8 }, lineyellow: { cut: 'paper', color: 0xd9a520, rough: 0.8 },
+  earth: { cut: 'hatch', color: 0xdcd8cd, rough: 1, grit: 0.12, fine: 8 }, asphalt: { cut: 'hatch', color: 0x55565a, rough: 1, grit: 0.28, fine: 16 }, curb: { cut: 'hatch', color: 0xb4b1a9, rough: 0.95, grit: 0.08, fine: 9 }, walk: { cut: 'hatch', color: 0xc6c3bb, rough: 0.95, scored: 0.5 }, linewhite: { cut: 'paper', color: 0xeeeeea, rough: 0.8 }, lineyellow: { cut: 'paper', color: 0xd9a520, rough: 0.8 },
 };
 const ALIAS = { oak: 'wood', walnut: 'wood', metal: 'steel', satin: 'steel', darkstone: 'stone', white: 'plaster', bronze: 'brass' };
 export const lookOf = (mat) => LOOKS[mat] || LOOKS[ALIAS[mat]] || LOOKS.concrete;
@@ -154,15 +156,20 @@ export function planOf(pl, { up = true, exact = true } = {}) {
 }
 const placedPlan = new WeakMap();
 
-// draws it. T: { g, X, Y, S, ink, cutInk: of what is cut solid, as dark as the walls, halo, paper, hatched, fixed, sheet, sel, floor: the floor this level stands on, for what its opening shows }
+function underLines(pl, D) {
+  const B = bodies(pl), need = RULES.stairHead.value, out = [[...pl.outline, pl.outline[0]]], k = B.findIndex((b, i) => i && b.lo >= need && B[i - 1].lo < need); if (k > 0 && pl.steps[k]) { const [l0, , , r0] = pl.steps[k].poly; out.push([l0, r0]); } return out;
+}
+// draws it. roomed: there is a room under it. T: { g, X, Y, S, ink, cutInk: of what is cut solid, as dark as the walls, halo, paper, hatched, fixed, sheet, sel, floor: the floor this level stands on, for what its opening shows }
 export function drawPlan(T, pl, up) {
   const { g, X, Y, S, ink } = T, D = planOf(pl, { up, exact: !!T.sheet }), path = (R) => { g.beginPath(); for (const r of R) { r.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.closePath(); } }, w = T.lw || 1;
   const put = (L, width, dash = []) => { if (!L.length) return; g.setLineDash(dash); g.lineWidth = width * w; g.beginPath(); for (const l of L) { g.moveTo(X(l.a[0]), Y(l.a[1])); g.lineTo(X(l.b[0]), Y(l.b[1])); } g.stroke(); g.setLineDash([]); };
   g.save(); g.lineJoin = 'round'; g.lineCap = 'round';
   if (T.sel) { g.strokeStyle = T.halo; g.lineWidth = 9; path(D.ground.length > 1 ? union(D.ground.map(ccw)) : D.ground); g.stroke(); }
   if (!up && T.floor?.length) { path(T.floor); const e = 1e5; g.rect(-e, -e, 2 * e, 2 * e); g.clip('evenodd'); }      // through the opening only
-  g.fillStyle = T.paper; for (const r of D.ground) { path([r]); g.fill(); }
-  g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = 'butt'; g.lineWidth = 0.7 * w; g.setLineDash([5, 3.5]); for (const l of D.over) { g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); } g.setLineDash([]); g.lineCap = 'round'; put(D.low.filter((l) => !l.heavy), 0.6); put(D.low.filter((l) => l.heavy), 1);
+  g.fillStyle = T.paper; for (const r of up && T.roomed ? stepsOf(pl).filter((s) => s.top <= PLAN_CUT + pl.R).map((s) => s.poly) : D.ground) { path([r]); g.fill(); }      // a room under it keeps its floor
+  // a room under it: a dashed line for every step over one's head would hide the room. Then only where the stair runs, and where the ceiling comes down to less than a person needs
+  const over = up && T.roomed ? underLines(pl, D) : D.over;
+  g.strokeStyle = ink; g.fillStyle = ink; g.lineCap = 'butt'; g.lineWidth = 0.7 * w; g.setLineDash([5, 3.5]); for (const l of over) { g.beginPath(); l.forEach((p, i) => (i ? g.lineTo(X(p[0]), Y(p[1])) : g.moveTo(X(p[0]), Y(p[1])))); g.stroke(); } g.setLineDash([]); g.lineCap = 'round'; put(D.low.filter((l) => !l.heavy), 0.6); put(D.low.filter((l) => l.heavy), 1);
   for (const c of D.cut) { path(c.rings); g.fillStyle = c.fill === 'ink' ? T.cutInk || ink : T.paper; g.fill('evenodd'); if (c.fill === 'hatch') T.hatched(g, () => path(c.rings), c.rings, X, Y, ink, 5); path(c.rings); g.strokeStyle = c.fill === 'ink' ? T.cutInk || ink : ink; g.lineWidth = (c.fill === 'paper' ? 0.9 : 1.4) * w; g.stroke(); }
   if (up && D.brk) breakLine(T, D.brk);
   // the walking line: from the foot up to the break, or from the top down

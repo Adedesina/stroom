@@ -24,7 +24,7 @@ function sayings(rm, n, mode) {
   const low = rm.under && rm.under.share >= 0.5 && !rm.open ? rm.under : null;      // a room under a stair says how high it is (understair.js)
   if (mode !== 'less') {
     if (low) out.push([name, { text: area, size: a, kind: 'area' }, { text: `${fmtIn(Math.floor(low.lo))} TO ${fmtIn(Math.floor(low.hi))} HIGH`, size: a, kind: 'area' }]);
-    if (rm.people && !rm.open) out.push([name, { text: `${area} · ${rm.people} PEOPLE`, size: a, kind: 'area' }]);
+    if (rm.people > 1 && !rm.open) out.push([name, { text: `${area} · ${rm.people} PEOPLE`, size: a, kind: 'area' }]);
     out.push([name, { text: area, size: a, kind: 'area' }]);
   }
   out.push([name]);

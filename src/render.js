@@ -1,4 +1,4 @@
-import { drawGround, nameGround, drawSiteEdge, tagBeds, cutGround } from './groundplan.js';
+import { drawGround, nameGround, drawSiteEdge, drawFence, tagBeds, cutGround, drawLand } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
 import { readOf } from './units.js';
@@ -7,11 +7,13 @@ import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 import { DRIVES } from './lifts.js';
 // Canvas drawing of the plan, lenses, bands and previews.
 import { pointAt } from './walls.js';
-import { drawSite, drawAttribution, plainText } from './siterender.js';
+import { drawSite, drawOthers, drawSizes, drawScale, drawAttribution, plainText } from './siterender.js';
 import { hexStr, labMix, rgbaOf as rgba } from './style.js';
 import { wallPrisms, boxes } from './prisms.js';
 import { project } from './built.js';
 import { upOf } from './dormer.js';
+import { railOf, railPlan } from './railing.js';
+import { endsUnder } from './stairwalls.js';
 import { shapesOf as solidsOf, bodiesOf, planOf, sliceAt, footOf, cutLevel, slabCuts, PLAN_CUT } from './carve.js';
 import { framed, footOfMember } from './framing.js';
 import { joineryOf, planOf as planOfParts } from './joinery.js';
@@ -122,7 +124,7 @@ export function draw(cv, view, s, A, ui) {
 
   // shapes (carve.js), as a plan cut 4 ft above the floor: here what of them lies below the cut, the lower ones first; the cut faces and what hangs over come with the walls
   const Q = solidsOf(s), editing = !SH && !ui.print, RP = (R) => { g.beginPath(); for (const r of R) { r.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.closePath(); } };
-  const holesOf = slabCuts(s, 'slab').map((c) => ({ id: c.id, R: ui.floor?.rings.length ? intersect(sliceAt(c.mesh, -0.01), ui.floor.rings) : [] })).filter((h) => h.R.length), bodies = Q.drawn.map((b) => ({ b, p: planOf(b.mesh) })).sort((a, b) => Math.min(a.p.hi, PLAN_CUT) - Math.min(b.p.hi, PLAN_CUT));
+  const holesOf = slabCuts(s, 'slab').map((c) => ({ id: c.id, R: ui.floor?.rings.length ? intersect(sliceAt(c.mesh, -0.01), ui.floor.rings) : [] })).filter((h) => h.R.length), bodies = Q.drawn.filter((b) => !b.draped && b.ground !== 'steps' && b.ground !== 'fence').map((b) => ({ b, p: planOf(b.mesh) })).sort((a, b) => Math.min(a.p.hi, PLAN_CUT) - Math.min(b.p.hi, PLAN_CUT));
   for (const { R } of holesOf) {      // the floor is open here
     g.save(); RP(R); g.fillStyle = SH ? SHEET.paper : '#ffffff'; g.fill('evenodd'); g.clip('evenodd'); g.strokeStyle = MUT; g.lineWidth = 1; g.setLineDash([6, 5]); const x = R.flat().map((q) => X(q[0])), y = R.flat().map((q) => Y(q[1])), [x0, x1, y0, y1] = [Math.min(...x), Math.max(...x), Math.min(...y), Math.max(...y)]; line(g, x0, y0, x1, y1); line(g, x0, y1, x1, y0); g.restore();
     RP(R); g.strokeStyle = INK; g.lineWidth = 1; g.stroke();
@@ -130,7 +132,7 @@ export function draw(cv, view, s, A, ui) {
   // those of other levels: what goes through this one is cut here too, in grey; what stands on the floor below is traced
   for (const { st, dz, next } of ui.around || []) for (const b of [...bodiesOf(st), ...(dz > 0 ? framed(st).filter((q) => q.el.thru) : [])]) { const R = sliceAt(b.mesh, dz + PLAN_CUT); if (R.length) { RP(R); g.fillStyle = SH ? SHEET.soft : 'rgba(17,18,17,0.42)'; g.fill('evenodd'); } else if (next) { const p = planOf(b.mesh, 1e6); if (p.hi <= dz + PLAN_CUT) below(() => { RP(p.low); if (paper) { g.strokeStyle = MUT; g.lineWidth = 0.8; g.stroke(); } else { g.fillStyle = 'rgba(17,18,17,0.07)'; g.fill('evenodd'); } }); } }
   for (const sh of Object.values(s.shapes || {})) if (isSel(sh.id) && !sh.hide) { RP(footOf(sh)); g.strokeStyle = HALO; g.lineWidth = 9; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; }
-  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) });
+  if (Q.land) for (const q of Q.land.pieces) drawGround(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); for (const q of Q.land?.fences || []) drawFence(g, q, { X, Y, S, paper: SH || !!ui.print, on: isSel(q.id) }); if (Q.land?.lot?.own) drawSiteEdge(g, Q.land.lot.rings, { X, Y, paper: SH || !!ui.print, on: isSel(Q.land.lot.own) }); if (Q.land?.form) drawLand(g, Q.land, s, { X, Y, S, paper: SH || !!ui.print, isSel });
   for (const { b, p } of bodies) {
     if (b.ground || (!p.low.length && !p.lines.length)) continue; if (p.low.length) { RP(p.low); g.fillStyle = b.look === 'glass' ? 'rgba(200,215,220,0.35)' : SH ? (b.look === 'furn' ? SHEET.furn : SHEET.paper) : '#ffffff'; g.fill('evenodd'); }
     g.strokeStyle = INK; g.lineCap = 'round'; for (const heavy of [false, true]) { g.lineWidth = heavy ? 1.3 : 0.7; g.beginPath(); for (const [u, v, h] of p.lines) if (h === heavy) { g.moveTo(X(u[0]), Y(u[1])); g.lineTo(X(v[0]), Y(v[1])); } g.stroke(); } g.lineCap = 'butt';
@@ -187,7 +189,7 @@ export function draw(cv, view, s, A, ui) {
   };
   const drawStair = (pl, up, ghost = false) => {
     if (pl.lift) { drawLift(pl, ghost, up); return; }
-    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1 }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
+    if (!ghost && isMade(pl)) { drawPlan({ g, X, Y, S, ink: BI, cutInk: WI, halo: HALO, paper: SH ? SHEET.paper : ui.print ? '#ffffff' : '#fbfbf9', hatched, fixed, sheet: paper, sel: isSel(pl.id), floor: ui.floor?.rings, lw: SH ? ui.look.lw || 1 : 1, roomed: up && Object.values(s.walls || {}).some((q) => q.under && endsUnder(s, q.id, pl)) }, pl, up); if (up && isSel(pl.id)) stairGrips(pl); return; }
     if (pl.esc) { drawEsc(pl, up, ghost); return; }
     g.save();
     // a stair of several turns: its own level sees the first one, the level above only what its opening shows
@@ -328,6 +330,8 @@ export function draw(cv, view, s, A, ui) {
   const carve = cutLevel(s, geo, s.clearH ?? null), gap = carve ? union(carve.cuts.flatMap((c) => sliceAt(c.mesh, PLAN_CUT))) : []; if (gap.length) { g.save(); RP(gap); g.rect(-1e4, -1e4, Wpx + 2e4, Hpx + 2e4); g.clip('evenodd'); }
   for (const wg of geo.walls.values()) if (isSel(wg.id)) { ringPath(wg.rings.length ? wg.rings : []); g.strokeStyle = HALO; g.lineWidth = 10; g.lineJoin = 'round'; g.stroke(); g.lineJoin = 'miter'; if (!wg.rings.length || s.walls[wg.id]?.kind) { g.lineCap = 'round'; g.beginPath(); wg.P.forEach(([x, y], i) => (i ? g.lineTo(X(x), Y(y)) : g.moveTo(X(x), Y(y)))); g.stroke(); g.lineCap = 'butt'; } }
   g.fillStyle = WI; ringPath(geo.plan); g.fill('evenodd');
+  // a railing is no wall: its handrail as two thin lines, and its posts
+  for (const wg of geo.walls.values()) if (railOf(wg.w) && wg.rings.length) { const R = railPlan(wg, [...geo.walls.values()]); g.fillStyle = SH ? SHEET.paper : '#ffffff'; ringPath(wg.rings); g.fill('evenodd'); g.strokeStyle = WI; g.lineWidth = 0.6; g.globalAlpha = 0.35; g.stroke(); g.globalAlpha = 1; g.fillStyle = WI; ringPath(R.posts); g.fill('nonzero'); g.lineWidth = SH ? 0.8 : 1; ringPath(R.rail); g.stroke(); }
   // bodies on a wall's face: solid ink where the plan cuts through them, else their outline from above: dashed if they are overhead
   for (const b of A.solids || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.cut.length) { g.fillStyle = INK; ringPath(b.cut); g.fill('evenodd'); } g.strokeStyle = b.valid ? INK : RED; g.lineWidth = 1; if (!b.z || b.z[0] >= 48) g.setLineDash([5, 4]); ringPath(b.foot); g.stroke(); g.setLineDash([]); }
   for (const b of A.niches || []) { if (isSel(b.id)) { ringPath(b.foot); g.strokeStyle = HALO; g.lineWidth = 8; g.stroke(); } if (b.valid && b.z[0] < PLAN_CUT && b.z[1] > PLAN_CUT) continue; ringPath(b.foot); g.strokeStyle = b.valid ? 'rgba(255,255,255,0.75)' : RED; g.lineWidth = 1; g.setLineDash([3, 3]); g.stroke(); g.setLineDash([]); }      // a niche that the plan does not cut through: dashed in the wall
@@ -432,7 +436,7 @@ export function draw(cv, view, s, A, ui) {
     texts.push({ kind: 'room', id: L.id, rank: L.rank, text: L.rows.map((r) => r.text).join(' / '), size: L.rows[0].size, box: b });
   }
   for (const d of dims) texts.push({ kind: 'dim', text: d.text, size: 10, box: org(d.box) });
-  if (Q.land && ui.density !== 'none') { const o = { X, Y, S, paper: SH || !!ui.print, boxes: [] }; const bare = (q) => !q.sh.ground.mix?.length; for (const q of Q.land.pieces) if (bare(q)) nameGround(g, q, o); tagBeds(g, plantingOf(s), nameOfKind, o); for (const q of Q.land.pieces) if (!bare(q)) nameGround(g, q, o); }
+  if (Q.land && ui.density !== 'none') { const o = { X, Y, S, paper: SH || !!ui.print, boxes: [] }; const bare = (q) => !q.sh.ground.mix?.length; for (const q of Q.land.pieces) if (bare(q) && !q.steps) nameGround(g, q, o); tagBeds(g, plantingOf(s), nameOfKind, o); for (const q of Q.land.pieces) if (!bare(q)) nameGround(g, q, o); }
 
   // issue markers
   ui.marks = layoutMarks(checks, S, texts.map((t) => t.box), { flash: ui.flash, A, seen: org([0, 0, Wpx, Hpx]) });
@@ -464,6 +468,8 @@ export function draw(cv, view, s, A, ui) {
   }
   // a picked run of closets or cabinets: its two ends, and its corners. While one is drawn: where the pointer has taken hold
   const runNow = ui.sel && s.cases?.[ui.sel]; if (runNow && !SH && !runNow.lock) runNow.pts.forEach((q, i) => { g.beginPath(); g.arc(X(q[0]), Y(q[1]), i && i < runNow.pts.length - 1 ? 3 : 5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); });
+  // a picked door or window: its two sides, to be pulled along the wall
+  const opNow = !SH && !many && ui.sel && (s.doors[ui.sel] || s.wins?.[ui.sel]); if (opNow && s.walls[opNow.wall] && !opNow.row && !opNow.lock && !opNow.hide) { const F = frame(s.walls[opNow.wall]); for (const at of [opNow.s, opNow.s + opNow.width]) { const q = F.at(at).p; g.beginPath(); g.arc(X(q[0]), Y(q[1]), 5, 0, Math.PI * 2); g.fillStyle = '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); } }
   if (ui.caseAt) { g.beginPath(); g.arc(X(ui.caseAt.p[0]), Y(ui.caseAt.p[1]), ui.caseAt.r != null ? 5 : 3, 0, Math.PI * 2); g.fillStyle = ui.caseAt.r != null ? INK : '#fff'; g.fill(); g.strokeStyle = INK; g.lineWidth = 1.5; g.stroke(); }
   // construction axes: the line they follow (dash-dot), a small marker at their origin, and while picking, the line under the
   // pointer or the first of two points
@@ -582,6 +588,9 @@ export function draw(cv, view, s, A, ui) {
     g.save(); g.strokeStyle = INK; g.lineWidth = Math.max(2.5, S * 0.75); g.setLineDash([8, 6]);
     line(g, X(ui.draft.x1), Y(ui.draft.y1), X(ui.draft.x2), Y(ui.draft.y2)); g.restore();
   }
+  if (ui.siteGeo?.others.length) drawOthers(g, ui.siteGeo, X, Y, ui);
+  if (ui.siteGeo?.lot) drawSizes(g, ui.siteGeo, X, Y, !!SH || ui.density === 'none', !!ui.lotOn || !Object.keys(s.walls).length, !!ui.print);
+  if (A.open && ui.northAt && !SH && !ui.print) drawScale(g, S, ui.northAt[0] - 34, ui.northAt[1] + 12);
   if (ui.print?.title && !SH) foot(g, Wpx, Hpx, S, ui.print.level || '', ui.print.title, INK, FACE);
   if (ui.deleting) { label(g, 'Release to delete', X(W / 2), Y(-2), 13, RED, 500); }
 }
@@ -923,7 +932,7 @@ function drawView(g, A, L, X, Y, S, ui, model, W, H) {
     const Q = R.lines.filter((l) => l.cls === cls && Math.min(3, Math.max(0, Math.floor((l.w / far) * 4))) === b); for (const m of [...new Set(Q.map((l) => l.mat))]) { g.beginPath(); for (const l of Q) if (l.mat === m) { g.moveTo(PX(l.a[0]), PY(l.a[1])); g.lineTo(PX(l.b[0]), PY(l.b[1])); } g.lineWidth = wt[cls] * (L.lw || 1) * (soft[m] || 1); g.strokeStyle = rgba(L.deep, (kind === 'section' ? 0.72 : 0.9) - b * 0.13); g.stroke(); }
   }
   for (const c of R.cut) { path(c.rings); if (c.mat === 'leaves') continue; if (c.mat?.startsWith('ground-')) { cutGround(g, c, PX, PY, k, (t) => hexStr(labMix(L.paper, L.deep, t)), P.ink, () => path(c.rings)); continue; } if (c.mat === 'glass') { g.fillStyle = L.accent ? rgba(L.accent, 0.5) : P.ink; g.fill('evenodd'); g.strokeStyle = P.ink; g.lineWidth = 0.6; g.stroke(); continue; } const own = cutFill(c.mat); g.fillStyle = c.mat === 'furn' ? P.furn : c.mat === 'mass' || own ? P.paper : P.ink; g.fill('evenodd'); if (c.mat === 'mass' || own === 'hatch') { hatched(g, () => path(c.rings), c.rings, PX, PY, P.ink); path(c.rings); } g.strokeStyle = P.ink; g.lineWidth = c.mat === 'furn' || own ? 0.9 : 1.6 * (L.lw || 1); g.stroke(); }
-  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') { const zg = levelOfGround(stateNow), land = stateNow && landOf(stateNow); if (!land?.pieces.length) line(g, left - 5 * S, PY(zg), right + 5 * S, PY(zg)); else { const [a, b] = side ? [1, 1] : [0, 0], own = land.pieces.flatMap((q) => q.rings.flat()).map((p) => p[a] * 6 * V.r[b]), l = Math.min(...own.map(PX)), r = Math.max(...own.map(PX)); if (left - 5 * S < l) line(g, left - 5 * S, PY(zg), l, PY(zg)); if (right + 5 * S > r) line(g, r, PY(zg), right + 5 * S, PY(zg)); } }
+  g.strokeStyle = P.ink; g.lineWidth = 1.2; const left = Math.min(PX(u0), PX(u1)), right = Math.max(PX(u0), PX(u1)); if (kind !== 'axon') { const zg = levelOfGround(stateNow), land = stateNow && landOf(stateNow); if (!land?.pieces.length && !land?.earth) line(g, left - 5 * S, PY(zg), right + 5 * S, PY(zg)); else { const [a, b] = side ? [1, 1] : [0, 0], own = [...land.pieces.flatMap((q) => q.rings.flat()), ...(land.earth?.rim.flat() || [])].map((p) => p[a] * 6 * V.r[b]), l = Math.min(...own.map(PX)), r = Math.max(...own.map(PX)); if (left - 5 * S < l) line(g, left - 5 * S, PY(zg), l, PY(zg)); if (right + 5 * S > r) line(g, r, PY(zg), right + 5 * S, PY(zg)); } }
   const way = { up: 'N', down: 'S', left: 'W', right: 'E' }, name = kind === 'section' ? 'SECTION A–A' : kind === 'axon' ? 'AXONOMETRIC' : `ELEVATION, LOOKING ${{ up: 'UP', down: 'DOWN', left: 'LEFT', right: 'RIGHT' }[look]} THE PLAN`; void way;
   g.fillStyle = P.ink; g.font = `500 11px ${MONO}`; g.letterSpacing = '0.08em'; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(name, left, PY(z1) - 1.2 * S - 8); g.letterSpacing = '0px';
   if (R.say) { g.font = `400 10px ${MONO}`; g.fillText(`Not drawn: ${R.say[0]}`, left, PY(z1) - 1.2 * S + 6); }

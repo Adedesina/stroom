@@ -132,6 +132,10 @@ export function clearOf(s, ids, dx = 4, dy = 4) {
 function besideStair(st) { const p = stairPlan(st, 120), n = [-Math.sin(st.a), Math.cos(st.a)], d = [p.outline, ...(p.room?.above === false ? [p.room.poly] : [])].flat().map((q) => q[0] * n[0] + q[1] * n[1]), k = Math.max(...d) - Math.min(...d) + (isLift(st) ? 1 : 0); return [n[0] * k, n[1] * k]; }
 // on: the wall its copy is on. One whose wall was not copied looks for a wall where it lands
 const hostIn = (st, map) => (st.host ? { ...st.host, wall: map[st.host.wall] || '' } : null);
+// the same door or window on a wall, at s along it
+const twinOf = (o, door, id, wall, s) => (door ? { t: 'addDoor', id, wall, s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make, shape: o.shape } : { t: 'addWin', id, wall, s, width: o.width, ...winLook(o) });
+// a copy of one door or window, put where it is dropped: at { wall, s }. Its lintel comes along
+export function openingCopyOp(s, id, at, nid) { const door = !!s.doors[id], o = s.doors[id] || s.wins[id], map = { [id]: nid }; return { t: 'batch', ops: [twinOf(o, door, nid, at.wall, at.s), ...memberCopies(liesOver(s, map), 0, 0, map, [])], label: `Copied a ${door ? 'door' : 'window'}` }; }
 export function duplicateOp(s, ids, dx = 4, dy = 4) {
   const own = arguments.length > 2; let say = ''; const up = arguments.length < 3 && loneDormer(s, ids); if (up) { const q = beside(s, up); if (q.say) return { error: q.say }; ({ dx, dy } = q); }      // a dormer: beside it on the same slope
   else if (arguments.length < 3) ({ dx, dy, say } = clearOf(s, ids, dx, dy));
@@ -139,7 +143,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
   for (const id of P.walls) { const w = s.walls[id], nid = rid('w'); map[id] = nid; if (!come.includes(id)) out.push(nid); const { id: _, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [tidy(x + dx), tidy(y + dy)]); ops.push({ t: 'addWall', id: nid, ...rest, x1: tidy(w.x1 + dx), y1: tidy(w.y1 + dy), x2: tidy(w.x2 + dx), y2: tidy(w.y2 + dy) }); }
   for (const o of [...Object.values(s.doors), ...Object.values(s.wins)]) if (map[o.wall]) {
     const door = !!s.doors[o.id], nid = rid(door ? 'd' : 'n'); map[o.id] = nid;
-    ops.push(door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) });
+    ops.push(twinOf(o, door, nid, map[o.wall], o.s));
   }
   for (const id of [...P.doors, ...P.wins]) {
     const o = s.doors[id] || s.wins[id]; if (map[o.wall]) continue;
@@ -149,7 +153,7 @@ export function duplicateOp(s, ids, dx = 4, dy = 4) {
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6) pl = placeOn(s, o.wall, o.s - o.width / 2 - 4, o.width, { tol: 0, body: o.fill === 'solid' });
     if (!pl || Math.abs(pl.s - o.s) < o.width - 1e-6 || pl.s + o.width > F.L) return { error: `No room for another ${door ? 'door' : 'window'} this size on the wall` };
     const nid = rid(door ? 'd' : 'n'); out.push(nid); map[id] = nid;
-    ops.push(door ? { t: 'addDoor', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make } : { t: 'addWin', id: nid, wall: o.wall, s: tidy(pl.s), width: o.width, ...winLook(o) });
+    ops.push(twinOf(o, door, nid, o.wall, tidy(pl.s)));
   }
   for (const id of P.furn) { const f = s.furn[id], nid = rid('f'), { draw: R } = place(f); out.push(nid); from[nid] = [R.x + R.w / 2, R.y + R.h / 2]; const { id: _, lock, hide, ...rest } = structuredClone(f); ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + Math.round(dx), y: f.y + Math.round(dy) }); }
   ops.push(...shapeCopies(P.shapes.map((id) => s.shapes[id]), tidy(dx), tidy(dy), map, out, s, come), ...memberCopies([...P.members.map((id) => ({ kind: isColumn(s, id) ? 'column' : 'beam', el: s.columns?.[id] || s.beams[id] })), ...liesOver(s, map, P.members)], tidy(dx), tidy(dy), map, out)); for (const o of ops) if (o.t === 'addWall' && map[o.stands]) o.stands = map[o.stands];
@@ -202,7 +206,7 @@ export function copyOf(s, ids) {
 export function pasteOp(clip, at, s = null) {
   const dx = Math.round(at[0] - clip.cx), dy = Math.round(at[1] - clip.cy), ops = [], map = {}, out = [], from = {};
   for (const w of clip.walls) { const nid = rid('w'); map[w.id] = nid; if (!clip.come?.includes(w.id)) out.push(nid); const { id, lock, hide, ...rest } = structuredClone(w); mapCurve(rest, (x, y) => [x + dx, y + dy]); ops.push({ t: 'addWall', id: nid, ...rest, x1: w.x1 + dx, y1: w.y1 + dy, x2: w.x2 + dx, y2: w.y2 + dy }); }
-  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); map[o.id] = nid; ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
+  for (const o of clip.opens) { const nid = rid(o.door ? 'd' : 'n'); map[o.id] = nid; ops.push(o.door ? { t: 'addDoor', id: nid, wall: map[o.wall], s: o.s, width: o.width, swing: o.swing, hinge: o.hinge, glass: o.glass, look: o.look, up: o.up, low: o.low, head: o.head, make: o.make, shape: o.shape } : { t: 'addWin', id: nid, wall: map[o.wall], s: o.s, width: o.width, ...winLook(o) }); }
   for (const f of clip.furn) { const nid = rid('f'); out.push(nid); from[nid] = at; const { id, lock, hide, ...rest } = f; ops.push({ t: 'addFurn', id: nid, ...rest, x: f.x + dx, y: f.y + dy }); }
   ops.push(...stairCopies(clip.stairs || [], dx, dy, out, map));
   ops.push(...shapeCopies(clip.shapes || [], dx, dy, map, out, s, clip.come), ...memberCopies(clip.members || [], dx, dy, map, out));
@@ -362,6 +366,21 @@ export function thickOp(s, id, inches, keep = 'center') {
     Object.assign(set, { x1: tidy(w.x1 + n[0] * k), y1: tidy(w.y1 + n[1] * k), x2: tidy(w.x2 + n[0] * k), y2: tidy(w.y2 + n[1] * k) });
   }
   return { op: { t: 'editWall', id, set, label: `Wall thickness ${t} in${keep !== 'center' ? ', ' + keep + ' face kept' : ''}` } };
+}
+// ---------- a door set back from the face of its wall ----------
+// A door that swings in, and a garage door, stand at the inside of their wall. So a door set deeper is a wall made thicker: its outside face stays where it is and it grows into the house, and every other
+// door in that wall goes back with it. out: which face of the wall is outdoors (1 the left one, -1 the right one).
+// { inches: how far back it stands now, most } or null: a wall with no outdoors, a curved one, or a door that slides, folds or goes into its wall
+const LEAF_IN = 2, WALL_MOST = 60;
+export function setInOf(s, id, out) {
+  const d = s.doors[id], w = d && s.walls[d.wall]; if (!w || !out || w.kind || isCurved(w) || w.stands || w.para != null || (!d.up && d.make?.opens && d.make.opens !== 'swing')) return null;
+  const leaf = d.up ? 0 : LEAF_IN, inward = (d.swing >= 0 ? 1 : -1) !== out; return { inches: inward ? Math.max(0, (w.thick ?? 4.5) - leaf) : 0, most: WALL_MOST - leaf, leaf, inward };
+}
+export function setInOp(s, id, inches, out) {
+  const q = setInOf(s, id, out); if (!q) return { error: 'This door cannot be set back: its wall is curved, or neither side of it is outdoors' }; const d = s.doors[id], w = s.walls[d.wall]; if (w.lock) return { error: 'Its wall is locked' };
+  if (!(inches >= 0 && inches <= q.most)) return { error: `Type how far back it stands, up to ${fmtIn(q.most)}` };
+  const t = Math.max(4.5, Math.round((inches + q.leaf) * 8) / 8), label = `Door set in ${fmtIn(t - q.leaf)}`, wall = { ...thickOp(s, w.id, t, out > 0 ? 'left' : 'right').op, label };
+  return { op: q.inward ? wall : { t: 'batch', ops: [wall, { t: 'setDoor', id, set: { swing: -out } }], label }, inches: t - q.leaf };
 }
 // an exact length (inches) and/or angle (degrees anticlockwise from east), the start kept
 export function lengthAngleOp(s, id, { inches = null, angle = null }) {

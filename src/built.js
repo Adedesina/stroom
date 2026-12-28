@@ -26,6 +26,7 @@ import { garagesOf, garageMesh } from './garage.js';
 import { joineryOf, solidsOf, revealOf } from './joinery.js';
 import { IRON } from './bay.js';
 import { widthIn } from './profile.js';
+import { railOf } from './railing.js';
 
 export { READY };
 export const SHARP = 1.5;      // degrees: two surfaces that turn by less than this at their joint run on into each other
@@ -76,7 +77,7 @@ export function builtSoon(geo, clearIn, ready, fit = null) {
   waiting = true;
   due = setTimeout(() => { const L = asked; asked = []; const next = () => { if (turn !== mine) return; const q = L.shift(); if (!q) { waiting = false; ready(); return; } builtLevel(...q); setTimeout(next, 8); }; next(); }, 250); return null;
 }
-const keyOf = (geo, c, fit) => JSON.stringify([c, fit?.key, geo.roofs || 0, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.up, g.off, g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
+const keyOf = (geo, c, fit) => JSON.stringify([c, fit?.key, geo.roofs || 0, [...geo.walls.values()].map((g) => [g.id, g.t, g.h, g.up, g.off, railOf(g.w), g.rings, g.openings.map((o) => [o.id, o.kind, o.s0, o.s1, o.cut, o.sill, o.head, o.shape, o.fill, o.rings, o.form && [o.form.o, o.form.ok], o.door, o.panes, o.glaze])]), (geo.solids || []).map((q) => [q.id, q.wall, q.joint, q.body && [q.body.v.length, q.body.v[0], volume(q.body)], q.form?.ok])]);
 
 // Does a point lie nearer than r to a line of many short pieces? The pieces are sorted into squares first, so a point asks only the few beside it, not the whole curve
 function beside(P, r) {
@@ -97,7 +98,7 @@ export function smoothOf(walls) {
 function make(geo, clearIn, fit) {
   // under pitched roofs the walls are made too high, then everything over the roof's underside is cut away (roofbuilt.js): so gable ends, partitions and knee walls all come of one rule
   const roofs = geo.roofs || [], flat = clearIn ?? 96, up = roofs.length ? highest(roofs, flat) + 1 : null, room = up == null ? null : roomUnder(roofs, flat, ringBox([...geo.walls.values()].flatMap((g) => g.rings)).map((x) => x * CELL_IN));
-  const G = [...geo.walls.values()].map((g) => ({ ...g, H: up == null ? builtTo(g, clearIn) : Math.min(g.w?.height ?? Infinity, up) })), wrong = [], list = [], solidsOf = new Map();
+  const G = [...geo.walls.values()].filter((g) => !railOf(g.w)).map((g) => ({ ...g, H: up == null ? builtTo(g, clearIn) : Math.min(g.w?.height ?? Infinity, up) })), wrong = [], list = [], solidsOf = new Map();
   for (const b of geo.solids || []) if (b.body && b.form?.ok && geo.walls.get(b.wall)?.w) solidsOf.set(b.id, b);
   // walls that are kept apart (an end set to "off") are a joint somebody asked for: they stay solids of their own
   const apart = G.filter((g) => g.off?.[0] || g.off?.[1]), one = G.filter((g) => !apart.includes(g));
@@ -226,7 +227,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const smooth = wellSmooth([...(LA.stairsIn || []), ...(LA.stairs || [])], smoothOf([...LA.geo.walls.values()])), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   for (const p of fillOf(LA.geo, clearIn, K?.fit)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
   if (furn) { const f = fittings(LA.geo, clearIn, K); for (const m of [f, f.face]) if (m.t.length) out.push({ mesh: up(m), mat: 'frame' }); }
-  if (furn) for (const q of doorPieces(LA.geo, { clearIn })) block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
+  if (furn) for (const q of doorPieces(LA.geo, { clearIn })) if (q.mesh) out.push({ mesh: up(q.mesh), mat: q.m === 'glass' ? 'glass' : 'frame', id: q.id }); else block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
   for (const st of LA.stairs || []) if (!st.esc) { const own = inView(st, base); if (own) { out.push(...own); continue; } for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   const solid = (q, mat, id) => out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat, id });
   for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) solid(q, 'stair', pl.id);
@@ -234,8 +235,8 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   for (const g of garagesOf(LA.geo)) for (const q of garageMesh(g)) solid(q, 'frame', g.id);
   if (furn) for (const p of [...(LA.furn || []), ...more]) { if (p.f?.hide) continue; const T = tree?.(p); if (T) { for (const q of T) out.push({ mesh: up(q.mesh), mat: q.what === 'leaves' ? 'leaves' : 'furn', id: p.f.id, foot: [q.foot[0], q.foot[1], q.foot[2] + base] }); continue; } if (goodOf(p.f?.sym)) { for (const q of goodSolids(p)) out.push({ mesh: up(q.mesh), mat: seeThrough(q.mat) ? 'glass' : 'furn', id: p.f.id }); continue; } const R = p.draw; block([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], 0, Math.max(0.5, p.def.h), 'furn'); }
   if (furn) for (const p of LA.cases || []) if (!p.c.hide && !p.Q.say) for (const q of caseParts(p.c, p.Q)) block([q.ring], q.z0, q.z1, 'furn', p.id);
-  if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, 'slab'); }
-  if (K) for (const q of K.bodies) out.push({ mesh: up(q.mesh), mat: q.look, id: q.id });
+  if (slab) for (const [rings, z0, z1, what] of slab) { const cut = what && what !== 'base' && K && K.slab(rings, z0, z1, what); if (cut) for (const m of cut) out.push({ mesh: up(m), mat: 'slab' }); else block(rings, z0, z1, what === 'base' ? 'mass' : 'slab'); }
+  if (K) for (const q of K.bodies) out.push({ mesh: up(q.fine?.drawn || q.mesh), mat: q.look, id: q.id });
   const R = roofOf(LA.geo.roofs, clearIn ?? 96); if (R?.mesh) out.push({ mesh: up(R.mesh), mat: 'roof' });
   return out;
 }

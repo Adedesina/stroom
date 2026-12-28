@@ -1,16 +1,14 @@
 # Changelog
 
-<<<<<<< ours
-## Not released yet · a stair closed in between two walls
+## 28 Dec 2026 · a stair closed in between two walls
 - **A stair fits itself between its walls.** Draw it between two walls and it runs from face to face; beside one wall it stands against it. It used to sink a few inches into one wall and leave a gap at the other. Hold Alt to put it just where you draw it.
 - Walls drawn after the stair: its card offers "Fit it between the walls".
 - **The outer wall stays whole.** "End the wall under the stair" only cuts walls that really go under it. It used to cut the wall beside it as well. Older drawings where that happened are whole again.
 - **What is under a stair is a real space.** A closet under the flight says so on the plan, with its area and how high it is at its lowest and highest. A bathroom under the landing can be furnished without false warnings.
 - Stroom tells you when something is too tall for its place under a stair, when a stair closes a door, and when a door swings into the underside of a stair.
 - Known gaps: a stair has one width, so where the hall after a turn is wider than the one before it, a gap stays at one side. Bent stairs are not fitted yet.
-||||||| base
-=======
-## Not released yet · edit on a phone, show what changed, your own wall pieces
+
+## 28 Dec 2026 · edit on a phone, show what changed, your own wall pieces
 - **A simple layout for phones.** Six tools in one row. **More** brings all the others and takes them away again. The plan fills the screen, and what you pick moves out from under the card.
 - **3D on a phone starts clean**, with the house filling the screen. Tap 3D again for its settings.
 - **Changes** is new, on a phone and in the drawing's menu everywhere else. It lists what was changed since you opened the drawing, in plain words with numbers: "Wall between Hall and Bath 1: moved 2 ft down". The same numbers stand on the plan and in 3D. What went is dashed red, what is new or moved is green.
@@ -18,7 +16,6 @@
 - **Send** makes one picture with before, after and the list, to share with a person or with the AI that drafts for you.
 - **Save as a piece.** Pick a panel you made on a wall and keep it with its niches, grooves and shelves. Face another wall and tap it: it goes where there is room, off the doors and windows and their trim, and is made narrower when it has to be. If there is no room, Stroom says how wide the free place is. Pieces are kept in this browser, for every drawing in it.
 - **A panel that is made wider or higher takes along what is in it.** Grooves stay as narrow and shelves as thick as they were.
->>>>>>> theirs
 
 ## 27 Dec 2026 · shelves and niches
 - **Shelf** and **Niche** are new in the view of a wall square on, beside Glass, Open and Solid. Drag along the wall for a shelf. Drag a rectangle, or draw any outline, for a niche: a recess that goes into the wall and never through it.
@@ -30,7 +27,55 @@
 - The wall is fitted again as soon as the tools below it grow or shrink. It used to jump at the next touch.
 - Fixed the same day: facing a wall that already has a niche in it opened nothing. It opens as it was.
 
-## Not released yet · walls of open blocks, one clean outside, round columns, round edges
+## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
+- **What to order: drywall.** Open the drawing's menu and press Materials. Stroom measures every wall of every room up to the ceiling that is really over it, slanted ones too, takes the doors and windows off, and says how many sheets to buy: plain, damp-room board for bathrooms, and fire-rated board over a garage with rooms above. It adds screws, joint compound and tape, how long a crew of any size needs, and what the labor may cost. It counts again as you draw. Type your own store's prices and save the list for a spreadsheet. The prices it starts with are listings from one store, with their date; the times and labor are ranges from public guides, and it says so.
+- **Every button is in reach.** In windows narrower than a tray, the last buttons of the wall, select, lift, stair and 3D trays lay outside the window. They now fold together or go on in a second row, and the 3D tools stay low enough to leave the middle of the picture free. The counter's Dishwasher and Gap buttons no longer run off their panel.
+- **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.
+- **Levels and heights on the section.** Every floor has its level line and mark, with the height from floor to floor and of the whole house. Every room says how high its ceiling is, measured on the model at the cut: under a slanted roof, the low end and the high end. One switch hides them. A roof with its own colour underneath is read as the roof it is, no longer as open sky, and the low space under the first steps of a stair gets no ceiling height.
+- **Save as a 3D model for Blender.** Find it by name: the whole building as a GLB file at its true size, each kind of thing with its colour as its own material.
+- **Checks.** The floor under the high part of a stair counts as floor to walk on, the edge where a stair arrives needs no guard, and a closet with a shelf at one end is no longer said to be out of reach.
+- **Plan sheets.** The name of the lot stays on the sheet, and notes meant for the screen no longer run into the scale.
+- **A section as a PDF, to scale.** Pick ⅛, ¼ or ½ in to the foot: Stroom takes the smallest sheet that holds it, from letter to 36 × 24 in, and draws the building anew for it. Print it at 100% and measure straight off the paper. Names, heights and level lines are real text and lines.
+- **The ground on a section** is a heavy line with hatched earth under it.
+- **Line weights in the section.** What is cut is the heaviest; what stands behind it gets thinner and paler the farther back it is.
+- **Three new remarks:** a TV, picture or mirror that hangs across a window, a wall that stops short of the slanted roof over it, and a beam that floats a little below its roof.
+- **Floors you laid show in 3D**: wood boards, herringbone, tile and carpet, in the colour of the floor.
+- **Baseboards.** Click a room and choose a painted baseboard, with or without a strip of wood where it meets the floor. Type its height, and put it in every room with one press.
+- **Tall flat heads over doors and windows**, with a thin cap on top: Capped head, on the card of an opening.
+- **Boards round a window on the outside too.** Press Outside too on the card of an opening, and the trim and its head go on both faces of the wall.
+- **Fiber cement panels** as a wall facing, with joints you can see from a distance.
+- **Siding beside panels.** Two walls in one straight line can wear different faces, and the change falls exactly where the walls meet, on every floor.
+- **A wall beside a terrace** wears its siding or panels too. Behind a railing it used to count as indoors and stayed plain.
+- **A wall that rises above a flat roof** up to a slanted one wears its siding or panels on the part that stands in the open. The room below keeps its plain wall.
+- **A slanted roof with a hole under its side is said, in red**: where no wall reaches it, how long the hole is, and what closes it.
+- **A dishwasher in a counter.** The counter runs on over it.
+- **A room under a stair reads clean on the plan.** Its floor and furniture are drawn, with one dashed line where the ceiling gets lower than 6 ft 8 in, not one for every step above.
+- **Keep the floor above over the first steps of a stair**, where there is headroom, with one button on the stair's card. Furniture and closets that fit under a stair are no longer called wrong.
+- **A shower shows how its floor falls to the drain**: four lines from its corners, on every plan.
+- **Fixed:** siding, brick and shingles had lost their lines in 3D.
+- **Fixed:** a privacy screen on a terrace no longer gets a strip of flat roof hanging in the air over it.
+- Round mirrors are round close up.
+- **Fixed:** thin white strips stood up past a stair where the wall under it was level with the stair's edge. The wall is now cut right through, and the wall behind it is one clean face.
+- **Fixed:** a heavy line ran along a wall between two floors where one floor reached a little past the other. Only the part that really stands out has a line now.
+
+## 27 Dec 2026 · railings, outside steps, fences, and the real height of your land
+- **Real railings.** In the Wall tray pick Railing, then Bars, Cables, Slats, Glass or Solid. Straight or curved, in plan, square on and in 3D. Close one off against the outside of the house and the space inside it is a terrace.
+- **Steps from a door down to the ground.** In Garden pick Steps and click a door that leads outside, or a gap in a terrace railing. Stroom works out how many steps it takes. Set the width, the landing, the tread and the railing on the card. Move the door and the steps go with it.
+- **Hills, hollows, slopes and level areas.** In Garden pick Hill and drag from its middle outward, or pick Slope and drag from high to low. Type how high. The plan shows contour lines with their heights, and lawns, paving, streets and trees follow the land.
+- **Ground below the floor.** Type how far the ground lies below the ground floor, right above the tiles. The house gets a base that reaches down to the land, also on a slope.
+- **The real ground of your lot.** With an address set, pick Heights in Garden. Stroom fetches the measured heights (USGS, United States only), lays them under your house and draws the contour lines. Hills and slopes you draw go on top of them. It is measured from the air, not a survey, and the card says so.
+- **Fences.** In Garden pick Fence and drag or click along it; it catches on the corners of your lot. Wire mesh in a frame, bars, boards or slats, as high as you type, in four finishes. Click a fence to put a gate in it. It follows the land.
+- **Steps also start at a curved wall, and upstairs.** From a door on an upper floor they run down to the ground as it lies there.
+- **A railing on the plan looks like a railing**: its handrail and posts, not a black wall.
+- **More in the IFC file:** the land, fences, outside steps, and railings with their real bars, cables and glass.
+- **Fixed:** the edges of the floors showed as thin lines and bands on the outside of the walls.
+
+## 27 Dec 2026 · push a door into its wall
+- **Set a door back from the face of the house.** In 3D, click a door or a garage door and drag it in, or pull it out again. Or type or drag Set in on its card. The wall grows thicker into the house and its outside face stays where it is, so a thin house can look like a heavy block. Every door in that wall goes back with it.
+- **Doors that swing can be clicked in 3D**, as garage doors could.
+- **Take the band over a door away**, with one button on the door's own card. Press it again to put it back.
+
+## 26 Dec 2026 · walls of open blocks, one clean outside, round columns, round edges
 
 - **Blocks**, a new shape in Opening. Look at a wall square on, choose Blocks, and drag over the part that is to be open: holes 8 in square, one every 12 in, up and along. Turn **How many**, **Rows up**, **Width** and **Height** and every hole follows. "Only this one" still changes or closes a single hole. Any opening, or a row, can be repeated up the wall with **Rows up**.
 - **A wall can run past the floor above.** A drag that goes over a floor does it by itself, or tick "Wall runs past the floor above". The wall goes on up without a break and the floor stops at its inner face.
@@ -45,6 +90,39 @@
 - **Go outside.** In 3D, Stand inside has a button that puts you on the ground before a corner of the building. Press again to go round it, then walk and look as you do indoors.
 - **Fixed: bricks, siding and shingles had lost their joints in 3D**, and painted walls looked flat. A wall of glass in a painted house can be seen through again.
 - Known gaps: the paint over a floor's edge is in 3D only. In a section and in an IFC file the floor still reaches the outside, unless the wall runs past it. What rests on a column above the first floor it passes is not counted yet. Edges can be made round on shapes you draw, not yet on the floor that comes with a level.
+
+## 26 Dec 2026 · round-topped doors, smooth tubs, and a copy with Control
+- **Doors with a round top.** Pick a door and press Make its top round, or choose Shallow, Round or Tall with the wall seen square on. Type how far it curves. Planks, panels and glass follow the curve, single or as a pair, in plan, square on, in 3D and in sections. Two ready-made ones stand with the other doors.
+- **Hold Control and drag a door or a window: you pull off a copy.** The first stays where it is. It works on the plan and square on, along the wall or onto another one.
+- **Tubs that look like tubs.** The alcove, oval, slipper and clawfoot tubs are drawn anew, with rolled rims and smooth sides. Toilets too. Everything round in the catalogue is smooth now.
+- **Inside wall, Outside wall.** Two buttons in the Wall tray, for the next walls you draw or for all the ones you picked.
+- A door you pull catches on common widths, like 3', 9' and 16'. Alt lets go.
+- **Fixed:** with "only openings" chosen in Select, closets and walls could not be clicked, and the Opening tool kept saying "Click on a wall". It limits picking only now, and a click on something else takes the limit off.
+- **Fixed:** a pinch on the trackpad over a card or a toolbar blew up the whole page and pushed the tools off the screen.
+- **Fixed:** the toolbars could turn black when 3D opened or the window changed size. They are drawn afresh when you come back to the page from another tab.
+
+## 26 Dec 2026 · pull a door to the size you want
+- **Points on both sides of a door.** Pick a door, garage door or window on the plan and pull either side. The other side stays where it is, and the width shows as you go. It moves in 2 in steps (Alt: finer) and stops short of the next opening or wall.
+- **Drag a number to change it.** Hold a number in a card and drag up for more, down for less (Shift: finer). The drawing follows, and it is one step to undo. A plain click is still for typing.
+- **Fixed:** in 3D, shelves and inner walls showed faintly through the outer walls when you zoomed out.
+- The sizes inside your setbacks step aside once you draw walls. Click the lot to see them again.
+
+## 26 Dec 2026 · several lots in one drawing, and their sizes
+- **Your neighbouring lots in one drawing.** Press Add a lot and type its address, or pick it on the map. Click the lot you want to work on: it turns white, the others go faint, with whatever stands on them.
+- **Every lot keeps its own setbacks**, and a wall is judged by the lot it stands on. Take a lot out again when you like: what you drew on it stays.
+- **Tools go close to the lot you are on.** Fit the view goes between that lot and all of them.
+- **Lengths on the drawing.** Every side of your lot has its length, and so has the space the setbacks leave. The card adds length by width, perimeter and area. They come from the county's map, not from a survey.
+- **A scale bar** beside the north arrow, at every zoom, so you can judge a size while you draw.
+- **An address finds its lot** when the map's point for it lies on the street, also when that is some way off.
+- All lots in a drawing share their levels, and room counts and areas are added up over all of them.
+
+## 26 Dec 2026 · your lot, setbacks by clicking, and a round window
+- **Your lot is a thing you can click.** It stands out in white with a strong line. Click it and a card shows its address, its size and what you can do with it.
+- **Setbacks without a form.** Press Setback, choose 3', 5', 10' or 20' or type any distance, and click a side of the lot. Or pull a side in by hand. Click it again to take it off. Undo works on it.
+- The area left inside the setbacks is shown, walls snap to the setback lines, and they are there in 3D and in print. With code advice on, a wall past a setback is pointed out. It never stops you.
+- The distances are your own. Stroom does not look up what your city, plat or deed asks for.
+- **Round window.** A ready-made one, with the other windows. Type how far it is across and it stays a true circle, inside its wall.
+- **Print a lot to sketch on.** A lot with nothing drawn on it yet prints to scale, on a letter sheet if it fits.
 
 ## 26 Dec 2026 · carved windows, and your own streets
 - **Moldings round windows and doors.** Pick a window, press Molding, and choose a profile: a flat band, three steps, classical, rich or round. Or drag over the small drawing and shape your own. Type how wide it is and how far it stands out.

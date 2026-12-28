@@ -6,6 +6,7 @@ import { wallRound, paneOf, frameSolids, spanOf, bends, inWall, clipMesh, mapped
 import { creases } from './loft.js';
 import { topOver } from './roof.js';
 import { infillOf } from './infill.js';
+import { railOf, railDrawn } from './railing.js';
 export const DOOR_H = 80 / 12, SILL = 30 / 12, HEAD = 84 / 12, CUT = 4;
 // how high a door is, in feet: a garage door has its own height, every other door is as high as doors are
 export const PANE = (o) => (o.virtual || !(o.sill > 1) || o.from ? 0.25 : 0.5 / 6);      // how thick glass is drawn, cells: half an inch in a window; what stands on the floor meets the edge of the slab as before (through.js)
@@ -38,7 +39,7 @@ function shapedPieces(g, o, top) {
   // its edges: the jambs, as high as the hole is at each end, and the line along the top of the hole where wall stands over it
   const L0 = (cut[0]?.open.at(-1)?.[1] ?? lo) / 12, L1 = (cut.at(-1)?.open.at(-1)?.[3] ?? lo) / 12, runs = [];
   for (const c of cut) { const q = c.open.at(-1); if (!q || Math.min(q[1], q[3]) > top * 12 - 1e-6) continue; const last = runs.at(-1), p = last?.at(-1); if (p && Math.abs(p[0] - c.u0) + Math.abs(p[1] - q[1]) < 1e-6) last.push([c.u1, q[3]]); else runs.push([[c.u0, q[1]], [c.u1, q[3]]]); }
-  put('head', 'solid', g.t / 2); if (o.fill !== 'none') put('glass', 'open', Math.min(g.t * 0.3, PANE(o)) / 2);
+  put('head', 'solid', g.t / 2); if (o.fill !== 'none' && o.kind === 'window') put('glass', 'open', Math.min(g.t * 0.3, PANE(o)) / 2);
   return out;
 }
 // ---- pieces that are not upright extrusions: solid meshes, in plan cells and feet up (form.js) ----
@@ -94,6 +95,7 @@ export function wallPrisms(geo, cut = false, clearIn = null, fit = null) {
     // under a pitched roof it rises to the roof, and what fills its openings goes up as far. These separate pieces are flat on top: the gable itself is in the joined solid (built.js)
     const free = geo.roofs?.length ? topOver(geo.roofs, g0.P, clearIn ?? g0.h) : null, plain = free == null ? (clearIn == null ? g0 : { ...g0, h: builtTo(g0, clearIn) }) : { ...g0, h: Math.min(g0.w?.height ?? Infinity, free) }, g = fit?.taller(g0.id) ? { ...plain, h: fit.top(g0.id) } : plain;
     const top = cut ? Math.min(CUT, g.h / 12) : g.h / 12;
+    if (railOf(g.w)) { out.push(...railDrawn(g, [...geo.walls.values()], g.h, top)); continue; }      // a railing is bars, wires or glass, not a slab of wall
     out.push({ id: g.id, part: 'wall', rings: g.rings, y0: 0, y1: top, h: g.h });
     for (const o of g.openings) {
       const sill = (o.sill ?? SILL * 12) / 12, head = allGlass(o) ? g.h / 12 : Math.min(g.h / 12, (o.head ?? HEAD * 12) / 12);

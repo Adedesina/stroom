@@ -7,7 +7,7 @@
 //   pts   the back, corner by corner        side  1: it stands to the right of the line as it was drawn (y points down), -1: to the left
 //   d, h  depth and height                  z     how far off the floor it hangs
 //   unit  the widest a door may be          two   two hanging rails, one over the other
-//   fit   what is let into it: k 'sink' | 'hob' | 'gap' (room for an appliance), at: its middle, in inches along the back from the start
+//   fit   what is let into it: k 'sink' | 'hob' | 'dish' (a dishwasher, the counter runs on over it) | 'gap' (room for an appliance), at: its middle, in inches along the back from the start
 import { RULES } from './rules.js';
 
 const CELL = 6, EPS = 1e-6;
@@ -19,7 +19,7 @@ export const KINDS = {
   tall: { t: 'Tall cabinets', d: 24, h: 90, z: 0, front: 'doors', fronts: ['doors', 'open'], tag: 'storage', clear: 'storageFront' },
 };
 export const FRONTS = { slide: 'Sliding doors', doors: 'Doors', drawers: 'Drawers', open: 'No doors' };
-export const FITS = { sink: { t: 'Sink', w: 33 }, hob: { t: 'Cooktop', w: 30 }, gap: { t: 'Gap for an appliance', w: 30 } };
+export const FITS = { sink: { t: 'Sink', w: 33 }, hob: { t: 'Cooktop', w: 30 }, dish: { t: 'Dishwasher', w: 24 }, gap: { t: 'Gap for an appliance', w: 30 } };
 export const LIMITS = { d: [6, 48], h: [6, 180], z: [0, 144], unit: [9, 60], w: [9, 96] };
 export const START = (kind = 'closet') => { const k = KINDS[kind] || KINDS.closet; return { kind, d: k.d, h: k.h, z: k.z, front: k.front }; };
 /** The same run as another kind: the sizes of its new kind, its line and its side kept. */
@@ -94,11 +94,12 @@ export function partsOf(c, Q = solve(c)) {
       if (u.k === 'gap') continue; if (u.k === 'blank') { put(face(u.i, u.a, u.b, D - deep, D), a, b, 'body'); continue; }
       if (u.k === 'slide') { const back = u.no % 2, o = e(0.5), w = { ...u, a: u.a - (u.no ? o : 0), b: u.b + (u.no < u.of - 1 ? o : 0) }; door(w, a, b, back ? D - e(thick + 0.25) : D); continue; }
       if (u.k === 'drawers') { const h = b - a, first = Math.min(6.5, h / 3), n = Math.max(1, Math.round((h - first) / 12)); drawer(u, b - first, b); for (let j = 0; j < n; j++) drawer(u, a + ((h - first) * j) / n, a + ((h - first) * (j + 1)) / n); continue; }
+      if (u.k === 'dish') { put(face(u.i, u.a + e(gap), u.b - e(gap), D - e(thick), D), a + gap, b - gap, 'metal'); pull(u, (u.a + u.b) / 2, b - 4, true); continue; }
       const pair = u.k === 'sink' || u.k === 'hob', L = pair && (u.b - u.a) * CELL > 21 ? [{ ...u, b: (u.a + u.b) / 2, no: 0, of: 2 }, { ...u, a: (u.a + u.b) / 2, no: 1, of: 2 }] : [u];
       for (const q of L) { const h = q.of > 1 ? q.no % 2 : 0; if (c.kind === 'base' && !pair && b - a > 24) { drawer(q, b - 6.5, b); door(q, a, b - 6.5, D, h); } else if (c.h > 72) { const m = z0 + Math.min(84, c.h - 14) - (c.h > 96 ? 0 : 12); door(q, a, m, D, h); put(face(q.i, q.a + e(gap), q.b - e(gap), D - e(thick), D), m + gap, b - gap, 'front'); } else door(q, a, b, D, h); }
     }
   }
-  if (K.top) { const o = RULES.caseTop.over / CELL; for (const [p, q] of Q.spans) put(Q.band(0, D + o, p, q), z1 - top, z1, 'top'); for (const f of Q.fits) if (f.ok && f.k !== 'gap') { const m = f.k === 'sink' ? 2.5 : 1.5; put(face(f.i, f.a + e(m), f.b - e(m), e(3), D - e(2)), z1, z1 + (f.k === 'sink' ? 0.35 : 0.5), f.k === 'sink' ? 'metal' : 'dark'); if (f.k === 'sink') { const x = (f.a + f.b) / 2; put(face(f.i, x - e(0.6), x + e(0.6), e(1.4), e(2.6)), z1, z1 + 12, 'metal'); put(face(f.i, x - e(0.45), x + e(0.45), e(2), e(9)), z1 + 11, z1 + 12, 'metal'); } } }
+  if (K.top) { const o = RULES.caseTop.over / CELL; for (const [p, q] of Q.spans) put(Q.band(0, D + o, p, q), z1 - top, z1, 'top'); for (const f of Q.fits) if (f.ok && f.k !== 'gap' && f.k !== 'dish') { const m = f.k === 'sink' ? 2.5 : 1.5; put(face(f.i, f.a + e(m), f.b - e(m), e(3), D - e(2)), z1, z1 + (f.k === 'sink' ? 0.35 : 0.5), f.k === 'sink' ? 'metal' : 'dark'); if (f.k === 'sink') { const x = (f.a + f.b) / 2; put(face(f.i, x - e(0.6), x + e(0.6), e(1.4), e(2.6)), z1, z1 + 12, 'metal'); put(face(f.i, x - e(0.45), x + e(0.45), e(2), e(9)), z1 + 11, z1 + 12, 'metal'); } } }
   return out;
 }
 /** The run cut level at top (inches), as the walls are: what hangs above it is gone, and what goes through it ends there with a face of its own ('cut'). A closet or cabinet
@@ -132,7 +133,8 @@ export function marksOf(c, Q = solve(c)) {
     else if (u.k === 'doors' && c.kind !== 'base' && !over) out.push({ p: [Q.at(u.i, u.a + e(0.4), D - e(0.6)), Q.at(u.i, u.b - e(0.4), D - e(0.6))], k: 's', thin: true });
     else if (u.k === 'doors' || u.k === 'drawers') { if (u.no > 0) H([Q.at(u.i, u.a, D - e(3)), Q.at(u.i, u.a, D)]); }
   }
-  for (const f of Q.fits) if (f.ok && f.k !== 'gap') { const q = (a, b, s, t) => [Q.at(f.i, a, s), Q.at(f.i, b, s), Q.at(f.i, b, t), Q.at(f.i, a, t)], m = (f.a + f.b) / 2; if (f.k === 'sink') { const b = e(1.5); for (const [x, y] of (f.b - f.a) * CELL > 27 ? [[f.a + b, m - b / 2], [m + b / 2, f.b - b]] : [[f.a + b, f.b - b]]) out.push({ p: q(x, y, e(4), D - e(3)), c: true, k: 'o', thin: true }); out.push({ p: [Q.at(f.i, m, e(1.5)), Q.at(f.i, m, e(8))], k: 's' }); } else { H([...q(f.a + e(1), f.b - e(1), e(2.5), D - e(2)), Q.at(f.i, f.a + e(1), e(2.5))]); for (const x of [0.28, 0.72]) for (const y of [0.33, 0.72]) { const o = Q.at(f.i, f.a + (f.b - f.a) * x, D * y), r = e(y < 0.5 ? 3 : 3.8); out.push({ p: Array.from({ length: 24 }, (_, j) => [o[0] + r * Math.cos((j * Math.PI) / 12), o[1] + r * Math.sin((j * Math.PI) / 12)]), c: true, k: 'o', thin: true }); } } }
+  for (const f of Q.fits) if (f.ok && f.k === 'dish') H([Q.at(f.i, f.a, 0), Q.at(f.i, f.a, D - e(1)), Q.at(f.i, f.b, D - e(1)), Q.at(f.i, f.b, 0)]);      // under the counter: dashed
+  for (const f of Q.fits) if (f.ok && f.k !== 'gap' && f.k !== 'dish') { const q = (a, b, s, t) => [Q.at(f.i, a, s), Q.at(f.i, b, s), Q.at(f.i, b, t), Q.at(f.i, a, t)], m = (f.a + f.b) / 2; if (f.k === 'sink') { const b = e(1.5); for (const [x, y] of (f.b - f.a) * CELL > 27 ? [[f.a + b, m - b / 2], [m + b / 2, f.b - b]] : [[f.a + b, f.b - b]]) out.push({ p: q(x, y, e(4), D - e(3)), c: true, k: 'o', thin: true }); out.push({ p: [Q.at(f.i, m, e(1.5)), Q.at(f.i, m, e(8))], k: 's' }); } else { H([...q(f.a + e(1), f.b - e(1), e(2.5), D - e(2)), Q.at(f.i, f.a + e(1), e(2.5))]); for (const x of [0.28, 0.72]) for (const y of [0.33, 0.72]) { const o = Q.at(f.i, f.a + (f.b - f.a) * x, D * y), r = e(y < 0.5 ? 3 : 3.8); out.push({ p: Array.from({ length: 24 }, (_, j) => [o[0] + r * Math.cos((j * Math.PI) / 12), o[1] + r * Math.sin((j * Math.PI) / 12)]), c: true, k: 'o', thin: true }); } } }
   return out;
 }
 

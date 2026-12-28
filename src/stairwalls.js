@@ -51,11 +51,15 @@ function pieces(pl) {
 }
 // that room as one solid, inches in the space of its level, where it is near these walls: only what a wall can touch is joined, so that a stair can be pulled about over it. null: it cannot be made, or none is near
 const boxOf = (P, more = 0) => [0, 1].flatMap((k) => { let a = Infinity, b = -Infinity; for (const p of P) { if (p[k] < a) a = p[k]; if (p[k] > b) b = p[k]; } return [a - more, b + more]; }), near = (a, b) => a[0] < b[1] && b[0] < a[1] && a[2] < b[3] && b[2] < a[3], boxAt = (w) => boxOf(centerline(w), wallT(w) + 0.5);
+// Where the edge of a stair is level with a face of such a wall, the cut would end on that face and leave a skin of no thickness standing there (27 Dec 2026). So what lies in the face goes a hair past it, out of the wall:
+// a wall the stair stands over is cut right through, and one it only stands beside is not touched
+const LEVEL = 0.02, HAIR = 0.06, facesOf = (W) => W.flatMap((w) => { const P = centerline(w); if (P.length !== 2) return []; const [a, b] = P, l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (!l) return []; const n = [(b[1] - a[1]) / l, (a[0] - b[0]) / l], d = (n[0] * a[0] + n[1] * a[1]) * CELL, h = wallT(w) * CELL / 2; return [{ n, d: d + h }, { n: [-n[0], -n[1]], d: h - d }]; });
+const past = (v, F) => v.map((p) => { let q = p; for (const { n, d } of F) if (Math.abs(n[0] * p[0] + n[1] * p[1] - d) < LEVEL) q = [q[0] + n[0] * HAIR, q[1] + n[1] * HAIR, q[2]]; return q; });
 const parts = new Map(), solids = new Map();
 function roomOver(st, pl, W) {
   const k = `${said(st)}|${pl.n * pl.R}|${pl.slab}`, B = W.map(boxAt); let P = parts.get(k); if (!P) { P = []; try { P = pieces(pl).filter((p) => !p.say && p.t.length).map((p) => ({ m: facing({ v: p.v.map(([x, y, z]) => [x * CELL, y * CELL, z]), t: p.t }), box: boxOf(p.v) })); } catch (e) { console.warn(e); } keep(parts, k, P, 40); }
-  const on = P.flatMap((p, i) => (B.some((b) => near(p.box, b)) ? [i] : [])), at = `${k}|${on}`; if (!on.length) return null; if (solids.has(at)) return solids.get(at);
-  const j = joined(on.map((i) => P[i].m)), m = j.say ? null : { v: j.v, t: j.t.map((q) => { const r = [q[0], q[1], q[2]]; r.s = 1; return r; }), faces: {} }; if (!m) console.warn(j.say); return keep(solids, at, m, 80);
+  const on = P.flatMap((p, i) => (B.some((b) => near(p.box, b)) ? [i] : [])), F = facesOf(W), at = `${k}|${on}|${JSON.stringify(F)}`; if (!on.length) return null; if (solids.has(at)) return solids.get(at);
+  const j = joined(on.map((i) => P[i].m)), m = j.say ? null : { v: past(j.v, F), t: j.t.map((q) => { const r = [q[0], q[1], q[2]]; r.s = 1; return r; }), faces: {} }; if (!m) console.warn(j.say); return keep(solids, at, m, 80);
 }
 // Does a wall go under this stair, or does it only stand beside it? Under it, somewhere, lies the whole thickness of the wall; a wall beside it that the stair was put a few inches into never does, and is never cut (2026-12-27)
 const inRing = ([x, y], r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [a, b] = r[i], [p, q] = r[j]; if ((b > y) !== (q > y) && x < ((p - a) * (y - b)) / (q - b) + a) c = !c; } return c; };
