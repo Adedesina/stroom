@@ -9,7 +9,7 @@ import { Stroke, SIZES as BRUSH } from './brush.js';
 import { joinOp, bedAtPoint, rowOp, plantingOf, bedPieces, saidOfKind } from './planting.js';
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
-import { ABOVE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { ABOVE, HOUSE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG, place } from './catalog.js';
@@ -290,6 +290,7 @@ function levelState(id) {
   // walls with no height of their own rise to the slab above: the level's floor-to-floor less the slab
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
+  s[HOUSE] = { get levels() { const L = lv.levelList(project), me = L.find((q) => q.id === id)?.elev || 0; return L.filter((q) => q.id !== id).map((q) => ({ st: q.id === project.activeLevel ? state : levelState(q.id), dz: q.elev - me })); } };
   return s;
 }
 // the solved geometry of a level that is not being edited (cached with its state)

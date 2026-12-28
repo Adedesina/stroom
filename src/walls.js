@@ -7,9 +7,10 @@
 //   -> evaluated geometry: one set of polygons per wall that never overlap another wall's, minus its openings.
 // The plan and the 3D view both draw from the evaluated geometry; the authored walls are never changed by it.
 //
-// Units: plan cells (1 cell = 6 in). Clipper2 (vendor/clipper2.js) does every boolean and offset in integers,
-// SCALE units per cell.
+// Units: plan cells (1 cell = 6 in). Manifold's 2D engine (vendor/manifold) joins and cuts every outline, to SCALE units per cell. The older Clipper port only stands in where Manifold cannot be loaded: at walls
+// at an angle it now and then went on for ever, and of 40,383 outlines of random houses it got 117 wrong, where Manifold got none wrong (tests/bench/outlines.js, 28 Dec 2026).
 import { isSpline, isCurved, splinePath } from './curve.js';
+import { M } from './csg.js';
 import { Clipper, Path64, Paths64, Point64, FillRule } from '../vendor/clipper2.js';
 
 export const CELL_IN = 6;
@@ -17,7 +18,7 @@ export const SNAP_PX = 10;          // the cursor's snapping tolerance, in scree
 export const GEO_EPS = 1e-3;        // numerical tolerance for geometry, in cells (0.006 in)
 export const JOIN_EPS = 0.02;       // a wall end within this of another wall (cells, ~1/8 in) is joined to it
 const AREA_EPS = 1e-4;              // polygons smaller than this (sq cells) are numerical slivers and are dropped
-const SCALE = 1e4;                  // Clipper integer units per cell
+const SCALE = 1e4;                  // units per cell every outline is rounded to
 export const DEF_T_IN = 4.5, SHELL_T_IN = 6, DEF_H_IN = 96;
 export const JOIN_MODES = ['auto', 'miter', 'butt', 'off'];
 
@@ -85,19 +86,28 @@ export function closest(P, p) {
 // outward direction at an end (pointing out of the wall, past its end)
 function endDir(P, end) { return end ? norm(sub(P[P.length - 1], P[P.length - 2])) : norm(sub(P[0], P[1])); }
 
-// ---------- Clipper glue ----------
+// ---------- joining and cutting outlines ----------
 const toPath = (ring) => { const p = new Path64(); for (const [x, y] of ring) p.push(new Point64(Math.round(x * SCALE), Math.round(y * SCALE))); return p; };
 const toPaths = (rings) => { const ps = new Paths64(); for (const r of rings) if (r.length > 2) ps.push(toPath(r)); return ps; };
 const fromPaths = (ps) => [...ps].map((p) => [...p].map((q) => [q.x / SCALE, q.y / SCALE])).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map((r) => tidyRing(r));
+// what is inside by the nonzero rule, whichever way each ring runs. Manifold fills only what runs anticlockwise, whatever rule it is given, so it is asked both ways round
+const even = (rings) => rings.filter((r) => r.length > 2).map((r) => r.map(([x, y]) => [Math.round(x * SCALE) / SCALE, Math.round(y * SCALE) / SCALE]));
+function filled(rings) { const R = even(rings), a = new M.CrossSection(R, 'Positive'), b = new M.CrossSection(R.map((r) => [...r].reverse()), 'Positive'); try { return b.isEmpty() ? a : a.add(b); } finally { if (!b.isEmpty()) a.delete(); b.delete(); } }
+const HOW = { Union: null, Difference: 'subtract', Intersect: 'intersect' };
+export function solve(how, a, b, old = !M) {
+  if (old) return fromPaths(Clipper[how](toPaths(a), toPaths(b), FillRule.NonZero)); if (!a.length) return how === 'Union' && b.length ? solve(how, b, []) : [];
+  const A = filled(HOW[how] ? a : [...a, ...b]), B = HOW[how] ? filled(b) : null, C = B ? A[HOW[how]](B) : A;
+  try { return even(C.toPolygons()).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map(tidyRing); } finally { for (const x of new Set([A, B, C])) x?.delete(); }
+}
 export function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
 export const area = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);     // outers and holes come with opposite signs
 // Union for the plan's poché: the walls' own exact outlines merged; shared faces and mitre edges vanish.
-export const union = (rings) => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero));
+export const union = (rings) => solve('Union', rings, []);
 // The walls with every opening shut and every join filled: what they close in is a room, what they stand on is floor. An opening is shut with the wall's own outline
 // from before it was cut: pieces laid beside each other leave a crack a ten-thousandth of a cell wide on a curved wall, and a floor runs out through it.
 export const shutOf = (g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings || []), ...(g.openings?.length ? g.whole || [] : [])];
 export const shutRings = (geo, skip = null) => [...[...geo.walls.values()].flatMap((g) => (skip?.has(g.id) ? [] : shutOf(g))), ...(geo.joins || []).flatMap((j) => (j.seal && !(skip?.has(j.a) || skip?.has(j.b)) ? [j.seal] : []))];
-// drop repeated points and points on a straight run (Clipper can leave both after a cut)
+// drop repeated points and points on a straight run (a cut can leave both)
 export function tidyRing(r) {
   let o = r.filter((q, i) => { const p = r[(i - 1 + r.length) % r.length]; return Math.hypot(q[0] - p[0], q[1] - p[1]) > 1e-6; });
   for (let again = true; again && o.length > 3;) {
@@ -123,21 +133,14 @@ function kept(op, a, b, make) {
   if (q && q.key.length === n) { let i = 0; while (i < n && q.key[i] === nums[i]) i++; if (i === n) { if (old) fresh.set(h, q); return copied(q.out); } }
   const key = nums.slice(0, n), out = make(); if (fresh.size >= KEEP) { stale = fresh; fresh = new Map(); } fresh.set(h, { key, out: copied(out) }); return out;
 }
-export const difference = (a, b) => (b.length ? kept(1, a, b, () => fromPaths(Clipper.Difference(toPaths(a), toPaths(b), FillRule.NonZero))) : a);
-export const intersect = (a, b) => kept(2, a, b, () => fromPaths(Clipper.Intersect(toPaths(a), toPaths(b), FillRule.NonZero)));
-// a minus b, with the sum checked: what is left and what was taken must add up to a. On edges a hair apart the library now and then drops a piece
-// it should keep, or keeps one it should drop. Turned a quarter it meets the edges in another order and gets the same cut right.
-const turned = (rings) => rings.map((r) => r.map(([x, y]) => [-y, x])), back = (rings) => rings.map((r) => r.map(([x, y]) => [y, -x]));
-function cutFrom(a, b) {
-  const A = area(a), off = (g, c) => Math.abs(A - area(g) - area(c)), g = difference(a, b), e = off(g, intersect(a, b)); if (e < 0.02) return g;
-  const ta = turned(a), tb = turned(b), h = difference(ta, tb);
-  return off(h, intersect(ta, tb)) < e ? back(h) : g;
-}
-const norm1 = (rings) => kept(3, rings, [], () => fromPaths(Clipper.Union(toPaths(rings), new Paths64(), FillRule.NonZero)));   // orient + clean
+export const difference = (a, b) => (b.length ? kept(1, a, b, () => solve('Difference', a, b)) : a);
+export const intersect = (a, b) => kept(2, a, b, () => solve('Intersect', a, b));
+const cutFrom = difference;
+const norm1 = (rings) => kept(3, rings, [], () => solve('Union', rings, []));   // orient + clean
 // An open path thickened by t with square (butt) ends: the wall's raw outline. Built directly, not with a general
 // offset: each face point sits on the bisector of the two facets it joins, pushed out by t/2 / cos(half the turn).
 // On an arc that is exactly the concentric face (radius R +- t/2), so a curved wall's faces are true curves with
-// no steps. A Clipper union then cleans the outline (and would remove any loop on a curve tighter than the wall).
+// no steps. A union then cleans the outline (and would remove any loop on a curve tighter than the wall).
 export function wallOutline(P, t) {
   const n = P.length, L = [], R = [];
   for (let i = 0; i < n; i++) {

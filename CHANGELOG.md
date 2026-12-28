@@ -1,5 +1,10 @@
 # Changelog
 
+## 28 Dec 2026 · curved shells
+- **Curved roofs that walls stop at by themselves.** Give a pulled shape a skin (Every setting, Skin) and it becomes a shell: a vault, a tent, or a roof that comes down to the ground. Every wall, floor and flat roof under it ends at its inside, on every level, also those you draw or move later. A window goes when the wall round it goes. Tried on 3,000 random houses with 63,990 walls: none came through.
+- **Walls at an angle no longer freeze the drawing.** The part that joins wall outlines could go on for ever at some angles, and now and then it lost a piece of floor. It has been replaced.
+- **Paint stays on its own wall.** At a corner a wall's color no longer runs on over the end of the next one, and the glass of a painted house looks the same in a wall that is cut as in one that is not.
+
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
 - **A terrace edge in line with the wall beside it.** A railing is thinner than a wall, and the floor used to end at the railing's face: 2 in behind the wall it ran on from, with a notch at the corner. Now the floor goes out to the face of the wall its railing is in line with, beside it or under it, at any angle and round a corner, and the railing stands in from the edge. Plan, section, 3D and the files you save all agree. Siding that runs down over a floor's edge now lies in the wall's own face, and no longer leaves a ridge across a terrace door.
 - **The foundation in the section.** A section now goes on below the floor: the slab as thin as it is counted, the deep beams where the cut meets them, and earth in between. It is the same foundation as under Materials and cost, so the sizes you type from your engineer's sheet show here too. Until then the drawing says it is a guess. Hide it with one switch; it prints on the PDF as well.

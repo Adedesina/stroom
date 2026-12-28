@@ -48,6 +48,7 @@ export function shapeSay(sh) {
   const tip = (P) => sh.make === 'loft' && Array.isArray(P?.pts) && P.pts.length === 1 && list(P.pts[0]?.p, 2);
   const say = tip(sh.profile) ? null : outlineSay(sh.profile, 'The outline', sh.make === 'revolve'); if (say) return say;
   if (sh.holes != null) { if (!Array.isArray(sh.holes)) return 'The holes have to be outlines'; for (const h of sh.holes) { const s = outlineSay(h, 'A hole', sh.make === 'revolve'); if (s) return s; } }
+  if (sh.hollow != null && (sh.make !== 'extrude' || sh.slope || sh.cut || !num(sh.hollow.t) || sh.hollow.t < 0.1 || sh.holes?.length || (sh.taper ?? 1) !== 1 || sh.twist)) return 'Only a shape pulled straight, with no holes, can be a shell, and it needs a thickness';
   if (sh.make === 'extrude' && sh.slope != null) {
     const q = sh.slope, ok = (x) => num(x) && x > 0; if (!num(q.pitch)) return 'The slope needs a pitch: how far it rises in 12';
     for (const x of Object.values(q.by || {})) { const say = sideSay(x); if (say) return say[0].toUpperCase() + say.slice(1); } if ([q.thick, q.over, q.rake].some((x) => x != null && (!num(x) || x < 0))) return 'The eaves and the thickness cannot be less than nothing';
@@ -107,6 +108,12 @@ export function shapeTrouble(s, op, solid = null) {
     const r = solid?.(sh); if (r?.say) return r.say[0].toUpperCase() + r.say.slice(1);
   }
   return null;
+}
+
+// A solid that becomes a shell (hollow) stands open at its foot: the edges of its outline that lie level at the bottom get open: true, unless some were said to be open already
+export function footOpen(sh) {
+  const { u, v } = frameOf(sh), P = sh.profile.pts, z = (c) => u[2] * c.p[0] + v[2] * c.p[1], lo = Math.min(...P.map(z)); if (P.some((c) => c.open) || Math.max(...P.map(z)) - lo < 0.1) return sh.profile;
+  return { ...sh.profile, pts: P.map((c, i) => (!c.mid && z(c) < lo + 0.01 && z(P[(i + 1) % P.length]) < lo + 0.01 ? { ...c, open: true } : c)) };
 }
 
 // ---------- moving, turning, mirroring ----------
