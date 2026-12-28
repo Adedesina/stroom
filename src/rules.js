@@ -85,6 +85,7 @@ export const RULES = {
   stairSize:    { value: 12, width: [12, 240], tread: [4, 36], riser: [4, 12], text: 'A typed stair width of 12 to 240 in, tread of 4 to 36 in and riser limit of 4 to 12 in; outside these no stair can be built (code limits stay advice)', source: 'Stroom limit, physical, not a code value', status: 'physical' },
   doorLow:      { value: 36, text: 'Under 3 ft of height a doorway is no way through, not even into a store', source: 'Stroom design note', status: 'design rule' },
   doorGraze:    { value: 2, text: 'A door leaf that reaches less than 2 in into a stair or stairwell only grazes its edge and is not flagged', source: 'Stroom tolerance (drawing precision, not code)', status: 'physical' },
+  hallRead:     { value: 96, text: 'While a wall is drawn or moved, the clear width of a passage beside it is shown when it is 8 ft or less', source: 'Stroom choice: what is wider reads as a room', status: 'design rule' },
   stairSeat:    { value: 6, text: 'A stair drawn within 6 in of a wall that runs along it stands against that wall', source: 'Stroom tolerance: one step of the grid', status: 'design rule' },
   underStair:   { value: 0, text: 'Nothing stands higher than the underside of the stair over it, and no door is higher than the stair lets it be', source: 'Physical', status: 'physical' },
   stairClash:   { text: 'Two stairs, or a stair and a lift, cannot stand in the same place', source: 'Physical', status: 'physical' },

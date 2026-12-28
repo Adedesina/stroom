@@ -2366,6 +2366,15 @@ def t(a):
     a.p.mouse.click(700, 780); a.key('Control+z'); a.w(400); o['one step back'] = near(a.ev(LANES)[1], q[1]) or a.ev(LANES); return yes(o)
 
 
+CLEAR_W = "() => (__rg.ui.halls || []).map((q) => q.text)"
+@test('SR143', 'While a wall is drawn or moved, the clear width of the hall beside it is said, face to face, and how much wider the hall is after the corner than before it; a room is not a hall; nothing stays once the wall is there, and nothing is changed')
+def t(a):
+    move = lambda x, y: (a.p.mouse.move(*a.at(x, y), steps=4), a.w(200)); pen = lambda: (a.tool('wall') if not a.p.is_visible('.tac-wall') else 0, a.tile('Straight'))
+    shut_house(a); shut_walls(a, [((46.5, 0), (46.5, 22))]); pen(); a.click(10, 7); o = {}; move(30, 7); a.w(200); q = a.ev(CLEAR_W); o['the first hall'] = q == ["3′-0¾″ clear"] or q; a.shot('SR143'); a.click(39, 7); a.w(200); move(39, 18); a.w(200); q = a.ev(CLEAR_W); o['after the corner'] = q == ["3′-4½″ clear · 3¾ in wider here"] or q; a.shot('SR143b')
+    move(26, 7.2); move(38, 20); a.w(200); a.click(39, 22); a.key('Escape'); a.key('Escape'); a.w(300); o['gone once it stands'] = a.ev(CLEAR_W) == [] or a.ev(CLEAR_W); n = len(a.st('walls')); pen(); a.click(10, 26); move(35, 26); a.w(200); o['a room says nothing'] = a.ev(CLEAR_W) == [] or a.ev(CLEAR_W); [a.key('Escape') for _ in range(4)]; o['nothing was added'] = len(a.st('walls')) == n
+    p, r = a.at(39, 14), a.at(40, 14); a.p.mouse.move(*p); a.p.mouse.down(); a.p.mouse.move(*r, steps=6); a.w(200); q = a.ev(CLEAR_W); a.shot('SR143c'); o['moved: the hall as it would be'] = len(q) == 1 and q[0].startswith("2′-10½″ clear · 2¼ in narrower") or q; a.p.mouse.up(); a.w(300); o['and gone again'] = a.ev(CLEAR_W) == [] or a.ev(CLEAR_W); return yes(o)
+
+
 @test('SR97', 'A drawing that is opened from a file is shown whole, also on a narrow screen')
 def t(a):
     o = {}

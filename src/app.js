@@ -54,6 +54,7 @@ import { aimAt, canHost, hostAt, seatOf } from './liftwall.js';
 import { isLift, liftDefaults, liftPlan, liftsOf, liftsAt, liftDoor, liftSummary, headOut, DRIVES } from './lifts.js';
 import { planned, whenReady } from './stairdraw.js';
 import { wallSeat } from './stairseat.js';
+import { hallsBeside } from './hallwidth.js';
 import { StairPull, treadSet, widthSet, shapesNear } from './stairpull.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, landingLeast, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
@@ -682,6 +683,7 @@ function fitSite(all = false) {
 function current() { return preview || { s: state, A }; }
 function renderAll() { elev?.refresh(); renderAxes(); paint(); renderTop(); renderPanel(); renderTimeline(); renderSunBar(); studio?.sync(); if (ui.in3d && v3d) { show3(); pull?.show3(); } }
 function paint() {
+  ui.halls = preview?.halls || null;
   // the data credit sits in the open plan area, top right, clear of the panels
   const css = getComputedStyle(document.documentElement), tc = document.querySelector('.tc');
   if (studio) { studio.places(); studio.fing?.sync(); } else {
@@ -861,6 +863,7 @@ function previewOp(op, how = null) {
   op = whole(op); if (whole.no) return toast(whole.no); const h = gated(stamp(op), how); preview = h.error ? { s: state, A } : { s: h.s, A: analyze(h.s, aopts(h.s)) };
   if (h.error || h.shifted) ui.spacing = null;      // it stands on a wall's face, not where the gaps are equal
   if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
+  if (!h.error && !ui.box && (op.t === 'addWall' || op.t === 'moveWall' || (op.t === 'editWall' && (op.set.x1 != null || op.set.x2 != null)))) preview.halls = hallsBeside(preview.A.geo, op.id);      // the room between the faces, while the wall can still go elsewhere
   paint(); renderTop(); return h;
 }
 

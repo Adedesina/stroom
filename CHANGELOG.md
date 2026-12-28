@@ -4,6 +4,7 @@
 - **Each flight of a stair now has its own width.** Where the hall after a turn is wider or narrower than the one before it, the last steps fill it from wall to wall. A gap used to stay beside them. The landing in the corner takes the two widths.
 - Type it yourself on the stair's card: Run 1 width, Run 2 width. The other flights stay as wide as they are.
 - Railings follow each flight, and so does the IFC file.
+- **A hall says how wide it really is.** While you draw or move a wall, Stroom shows the clear width between its face and the next wall, and round a corner how much wider or narrower the hall gets.
 - Known gaps: two flights side by side are fitted with one width for both. Bent stairs are not fitted yet.
 
 ## 28 Dec 2026 · what a house costs: framing and foundation

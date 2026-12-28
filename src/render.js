@@ -419,7 +419,7 @@ export function draw(cv, view, s, A, ui) {
 
   // room labels
   // (labels.js says what fits where; live dimensions are laid out first and a label under one steps aside)
-  const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
+  const dims = layoutDims(g, [...(ui.dims || []), ...(ui.spacing || []), ...(ui.halls || [])], X, Y), checks = SH || ui.print || ui.unmarked ? [] : A.checks.filter((c) => c.at && (c.tag !== 'access' || ui.lens.access));
   const at = ui.roomPt && !ui.print ? A.roomOf[(Math.floor(ui.roomPt[1]) - (A.oy || 0)) * W + Math.floor(ui.roomPt[0]) - (A.ox || 0)] ?? -1 : -1;
   // on paper nobody zooms in to read a name that a guard runs through
   const guards = paper ? [...A.geo.walls.values()].filter((q) => q.w.kind === 'guard').flatMap((q) => q.P.slice(1).map((b, i) => { const a = q.P[i], r = q.t / 2; return [(Math.min(a[0], b[0]) - r) * S, (Math.min(a[1], b[1]) - r) * S, (Math.max(a[0], b[0]) + r) * S, (Math.max(a[1], b[1]) + r) * S]; })) : [];
