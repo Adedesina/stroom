@@ -207,6 +207,9 @@ export const RULES = {
   wallWindow:   { text: 'Nothing that hangs on a wall hangs across a window', source: 'Stroom design note', status: 'design rule' },
   wallRoof:     { text: 'A wall inside a room under a slanted roof goes up to the roof', source: 'Stroom design note', status: 'design rule' },
   beamRoof:     { text: 'A beam drawn under a roof reaches the roof, or hangs well clear of it', source: 'Stroom design note, not a structural check', status: 'design rule' },
+  slabWall:     { text: 'A floor that is drawn ends at a wall and does not go through it', source: 'Physical', status: 'physical' },
+  wallCurve:    { text: 'A curved wall bends round more than half its own thickness, and never crosses itself', source: 'Physical', status: 'physical' },
+  floorEdge:    { text: 'The floor Stroom works out ends where its walls do. Stroom checks its own work here', source: 'Physical', status: 'physical' },
   roofPiece:    { text: 'Nothing stands higher than the underside of the roof over it', source: 'Physical', status: 'physical' },
   roofRest:     { text: 'Each eave of a roof has something under it: a wall, a post or a beam. Stroom only sees whether any wall is there, not whether it is strong enough', source: 'Stroom design note, not a structural check', status: 'design rule' },
   roofOpen:     { text: 'Where a roof rises over the ceiling, a wall under its edge closes it', source: 'Physical', status: 'physical' },
@@ -219,7 +222,7 @@ export const RULES = {
 //   note      a design remark of Stroom's own (privacy, glare, a cantilever): always shown, amber, never a count of errors
 //   code      building code, accessibility and planning clearances: off until asked for, advisory, never blocks or moves anything
 // A check may say its own kind where one rule covers both (a wall standing in a stair is geometry; the stair's landing is code).
-const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'roofOpen', 'caseShape', 'caseDoorway', 'garageRoom', 'liftRoom', 'escalatorRoom', 'rests', 'pocketRoom'];
+const GEOMETRY = ['overlap', 'doorSwing', 'doorWall', 'doorSolid', 'wallGap', 'openClash', 'roomDoor', 'openEdge', 'lotLine', 'stairUp', 'stairRest', 'stairClash', 'shape', 'held', 'beamClash', 'roofOpening', 'roofPiece', 'roofOpen', 'caseShape', 'caseDoorway', 'garageRoom', 'liftRoom', 'escalatorRoom', 'rests', 'pocketRoom', 'slabWall', 'wallCurve', 'floorEdge'];
 const NOTES = ['roofUnder', 'tallWall', 'standIn', 'roofCut', 'liftTravel', 'escalatorWay', 'privacy', 'bathPath', 'wakeGlare', 'morningSun', 'overhang', 'lintel', 'roofRest', 'caseWindow', 'wallWindow', 'beamRoof', 'wallRoof', 'sharing'];
 //   garden    advice on what is planted: a switch of its own, off until asked for, never red
 export const kindOf = (c) => c.kind || (GEOMETRY.includes(c.rule) ? 'geometry' : NOTES.includes(c.rule) ? 'note' : 'code');

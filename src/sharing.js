@@ -29,3 +29,5 @@ export function sharing(s, geo, { foot = null, slab = 0 } = {}) {
   return out.sort((a, b) => b.vol - a.vol);
 }
 export const shareSay = (L) => { const { a, b, deep } = L[0], n = L.length - 1, d = deep >= 0.95 ? `about ${Math.round(deep)} in` : 'less than an inch'; const low = (x) => (/^A /.test(x) ? x[0].toLowerCase() + x.slice(1) : x); return `${a.what} and ${low(b.what)} take up the same space, ${d} deep: lines cross where they meet. End one where the other begins${n ? `. The same in ${n} more place${n > 1 ? 's' : ''}` : ''}`; };
+// those where a floor that was drawn goes through a wall, and the rest
+export const goesThrough = (L) => { const on = (q) => q.a.as === 'floor' && q.b.kind === 'wall'; return [L.filter(on), L.filter((q) => !on(q))]; };

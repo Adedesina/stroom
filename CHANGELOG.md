@@ -1,5 +1,8 @@
 # Changelog
 
+## 29 Dec 2026 · a broken drawing says so
+- **Three things now turn red the moment they happen, with the place marked.** A floor you drew that goes through a wall. A wall too thick for its own curve, or a curved wall that crosses itself. And after every edit Stroom checks its own work: each floor it makes has to end where its walls do, on every level. If it got one wrong it says so, and that it is Stroom's mistake and not yours. Nothing is blocked or moved. Checked on 3,000 random houses, with faults put in on purpose: all found, no false alarms.
+
 ## 28 Dec 2026 · curved shells
 - **No more lines or pale strips where two floors meet.** From outside, a wall that runs up two storeys now looks like one wall. Siding covers the edge of the floor on every side, the edge of a terrace in line with a wall wears that wall's finish, and a curved roof made in two pieces shows no line between them. The floor goes in behind the siding only where a wall stands over it: beside it, along an open terrace, its edge stays straight. Checked on 200 random houses turned every way.
 - **Roofs keep their sides.** Since the wall outlines got a new engine, a side of a roof could answer for the one next to it: a gable turned up on the wrong side. An outline now always begins at the same corner, as it did before.
