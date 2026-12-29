@@ -74,6 +74,14 @@ const roadBy = (S, q) => { let best = null, d0 = Infinity; for (const r of S?.ro
 // ---------- who lies on top, and what is left to each ----------
 // a walk from a door ends where the lot ends; of a lot the strip crosses twice, the part at the door
 const toEdge = (state, g, lot) => { const far = walkOf(state, g.on, 2400); if (!far) return null; const at = [(far[0][0] + far[1][0]) / 2 + (far[2][0] - far[1][0]) * 1e-3, (far[0][1] + far[1][1]) / 2 + (far[2][1] - far[1][1]) * 1e-3], R = intersect([far], lot.rings).filter((r) => inside([r], at)); return R.length ? R : null; };
+// A vault or a hood pulled along the ground touches it only where its skin comes down: a strip as wide as the skin at each foot, for every copy. null: not such a shape
+export function skinFoot(sh) {
+  if (!sh.hollow || sh.make !== 'extrude' || sh.twist || sh.taper || sh.wave || sh.repeat?.phase) return null; const { o, u, v } = { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0], ...sh.at }; if (v[2] < 0.99 || Math.abs(u[2]) > 0.01) return null;
+  const P = sh.profile.pts, n = P.length, lo = Math.min(...P.map((c) => c.p[1])), low = P.map((c, i) => ({ c, i })).filter(({ c }) => c.p[1] - lo < 0.05), mid = low.reduce((a, { c }) => a + c.p[0], 0) / low.length, W = [u[1] * v[2], -u[0] * v[2]], out = [];
+  for (const { c, i } of low) { if (![[i, (i + 1) % n], [(i + n - 1) % n, (i + n - 1) % n]].some(([e, q]) => !P[e].open && Math.abs(P[q].p[1] - lo) > 0.05)) continue; const a = c.p[0], b = a + (a < mid ? 1 : -1) * sh.hollow.t;
+    for (let k = 0; k < (sh.repeat?.n || 1); k++) { const s = (sh.repeat?.step || [0, 0]).map((x) => x * k), at = (x, d) => [(o[0] + s[0] + u[0] * x + W[0] * d) / 6, (o[1] + s[1] + u[1] * x + W[1] * d) / 6], R = [at(a, 0), at(b, 0), at(b, sh.h), at(a, sh.h)]; out.push(ringArea(R) < 0 ? R.reverse() : R); } }
+  return out.length ? out : null;
+}
 const outline = (state, sh, lot) => { const g = sh.ground; return ((g.to === 'lot' && lot ? (g.on?.door ? toEdge(state, g, lot) : lot.rings) : null) || shapeFoot(sh).rings).filter(solidRing); }, kept = new WeakMap();
 const swallowed = (a, b) => { const A = sizeOf(a); return A < sizeOf(b) * 0.98 && sizeOf(difference(a, b)) < Math.max(0.05, A * 0.01); };
 export function landOf(state) {
@@ -84,8 +92,8 @@ export function landOf(state) {
   const { rings: house, walls, courts } = houseOf(state), lot = lotOf(state), streets = L.filter((sh) => sh.ground.is === 'street'), roads = streets.length ? streetsOf(streets) : new Map(), pieces = L.filter((sh) => !['site', 'hill', 'fall', 'real', 'fence'].includes(sh.ground.is)).map((sh, i) => { const steps = sh.ground.is === 'steps' ? stepsOf(state, sh) : null; return { id: sh.id, sh, is: sh.ground.is, i, z: (sh.ground.z ?? 1) + (steps ? 2e4 : sh.ground.on?.door ? 1e4 : 0), ...(steps ? { steps } : {}), out: steps ? steps.rings || [] : sh.ground.is === 'street' ? roads.get(sh.id)?.rings || [] : outline(state, sh, lot) }; }).filter((q) => q.out.length);
   // the higher z lies on top, of two alike the one drawn last; but a piece that lies wholly within another is seen on it, unless the larger was put on top by hand
   pieces.sort((a, b) => a.z - b.z || a.i - b.i); for (let n = 0, again = true; again && n < pieces.length; n++) { again = false; for (let i = 0; i < pieces.length; i++) for (let j = i + 1; j < pieces.length; j++) if (!pieces[j].sh.ground.top && swallowed(pieces[i].out, pieces[j].out)) { const [q] = pieces.splice(i, 1); pieces.splice(j, 0, q); again = true; } }
-  // what stands on the ground and is no ground: a planter, a bench, a drawn wall. Its foot
-  const stands = all.filter((sh) => !sh.ground && !sh.cut && !sh.hide && sh.as !== 'roof' && sh.as !== 'floor' && (sh.at?.o?.[2] ?? 0) < 6).flatMap((sh) => { try { return shapeFoot(sh).rings; } catch { return []; } }).filter(solidRing);
+  // what stands on the ground and is no ground (a shell: only its skin, one walks and drives under the rest): a planter, a bench, a drawn wall. Its foot
+  const stands = all.filter((sh) => !sh.ground && !sh.cut && !sh.hide && sh.as !== 'roof' && sh.as !== 'floor' && (sh.at?.o?.[2] ?? 0) < 6).flatMap((sh) => { try { return skinFoot(sh) || shapeFoot(sh).rings; } catch { return []; } }).filter(solidRing);
   let over = union([...house, ...walls, ...stands]); const ways = waysOut(state);
   for (let i = pieces.length - 1; i >= 0; i--) { const q = pieces[i]; let own = over.length ? difference(q.out, over) : union(q.out);
     if (q.is === 'bed' && q.sh.ground.on) for (const w of ways) if (w.wall === q.sh.ground.on.wall && w.side === q.sh.ground.on.side) { const h = w.width / 2 + 1, far = 400, P = [[-h, -1], [h, -1], [h, far], [-h, far]].map(([a, o]) => [w.at[0] + w.u[0] * a + w.n[0] * o, w.at[1] + w.u[1] * a + w.n[1] * o]); own = difference(own, [P]); }

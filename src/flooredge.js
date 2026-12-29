@@ -20,5 +20,8 @@ export function flush(rings, over, under, clear = null) {
     const a = r[i], b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l < 1e-4) continue; const n = Math.max(1, Math.round(l / STEP)), at = (k) => [a[0] + ((b[0] - a[0]) * k) / n, a[1] + ((b[1] - a[1]) * k) / n], away = [((b[1] - a[1]) / l) * out, (-(b[0] - a[0]) / l) * out]; let run = null;
     for (let k = 0; k < n; k++) { const m = at(k + 0.5), up = faceAt(U, m, away), down = faceAt(D, m, away); if (run && !run.up === !up && !run.down === !down && run.up?.w.look === up?.w.look && run.down?.w.look === down?.w.look) run.b = at(k + 1); else { run = { a: at(k), b: at(k + 1), up, down, out }; L.push(run); } }
   }
-  const kept = L.filter((q) => q.up || q.down); by.push({ over, under, clear, L: kept }); if (by.length > 8) by.shift(); return kept;
+  // a stretch with no wall over or under it, in one line with one that has: the porch or the terrace beside a wall. It is the same face of the house, so it wears the same (side)
+  const inLine = (a, b) => { const u = [a.b[0] - a.a[0], a.b[1] - a.a[1]], w = [b.b[0] - b.a[0], b.b[1] - b.a[1]], l = Math.hypot(...u) * Math.hypot(...w) || 1, touch = [[a.a, b.b], [a.b, b.a]].some(([p, q]) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.02); return touch && Math.abs(u[0] * w[1] - u[1] * w[0]) / l < 0.002 && u[0] * w[0] + u[1] * w[1] > 0; };
+  for (const q of L) if (!q.up && !q.down) for (const o of L) if ((o.up || o.down) && inLine(q, o)) { const g = [o.up, o.down].find((g) => g?.w.look); if (g) { q.side = g; break; } }
+  const kept = L.filter((q) => q.up || q.down || q.side); by.push({ over, under, clear, L: kept }); if (by.length > 8) by.shift(); return kept;
 }
