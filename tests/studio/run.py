@@ -5702,7 +5702,7 @@ def _(a):
 def _(a):
     P = ((-3, -3), (243, -3), (243, 195), (-3, 195)); a.reset(ops=[*ring_('w', ((0, 0), (40, 0), (40, 32), (0, 32))), {'t': 'addDoor', 'id': 'dr', 'wall': 'w2', 's': 8, 'width': 6}, {'t': 'addWin', 'id': 'v', 'wall': 'w1', 's': 10, 'width': 8, 'sill': 30, 'head': 84}, roof_('rf', P, (0, 0, -70, -70))])
     n = a.ev("async () => { const C = await import('/src/carve.js'), B = await import('/src/built.js'), S = await import('/src/solids.js'), l = __rg.stack.levels[0], c = l.height - l.over; return S.exactly(() => { const K = C.carving(__rg.state, __rg.A.geo, c); return B.partsOf(__rg.A, { clearIn: c, carve: K }).filter(q => q.id !== 'rf' && q.mesh.v.some(p => p[2] > 116.5 - 70 * (p[1] + 3) / 198)).map(q => q.mat); }); }"); o = {'nothing over it': n == [] or n}; in3(a); a.shot('RB12')
-    a.reset(ops=ring_('w', ((0, 0), (40, 0), (40, 32), (0, 32)))); flat_(a); bendit_(a); in3(a); dot_(a, 0, 40); o['words by the corner'] = 'Drag this corner' in chip(a) or chip(a); a.ev('(__rg.addLevelAbove(), 0)'); a.w(600); o['gone with it'] = chip(a) == '' or chip(a); o['no errors'] = not a.errors or a.errors; return yes(o)
+    a.reset(ops=ring_('w', ((0, 0), (40, 0), (40, 32), (0, 32)))); flat_(a); bendit_(a); in3(a); dot_(a, 0, 40); o['words by the corner'] = 'this corner rises or sinks' in chip(a) or chip(a); a.ev('(__rg.addLevelAbove(), 0)'); a.w(600); o['gone with it'] = chip(a) == '' or chip(a); o['no errors'] = not a.errors or a.errors; return yes(o)
 
 @test('RB13', 'The checks under a bent roof on a large building take no more than about as long again as the drawing without it')
 def _(a):
