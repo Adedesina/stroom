@@ -263,8 +263,8 @@ function deckMade(fp, geo, below) {
   const meets = (g, h) => { for (const e of ends(g)) for (const f of ends(h)) { const v = [f.p[0] - e.p[0], f.p[1] - e.p[1]], on = dot(v, e.d) * e.out, off = dot(v, left(e.d)); if (same(e.d, f.d) && on > -1e-3 && on <= HOP && Math.abs(off) <= h.t / 2 + 1e-3 && dot(f.d, e.d) * f.out * e.out < 0 && filled(e.p, f.p)) return { off, turn: dot(f.d, e.d) < 0, e, f }; } return null; };
   for (const g of rails) {
     for (const h of walls) { const m = meets(g, h); if (m) grow(g, m.off, h.t / 2, h.t / 2); }
-    const L = pathLength(g.P), n = Math.max(2, Math.round(L / 0.5));
-    for (const h of under) { let k = 0, sum = 0; for (let i = 0; i < n; i++) { const q = at(g.P, ((i + 0.5) * L) / n), c = closest(h.P, q.p); if (c.d > h.t / 2 + 1e-3) continue; const a = at(h.P, c.u * pathLength(h.P)); if (!same(q.d, a.d)) continue; k++; sum += dot([a.p[0] - q.p[0], a.p[1] - q.p[1]], left(q.d)); } if ((k * L) / n >= 1) grow(g, sum / k, h.t / 2, h.t / 2); }
+    const L = pathLength(g.P), n = Math.max(2, Math.round(L / 0.5)), Q = Array.from({ length: n }, (_, i) => at(g.P, ((i + 0.5) * L) / n)), B = spanOf(g.P);
+    for (const h of under) { const C = spanOf(h.P), m = h.t / 2 + 0.01; if (C[0] > B[2] + m || C[2] < B[0] - m || C[1] > B[3] + m || C[3] < B[1] - m) continue; const hL = pathLength(h.P); let k = 0, sum = 0; for (const q of Q) { if (q.p[0] < C[0] - m || q.p[0] > C[2] + m || q.p[1] < C[1] - m || q.p[1] > C[3] + m) continue; const c = closest(h.P, q.p); if (c.d > h.t / 2 + 1e-3) continue; const a = at(h.P, c.u * hL); if (!same(q.d, a.d)) continue; k++; sum += dot([a.p[0] - q.p[0], a.p[1] - q.p[1]], left(q.d)); } if ((k * L) / n >= 1) grow(g, sum / k, h.t / 2, h.t / 2); }
   }
   for (let go = true, i = 0; go && i <= rails.length; i++) { go = false; for (const g of rails) for (const h of rails) if (g !== h) { const m = meets(g, h); if (m) { const [l, r] = reach.get(h.id); if (grow(g, m.off, m.turn ? r : l, m.turn ? l : r)) go = true; } } }
   // only on a side where the floor ends at the railing, never where there is floor on both sides or on neither
@@ -281,6 +281,7 @@ function deckMade(fp, geo, below) {
 }
 // points that stand less than two thousandths of an inch off the line between their neighbours: rounding, not a shape
 function dusted(r) { const o = [...r]; for (let i = 0; i < o.length && o.length > 3; i++) { const a = o[(i - 1 + o.length) % o.length], p = o[i], b = o[(i + 1) % o.length], x = b[0] - a[0], y = b[1] - a[1], L = Math.hypot(x, y); if (L > 1e-9 && Math.abs(x * (p[1] - a[1]) - y * (p[0] - a[0])) / L < 3e-4 && (p[0] - a[0]) * (b[0] - p[0]) + (p[1] - a[1]) * (b[1] - p[1]) >= 0) { o.splice(i, 1); i = Math.max(-1, i - 2); } } return o; }
+const spanOf = (P) => P.reduce((b, [x, y]) => [Math.min(b[0], x), Math.min(b[1], y), Math.max(b[2], x), Math.max(b[3], y)], [Infinity, Infinity, -Infinity, -Infinity]);
 // a point so far along a path, and the way it runs there
 function at(P, s) { for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], l = Math.hypot(b[0] - a[0], b[1] - a[1]); if (l > 1e-9 && (s <= l || i === P.length - 1)) { const k = Math.min(1, s / l); return { p: [a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k], d: [(b[0] - a[0]) / l, (b[1] - a[1]) / l] }; } s -= l; } return { p: P[0], d: [1, 0] }; }
 // The slabs of a stack of footprints (fp[i] for level i, from the ground up): slabs[i] is the slab a level stands on

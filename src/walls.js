@@ -98,23 +98,46 @@ const toPaths = (rings) => { const ps = new Paths64(); for (const r of rings) if
 const fromPaths = (ps) => [...ps].map((p) => [...p].map((q) => [q.x / SCALE, q.y / SCALE])).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map((r) => tidyRing(r));
 // what is inside by the nonzero rule, whichever way each ring runs. Manifold fills only what runs anticlockwise, whatever rule it is given, so it is asked both ways round
 const even = (rings) => rings.filter((r) => r.length > 2).map((r) => r.map(([x, y]) => [Math.round(x * SCALE) / SCALE, Math.round(y * SCALE) / SCALE]));
-// a ring that runs anticlockwise and never crosses itself has no part that runs the other way round: then one way of asking is enough. Longer rings are asked both ways, which is always right
-const once = new WeakMap(), side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
-function plain(r) {
-  let v = once.get(r); if (v != null) return v; const n = r.length; v = n <= 80 && ringArea(r) > 0;
-  for (let i = 0; v && i < n; i++) for (let j = i + 2; j < n; j++) { if (!i && j === n - 1) continue; const a = r[i], b = r[i + 1], c = r[j], d = r[(j + 1) % n]; if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) || Math.max(c[0], d[0]) < Math.min(a[0], b[0]) || Math.max(a[1], b[1]) < Math.min(c[1], d[1]) || Math.max(c[1], d[1]) < Math.min(a[1], b[1])) continue; if (side(a, b, c) * side(a, b, d) <= 0 && side(c, d, a) * side(c, d, b) <= 0) { v = false; break; } }
-  once.set(r, v); return v;
+// How often the outlines run round each place, and which way: 1 where no place is run round clockwise, -1 where none is anticlockwise, 0 where that is not known (they cross or touch each other or themselves).
+// Known, one way of asking is enough; else both are asked, which is always right. The sides are looked at from left to right, each only against those it can still meet: on a long curve that is a few, not all
+const once = new WeakMap(), turnOf = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+const sidesOf = (r, n) => { let e = once.get(r); if (!e) once.set(r, (e = r.map((a, i) => { const b = r[(i + 1) % r.length]; return { i, a, b, x0: Math.min(a[0], b[0]), x1: Math.max(a[0], b[0]), y0: Math.min(a[1], b[1]), y1: Math.max(a[1], b[1]) }; }))); return e.map((q) => ({ ...q, n, m: r.length })); };
+function meet(E) {
+  let on = []; for (const e of E.sort((p, q) => p.x0 - q.x0)) { let k = 0; for (const f of on) { if (f.x1 < e.x0) continue; on[k++] = f; if (f.y1 < e.y0 || e.y1 < f.y0) continue; if (e.n === f.n) { const d = Math.abs(e.i - f.i); if (d === 1 || d === e.m - 1) continue; } if (turnOf(e.a, e.b, f.a) * turnOf(e.a, e.b, f.b) <= 0 && turnOf(f.a, f.b, e.a) * turnOf(f.a, f.b, e.b) <= 0) return true; } on.length = k; on.push(e); }
+  return false;
 }
-function filled(rings) { const R = even(rings), a = new M.CrossSection(R, 'Positive'); if (rings.every((r) => r.length < 3 || plain(r))) return a; const b = new M.CrossSection(R.map((r) => [...r].reverse()), 'Positive'); try { return b.isEmpty() ? a : a.add(b); } finally { if (!b.isEmpty()) a.delete(); b.delete(); } }
+function runs(rings) {
+  const way = rings.map((r) => Math.sign(ringArea(r))); if (way.includes(0)) return 0; const one = way.every((w) => w === way[0]) ? way[0] : 0;
+  if (one) return rings.some((r, n) => meet(sidesOf(r, n))) ? 0 : one;
+  if (meet(rings.flatMap(sidesOf))) return 0;
+  const has = (r, [x, y]) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if (r[i][1] > y !== r[j][1] > y && x < ((r[j][0] - r[i][0]) * (y - r[i][1])) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+  const w = rings.map((r, n) => way[n] + rings.reduce((s, q, m) => s + (m !== n && has(q, r[0]) ? way[m] : 0), 0)); return w.every((v) => v >= 0) ? 1 : w.every((v) => v <= 0) ? -1 : 0;
+}
+function filled(rings) {
+  const R = even(rings), flip = () => R.map((r) => [...r].reverse()), way = R.length ? runs(R) : 1; if (way) return new M.CrossSection(way > 0 ? R : flip(), 'Positive');
+  const a = new M.CrossSection(R, 'Positive'), b = new M.CrossSection(flip(), 'Positive'); try { return b.isEmpty() ? a : a.add(b); } finally { if (!b.isEmpty()) a.delete(); b.delete(); }
+}
 // A side of an outline is known by its number: a roof keeps for each side whether it slopes. So the same outline always begins at the same corner, the one after its topmost (of a flat top the right one), and the
 // outline that reaches lowest comes first. That is how the older port gave them, so roofs drawn before keep their sides
 function inOrder(rings) {
   const e = 1e-3, top = (r) => r.reduce((m, p, i) => (p[1] < r[m][1] - e || (p[1] < r[m][1] + e && p[0] > r[m][0]) ? i : m), 0), low = (r) => r.reduce((m, p) => Math.max(m, p[1]), -Infinity);
   return rings.map((r) => { const k = (top(r) + 1) % r.length; return { r: k ? [...r.slice(k), ...r.slice(0, k)] : r, y: low(r) }; }).sort((a, b) => (Math.abs(a.y - b.y) > e ? b.y - a.y : 0)).map((q) => q.r);
 }
+// those of A that can reach B at all: what lies clear of it neither cuts it nor is cut
+const spread = (R) => { let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity; for (const r of R) for (const [x, y] of r) { if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; } return [x0, y0, x1, y1]; };
+const near = (A, B) => { const q = spread(B), box = [q[0] - 1e-3, q[1] - 1e-3, q[2] + 1e-3, q[3] + 1e-3]; return A.filter((r) => { const s = spread([r]); return s[0] <= box[2] && s[2] >= box[0] && s[1] <= box[3] && s[3] >= box[1]; }).map((r) => (r.length > 24 ? shorn(r, box) : r)); };
+// a long outline without the stretches far off the box: points in a row that all lie past one and the same side of it become the first and the last of them. Nothing in the box is run round any differently for it, and no side that comes into it is touched
+function shorn(r, [x0, y0, x1, y1]) {
+  const n = r.length, C = r.map(([x, y]) => (x < x0 ? 1 : x > x1 ? 2 : 0) | (y < y0 ? 4 : y > y1 ? 8 : 0)), at = Math.max(0, C.indexOf(0)), out = [];
+  for (let k = 0; k < n;) { const i = (at + k) % n; let all = C[i], m = k + 1; while (all && m < n && all & C[(at + m) % n]) all &= C[(at + m++) % n]; out.push(r[i]); if (m - k > 1) out.push(r[(at + m - 1) % n]); k = m; }
+  return out.length < n ? out : r;
+}
 const HOW = { Union: null, Difference: 'subtract', Intersect: 'intersect' };
 export function solve(how, a, b, old = !M) {
   if (old) return fromPaths(Clipper[how](toPaths(a), toPaths(b), FillRule.NonZero)); if (!a.length) return how === 'Union' && b.length ? solve(how, b, []) : [];
+  if (HOW[how]) { b = near(b, a); if (how === 'Intersect') { if (!b.length) return []; a = near(a, b); if (!a.length) return []; } if (!b.length) return solve('Union', a, []); }
+  // one outline that never meets itself is its own answer
+  if (!HOW[how]) { const R = even([...a, ...b]); if (!R.length) return []; if (R.length === 1 && runs(R)) return Math.abs(ringArea(R[0])) > AREA_EPS ? inOrder([tidyRing(ringArea(R[0]) < 0 ? [...R[0]].reverse() : R[0])]) : []; }
   const A = filled(HOW[how] ? a : [...a, ...b]), B = HOW[how] ? filled(b) : null, C = B ? A[HOW[how]](B) : A;
   try { return inOrder(even(C.toPolygons()).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map(tidyRing)); } finally { for (const x of new Set([A, B, C])) x?.delete(); }
 }
