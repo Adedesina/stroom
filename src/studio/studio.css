@@ -739,3 +739,6 @@ body.studio-on.beside .elev { right: 50%; border-right: 1px solid rgba(17,18,17,
 @media (max-width: 1100px) { .studio .tac-lights { width: auto; } .studio:not(.low) .tac-lights .tray-r { justify-content: flex-start; } .studio:not(.low) .tac-lights .tray-r > * { flex: none; } .studio .lt-k { grid-template-columns: repeat(7, 54px); } .studio .lt-k .tile { width: 54px; } }
 /* a small laptop: the sizes of an opening and its buttons keep to one row, or the wall over them gets small */
 @media (min-width: 1200px) and (max-width: 1439px) { .studio .tac-opening > .tr-in > .tray-r, .studio .tac-opening .tray-r { column-gap: 8px; } .studio .tac-opening .tray-r > .tls:first-child .tile { width: 56px; } }
+/* Check on a phone: what was found, or not looked at, stands beside the count; the switches and the bars slide in after it */
+.studio .tac-check .who #sAsk { justify-self: start; } .studio .tac-check .meter[hidden] { display: none; }
+@media (max-width: 620px) { .studio .tac-check .tray-r > .who { order: 1; } .studio .tac-check .tray-r > .tls { order: 2; } .studio .tac-check .tray-r > .meter { order: 3; } .studio .tac-check .num span { max-width: 74px; white-space: normal; } }

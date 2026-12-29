@@ -458,6 +458,15 @@ export function draw(cv, view, s, A, ui) {
     g.globalAlpha = 1;
   }
 
+  // a piece that is short of walking room, looked at in Check: the wall or piece it is too close to, itself, and what is left between them
+  const lit = !SH && !ui.print && ui.lit && A.checks.find((c) => c.key === ui.lit); if (lit?.gap) {
+    const { line: [a, b], left, wall, piece, rings } = lit.gap, run = A.cases?.find((q) => q.id === lit.case), own = wall && geo.walls.get(wall); g.save(); g.lineJoin = 'round';
+    const mark = (rings) => { ringPath(rings); g.globalAlpha = 0.45; g.fillStyle = AMBER; g.fill('evenodd'); g.globalAlpha = 1; g.strokeStyle = AMBER; g.lineWidth = 2; g.stroke(); }, box = (id) => { const p = A.furn.find((q) => q.f.id === id), R = p?.draw, c = A.cases?.find((q) => q.id === id); return R ? [[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]] : c?.Q.built || []; };
+    if (own) mark(own.rings); if (piece) mark(rings || box(piece)); g.strokeStyle = AMBER; g.lineWidth = 2; ringPath(run ? run.Q.built : box(lit.furn)); g.stroke();
+    g.strokeStyle = g.fillStyle = INK; g.lineWidth = 1.5; line(g, X(a[0]), Y(a[1]), X(b[0]), Y(b[1])); const up = Math.abs(b[1] - a[1]) > Math.abs(b[0] - a[0]), mx = (X(a[0]) + X(b[0])) / 2, my = (Y(a[1]) + Y(b[1])) / 2; for (const q of [a, b]) line(g, X(q[0]) - (up ? 4 : 0), Y(q[1]) - (up ? 0 : 4), X(q[0]) + (up ? 4 : 0), Y(q[1]) + (up ? 0 : 4));
+    const lx = mx + (up ? 30 : 0), ly = my + (up ? 0 : 20); g.font = `600 12px ${SANS}`; const lw = g.measureText(left).width + 10; g.fillStyle = '#fff'; g.beginPath(); g.roundRect(lx - lw / 2, ly - 9, lw, 18, 5); g.fill(); label(g, left, lx, ly, 12, INK, 600); g.restore();
+  }
+
   // the selected wall's handles: ends (filled = joined, ring = join off) and the middle (drag to curve it)
   if (selG && !selG.shell) {
     const P = selG.P, ends = [P[0], P[P.length - 1]], mid = midOf(selG);

@@ -11,7 +11,7 @@ import { besideOf, leafIn } from './joinery.js';
 import { isOpen } from './pattern.js';
 import { wallRange } from './model.js';
 import { skinWalls } from './shellwalls.js';
-import { boxOf, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
+import { boxOf, intersect, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
 import { sunAt, SEASONS, DEFAULT_SITE } from './sun.js';
@@ -324,9 +324,9 @@ export function analyze(s, opts = {}) {
   const lifts = opts.lifts || [], O = openingsOf(s, opts), { doors, liftDoors, wins, solids, niches } = O;
   // a door opens the grid edges its wall blocked: on a square wall the edges it spans (rounded to whole cells),
   // on an angled or curved wall every edge its stretch of the path crosses
-  const force = (k, arr) => { arr[k] = 2; };
-  const walkThrough = (g) => {
-    if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), 2); }
+  const walkThrough = (g, val = 2) => {
+    const force = (k, arr) => { arr[k] = val; };
+    if (g.v != null && g.c === Math.round(g.c)) { const lo = Math.round(g.lo), hi = Math.round(g.hi); setSeg(g.v, g.c, lo, Math.max(hi, lo + 1), val); }
     else for (let k = 1; k < g.Pg.length; k++) rasterSeg(g.Pg[k - 1], g.Pg[k], force);
     for (const b of g.also || []) for (let k = 1; k < b.P.length; k++) rasterSeg(b.P[k - 1], b.P[k], force);
   };
@@ -371,8 +371,9 @@ export function analyze(s, opts = {}) {
   };
   // An arch or a wide opening with no glass, standing on the floor between two rooms, is a way from one to the other, as a door is. One in an outside
   // wall is left as it was: the entrance is the door a person places.
-  const ways = wins.filter((g) => { if (!g.valid || !isOpen(g) || g.from || g.sill > 0.05 || g.head < RULES.wayTall.value) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
-  ways.forEach(walkThrough);
+  const walkable = (g) => g.valid && isOpen(g) && !g.from && g.sill <= 0.05 && g.head >= RULES.wayTall.value;
+  const ways = wins.filter((g) => { if (!walkable(g)) return false; let two = false; across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && ra !== rb) two = true; }); return two; });
+  ways.forEach((g) => walkThrough(g));
   const windowPts = [];
   for (const win of s.shell.windows) for (let a = win.a; a < win.b; a++) {
     const [i, j, px, py] = win.side === 'N' ? [a, 0, a + 0.5, 0] : win.side === 'S' ? [a, H - 1, a + 0.5, H] : win.side === 'W' ? [0, a, 0, a + 0.5] : [W - 1, a, W, a + 0.5];
@@ -386,8 +387,8 @@ export function analyze(s, opts = {}) {
   const occ = new Int16Array(N).fill(-1);
   const checks = [];
   const add = (c) => checks.push(c);
-  const PV = prefix2(W + 1, H, (x, j) => (vE[x * H + j] === 1 ? 1 : 0), ox, oy);
-  const PH = prefix2(W, H + 1, (i, y) => (hE[y * W + i] === 1 ? 1 : 0), ox, oy);
+  const walledV = () => prefix2(W + 1, H, (x, j) => (vE[x * H + j] === 1 ? 1 : 0), ox, oy), PV = walledV();
+  const walledH = () => prefix2(W, H + 1, (i, y) => (hE[y * W + i] === 1 ? 1 : 0), ox, oy), PH = walledH();
   const wallInside = (R) => PV(R.x + 1, R.y, R.x + R.w, R.y + R.h) + PH(R.x, R.y + 1, R.x + R.w, R.y + R.h) > 0;
   const inBounds = (R) => R.x >= ox && R.y >= oy && R.x + R.w <= ox + W && R.y + R.h <= oy + H;
 
@@ -522,9 +523,9 @@ export function analyze(s, opts = {}) {
   if (ownSt.length) for (const rm of rooms) if (!rm.open && !rm.out) { const q = lowOf(ownSt.filter((x) => !x.lift && !x.esc), rm.cells.filter((c) => wellCell[c] === 1), (c) => [(c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy], RULES.slopeCeil.low); if (q) rm.under = { ...q, share: q.share * rm.cells.filter((c) => wellCell[c] === 1).length / rm.cells.length }; }
 
   // ---- solids that stand in a door, or in an opening one walks through (inway.js): it is then no way in ----
-  const inWay = solidsInWay(s), barred = new Set();
+  const inWay = solidsInWay(s), barred = new Map();
   if (inWay.length) for (const g of [...doors, ...ways]) if (g.valid && !g.entry) {
-    const q = leftOf(g, inWay); if (!q || q.wide - q.free <= RULES.doorSolid.value) continue; const none = q.free < RULES.doorSolid.least; if (none) barred.add(g);
+    const q = leftOf(g, inWay); if (!q || q.wide - q.free <= RULES.doorSolid.value) continue; const none = q.free < RULES.doorSolid.least; if (none) barred.set(g, q.by.what);
     add({ key: `door:${g.id}:solid`, level: none ? 'hard' : 'soft', rule: 'doorSolid', msg: `${q.by.what} stands in ${g.kind === 'window' ? 'an opening' : 'a door'}: ${none ? 'no way through' : `${Math.round(q.free)} of ${Math.round(q.wide)} in left`}`, at: { x: g.mid[0], y: g.mid[1] }, [g.kind === 'window' ? 'win' : 'door']: g.id, shape: q.by.id });
   }
 
@@ -615,36 +616,30 @@ export function analyze(s, opts = {}) {
     const { gx, gy } = bed.face, B = bed.draw, R = o.draw, d = cellsFor(RULES.bedHead.value) + TOL;
     return (gy > 0 ? R.y + R.h - B.y : gy < 0 ? B.y + B.h - R.y : gx > 0 ? R.x + R.w - B.x : B.x + B.w - R.x) <= d;
   };
-  // the floor in front of a piece (or beside or behind it), from its own edge, as wide as it is and as deep as the rule asks
-  const trueZone = (p, R, inches) => {
-    const D = p.draw, F = p.fp, d = inches / CELL_IN;
-    return R.y >= F.y + F.h ? { x: D.x, y: D.y + D.h, w: D.w, h: d } : R.y + R.h <= F.y ? { x: D.x, y: D.y - d, w: D.w, h: d } : R.x >= F.x + F.w ? { x: D.x + D.w, y: D.y, w: d, h: D.h } : { x: D.x - d, y: D.y, w: d, h: D.h };
+  // What stands nearest in the strip of floor in front of an edge from a to b, deep inches out along n, and how many inches are left to it: measured from the piece as it stands
+  // to the face of the wall as it is drawn, never by squares or by a wall's middle. What the inches are kept for may stand in them: the chair at a table
+  const asked = opts.clear || opts.code, wallsNear = asked && solidsOf(s, opts, () => O, wallKeyed), SEAT = /^(chair|stool)_/, seats = { tableChairs: 1, deskFront: 1 };
+  const stairRings = asked ? [...ownSt.map((pl) => ({ ring: pl.outline, pl, own: true })), ...inSt.flatMap((pl) => (pl.wells || [pl.outline]).map((ring) => ({ ring, pl })))] : [], underLow = (x, y) => { const h = heightAt(ownSt, x, y); return !(h >= PASS); };
+  const nextTo = (a, b, n, deep, rule, mine, inset = 0.1) => {
+    const L = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], d = deep / CELL_IN, e = Math.min(inset, L / 4), at = (u, v) => [a[0] + t[0] * u + n[0] * v, a[1] + t[1] * u + n[1] * v], strip = [at(e, 0.01), at(L - e, 0.01), at(L - e, d), at(e, d)], B = boxOf(strip); let best = null;
+    const put = (rings, name, of) => { const R = rings.flat(), box = R.length && boxOf(R); if (!box || box[0] > B[2] || box[2] < B[0] || box[1] > B[3] || box[3] < B[1]) return; for (const r of intersect(rings, [strip])) if (Math.abs(ringArea(r)) > 1e-3) { const V = r.map((p) => (p[0] - a[0]) * n[0] + (p[1] - a[1]) * n[1]), v = Math.min(...V), U = r.filter((_, i) => V[i] < v + 0.02).map((p) => (p[0] - a[0]) * t[0] + (p[1] - a[1]) * t[1]), u0 = Math.min(...U), u1 = Math.max(...U); if (!best || v < best.v - 1e-6) best = { v, name, of, U: [u0, u1] }; else if (v < best.v + 1e-6 && of.piece && of.piece === best.of.piece) best.U = [Math.min(best.U[0], u0), Math.max(best.U[1], u1)]; } };
+    for (const w of wallsNear([B]).list) if (!(w.lo > 0)) put(w.rings, `${Math.abs(n[0]) >= Math.abs(n[1]) ? (n[0] > 0 ? 'Right' : 'Left') : n[1] > 0 ? 'Lower' : 'Upper'} ${w.w?.kind === 'guard' || s.walls[w.id]?.kind === 'guard' ? 'railing' : 'wall'}`, { wall: w.id });
+    for (const o of furn) if (!o.flat && !o.host && !(o.z >= 48) && !(o.sits === 'wall' && o.din <= 2) && !mine(o) && !(seats[rule] && SEAT.test(o.f.sym))) { const R = o.stands; put([[[R.x, R.y], [R.x + R.w, R.y], [R.x + R.w, R.y + R.h], [R.x, R.y + R.h]]], o.def.name, { piece: o.f.id }); }
+    for (const o of cases) if ((o.c.z || 0) < 78 && !o.Q.say && !mine(o)) put(o.Q.built, o.def.name, { piece: o.id });
+    for (const q of inWay) put(q.rings, q.what.replace(/^An? (.)/, (_, c) => c.toUpperCase()), { piece: q.id, rings: q.rings });
+    // a stair is in the way as far as nobody can stand up under it; the opening of one that comes up from below is in the way whole
+    for (const { ring, pl, own } of stairRings) { const Q = boxOf(ring); if (Q[0] > B[2] || Q[2] < B[0] || Q[1] > B[3] || Q[3] < B[1]) continue; const name = pl.lift ? 'Lift' : pl.esc ? 'Escalator' : 'Stair', of = { piece: pl.id, rings: [ring] }; if (!own) { put([ring], name, of); continue; }
+      for (let y = Math.floor(Math.max(B[1], Q[1])); y < Math.min(B[3], Q[3]); y++) for (let x = Math.floor(Math.max(B[0], Q[0])); x < Math.min(B[2], Q[2]); x++) { const c = cellAt(x, y); if (c >= 0 && underLow(x + 0.5, y + 0.5)) put(intersect([ring], [[[x, y], [x + 1, y], [x + 1, y + 1], [x, y + 1]]]), name, of); } }
+    const mid = best && (best.U[0] + best.U[1]) / 2; return best && { ...best, line: [at(mid, 0), at(mid, best.v)], left: Math.max(0, Math.round(best.v * CELL_IN * 4) / 4) };
   };
+  const quarter = (v) => `${Math.floor(v) || (v % 1 ? '' : 0)}${{ 0.25: '¼', 0.5: '½', 0.75: '¾' }[v % 1] || ''} in`;
+  const tight = (key, q, rule, name, more) => { const R = RULES[rule], lvl = q && q.left < R.hard ? 'hard' : q && q.left < R.soft ? 'soft' : 'ok'; if (lvl !== 'ok') add({ key: `${key}:${lvl}`, level: lvl, tag: 'clear', rule, msg: `${q.name}: ${quarter(q.left)} left, ${lvl === 'hard' ? `${R.hard} in wanted` : `${R.soft} in is comfortable`} for the ${name.replace(/^[A-Z](?=[a-z])/, (c) => c.toLowerCase())}`, at: { x: (q.line[0][0] + q.line[1][0]) / 2, y: (q.line[0][1] + q.line[1][1]) / 2 }, gap: { line: q.line, left: quarter(q.left), ...q.of }, ...more }); return lvl; };
   furn.forEach((p) => {
     if (!p.flat && !p.host && !(p.z >= 80) && !(isLighting(p.f) && p.din <= 1)) for (const g of doors) if (g.valid && (g.sweeps || [g.swingPoly]).some((q) => polyHitsRect(q, p.f.grown && p.foot && String(p.f.sym).startsWith('tree') ? p.foot : p.whole ? p.fp : p.draw))) add({ key: `swing:${p.f.id}:${g.id}`, level: 'hard', rule: 'doorSwing', msg: g.up ? `${p.def.name} stands where the garage door moves` : `${p.def.name} blocks a door swing`, at: { x: p.cx, y: p.cy }, furn: p.f.id });
-    for (const z of p.zones) {
-      z.state = 'ok';
-      for (const [lvl, R] of [['hard', z.hard], ['soft', z.soft]]) {
-        if (!R) continue;
-        let why = null;
-        const mine = (o) => o === p || (z.rule === 'bedSide' && byHead(p, o));
-        // a piece off the whole 6 in squares (against a wall's face, say) is measured as it stands: by squares, its neighbour or the wall across from it could seem to be in the way
-        const T = trueZone(p, R, lvl === 'hard' ? z.hardIn : z.softIn), real = p.whole || mayStandIn({ draw: T }, hostsAll, [], true);
-        if (real && !inBounds(R)) why = 'the exterior wall';
-        else if (real && wallInside(bbox(R, p.fp))) why = 'a wall';
-        else {
-          for (let j = R.y; j < R.y + R.h && !why; j++) for (let i = R.x; i < R.x + R.w; i++) {
-            const o = thing(occ[(j - oy) * W + i - ox]); if (o && p.whole && (o.whole || o.Q) && !mine(o)) { why = o.def.name; break; }
-          }
-          if (!why) why = furn.find((o) => !o.flat && !(p.whole && o.whole) && !mine(o) && meets(o.stands, T))?.def.name || (p.whole ? null : cases.find((o) => (o.c.z || 0) < 78 && !o.Q.say && o.Q.built.some((b) => overlapDepth([[[T.x, T.y], [T.x + T.w, T.y], [T.x + T.w, T.y + T.h], [T.x, T.y + T.h]]], b) > 0.05))?.def.name) || null;
-        }
-        if (why) {
-          const rule = RULES[z.rule], inch = lvl === 'hard' ? rule.hard : rule.soft;
-          add({ key: `zone:${p.f.id}:${z.side}:${lvl}`, level: lvl, rule: z.rule, msg: `${p.def.name}: ${rule.text.toLowerCase()} (${inch} in) is blocked by ${why}`, at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id, rect: R });
-          z.state = lvl === 'hard' ? 'hard' : (z.state === 'hard' ? 'hard' : 'soft');
-          if (lvl === 'hard') break;
-        }
-      }
+    if (asked) for (const z of p.zones) {
+      const R = z.hard || z.soft, D = p.draw, F = p.fp; z.state = 'ok'; if (!R) continue;
+      const [a, b, n] = R.y >= F.y + F.h ? [[D.x, D.y + D.h], [D.x + D.w, D.y + D.h], [0, 1]] : R.y + R.h <= F.y ? [[D.x, D.y], [D.x + D.w, D.y], [0, -1]] : R.x >= F.x + F.w ? [[D.x + D.w, D.y], [D.x + D.w, D.y + D.h], [1, 0]] : [[D.x, D.y], [D.x, D.y + D.h], [-1, 0]];
+      z.state = tight(`zone:${p.f.id}:${z.side}`, nextTo(a, b, n, Math.max(z.hardIn, z.softIn), z.rule, (o) => o === p || (p.host && (o.f?.id ?? o.id) === p.host) || (z.rule === 'bedSide' && o.f && byHead(p, o))), z.rule, p.def.name, { furn: p.f.id });
     }
   });
 
@@ -653,9 +648,9 @@ export function analyze(s, opts = {}) {
   const PO = prefix2(W, H, (i, j) => (occ[j * W + i] >= 0 || stairCell[j * W + i] || solidAt[j * W + i] ? 1 : 0), ox, oy);
   const ctx = { W, H, PO, PV, PH, ox, oy };
   // where a walking body starts: just inside the front door (a real site) or the shell's entry (a test shell)
-  const openStarts = (k) => {
-    const out = []; if (!front.length) return out;
-    const { g, inward } = front[0], L = pathLength(g.P), off = g.t / 2 + k / 2 + 0.25;
+  const doorStarts = ({ g, inward }, k) => {
+    const out = [];
+    const L = pathLength(g.P), off = g.t / 2 + k / 2 + 0.25;
     for (let u = 0.5; u < L; u += 0.5) {
       const p = facetPiece(g.P, Math.max(0, u - 0.01), Math.min(L, u + 0.01))[0];
       const cx = p[0] + g.n[0] * inward * off - ox, cy = p[1] + g.n[1] * inward * off - oy;
@@ -664,12 +659,39 @@ export function analyze(s, opts = {}) {
     return out;
   };
   // on an upper level a body starts where the stairs arrive
-  const stairStarts = (k) => arrivals.flatMap(({ pl }) => {
+  const landStarts = ({ pl }, k) => {
     const c = [pl.arrive.mid[0] + pl.arrive.dir[0] * (k / 2 + 0.5) - ox, pl.arrive.mid[1] + pl.arrive.dir[1] * (k / 2 + 0.5) - oy], out = [];
     for (let dj = -1; dj <= 1; dj++) for (let di = -1; di <= 1; di++) out.push([Math.round(c[0] - k / 2) + di, Math.round(c[1] - k / 2) + dj]);
     return out;
-  });
-  const startsFor = (k) => (opts.upper && arrivals.length ? stairStarts(k) : open ? openStarts(k) : startSquares(s, k));
+  };
+  // every door to the outside is a way in, not only the one that was drawn first
+  const startsFor = (k, F = front) => (opts.upper && arrivals.length ? arrivals.flatMap((a) => landStarts(a, k)) : open ? F.flatMap((f) => doorStarts(f, k)) : startSquares(s, k));
+  // an open arch in an outside wall is walked through as well. The rest of the drawing starts at a door a person placed; Routes counts both
+  const gates = [...front]; if (open && !opts.upper) for (const g of wins) if (!ways.includes(g) && walkable(g) && !barred.has(g)) { let ext = null; across(g, (ra, rb) => { if ((ra < 0) !== (rb < 0)) ext ||= { g, room: ra >= 0 ? ra : rb, inward: ra >= 0 ? 1 : -1, arch: true }; }); if (ext) gates.push(ext); }
+  // how wide the way through really is, in inches: glass that stands beside a door is not walked through
+  const wide = (g) => { const d = g.kind === 'window' ? null : s.doors[g.id]; return (d ? Math.min(pathLength(g.P), leafIn(d).width) : pathLength(g.P)) * CELL_IN; }, fits = (g, inches) => wide(g) > inches - 0.13;
+  // where somebody this wide can go. By 6 in squares a door of 33 in would pass for one of 36, so a door that is narrower than that is closed first, inside the house too
+  const navs = new Map(), navAt = (inches) => {
+    if (navs.has(inches)) return navs.get(inches); const k = cellsFor(inches), slim = [...doors, ...ways, ...gates.filter((q) => q.arch).map((q) => q.g)].filter((g) => g.valid && !g.entry && !fits(g, inches)); let c = ctx;
+    if (slim.length) { const v = vE.slice(), h = hE.slice(); for (const g of slim) walkThrough(g, 1); c = { ...ctx, PV: walledV(), PH: walledH() }; vE.set(v); hE.set(h); }
+    const n = navigate(c, k, startsFor(k, gates.filter((f) => fits(f.g, inches)))); navs.set(inches, n); return n;
+  };
+  // Why nobody this wide gets in: null if somebody does. It names what is in the way and where; that there is no door is only said when there is none
+  const wayIn = (inches) => {
+    const k = cellsFor(inches), called = (g) => (g.kind === 'window' ? 'opening' : 'door'), nobody = `Nobody ${inches} in wide gets in`, doorAt = (g, d) => `the ${called(g)} in the ${Math.abs(g.n[0]) >= Math.abs(g.n[1]) ? (g.n[0] * d > 0 ? 'left' : 'right') : g.n[1] * d > 0 ? 'upper' : 'lower'} wall`; if (navAt(inches)?.order.length) return null;
+    const why = (starts, at) => {
+      const by = new Map(), W2 = (i, j) => i >= 0 && j >= 0 && i + k <= W && j + k <= H && !PV(i + 1 + ox, j + oy, i + k + ox, j + k + oy) && !PH(i + ox, j + 1 + oy, i + k + ox, j + k + oy);
+      for (const [i, j] of starts) if (W2(i, j)) { const on = new Set(); for (let y = j; y < j + k; y++) for (let x = i; x < i + k; x++) { const c = y * W + x; if (occ[c] >= 0) on.add(thing(occ[c]).def.name); else if (stairCell[c]) on.add(stairCell[c] === 2 ? 'The open floor' : 'A stair'); else if (solidAt[c]) on.add(inWay.find((q) => q.rings.reduce((m, r) => m + (inPoly([x + ox + 0.5, y + oy + 0.5], r) ? 1 : 0), 0) % 2)?.what || 'A solid'); } for (const n of on) by.set(n, (by.get(n) || 0) + 1); }
+      const most = [...by].sort((a, b) => b[1] - a[1])[0]; if (opts.upper && (!most || most[0] === 'A stair')) return `There is too little room where the stair arrives. ${nobody}`; return most ? `${most[0]} blocks ${at}. ${nobody}` : `A wall stands too close to ${at}. ${nobody}`;
+    };
+    if (opts.upper) return arrivals.length ? why(startsFor(k), 'the place where the stair arrives') : 'No stair reaches this level yet. Draw one on the level below';
+    if (!open) return why(startsFor(k), 'the front door');
+    const shut = []; for (const g of doors) if (barred.has(g) || !g.valid) across(g, (ra, rb) => { if ((ra < 0) !== (rb < 0) && !shut.some((q) => q.g === g)) shut.push({ g, inward: ra >= 0 ? 1 : -1 }); });
+    let onto = null; if (!gates.length && !shut.length) for (const g of doors) if (g.valid) across(g, (ra, rb) => { if (ra >= 0 && rb >= 0 && !rooms[ra].out !== !rooms[rb].out) onto ||= `${doorAt(g, rooms[ra].out ? -1 : 1).replace('the', 'The')} leads to ${rooms[rooms[ra].out ? ra : rb].name}, and nothing leads there from outside`; });
+    const all = [...gates, ...shut]; if (!all.length) return onto || 'There is no way in yet. Draw a door in an outside wall';
+    const say = all.map(({ g, inward }) => (barred.has(g) ? `${barred.get(g)} blocks ${doorAt(g, inward)}. ${nobody}` : !g.valid ? `${doorAt(g, inward).replace('the', 'The')} does not fit where it is. Drag it clear` : !fits(g, inches) ? `${doorAt(g, inward).replace('the', 'The')} is ${quarter(Math.floor(wide(g) * 4 + 0.05) / 4)} wide. ${nobody}` : why(doorStarts({ g, inward }, k), doorAt(g, inward))));
+    return all.length > 1 ? `None of the ${all.length} ways in lets anybody ${inches} in wide in. ${say[0].replace(`. ${nobody}`, '')}` : say[0];
+  };
   const nav4 = navigate(ctx, cellsFor(RULES.body.value), startsFor(cellsFor(RULES.body.value)));
   const nav3 = navigate(ctx, cellsFor(RULES.squeeze.value), startsFor(cellsFor(RULES.squeeze.value)));
   const covered = (nav, R) => {
@@ -686,7 +708,7 @@ export function analyze(s, opts = {}) {
       if (list.some((z) => covered(nav4, reachRect(p, z)))) return;
       const squeeze = list.some((z) => covered(nav3, reachRect(p, z)));
       const R = reachRect(p, list[0]);
-      add({ key: `reach:${p.f.id}:${keySuffix}`, level: squeeze ? 'soft' : 'hard', rule: squeeze ? 'squeeze' : 'body',
+      add({ key: `reach:${p.f.id}:${keySuffix}`, level: squeeze ? 'soft' : 'hard', tag: 'clear', rule: squeeze ? 'squeeze' : 'body',
         msg: squeeze ? `${p.def.name}${label}: only reachable sideways (under 24 in)` : `${p.def.name}${label}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`,
         at: { x: R.x + R.w / 2, y: R.y + R.h / 2 }, furn: p.f.id });
     };
@@ -695,13 +717,13 @@ export function analyze(s, opts = {}) {
     test(any, '', 'any');
   }
   // a run needs the floor in front of it, and somebody has to get there. A closet that fills its own small room is used from outside its door
-  cases.forEach((p, k) => {
-    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], look = (deep) => { let why = null; for (const quad of before(p.Q, deep - 1)) cellsOf(quad, (i) => { const x = (i % W) + ox + 0.5, y = ((i / W) | 0) + oy + 0.5; if (![[0.06, 0.06], [-0.06, 0.06], [0.06, -0.06], [-0.06, -0.06]].every(([a, b]) => inPoly([x + a, y + b], quad))) return; if (deep === rule.hard) near.push(i); if (why) return; if (p.room && roomOf[i] !== p.room.id) why = 'a wall'; else if (occ[i] >= 0 && occ[i] !== furn.length + k) why = thing(occ[i]).def.name.toLowerCase(); if (why) why = { why, x, y }; }); return why; };
-    for (const [level, deep] of [['hard', rule.hard], ['soft', rule.soft]]) { const w = look(deep); if (w) { add({ key: `case:${p.id}:clear:${level}`, level, rule: p.k.clear, msg: `${p.def.name}: ${rule.text.toLowerCase()} (${deep} in) is blocked by ${w.why}`, at: { x: w.x, y: w.y }, case: p.id }); break; } }
-    if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length) || !nav4 || !near.length) return; if (!near.some((i) => nav4.cover[i])) add({ key: `case:${p.id}:reach`, level: 'hard', rule: 'body', msg: `${p.def.name}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`, at: { x: p.cx, y: p.cy }, case: p.id });
+  if (asked) cases.forEach((p) => {
+    if (p.Q.say || !p.k.clear || p.niche) return; const rule = RULES[p.k.clear], near = [], Z = before(p.Q, Math.max(rule.hard, rule.soft)); for (const quad of before(p.Q, rule.hard - 1)) cellsOf(quad, (i) => near.push(i));
+    const q = Z.map(([a, b, c]) => { const l = Math.hypot(c[0] - b[0], c[1] - b[1]); return nextTo(a, b, [(c[0] - b[0]) / l, (c[1] - b[1]) / l], Math.max(rule.hard, rule.soft), p.k.clear, (o) => o === p, 0.25); }).filter(Boolean).sort((a, b) => a.left - b.left)[0]; if (q) tight(`case:${p.id}:clear`, q, p.k.clear, p.def.name, { case: p.id });
+    if ((open && !front.length && !opts.upper) || (opts.upper && !arrivals.length) || !nav4 || !near.length) return; if (!near.some((i) => nav4.cover[i])) add({ key: `case:${p.id}:reach`, level: 'hard', tag: 'clear', rule: 'body', msg: `${p.def.name}: a person can't reach it from ${opts.upper ? 'the stair' : 'the front door'}`, at: { x: p.cx, y: p.cy }, case: p.id });
   });
   const pinch = new Uint8Array(N);
-  if (nav3 && nav4) for (let c = 0; c < N; c++) pinch[c] = nav3.cover[c] && !nav4.cover[c] && occ[c] < 0 ? 1 : 0;
+  if (nav3 && nav4) for (let c = 0; c < N; c++) pinch[c] = roomOf[c] >= 0 && nav3.cover[c] && !nav4.cover[c] && occ[c] < 0 ? 1 : 0;
 
   // ---- room rules ----
   for (const rm of rooms) {
@@ -882,7 +904,7 @@ export function analyze(s, opts = {}) {
   const wc = toilets.find((t) => t.room && /Bath/.test(t.room.tag));
   if (wc && nav4) {
     const z = wc.zones.find((z) => z.side === 'front'); const R = z.hard || wc.fp;
-    bathPath = pathTo(nav4, R);
+    bathPath = pathTo(front.length > 1 && !opts.upper ? navigate(ctx, nav4.k, startsFor(nav4.k, front.slice(0, 1))) : nav4, R);      // guests come by the first door
     if (bathPath) {
       const seats = furn.filter((p) => p.def.seating).map((p) => p.zones.find((z) => z.side === 'front').hard).filter(Boolean);
       const k = nav4.k;
@@ -1093,7 +1115,7 @@ export function analyze(s, opts = {}) {
   // own, so nothing that looks for a 'hard' problem can ever refuse, skip or redden something on code grounds.
   // hard and soft count geometry and design notes; counts keeps the three kinds apart.
   for (const c of checks) { c.kind = kindOf(c); if (c.kind === 'code') { c.below = c.level === 'hard'; c.level = 'code'; } }
-  const shown = checks.filter((c) => c.kind !== 'code' || opts.code || c.tag === 'access');
+  const shown = checks.filter((c) => c.kind !== 'code' || opts.code || c.tag === 'access' || (c.tag === 'clear' && opts.clear));
   const tally = { geometry: 0, note: 0, code: 0, garden: 0 }; for (const c of shown) tally[c.kind]++;
   const hard = shown.filter((c) => c.level === 'hard').length, soft = shown.filter((c) => c.level === 'soft').length;
   return {
@@ -1101,7 +1123,7 @@ export function analyze(s, opts = {}) {
     _geo: geoS || undefined, stairs: ownSt, stairsIn: inSt,
     get geo() { return this._geo || (this._geo = geoNow()); }, solids, niches,   // solved wall geometry, only when something draws it
     // this level's walls with other openings coming up from below: only the wall geometry is worked out again
-    navAt: ((kept) => (inches) => { const k = cellsFor(inches); if (!kept.has(k)) kept.set(k, navigate(ctx, k, startsFor(k))); return kept.get(k); })(new Map()),      // where somebody this wide can go
+    navAt, wayIn,
     sunOn: (sun, withNbr = true) => { let n = 0; if (sun.up) for (let c = 0; c < N; c++) if (roomOf[c] >= 0 && !rooms[roomOf[c]].out && sunny((c % W) + 0.5 + ox, ((c / W) | 0) + 0.5 + oy, 0, sun, withNbr) != null) n++; return n * CELL_FT * CELL_FT; },      // square feet of floor in the sun at any other moment
     // square feet in the sun, room by room (every stride-th square), with the neighbours and as if they were not there
     sunRooms: (sun, stride = 1) => { const on = new Float64Array(rooms.length), bare = new Float64Array(rooms.length), a = stride * CELL_FT * CELL_FT; if (sun.up) for (let c = 0; c < N; c += stride) { const r = roomOf[c]; if (r < 0 || rooms[r].out) continue; const x = (c % W) + 0.5 + ox, y = ((c / W) | 0) + 0.5 + oy; if (sunny(x, y, 0, sun, false) == null) continue; bare[r] += a; if (!nbr || !inNbr(x, y, 0, sun)) on[r] += a; } return { on, bare }; },
@@ -1179,7 +1201,7 @@ export function navigate(ctx, k, starts) {
     let run = 0;
     for (let i = 0; i < W; i++) { row[i] += diff[j * C + i]; run += row[i]; cover[j * W + i] = run > 0 ? 1 : 0; }
   }
-  return { k, PW, par, order, cover, ox, oy };
+  return { k, PW, par, order, cover, ok, ox, oy };
 }
 
 export function pathTo(nav, R) {
