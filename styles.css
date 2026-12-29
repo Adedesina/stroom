@@ -1,6 +1,6 @@
 /* Stroom planner (v0.3, 2026-12-17): editor mockup B made real. The plan fills the screen; everything else floats.
    Monochrome; colour only where it means something: amber = sun, red = breaks a rule, green = clear. */
-:root { --bg: #ecebe8; --card: #f6f5f3; --ink: #111211; --mut: #8a8b86; --faint: #c9c8c3; --line: rgba(17,18,17,.1);
+:root { --bg: #ecebe8; --card: #f6f5f3; --ink: #111211; --mut: #5f605b; --faint: #c9c8c3; --line: rgba(17,18,17,.1);
   --sun: #e0a23a; --amber: #b9791a; --red: #d24a3a; --green: #2f8a5b;
   --sans: "Helvetica Neue", Helvetica, Arial, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace;
   --L: -14px; --R: 330px; --rb: 420px; }

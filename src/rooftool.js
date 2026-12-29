@@ -16,6 +16,7 @@ import { joins } from './roofs.js';
 import { standsOn, dormerOf, dormersOf, dormerAt, frontOf, spotOn, AS_STEEP } from './dormer.js';
 import { RULES } from './rules.js';
 import { fmtIn } from './units.js';
+import { grow } from './flat.js';
 import { DEF_T_IN } from './walls.js';
 import { oneSurface } from './loft.js';
 
@@ -232,6 +233,12 @@ export class RoofTool extends ShapeTool {
   // the closed walls an outline was drawn round: it was drawn to their middle lines or to their inside, a wall's thickness off at most, and means them
   wallsOf(P) { const Q = straight(P); return this.S.roofRings().find((r) => { const R = straight(r.ring); return r.ids && R.length === Q.length && Q.every((p) => R.some((q) => far(p, q) < 18)); }) || null; }
   rest(on) { const sh = this.sh; if (standsOn(sh)) { this.warn('A dormer has walls of its own, and they stand on the roof'); return; } if (!on || !sh?.slope || bends(sh)) return super.rest(on); const F = frameOf(sh), W = level(F) && this.wallsOf(flat(sh.profile).map((p) => spot(F, p).slice(0, 2))); if (!W || this.S.wallsUnder(flat(sh.profile).map((p) => spot(F, p).slice(0, 2)))) return super.rest(on); const L = inParts(flat(sh.profile), sh.slope.by || {}); L.forEach((s) => { const p = spot(F, s.a), q = W.ring.reduce((b, x) => (far(x, p) < far(b, p) ? x : b)); s.a = onto(F, [q[0], q[1], F.o[2]]).slice(0, 2); }); const set = written(sh, L); this.edit({ ...set, slope: { ...set.slope, on: W.ids } }, 'Set a roof on its walls'); }
+  // A flat roof whose corners can be pulled up or down one by one: a plate as thick as it was, out to its overhang, at the height it was at (shapes.js, bentRoof)
+  bend() {
+    if (this.offer && !this.accept()) return; const sh = this.sh; if (!sh?.slope || sh.slope.pitch || standsOn(sh)) return this.warn('Only a flat roof can be bent. Set its pitch to 0 first');
+    const F = frameOf(sh), over = sh.slope.over || 0, P0 = flat(sh.profile).map((p) => spot(F, p).slice(0, 2)), P = areaOf(P0) < 0 ? [...P0].reverse() : P0, out = over ? grow([P], over, true)[0] : P, r2 = (x) => Math.round(x * 100) / 100, Q = straight(out.map((p) => p.map(r2)));
+    if (this.S.commit({ t: 'setShape', id: this.id, set: { slope: null, h: r2(Math.max(1, sh.slope.thick || 8)), at: { o: [0, 0, r2(F.o[2])], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: Q.map((p) => ({ p })) } }, label: 'Made a flat roof that bends' })) this.S.openShape();
+  }
   // all ends upright, or sloping. While a roof is only offered it is offered that way
   setEnds(up) { this.ends = up ? 'gable' : 'slope'; if (this.offer) { this.reoffer(); return this.sync(); } const sh = this.roof; if (!sh) return this.sync(); if (standsOn(sh)) return void this.frontEnd(up); const set = endsSet(sh, up); if (!set) return this.warn('It has no end where a ridge could come out: click one of its sides instead'); this.side = this.mark = null; if (!alike(sh, set)) this.edit(set, up ? 'Made the ends of a roof upright' : 'Made the ends of a roof slope'); else this.sync(); }
   setFront() { const sh = this.roof, set = sh && frontSet(sh); if (!set) return; this.side = this.mark = null; if (!alike(sh, set)) this.edit(set, 'Turned the gable of a roof to the front'); else this.sync(); }

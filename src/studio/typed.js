@@ -22,7 +22,7 @@ export class Typed {
   }
   // 1, 2 and 3 are also the keys of the views. Such a number alone, for a view that is not the one on now, waits a moment: another key or Enter makes it a size, and if none comes the view changes and
   // nothing in the drawing does. A click meanwhile drops it: a view key is never kept as a size
-  get lone() { const m = GO[this.t]; return !this.i && m && m !== this.s.mode && !this.sure ? m : null; }
+  get lone() { const m = GO[this.t]; return !this.i && m && (this.s.squared || m !== this.s.mode) && !this.sure ? m : null; }
   // tried a moment after the last key, so that 12 does not pass through a wall 1 ft long
   soon() { this.show(); clearTimeout(this.late); const m = this.lone; if (m) { this.back(); this.no = null; this.late = setTimeout(() => { if (this.on && this.lone === m) { this.end(false); this.s.go(m); } }, VIEW); return; } this.sure = true; this.late = setTimeout(() => this.on && this.look(), WAIT); }
   tried() { const f = this.L[this.i]; if (!f || !this.t.trim()) return {}; const r = this.s.api.dry(() => f.f(this.said(f))); return r.op ? r : { no: r.say || 'That is how it is now' }; }

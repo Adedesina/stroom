@@ -24,6 +24,7 @@ import { loft, matched, curved, triangulate, areaOf, closed } from './loft.js';
 import { minus, joined, shadow, READY } from './csg.js';
 import { laid, sideSay, trued, rounded, curves, sideOf, sideKey } from './slope.js';
 import { roofsOf, joins } from './roofs.js';
+import * as FL from './flat.js';
 
 let TOL = 0.04, STEP = (7.5 * Math.PI) / 180, FIT = 0.05, WAVE = 48, COARSE = false;      // how fine; coarsely() makes them loose for as long as it runs
 const RAD = Math.PI / 180, HARD = 1 * RAD, BIG = 1e6, MOST = 150000;      // TOL: how far a flat piece may stand off a curve; STEP: how far it may turn; MOST: points in one solid
@@ -175,7 +176,7 @@ function edged(sh, wave) {
   return b.done();
 }
 function extrude(sh, wave) {
-  if (sh.slope) return slope(sh, wave); if (sh.edge) return edged(sh, wave);
+  if (sh.slope) return slope(sh, wave); if (sh.hollow) return hollowed(sh, wave); if (raised(sh.profile)) return bent(sh, wave); if (sh.edge) return edged(sh, wave);
   const h = sh.h, P = planeOf(sh.at), k1 = grown(sh.taper ?? 1), tw = sh.twist ?? 0; if (!num(h)) no('it has no height yet'); if (Math.abs(h) < 0.02) no('it has no height'); if (!num(tw) || Math.abs(tw) > 7200) no('the twist is not a number it can have');
   const R = ready(sh.profile, sh.holes, wave), c = R.c, size = Math.max(...R.loops[0].p.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), tip = k1 * size < 0.002, m = Math.max(1, Math.ceil(Math.abs(tw) / 5 - 1e-9));
   if (tw) divide(R, (Math.abs(tw) * RAD) / m, Math.max(1, k1));
@@ -185,6 +186,69 @@ function extrude(sh, wave) {
     if (was) ring.forEach((q, i) => b.skin(was[i], q, S[i])); else b.cap(T, ring.flat(), b.surf('near'), false); if (r === m && !tip) b.cap(T, ring.flat(), b.surf('far'), true); was = ring;
   }
   return b.done();
+}
+
+// ---------- corners pulled up or down ----------
+// A corner of the outline may carry up: how much further than the rest the far end goes there, and low: the same at the drawn end, both along the pull (29 Dec 2026). The edges between two corners stay straight and
+// the sides stay flat; the end between them bends. With four straight sides it is the surface that straight boards laid across it make, in both directions (a hyperbolic paraboloid), so it can be built of them.
+// With any other outline it is the smooth surface the edges ask for (mean value coordinates, Floater 2003): flat where the corners lie in one plane, and never folded
+export const raised = (P) => !!P?.pts?.some((c) => c.up || c.low);
+function overEdge(P, key, F) {      // the height at any point inside, from those at the corners. F: the outline as short straight pieces
+  const n = F.p.length, C = P.pts, at = C.map((c) => { let j = 0, d = Infinity; F.p.forEach((p, i) => { const l = Math.hypot(p[0] - c.p[0], p[1] - c.p[1]); if (l < d) { d = l; j = i; } }); return j; }), mark = new Map(at.map((j, i) => [j, C[i][key] || 0])), stops = [...mark.keys()].sort((a, b) => a - b), H = new Array(n);
+  stops.forEach((a, q) => { const b = stops[(q + 1) % stops.length], m = (b - a + n) % n || n, l = [0]; for (let k = 0; k < m; k++) { const x = F.p[(a + k) % n], y = F.p[(a + k + 1) % n]; l.push(l[k] + Math.hypot(y[0] - x[0], y[1] - x[1])); } for (let k = 0; k < m; k++) H[(a + k) % n] = lerp(mark.get(a), mark.get(b), l[k] / l[m]); });
+  if (H.every((h) => Math.abs(h) < 1e-9)) return { H, of: () => 0 };
+  const Q = C.length === 4 && !P.smooth && C.every((c) => !c.mid) && C.map((c) => c.p), way = Q && Q.map((a, i) => { const b = Q[(i + 1) % 4], c = Q[(i + 2) % 4]; return Math.sign((b[0] - a[0]) * (c[1] - b[1]) - (b[1] - a[1]) * (c[0] - b[0])); });
+  if (Q && way[0] && way.every((w) => w === way[0])) {
+    const [a, b, c, d] = Q, h = C.map((x) => x[key] || 0), u = [b[0] - a[0], b[1] - a[1]], v = [d[0] - a[0], d[1] - a[1]], w = [a[0] - b[0] + c[0] - d[0], a[1] - b[1] + c[1] - d[1]];
+    return { H, of: ([x, y]) => { let s = 0.5, t = 0.5; for (let k = 0; k < 30; k++) { const ex = a[0] + s * u[0] + t * v[0] + s * t * w[0] - x, ey = a[1] + s * u[1] + t * v[1] + s * t * w[1] - y, A = u[0] + t * w[0], B = v[0] + s * w[0], D = u[1] + t * w[1], E = v[1] + s * w[1], J = A * E - B * D; if (Math.abs(J) < 1e-12) break; const ds = (ex * E - ey * B) / J, dt = (A * ey - D * ex) / J; s = Math.max(-0.2, Math.min(1.2, s - ds)); t = Math.max(-0.2, Math.min(1.2, t - dt)); if (Math.abs(ds) + Math.abs(dt) < 1e-12) break; } return h[0] * (1 - s) * (1 - t) + h[1] * s * (1 - t) + h[2] * s * t + h[3] * (1 - s) * t; } };
+  }
+  return { H, of: ([x, y]) => {
+    const D = F.p.map((p) => [p[0] - x, p[1] - y]), R = D.map((d) => Math.hypot(d[0], d[1])), hit = R.findIndex((q) => q < 1e-7); if (hit >= 0) return H[hit]; const T = new Array(n);
+    for (let i = 0; i < n; i++) { const j = (i + 1) % n, k = D[i][0] * D[j][1] - D[i][1] * D[j][0], q = D[i][0] * D[j][0] + D[i][1] * D[j][1]; if (Math.abs(k) < 1e-9 * R[i] * R[j] && q < 0) return (H[i] * R[j] + H[j] * R[i]) / (R[i] + R[j]); T[i] = k ? (R[i] * R[j] - q) / k : 0; }
+    let sum = 0, W = 0; for (let i = 0; i < n; i++) { const w = (T[(i + n - 1) % n] + T[i]) / R[i]; W += w; sum += w * H[i]; } return sum / W; } };
+}
+const LOW = 0.02;      // how much has to be left between the two ends, at the thinnest place
+function bent(sh, wave) {
+  const h = sh.h, P = planeOf(sh.at), k1 = grown(sh.taper ?? 1), tw = sh.twist ?? 0; if (wave) no('a shape with a corner pulled up cannot also have a wave'); if (!num(h)) no('it has no height yet'); if (Math.abs(h) < 0.02) no('it has no height'); if (!num(tw) || Math.abs(tw) > 7200) no('the twist is not a number it can have'); if (sh.profile.pts.some((c) => !num(c.up ?? 0) || !num(c.low ?? 0))) no('a corner has no height');
+  const R = ready(sh.profile, sh.holes, null), c = R.c, size = Math.max(...R.loops[0].p.map((p) => Math.hypot(p[0] - c[0], p[1] - c[1]))), m = Math.max(1, Math.ceil(Math.abs(tw) / 5 - 1e-9)); if (k1 * size < 0.002) no('a shape that ends in a point cannot have a corner pulled up there'); if (tw) divide(R, (Math.abs(tw) * RAD) / m, Math.max(1, k1));
+  const up = overEdge(sh.profile, 'up', R.loops[0]), low = overEdge(sh.profile, 'low', R.loops[0]); let V = R.loops.flatMap((l, k) => l.p.map((p, i) => ({ p, out: !k, u: k ? up.of(p) : up.H[i], d: k ? low.of(p) : low.H[i] }))), T = lid(R.loops.map((l) => l.p)), n0 = 0, loops = R.loops.map((l) => ({ ...l, i: l.p.map(() => n0++) }));
+  // both ends are cut into smaller pieces, all alike, until none stands further off the true surface than an eighth of an inch (less on a small thing), or there are very many
+  const fine = Math.max(0.01, Math.min(COARSE ? 1 : 0.12, size * 0.002)), rim = new Set(loops[0].i.map((a, i, L) => { const b = L[(i + 1) % L.length]; return a < b ? `${a},${b}` : `${b},${a}`; }));
+  for (let r = 0; r < 6 && T.length < (COARSE ? 600 : 2300); r++) {
+    const mids = new Map(), add_ = []; let off = 0; const mid = (a, b) => { const k = a < b ? `${a},${b}` : `${b},${a}`; if (mids.has(k)) return mids.get(k); const A = V[a], B = V[b], p = [(A.p[0] + B.p[0]) / 2, (A.p[1] + B.p[1]) / 2], u = (A.u + B.u) / 2, d = (A.d + B.d) / 2, on = rim.has(k), q = { p, u: on ? u : up.of(p), d: on ? d : low.of(p) }; off = Math.max(off, Math.abs(q.u - u), Math.abs(q.d - d)); const i = V.length + add_.push(q) - 1; mids.set(k, i); return i; };
+    const N = T.flatMap(([a, b, e]) => { const x = mid(a, b), y = mid(b, e), z = mid(e, a); return [[a, x, z], [x, b, y], [z, y, e], [x, y, z]]; }); if (off < fine) break;
+    const was = new Set(rim); rim.clear(); V = V.concat(add_); T = N; loops = loops.map((l, k) => { const o = { ...l, i: [], p: [], hard: [], edge: [], tag: [] }; l.i.forEach((a, i) => { const b = l.i[(i + 1) % l.i.length], key = a < b ? `${a},${b}` : `${b},${a}`, x = mids.get(key); for (const [q, hard] of [[a, l.hard[i]], [x, false]]) { o.i.push(q); o.p.push(V[q].p); o.hard.push(hard); o.edge.push(l.edge[i]); o.tag.push(l.tag[i]); } }); if (!k) o.i.forEach((a, i) => { const b = o.i[(i + 1) % o.i.length]; rim.add(a < b ? `${a},${b}` : `${b},${a}`); }); return o; });
+  }
+  const g = Math.sign(h); if (V.some((q) => (h + q.u - q.d) * g < LOW)) no(raisedSay);
+  const b = builder(), S = surfaces(b, loops, 0), place = (q, t) => { const k = lerp(1, k1, t), a = tw * RAD * t, C = Math.cos(a) * k, D = Math.sin(a) * k, x = q.p[0] - c[0], y = q.p[1] - c[1]; return b.put(inPlane(P, c[0] + x * C - y * D, c[1] + x * D + y * C, lerp(q.d, h + q.u, t))); }; let was = null;
+  const near = V.map((q) => place(q, 0)), far = V.map((q) => place(q, 1)); for (let r = 0; r <= m; r++) { const ring = loops.map((l) => l.i.map((i) => (r === 0 ? near[i] : r === m ? far[i] : place(V[i], r / m)))); if (was) ring.forEach((q, i) => b.skin(was[i], q, S[i])); was = ring; }
+  const ends = [b.surf('near'), b.surf('far')]; for (const s of ends) b.faces[s].wave = true; b.cap(T, near, ends[0], false); b.cap(T, far, ends[1], true); return b.done();
+}
+const raisedSay = 'a corner is pulled so far that the two ends would meet. Leave some height there';
+
+// ---------- a shell ----------
+// hollow: { t }: only a skin t thick is left along the outline, measured inwards, and what it goes over is open (28 Dec 2026). An edge whose corner says open: true has no skin: the ground under a vault, or a
+// side where walls stand. part: 'in' gives the room inside instead and 'whole' all of it, both a hair longer at each end; carve.js makes from them what is taken off the walls and floors that reach through the skin
+const FREE = 0.02, ROOMY = 1;      // the room is longer than the whole at each end, or the whole would keep a skin over its own open ends
+function skinOf(F, src, t) {      // the outline, anticlockwise -> { band, room }: rings, holes the other way round
+  const n = F.p.length, open = (i) => !!src[F.edge[i]]?.open, D = F.p.map((a, i) => { const b = F.p[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }), S = [];
+  if (D.every((_, i) => open(i))) no('a shell needs a side that is not open');
+  // beside an open edge the inner face goes on until it meets that edge; where the two run on in one line it ends square
+  const on = (i, j) => { if (!open(j)) return 0; const w = Math.PI - turnOf(Math.atan2(D[j][1], D[j][0]) - Math.atan2(D[i][1], D[i][0])) * (j === (i + 1) % n ? 1 : -1); return w > Math.PI / 2 && w < 0.9 * Math.PI ? -t / Math.tan(w) : 0; };
+  F.p.forEach((a, i) => { if (open(i)) return; const j = (i + 1) % n, h = (i + n - 1) % n, b = F.p[j], [x, y] = D[i], s = on(i, h), e = on(i, j), A = [a[0] - x * s, a[1] - y * s], B = [b[0] + x * e, b[1] + y * e]; S.push([[A[0] + y * t, A[1] - x * t], [B[0] + y * t, B[1] - x * t], [B[0] - y * t, B[1] + x * t], [A[0] - y * t, A[1] + x * t]]); if (!open(h) && D[h][0] * y - D[h][1] * x < -1e-6) S.push(Array.from({ length: 96 }, (_, k) => [a[0] + t * Math.cos((k * Math.PI) / 48), a[1] + t * Math.sin((k * Math.PI) / 48)])); });
+  // the room goes on a hand's width past an open edge, so that what stands exactly on that line is inside it and not on it
+  const past = F.p.flatMap((a, i) => { if (!open(i)) return []; const b = F.p[(i + 1) % n], [x, y] = D[i], w = 2; return [[a, [a[0] + y * w, a[1] - x * w], [b[0] + y * w, b[1] - x * w], b]]; }), skin = FL.union(S); return { band: FL.intersect([F.p], skin), room: FL.difference([F.p], skin), past };
+}
+function hollowed(sh, wave) {
+  const { t, part } = sh.hollow, h = sh.h; if (!FL.READY) no('a shell needs the part of Stroom that cuts solids, and it could not be loaded'); if (!num(t) || t < 0.1) no('a shell needs a thickness'); if (!num(h)) no('it has no height yet'); if (Math.abs(h) < 0.02) no('it has no height'); if (sh.holes?.length || (sh.taper ?? 1) !== 1 || sh.twist || raised(sh.profile)) no('a shell cannot also have holes, taper, twist or a corner pulled up. Cut into it instead');
+  const R = ready(sh.profile, null, wave), F = R.loops[0], { band, room, past } = skinOf(F, sh.profile.pts, t); if (!room.length) no('it is too thick: nothing is left open inside'); if (part === 'whole') return prism(sh, [{ ...R, ex: FREE }]);
+  // which face each piece belongs to: the outline's own, the one t inside it, or an end of the skin. A curve stays one face on both sides
+  const n = F.p.length, near = (m) => { let best = null; for (let i = 0; i < n; i++) { const a = F.p[i], b = F.p[(i + 1) % n], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, x = (b[0] - a[0]) / l, y = (b[1] - a[1]) / l, s = (m[0] - a[0]) * x + (m[1] - a[1]) * y, d = Math.abs((m[1] - a[1]) * x - (m[0] - a[0]) * y); if (s < -t || s > l + t) continue; for (const [k, w] of [[0, d], [1, Math.abs(d - t)]]) if (!best || w < best.w) best = { i, k, w }; } return best; };
+  const loop = (p) => { const q = p.map((a, i) => { const b = p[(i + 1) % p.length], m = near([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]); return m && m.w < 0.1 ? { of: `${m.k}:${F.tag[m.i]}`, e: F.edge[m.i] } : { of: `end${i}`, e: null }; }), d = p.map((a, i) => { const b = p[(i + 1) % p.length]; return Math.atan2(b[1] - a[1], b[0] - a[0]); }), hard = p.map((_, i) => q[i].of !== q[(i + p.length - 1) % p.length].of || Math.abs(turnOf(d[i] - d[(i + p.length - 1) % p.length])) > 20 * RAD); return { p, hard, edge: q.map((x) => x.e), tag: tagsOf(hard) }; };
+  const L = part === 'in' ? FL.union([...room, ...past]) : band, out = L.filter((r) => areaOf(r) > 0).map((r) => ({ loops: [loop(r), ...L.filter((q) => areaOf(q) < 0 && inside(q[0], r)).map(loop)], c: R.c, ex: part ? ROOMY : 0 })); return prism(sh, out);
+}
+function prism(sh, L) {
+  const P = planeOf(sh.at), up = Math.sign(sh.h), M = L.map((R) => { const b = builder(), S = surfaces(b, R.loops, 0), T = lid(R.loops.map((l) => l.p)), at = (d) => R.loops.map((l) => l.p.map(([x, y]) => b.put(inPlane(P, x, y, d)))), A = at(-up * R.ex), B = at(sh.h + up * R.ex); b.cap(T, A.flat(), b.surf('near'), false); A.forEach((q, i) => b.skin(q, B[i], S[i])); b.cap(T, B.flat(), b.surf('far'), true); return b.done(); }); return M.length > 1 ? gather(M.map((mesh) => ({ mesh, tell: {} }))) : M[0];
 }
 
 // An outline for loft.js: its real corners, and the points of its curves marked soft. An outline that is smooth all round has nowhere to begin: it is given places that
@@ -338,7 +402,7 @@ export function copiesOf(sh) {
 // What has been made is kept, up to a number of triangles, the oldest let go first
 function store(most) { const M = new Map(); let sum = 0; return { get(k) { const x = M.get(k); if (x) { M.delete(k); M.set(k, x); } return x?.q; }, set(k, q, w) { if (M.has(k)) { sum -= M.get(k).w; M.delete(k); } M.set(k, { q, w }); sum += w; for (const [i, x] of M) { if (sum <= most || i === k) break; M.delete(i); sum -= x.w; } return q; } }; }
 const bases = store(3e6), whole = store(3e6), bodies = store(3e6), MAKE = { extrude, loft: lofted, sweep, revolve };
-const plain = (sh) => JSON.stringify([sh.make, sh.at, sh.profile, sh.holes, sh.h, sh.taper, sh.twist, sh.slope, sh.sections, sh.smooth, sh.path, sh.angle, sh.wave, ...(sh.edge ? [sh.edge] : [])]), keyOf = (sh) => plain(sh) + JSON.stringify(sh.repeat ?? null);
+const plain = (sh) => JSON.stringify([sh.make, sh.at, sh.profile, sh.holes, sh.h, sh.taper, sh.twist, sh.slope, sh.sections, sh.smooth, sh.path, sh.angle, sh.wave, ...(sh.hollow ? [sh.hollow] : []), ...(sh.edge ? [sh.edge] : [])]), keyOf = (sh) => plain(sh) + JSON.stringify(sh.repeat ?? null);
 const guard = (fn) => { try { return fn(); } catch (e) { if (e instanceof Say) return { say: e.message }; console.error(e); return { say: 'this shape could not be made', error: String(e?.stack || e) }; } };
 function base(sh, key, amp, phase, size) {
   const w = waveOf(sh.wave ? { ...sh.wave, amp, phase } : null), k = `${key}|${w ? `${amp},${phase}` : ''}|${size}${COARSE ? '~' : ''}`, had = bases.get(k); if (had) return had; const make = Object.hasOwn(MAKE, sh.make) ? MAKE[sh.make] : no('there is no such way to make a shape'), m = make(sh, w, size); return bases.set(k, m, m.t.length);

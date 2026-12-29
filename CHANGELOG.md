@@ -1,11 +1,36 @@
 # Changelog
 
+## 29 Dec 2026 · pull one corner and the form bends
+- **Take one corner of a box and pull it up.** Each top corner of a solid has a dot of its own now. Drag it up or down, or type a height, and the top bends to meet it while the sides stay flat. Every corner can stand at its own height, on any outline. Double-click a dot and that corner is level again. On a box with straight sides the bent top is one that straight boards can cover.
+- **A flat roof that bends, on a real house.** Pick a flat roof, press Bend it, and pull its corners. The walls under it grow up to the roof or end at it, inside walls too, and section, elevation and 3D all agree. Tried on 400 random houses at every angle, over 15,000 places measured: every wall ended at the roof.
+- **A solid seen square on.** Elevation used to need a wall. With a solid or a roof picked, press the elevation button to see its front square on, press it again for the next side, and 3D to go back.
+- **The wall gets the room.** Square on to a wall, the Opening panel now starts small: only what to draw. The sizes and the arrangements come with the first opening, and kinds of window, sills and trim wait behind one button, Style and trim.
+- **Dimensions are the easiest thing to read.** Sizes on walls, plans and lots are larger and darker. A height never sits on a roof line any more: it moves clear, and a thin line leads back to the spot it measures.
+- **Click any knob's number and type.** It always worked, but nothing showed it. The number is underlined now. A size that means nothing yet shows a dash.
+- **An arch that has no room says so.** Make a round window wider and its arch follows. When a half circle no longer fits between sill and head, Stroom draws it flatter, says why, and offers to raise the head or lower the sill. Make it narrower and it is round again. While you drag an edge on the wall, every knob follows your hand.
+- **Looking is not choosing.** An arrangement you only point at gets an outline. Solid black is the one you have. The sill of the old window no longer shows through while you look.
+- **Real corner heights under a sloping roof.** The height of the level is called level, and each end of the wall has its own height.
+- **Isometric goes dark on a flat view.** Press it there and you are back in the isometric view.
+
+## 29 Dec 2026 · a broken drawing says so
+- **Three things now turn red the moment they happen, with the place marked.** A floor you drew that goes through a wall. A wall too thick for its own curve, or a curved wall that crosses itself. And after every edit Stroom checks its own work: each floor it makes has to end where its walls do, on every level. If it got one wrong it says so, and that it is Stroom's mistake and not yours. Nothing is blocked or moved. Checked on 3,000 random houses, with faults put in on purpose: all found, no false alarms.
+
 ## 29 Dec 2026 · your wall pieces go with the drawing
 - **A piece you save from a wall is kept in the drawing itself.** Save the drawing to a file, open it on another computer or on your phone, and your pieces are there, ready to tap onto a wall.
 - Your pieces show as soon as you face a wall, on a phone as well. You no longer have to choose Solid first.
 - They are still in this browser too, for every other drawing you make here. Put one of those on a wall and it is kept with that drawing from then on.
 - **Undo** knows them: saving a piece, giving it a name and forgetting it can each be taken back.
 - A piece you saved before this is still only in the browser you made it in. Put it on a wall once and the drawing has it.
+
+## 28 Dec 2026 · curved shells
+- **No more lines or pale strips where two floors meet.** From outside, a wall that runs up two storeys now looks like one wall. Siding covers the edge of the floor on every side, the edge of a terrace in line with a wall wears that wall's finish, and a curved roof made in two pieces shows no line between them. The floor goes in behind the siding only where a wall stands over it: beside it, along an open terrace, its edge stays straight. Checked on 200 random houses turned every way.
+- **Roofs keep their sides.** Since the wall outlines got a new engine, a side of a roof could answer for the one next to it: a gable turned up on the wrong side. An outline now always begins at the same corner, as it did before.
+- **The ground goes on under a curved roof.** A driveway, path or planting bed under a hood or a vault used to be cut away as if it were indoors. Now only the strip where the roof stands is taken out.
+- **Stroom tells you when two pieces go through each other.** A panel laid over a wall, or a deck laid into a floor that is already there, leaves lines that cross where everything should be one smooth surface. Each one is now found, measured and named, with the place to look. It is a remark: nothing is moved. Checked on random drawings against plain arithmetic.
+- **The rim of a curved roof goes on to the ground.** Where a shell turns into a straight wall, that wall now runs through to the outside at both ends and wears its own color there, whichever way it was drawn.
+- **Curved roofs that walls stop at by themselves.** Give a pulled shape a skin (Every setting, Skin) and it becomes a shell: a vault, a tent, or a roof that comes down to the ground. Every wall, floor and flat roof under it ends at its inside, on every level, also those you draw or move later. A window goes when the wall round it goes. Tried on 3,000 random houses with 63,990 walls: none came through.
+- **Walls at an angle no longer freeze the drawing.** The part that joins wall outlines could go on for ever at some angles, and now and then it lost a piece of floor. It has been replaced.
+- **Paint stays on its own wall.** At a corner a wall's color no longer runs on over the end of the next one, and the glass of a painted house looks the same in a wall that is cut as in one that is not.
 
 ## 28 Dec 2026 · patterned panels and gates
 - **Pattern** is new beside Glass, Open and Solid when you see a wall square on: a sheet with a design cut through it, again and again. Draw it on the wall and it fills what you drew, under a curved top as well.
@@ -63,6 +88,7 @@
 - Fixed 28 Dec: the windows of a brick or painted house stayed dark at night although its lights were on. Every lit floor glows now, and the glass under a roof is the same as on the floors below.
 
 ## 27 Dec 2026 · floors, baseboards, panels, and roofs with no holes
+- **A terrace edge in line with the wall beside it.** A railing is thinner than a wall, and the floor used to end at the railing's face: 2 in behind the wall it ran on from, with a notch at the corner. Now the floor goes out to the face of the wall its railing is in line with, beside it or under it, at any angle and round a corner, and the railing stands in from the edge. Plan, section, 3D and the files you save all agree. Siding that runs down over a floor's edge now lies in the wall's own face, and no longer leaves a ridge across a terrace door.
 - **What to order: drywall.** Open the drawing's menu and press Materials and cost. Stroom measures every wall of every room up to the ceiling that is really over it, slanted ones too, takes the doors and windows off, and says how many sheets to buy: plain, damp-room board for bathrooms, and fire-rated board over a garage with rooms above. It adds screws, joint compound and tape, how long a crew of any size needs, and what the labor may cost. It counts again as you draw. Type your own store's prices and save the list for a spreadsheet. The prices it starts with are listings from one store, with their date; the times and labor are ranges from public guides, and it says so.
 - **Every button is in reach.** In windows narrower than a tray, the last buttons of the wall, select, lift, stair and 3D trays lay outside the window. They now fold together or go on in a second row, and the 3D tools stay low enough to leave the middle of the picture free. The counter's Dishwasher and Gap buttons no longer run off their panel.
 - **A section through the whole building.** In 3D press Section: the building is cut from top to bottom and seen square on, with every wall, floor, roof and stair it goes through filled in black. Turn a knob to move the cut, look up, down, left or right, and drag to see it from the side. Save it as a picture like any other view.

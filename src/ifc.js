@@ -23,7 +23,7 @@ import { plate, mapped } from './loft.js';
 import { outline, shaped, widthIn, clip } from './profile.js';
 import { isSpline, splineOf } from './curve.js';
 import { cutSolid, paneOf, frameSolids, spanOf, bends as bendsAt, inWall } from './form.js';
-import { shapesOf as solidsOf, cutLevel, roomOver, slabHits, slabParts, sliceAt, piecesOf } from './carve.js';
+import { shapesOf as solidsOf, cutLevel, roomOver, slabHits, slabParts, sliceAt, piecesOf, openLeft } from './carve.js';
 import { quantities } from './solids.js';
 import { groundPlan, writeGround } from './groundifc.js';
 import { railOf, railPieces } from './railing.js';
@@ -90,7 +90,7 @@ export function ifcPlan({ state, A, level, slabRings = [], uid, only = null, oth
   const shafts = liftDoors.filter((g) => g.valid && has.has(g.wall)); for (const g of shafts) plan.opens.push({ g, as: has.get(g.wall).as === 'glass' ? 'gap' : 'hole', bare: true });
   const big = slabRings.filter((r) => Math.abs(ringArea(r)) > 0.01);
   if (!sel && big.length) plan.slab = big;
-  plan.cut = cutsAll(cutLevel(state, ups.length ? { ...A.geo, walls: new Map([...A.geo.walls].filter(([id]) => !onRoof.has(id))) } : A.geo, level.height - level.over, { all: true }), ups, state); const above = []; if (plan.cut?.fit) plan.opens = plan.opens.filter((o) => { if (o.bare || o.g.from) return true; const low = (o.low = sunk(plan, o.g)); if (!low || low.list.length) return true; above.push(o.g); return false; });
+  plan.cut = cutsAll(cutLevel(state, ups.length ? { ...A.geo, walls: new Map([...A.geo.walls].filter(([id]) => !onRoof.has(id))) } : A.geo, level.height - level.over, { all: true }), ups, state); { const K = cutLevel(state, A.geo, level.height - level.over, { all: true }), L = openLeft(A.geo, K); if (L !== A.geo) { const ids = (G) => new Set([...G.walls.values()].flatMap((g) => g.openings.map((o) => o.id))), has = ids(L), was = ids(A.geo); plan.opens = plan.opens.filter((o) => !was.has(o.g.id) || has.has(o.g.id)); } } const above = []; if (plan.cut?.fit) plan.opens = plan.opens.filter((o) => { if (o.bare || o.g.from) return true; const low = (o.low = sunk(plan, o.g)); if (!low || low.list.length) return true; above.push(o.g); return false; });
   const kind = (k) => plan.walls.filter((x) => (k === 'curtain' || k === 'glass' ? x.w.kind === k : x.as === k)), ids = (l) => l.map((x) => x.w?.id || x.g?.id || x.id), dn = plan.opens.filter((o) => !o.bare && o.g.kind === 'door'), wn = plan.opens.filter((o) => o.g.kind === 'window' && o.g.fill !== 'none'), on = plan.opens.filter((o) => o.g.fill === 'none');
   plan.n = { walls: plan.walls.length, doors: dn.length, wins: wn.length };
   // shapes (carve.js): each body goes as what it is, with its joins and cuts made. A cut goes as an opening in each wall it goes through, and in the slab

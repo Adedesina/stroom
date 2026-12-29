@@ -20,13 +20,13 @@ class Control {
   // take a value from the hand or the keyboard
   take(v, done = false, exact = false) { const q = exact && !this.sizes?.length ? +clamp(v, this.min, this.max).toFixed(4) : this.at(v); this.lit = performance.now() + 900; if (q !== this.v) { tick(this.marks.some((m) => (m.v ?? m) === q) ? 1 : 0.5); this.v = q; this.tell(); this.oninput(q); } if (done) this.onchange(this.v); }
   set(v) { const q = this.at(v); if (this.held || (q === this.v && this.told)) return; this.v = this.raw = q; this.tell(); }
-  tell() { this.told = true; const e = this.el, t = this.format(this.v), b = this.isBad(this.v); e.setAttribute('aria-valuenow', this.v); e.setAttribute('aria-valuetext', `${t}${b ? `, ${b === true ? 'does not fit' : b}` : ''}`); if (this.out && !this.field) this.out.textContent = t; e.classList.toggle('bad', !!b); this.go(); }
+  tell() { this.told = true; const e = this.el, t = this.off && this.dash ? '–' : this.format(this.v), b = this.isBad(this.v); e.setAttribute('aria-valuenow', this.v); e.setAttribute('aria-valuetext', `${t}${b ? `, ${b === true ? 'does not fit' : b}` : ''}`); if (this.out && !this.field) this.out.textContent = t; e.classList.toggle('bad', !!b); this.go(); }
   isBad(v) { return this.bad ? this.bad(v) : false; }
   // how bad a value is, 0 to 1. The band on the ring is as thick as that
   hurt(v) { return this.sev ? this.sev(v) : this.isBad(v) ? 1 : 0; }
   // which stretches will not work. Asked for when the thing it is about has changed, never while the hand turns
   map() { this.zones = []; if (!(this.bad || this.sev) || this.off) return this.go(); const n = Math.min(180, Math.round((this.max - this.min) / this.step)), s = (this.max - this.min) / n; let a = null, z = 0; const end = (to) => { if (a != null) this.zones.push([Math.max(this.min, a - s / 2), Math.min(this.max, to), z]); a = null; }; for (let i = 0; i <= n; i++) { const x = this.min + i * s, b = Math.round(this.hurt(this.at(x)) * 8) / 8; if (a != null && b !== z) end(x - s / 2); if (b && a == null) { a = x; z = b; } } end(this.max); this.tell(); }
-  disable(v) { this.off = v; this.el.setAttribute('aria-disabled', `${v}`); this.el.classList.toggle('off', v); this.go(); }
+  disable(v) { const was = !!this.off; this.off = v; if (this.dash && was !== !!v) this.tell(); this.el.setAttribute('aria-disabled', `${v}`); this.el.classList.toggle('off', v); this.go(); }
   wire(grab) {
     const e = this.el; grab.addEventListener('pointerdown', (ev) => { if (ev.button || this.off || this.field) return; ev.preventDefault(); e.focus({ preventScroll: true }); if (ev.metaKey || ev.ctrlKey) return this.take(this.first, true); grab.setPointerCapture(ev.pointerId); this.held = true; this.was = this.raw = this.v; this.start?.(ev); e.classList.add('held'); this.onhold?.(true); this.go(); });
     grab.addEventListener('pointermove', (ev) => { if (!this.held) return; this.raw = this.pullTo(ev); if (!this.wrap) this.raw = clamp(this.raw, this.min, this.max); this.take(ev.shiftKey ? this.raw : this.near(this.raw)); this.go(); });
@@ -50,7 +50,7 @@ class Control {
 }
 export class Knob extends Control {
   constructor(o) {
-    super(o); this.size = o.size || (this.jog ? 90 : 58); this.box = this.size + (this.jog ? 34 : 28); this.cv = h('canvas', { 'aria-hidden': 'true' }); this.out = h('span', { class: 'kn-v' });
+    super(o); this.size = o.size || (this.jog ? 90 : 58); this.box = this.size + (this.jog ? 34 : 28); this.cv = h('canvas', { 'aria-hidden': 'true' }); this.out = h('span', { class: 'kn-v', title: 'Click to type it' });
     this.el = h('div', { class: `kn${this.jog ? ' jog' : ''}`, role: 'slider', tabindex: 0, 'aria-label': this.label, 'aria-valuemin': this.min, 'aria-valuemax': this.max }, h('span', { class: 'kn-l' }, this.label), this.cv, this.out); this.cv.style.width = this.cv.style.height = `${this.box}px`; this.wire(this.cv); this.th = this.to(); this.w = 0; this.dip = 0; this.b = 0; this.gw = 0; this.lit = 0; for (const k of ['focus', 'blur']) this.el.addEventListener(k, () => this.go()); this.tell();
   }
   angle(v) { const u = (v - this.min) / (this.max - this.min); return this.wrap ? u * TAU + (this.turn0 || 0) : (-0.75 + 1.5 * u) * Math.PI; }

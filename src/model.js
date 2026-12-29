@@ -1,4 +1,5 @@
 import { keepRound } from './profile.js';
+import { HOUSE } from './shellwalls.js';
 import { settleGrids, changedGrid, gridSay, dropGrid, gridsMoved, placedBy, goneFrom } from './colgrid.js';
 import { followGrid } from './gridwalls.js';
 import { EXTRA } from './form.js';
@@ -331,8 +332,10 @@ function applyOnly(s, op) {
 export const copyOf = (v) => { if (typeof v !== 'object' || v === null) return v; if (Array.isArray(v)) return v.map(copyOf); if (Object.getPrototypeOf(v) !== Object.prototype) return structuredClone(v); const o = {}; for (const k in v) o[k] = copyOf(v[k]); return o; };
 // The outline of the next floor up. It is worked out, not drawn, so it is kept under a symbol: copies of the state carry it, but it is never written out with the level or compared as part of it
 export const ABOVE = Symbol('above');
+// The other levels of the house: { levels: [{ st, dz }] }, dz how high that floor lies over this one, in inches. A shell on one of them goes over this one too (carve.js). Kept the same way
+export { HOUSE };
 export function cloneState(s) {
-  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), ...(s.overH ? { overH: s.overH } : {}), ...(s.ups ? { ups: s.ups } : {}), ...(s[ABOVE] ? { [ABOVE]: s[ABOVE] } : {}), ...(s[UNDER] ? { [UNDER]: s[UNDER] } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}), ...(s.columns ? { columns: { ...s.columns } } : {}), ...(s.beams ? { beams: { ...s.beams } } : {}), ...(s.roofs ? { roofs: structuredClone(s.roofs) } : {}), ...(s.cases ? { cases: structuredClone(s.cases) } : {}), ...(s.grids ? { grids: { ...s.grids } } : {}) };      // shapes are never changed in place, so a copy shares them
+  return { shell: s.shell, ...(s.clearH ? { clearH: s.clearH } : {}), ...(s.overH ? { overH: s.overH } : {}), ...(s.ups ? { ups: s.ups } : {}), ...(s[ABOVE] ? { [ABOVE]: s[ABOVE] } : {}), ...(s[UNDER] ? { [UNDER]: s[UNDER] } : {}), ...(s[HOUSE] ? { [HOUSE]: s[HOUSE] } : {}), site: { ...s.site }, walls: copyOf(s.walls), doors: copyOf(s.doors), wins: copyOf(s.wins || {}), ...(s.rows ? { rows: copyOf(s.rows) } : {}), furn: copyOf(s.furn), groups: copyOf(s.groups || {}), stairs: copyOf(s.stairs || {}), rooms: copyOf(s.rooms || {}), ...(s.shapes ? { shapes: { ...s.shapes } } : {}), ...(s.columns ? { columns: { ...s.columns } } : {}), ...(s.beams ? { beams: { ...s.beams } } : {}), ...(s.roofs ? { roofs: structuredClone(s.roofs) } : {}), ...(s.cases ? { cases: structuredClone(s.cases) } : {}), ...(s.grids ? { grids: { ...s.grids } } : {}) };      // shapes are never changed in place, so a copy shares them
 }
 
 export function describeOp(op, names = {}) {

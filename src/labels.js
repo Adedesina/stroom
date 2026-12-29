@@ -15,7 +15,7 @@ const boxAt = (x, y, w, h) => [x - w / 2, y - h / 2, x + w / 2, y + h / 2];
 
 // The size of a room's name: grows with the zoom between a floor you can still read and a ceiling. On paper it is fixed.
 export function nameSize(S, print = false) { return print ? 10 : Math.round(Math.max(9.5, Math.min(13, 7.5 + S * 0.6)) * 2) / 2; }
-const areaSize = (n) => Math.max(8.5, Math.round(n * 0.77 * 2) / 2);
+const areaSize = (n) => Math.max(9.5, Math.round(n * 0.92 * 2) / 2);
 
 // what can be said about a room, most first: [{ rank, lines: [{ text, size, kind }] }]
 function sayings(rm, n, mode) {

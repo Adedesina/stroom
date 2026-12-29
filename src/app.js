@@ -9,7 +9,9 @@ import { Stroke, SIZES as BRUSH } from './brush.js';
 import { joinOp, bedAtPoint, rowOp, plantingOf, bedPieces, saidOfKind } from './planting.js';
 import { outsideOp } from './face.js';
 import { neighboursOf } from './shade.js';
-import { ABOVE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
+import { sharing, shareSay, goesThrough } from './sharing.js';
+import { selfChecks } from './selfcheck.js';
+import { ABOVE, HOUSE, OPEN_SITE, applyOp, stamp, cloneState, rid, wallRange, describeOp } from './model.js';
 import { STYLES, STYLE_ORDER, DETAILS, DETAIL_ORDER, buildLook, loadStyle, saveStyle, defaultStyle, hexStr } from './style.js';
 import { analyze } from './analyze.js';
 import { CATALOG, place } from './catalog.js';
@@ -208,7 +210,7 @@ function recompute({ keepForks = false } = {}) {
   refreshAxes();
   stack = levelStack(); state[ABOVE] = stack.levels[stack.cur + 1]?.fp || null;      // a roof here covers only what no floor covers (follow.js)
   const t0 = performance.now(); A = analyze(state, aopts()); ui.slow = performance.now() - t0;
-  finishStack(); passing(); ui.rev = (ui.rev || 0) + 1;
+  finishStack(); passing(); sharingNow(); selfNow(); ui.rev = (ui.rev || 0) + 1;
   for (const id of [...ui.selSet]) if (!entity(id)) ui.selSet.delete(id);
   startBand();
   ui.rounds = roundHandles();
@@ -217,6 +219,17 @@ function recompute({ keepForks = false } = {}) {
   renderAll();
 }
 
+// solids that take up the same space (sharing.js): asked when the floor under this level is known, after an edit and not while one is drawn
+function sharingNow() {
+  const all = sharing(state, A.geo, { foot: ui.floor?.rings, slab: stack?.cur > 0 ? ui.floor?.slab || 0 : 0 }), [T, L] = goesThrough(all);
+  // a floor that was drawn and goes through a wall is broken, not just untidy
+  if (T.length) { const q = T[0], at = q.at; addHard([{ key: `slabWall:${q.a.id}`, level: 'hard', rule: 'slabWall', kind: 'geometry', n: T.length, msg: `A floor goes through a wall, ${q.deep >= 0.95 ? `about ${Math.round(q.deep)} in` : 'less than an inch'} deep. End it at the face of the wall${T.length > 1 ? `. The same at ${T.length - 1} more` : ''}`, at: { x: at[0] / 6, y: at[1] / 6 }, shape: q.a.id, shapes: [...new Set(T.map((x) => x.a.id))] }]); }
+  if (!L.length) return; const { a, at } = L[0], own = L.flatMap((q) => [q.a, q.b]).filter((q) => q.kind === 'shape' && q.here).map((q) => q.id);
+  A.checks = [...A.checks, { key: `sharing:${a.id}`, level: 'soft', rule: 'sharing', kind: 'note', n: L.length, msg: shareSay(L), at: { x: at[0] / 6, y: at[1] / 6 }, ...(own.length ? { shape: own[0], shapes: [...new Set(own)] } : {}) }]; A.counts.note = (A.counts.note || 0) + 1; A.soft += 1;
+}
+const addHard = (C) => { if (!C.length) return; A.checks = [...C, ...A.checks]; A.counts.geometry = (A.counts.geometry || 0) + C.length; A.hard += C.length; };
+// a broken state says so at once (selfcheck.js): walls that cannot be, and whether the floors Stroom worked out end where their walls do, on every level
+function selfNow() { if (stack) addHard(selfChecks(stack.levels.map((l, i) => ({ id: l.id, name: l.name, own: l.own, fp: l.fp, geo: l.geo, slab: stack.slabs?.[i] })), stack.cur)); }
 // what a stair passes through (stairpull.js, stairwork.js): worked out on another processor core after an edit, and put with the other checks when it is known
 let passingT = 0; const passingLater = () => { clearTimeout(passingT); if (api.busy() || pull.p3 || studio?.tray?.knobs?.some((k) => k.held)) { passingT = setTimeout(passingLater, 300); return; } passing(); renderAll(); };
 function passing() {
@@ -305,7 +318,9 @@ function levelState(id) {
   const at = project.levelOrder ? project.levelOrder.indexOf(id) : -1, over = project.compartments[project.levelOrder?.[at + 1]] || project.compartments[id];
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
   s.overH = project.compartments[project.levelOrder?.[at + 1]] ? over.slab || lv.slabDefault() : 0;      // what a wall that runs past the floor goes on up by (walls.js, pastBy)
-  s.ups = upsOf(at); return s;
+  s.ups = upsOf(at);
+  s[HOUSE] = { get levels() { const L = lv.levelList(project), me = L.find((q) => q.id === id)?.elev || 0; return L.filter((q) => q.id !== id).map((q) => ({ st: q.id === project.activeLevel ? state : levelState(q.id), dz: q.elev - me })); } };
+  return s;
 }
 // the solved geometry of a level that is not being edited (cached with its state)
 function levelGeo(id, lifts = []) {
@@ -333,13 +348,15 @@ function levelStack() {
   const lifts = liftsOf(levels.map((l) => ({ id: l.id, elev: l.elev, height: l.height, slab: l.slab, state: levelState(l.id) })));
   levels.forEach((l, i) => { l.lifts = liftsAt(lifts, i); });
   const all = withStates(levels); levels.forEach((l, i) => { l.through = comingUp(all, i); });
-  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; const o = l.geo ? outlinesOf(levelState(l.id), l.geo) : null; l.fp = o?.fp || []; l.cover = o?.cover || []; l.opens = o?.opens || []; const over = levels[levels.indexOf(l) + 1]; l.stairPlans = plansOf(levelState(l.id), l.height, l.over, over ? levelState(over.id) : null); }
-  return { levels, cur: Math.max(0, cur) };
+  for (const l of levels) { l.A = l.id === project.activeLevel ? null : levelCut(l.id, l.lifts, l.through); l.geo = l.A?.geo || null; const o = l.geo ? outlinesOf(levelState(l.id), l.geo) : null; l.own = o?.fp || []; l.cover = o?.cover || []; l.opens = o?.opens || []; const over = levels[levels.indexOf(l) + 1]; l.stairPlans = plansOf(levelState(l.id), l.height, l.over, over ? levelState(over.id) : null); }
+  decked(levels, cur, stack?.levels.find((l) => l.id === project.activeLevel)?.geo); return { levels, cur: Math.max(0, cur) };      // the level being edited is solved after this: until then, its walls as they last were
 }
+// The floor of each level, out to the walls its railings stand in line with, on the level itself and under it (levels.js, deckOf)
+function decked(levels, k = -1, geo = null) { const G = (i) => (i === k ? geo : levels[i]?.geo) || null; levels.forEach((l, i) => { l.fp = lv.deckOf(l.own, G(i), G(i - 1)); }); }
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
 function finishStack() {
   if (!stack) return;
-  const me = stack.levels[stack.cur]; me.geo = A.geo; me.fp = lv.footprint(A.geo); me.cover = coverOf(state, A.geo, me.fp); me.opens = opensOf(state, A.geo);
+  const me = stack.levels[stack.cur]; me.geo = A.geo; me.own = lv.footprint(A.geo); decked(stack.levels); me.cover = coverOf(state, A.geo, me.own); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof; if (stack.levels.length === 1 && stack.roof.length) { const g = gardenWells(state); if (g.length) stack.roof = difference(stack.roof, g); }
   // a shaft that needs more height than the top storey has goes up through the roof
@@ -865,7 +882,7 @@ function previewOp(op, how = null) {
   op = roundIn(op);
   op = whole(op); if (whole.no) return toast(whole.no); const h = gated(stamp(op), how); preview = h.error ? { s: state, A } : { s: h.s, A: analyze(h.s, aopts(h.s)) };
   if (h.error || h.shifted) ui.spacing = null;      // it stands on a wall's face, not where the gaps are equal
-  if (stack && stack.cur > 0) { const fps = stack.levels.map((l, i) => (i === stack.cur ? lv.footprint(preview.A.geo) : l.fp)); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
+  if (stack && stack.cur > 0) { const now = stack.levels.map((l, i) => (i === stack.cur ? { own: lv.footprint(preview.A.geo) } : { own: l.own, geo: l.geo })); decked(now, stack.cur, preview.A.geo); const fps = now.map((l) => l.fp); ui.slab = lv.slabsOf(fps, wellsOf(stack.levels), stack.levels.map((l) => l.cover)).slabs[stack.cur]; }
   paint(); renderTop(); return h;
 }
 

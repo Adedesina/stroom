@@ -10,6 +10,7 @@ import { seatAll, sameHeight } from './sits.js';
 import { besideOf, leafIn } from './joinery.js';
 import { isOpen } from './pattern.js';
 import { wallRange } from './model.js';
+import { skinWalls } from './shellwalls.js';
 import { boxOf, isAxis, wallOutline, centerline, solveWalls, ringArea, pathLength, pointAt, closest, wallT, wallH, wallHs, shellWalls, JOIN_EPS, CELL_IN, floorOf } from './walls.js';
 import { doorClear, openingGeom, doorShape, facetPiece, polyHitsRect, stretches, frame, subPath, doorIn } from './openings.js';
 import { glassAt } from './form.js';
@@ -230,7 +231,7 @@ function keptAt(book, key, make, most = 6) {
   const i = book.findIndex((b) => b.key === key), b = i < 0 ? { key, ...make() } : book.splice(i, 1)[0];
   book.unshift(b); book.length = Math.min(book.length, most); return b;
 }
-const wallKey = (s, opts) => JSON.stringify([s.shell, s.walls, s.doors, s.wins, s.clearH ?? null, opts.through || 0, opts.lifts || 0, s.roofs || 0]);      // the pitched roofs go along in what the walls solve to (walls.js)
+const wallKey = (s, opts) => JSON.stringify([s.shell, s.walls, s.doors, s.wins, s.clearH ?? null, opts.through || 0, opts.lifts || 0, s.roofs || 0, [...skinWalls(s)]]);      // the pitched roofs go along in what the walls solve to (walls.js)
 const whole = (s, O, key) => keptAt(solvedBook, key, () => { const q = O(); return { geo: solveWalls(s, q.all), doors: q.doors }; });
 // What stands in the way of a piece (solid.js), as a function of the places looked at. Without places: the whole plan. The walls round a place are kept
 // by what they are themselves, so when one wall moves, only what is near that one is worked out again. ready(places): all of these at once, which is
@@ -242,7 +243,7 @@ export function solidsOf(level, opts = {}, O = null, key = null) {
   const round = (boxes) => {
     if (!L) { L = Object.values(s.walls).map((w) => [w, boxOf(centerline(w))]); m = 3 + 6 * Math.max(0.75, ...L.map(([w]) => wallT(w))); }
     const on = L.filter(([, b]) => boxes.some((q) => b[0] < q[2] + m && b[2] > q[0] - m && b[1] < q[3] + m && b[3] > q[1] - m)).map(([w]) => w), ids = new Set(on.map((w) => w.id)), its = (k) => Object.values(s[k] || {}).filter((o) => ids.has(o.wall));
-    return { on, ids, key: JSON.stringify([s.shell, on, its('doors'), its('wins'), s.clearH ?? null, opts.through || 0, opts.lifts || 0]) };
+    return { on, ids, key: JSON.stringify([s.shell, on, its('doors'), its('wins'), s.clearH ?? null, opts.through || 0, opts.lifts || 0, [...skinWalls(s)].filter((id) => ids.has(id))]) };
   };
   const part = ({ on, ids }) => { const q = O(); return { plan: key, ids, S: bodiesOf(solveWalls({ ...s, walls: Object.fromEntries(on.map((w) => [w.id, w])) }, q.all.filter((g) => g.entry || ids.has(g.wall))), q.doors) }; };
   const known = (a) => { const b = partBook.find((b) => b.key === a.key || (b.plan === key && [...a.ids].every((id) => b.ids.has(id)))); if (!b) return null; return keptAt(partBook, b.key, null, 48); };      // the same walls, or more of the same plan

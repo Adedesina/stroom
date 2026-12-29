@@ -54,7 +54,7 @@ export function drawSite(g, G, X, Y, S, ui) {
   }
   // street names along the road
   if (S > 0.5) {
-    g.font = `10px ${FACE}`; g.fillStyle = '#6d6e68'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.font = `11.5px ${FACE}`; g.fillStyle = '#44453f'; g.textAlign = 'center'; g.textBaseline = 'middle';
     const seen = new Set();
     for (const r of [...G.roads].sort((a, b) => b.w - a.w)) {
       if (!r.name || seen.has(r.name) || r.P.length < 2) continue;
@@ -95,7 +95,7 @@ export function drawSite(g, G, X, Y, S, ui) {
 export function drawAttribution(g, data, [x, y, room = 1e9]) {
   if (!data) return;
   const names = Object.entries(data.sources).map(([k, s]) => (k === 'osm' ? '© OpenStreetMap contributors' : s.name.split(',')[0])).filter((v, i, a) => a.indexOf(v) === i);
-  g.save(); g.font = `9px ${FACE}`; g.fillStyle = '#7d7e78'; g.textAlign = 'right'; g.textBaseline = 'bottom';
+  g.save(); g.font = `10.5px ${FACE}`; g.fillStyle = '#55564f'; g.textAlign = 'right'; g.textBaseline = 'bottom';
   g.textBaseline = 'top'; const L = ['']; for (const n of names) { const t = L[L.length - 1], u = t ? `${t} · ${n}` : n; if (t && g.measureText(u).width > room) L.push(n); else L[L.length - 1] = u; }
   L.forEach((t, i) => g.fillText(t, x, y - (L.length - 1 - i) * 12)); g.restore();      // as many lines as the room beside the tool bar needs
 }
@@ -109,7 +109,7 @@ export function drawOthers(g, G, X, Y, ui) {
     g.strokeStyle = hot ? '#111211' : '#a5a39c'; g.lineWidth = hot ? 1.6 : 1; g.stroke();
     g.strokeStyle = '#b9b7b0'; g.setLineDash([5, 4]); for (const r of L.build.rings || []) { path(r); g.stroke(); } g.setLineDash([]);
     const c = [0, 1].map((k) => (Math.min(...L.P.map((p) => p[k])) + Math.max(...L.P.map((p) => p[k]))) / 2), wide = X(Math.max(...L.P.map((p) => p[0]))) - X(Math.min(...L.P.map((p) => p[0]))), t = (L.address || `LOT ${L.id}`).split(',')[0].toUpperCase();
-    g.font = `10px ${FACE}`; g.fillStyle = hot ? '#111211' : '#74736c'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(g.measureText(t).width < wide - 12 ? t : t.split(' ')[0], X(c[0]), Y(c[1]));
+    g.font = `11px ${FACE}`; g.fillStyle = hot ? '#111211' : '#55564f'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(g.measureText(t).width < wide - 12 ? t : t.split(' ')[0], X(c[0]), Y(c[1]));
   }
   g.restore();
 }
@@ -118,7 +118,7 @@ export function drawOthers(g, G, X, Y, ui) {
 export function drawSizes(g, G, X, Y, bare = false, inner = true, paper = false) {
   const rows = [], add = (P, out, once) => { const seen = [], z = ringArea(P) > 0 ? 1 : -1; for (const is of lotSides(P)) { const a = P[is[0]], b = P[(is.at(-1) + 1) % P.length], L = Math.round(is.reduce((s, i) => { const q = P[(i + 1) % P.length]; return s + Math.hypot(q[0] - P[i][0], q[1] - P[i][1]); }, 0) * 6); if (once && seen.includes(L)) continue; seen.push(L); rows.push({ a: [X(a[0]), Y(a[1])], b: [X(b[0]), Y(b[1])], t: fmtIn(L), k: z * (out ? 1 : -1) }); } };
   add(G.lot.P, true, false); if (inner) for (const r of G.build.rings || []) add(r, false, true);
-  g.save(); g.font = `500 11px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeStyle = '#55564f'; g.lineWidth = 0.8;
+  g.save(); g.font = `500 13px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'middle'; g.strokeStyle = '#55564f'; g.lineWidth = 0.8;
   const top = G.lot.P.reduce((q, p) => (p[0] + p[1] < q[0] + q[1] ? p : q)); g.save(); g.textAlign = 'left'; g.fillStyle = '#111211'; g.fillText(`${G.parcels.length > 1 || G.others.length ? 'YOUR LOT · ' : ''}${(G.lot.address || `LOT ${G.lot.id}`).split(',')[0].toUpperCase()} · ${Math.round(G.lot.area_m2 * 10.7639).toLocaleString('en-US')} SF`, paper ? Math.max(40, X(top[0])) : X(top[0]), Y(top[1]) - 32); g.restore();      // over its upper left corner
   if (!bare) for (const { a, b, t, k } of rows) {
     const L = Math.hypot(b[0] - a[0], b[1] - a[1]), w = g.measureText(t).width; if (L < w + 26) continue; const u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], off = 17 + Math.max(0, Math.abs(u[1]) * w / 2 - 10), n = [u[1] * k * off, -u[0] * k * off], p = [a[0] + n[0], a[1] + n[1]], q = [b[0] + n[0], b[1] + n[1]], at = 0.32, m = [p[0] + (q[0] - p[0]) * (u[0] + u[1] > 0 ? at : 1 - at), p[1] + (q[1] - p[1]) * (u[0] + u[1] > 0 ? at : 1 - at)], half = (Math.abs(u[0]) * w + Math.abs(u[1]) * 12) / 2 + 5;
@@ -128,5 +128,5 @@ export function drawSizes(g, G, X, Y, bare = false, inner = true, paper = false)
 }
 // a length to judge by, whatever the zoom: it ends at x, y
 export function drawScale(g, S, x, y) {
-  const ft = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((f) => f * 2 * S >= 56) || 1000, w = ft * 2 * S; g.save(); g.strokeStyle = '#55564f'; g.fillStyle = '#111211'; g.lineWidth = 1.2; g.beginPath(); g.moveTo(x - w, y - 4); g.lineTo(x - w, y); g.lineTo(x, y); g.lineTo(x, y - 4); g.moveTo(x - w / 2, y - 3); g.lineTo(x - w / 2, y); g.stroke(); g.font = `11px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(`${ft} ft`, x - w / 2, y - 6); g.restore();
+  const ft = [1, 2, 5, 10, 20, 50, 100, 200, 500].find((f) => f * 2 * S >= 56) || 1000, w = ft * 2 * S; g.save(); g.strokeStyle = '#55564f'; g.fillStyle = '#111211'; g.lineWidth = 1.4; g.beginPath(); g.moveTo(x - w, y - 4); g.lineTo(x - w, y); g.lineTo(x, y); g.lineTo(x, y - 4); g.moveTo(x - w / 2, y - 3); g.lineTo(x - w / 2, y); g.stroke(); g.font = `500 13px ${FACE}`; g.textAlign = 'center'; g.textBaseline = 'bottom'; g.fillText(`${ft} ft`, x - w / 2, y - 6); g.restore();
 }

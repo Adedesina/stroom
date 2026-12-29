@@ -6,6 +6,7 @@
 // the corners, so they move with them and are never drawn. No product and no maker is meant by any of it.
 import { CELL_IN, centerline, ringArea, builtTo } from './walls.js';
 import { isCurved } from './curve.js';
+import { bentRoof } from './shapes.js';
 import { frame } from './openings.js';
 import { normals, triangulate } from './loft.js';
 import { doorTop, shapesOf } from './prisms.js';
@@ -29,6 +30,12 @@ const framesOf = (geo) => [...geo.walls.values()].filter((g) => glazed(g.w)).map
 // where a point stands beside a line of short pieces: how far off it, straight across, and whether it is past its ends by more than e
 function across(P, [x, y], e) { let best = null; for (let i = 1; i < P.length; i++) { const [a, b] = [P[i - 1], P[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], s = (x - a[0]) * u[0] + (y - a[1]) * u[1], d = (x - a[0]) * -u[1] + (y - a[1]) * u[0]; if (s < (i === 1 ? -e : -1e-6) || s > L + (i === P.length - 1 ? e : 1e-6)) continue; if (!best || Math.abs(d) < Math.abs(best)) best = d; } return best; }
 
+// Does a face that looks along n belong to the side of this wall? A point of the wall round the corner can lie just as far off its line, and wore its paint (28 Dec 2026: a green flap beside a sliding door)
+const nearest = (P, [x, y]) => { let best = null; for (let i = 1; i < P.length; i++) { const a = P[i - 1], b = P[i], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], s = Math.max(0, Math.min(L, (x - a[0]) * u[0] + (y - a[1]) * u[1])), d = Math.hypot(a[0] + u[0] * s - x, a[1] + u[1] * s - y); if (!best || d < best.d) best = { d, u }; } return best?.u || [1, 0]; };
+const faces = (P, c, n) => { const u = nearest(P, c); return Math.abs(n[0] * u[0] + n[1] * u[1]) < 0.7; };
+// is this the end of that wall: square to it, within its thickness, at its first or last point (or half a wall past it, at a corner)?
+const atEnd = (P, c, n, t) => [[P[0], P[1]], [P[P.length - 1], P[P.length - 2]]].some(([e, f]) => { const L = Math.hypot(e[0] - f[0], e[1] - f[1]) || 1, u = [(e[0] - f[0]) / L, (e[1] - f[1]) / L], s = (c[0] - e[0]) * u[0] + (c[1] - e[1]) * u[1], d = (c[0] - e[0]) * -u[1] + (c[1] - e[1]) * u[0]; return n[0] * u[0] + n[1] * u[1] > 0.7 && s > -t - 0.12 && s < t + 0.12 && Math.abs(d) < t / 2 + 0.12; });
+
 const sub = (m, idx) => { const to = new Map(), v = [], t = idx.map((i) => { const T = m.t[i], q = T.map((k) => { if (!to.has(k)) to.set(k, v.push(m.v[k]) - 1); return to.get(k); }); q.s = T.s; return q; }); return { v, t }; };
 // The sides of an opening with nothing in it are the wall itself, seen from the hole: they wear what its outside wears, smooth. One with glass keeps its plain sides, which the glass divides.
 // on(corners of a face): does it lie in the thickness of the wall, at the edge of such a hole?
@@ -49,8 +56,13 @@ const wears = (g) => JSON.stringify(g.w.look || null);
 function meets(W) {
   const S = W.filter(({ g }) => !isCurved(g.w)).map(({ g, P, t }) => { const a = P[0], b = P[P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { g, a, b, t, u: [(b[0] - a[0]) / L, (b[1] - a[1]) / L] }; }), out = [];
   S.forEach((p, i) => { for (const q of S.slice(i + 1)) if (Math.abs(p.u[0] * q.u[1] - p.u[1] * q.u[0]) < 1e-4 && wears(p.g) !== wears(q.g)) for (const e of [p.a, p.b]) for (const f of [q.a, q.b]) if (Math.hypot(e[0] - f[0], e[1] - f[1]) < 0.02) out.push({ e, u: p.u, t: Math.max(p.t, q.t) }); });
+  // where a wall runs through to the outside, its end lies in the face of the wall that stops at it: one surface in the solid again, cut on the line of its two faces
+  for (const { g } of W) if (!isCurved(g.w)) for (const k of [0, 1]) { const o = runsAt(g, k) && W.find((x) => x.g.id === g.ends[k].with[0]); if (!o || wears(o.g) === wears(g)) continue; const { p, u } = tip(g, k), n = [-u[1], u[0]]; for (const s of [1, -1]) out.push({ e: [p[0] + (n[0] * s * g.t) / 2, p[1] + (n[1] * s * g.t) / 2], u: n, t: o.t / 2 + 0.05, thru: true }); }
   return out;
 }
+const runsAt = (g, k) => g.ends?.[k]?.mode === 'butt' && g.ends[k].runs, tip = (g, k) => { const P = g.P, p = k ? P[P.length - 1] : P[0], q = k ? P[P.length - 2] : P[1], L = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1; return { p, u: [(p[0] - q[0]) / L, (p[1] - q[1]) / L] }; };
+// a face that is the end of a wall that runs through belongs to that wall, though it lies in the other one's face
+const runEnd = (W, c, n) => W.find(({ g, t }) => [0, 1].some((k) => { if (isCurved(g.w) || !runsAt(g, k)) return false; const { p, u } = tip(g, k), s = (c[0] - p[0]) * u[0] + (c[1] - p[1]) * u[1], d = (c[1] - p[1]) * u[0] - (c[0] - p[0]) * u[1]; return n[0] * u[0] + n[1] * u[1] > 0.7 && s > 0 && s < 4 && Math.abs(d) < t / 2; }));
 export function cutAtMeets(m, W) {
   const J = meets(W); if (!J.length) return m; const v = [...m.v]; let t = m.t;
   for (const { e, u, t: th } of J) {
@@ -71,7 +83,7 @@ export function cutAtHeight(m, z) {
 }
 // high.on: the walls that go on up. Above the ceiling only they are there
 // where the slanted roofs of a level cover it, without what stands out past the walls, in cells
-export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => s.slope && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
+export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => (s.slope || bentRoof(s)) && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
 // a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face. high: { top, under }, the ceiling in inches and what the slanted roofs cover
 export function dress(m, geo, fp, high = null) {
   const W = [...dressed(geo, (k) => isHue(k?.inside)), ...framesOf(geo)], all = (geo.solids || []).filter((b) => b.body && b.foot && b.z), R = (geo.niches || []).filter((b) => b.body && b.foot && b.z), S = [...all, ...R].some((b) => b.look) || (W.length && R.length) ? all : []; if (!W.length && !S.length && !R.some((b) => b.look)) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W.filter((q) => !q.glass)); if (high?.under.length) m = cutAtHeight(m, high.top); const N = normals(m), by = new Map(), holes = holesIn(W.filter((q) => !q.glass), fp);
@@ -81,8 +93,9 @@ export function dress(m, geo, fp, high = null) {
     // and a hair's breadth before it one is in a niche: that wears its own, else that of the panel it is cut in, else that of its wall
     const q = at(R, c.map((v, k) => v + n[k] * 0.24)); if (!q || q.look || b?.look) return (q || b)?.look || b?.look || null; const w = geo.walls.get(q.wall)?.w?.look, sd = q.form.o.side === -1 ? -1 : 1; if (b || !w) return null; const room = isIn([q.mid[0] + q.n[0] * sd * 0.6, q.mid[1] + q.n[1] * sd * 0.6], fp); return room ? (isHue(w.inside) ? { face: 'plain', color: w.inside, course: 0 } : null) : okLook(w) ? { face: 'plain', color: w.color, course: 0 } : null; };
   m.t.forEach((T, i) => {
-    const n = N[i]; let look = holes.length && n ? holes.find((h) => h.on(T.map((k) => m.v[k])))?.look || null : null; if (!look && n && (S.length || R.length)) look = worn(T, n); if (!look && n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const up = high?.under.length && Math.min(...T.map((k) => m.v[k][2])) > high.top - 0.01, by1 = [c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], room = isIn(by1, fp) && !(up && !high.under.some((r) => isIn(by1, [r]))); for (const { g, P, t, look: q, glass } of W) { if (up && high.on?.length && !high.on.includes(g.w.id)) continue; if (!glass && !(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12) { look = glass ? q : room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
-      if (!look && !room) { const e = W.find(({ P, t, look: q, glass }) => (glass || okLook(q)) && [[P[0], P[1]], [P.at(-1), P.at(-2)]].some(([p, q]) => { const l = Math.hypot(p[0] - q[0], p[1] - q[1]) || 1, u = [(p[0] - q[0]) / l, (p[1] - q[1]) / l]; return n[0] * u[0] + n[1] * u[1] > 0.99 && Math.abs((c[0] - p[0]) * u[0] + (c[1] - p[1]) * u[1]) < 0.1 && Math.hypot(c[0] - p[0], c[1] - p[1]) < t / 2; })); if (e) look = e.look; } }
+    const n = N[i]; let look = holes.length && n ? holes.find((h) => h.on(T.map((k) => m.v[k])))?.look || null : null; if (!look && n && (S.length || R.length)) look = worn(T, n); if (!look && n && Math.abs(n[2]) < 0.05) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const up = high?.under.length && Math.min(...T.map((k) => m.v[k][2])) > high.top - 0.01, by1 = [c[0] + n[0] * 0.6, c[1] + n[1] * 0.6], room = isIn(by1, fp) && !(up && !high.under.some((r) => isIn(by1, [r]))); const thru = runEnd(W, c, n); for (const { g, P, t, look: q, glass } of thru ? [] : W) { if (up && high.on?.length && !high.on.includes(g.w.id)) continue; if (!glass && !(room ? isHue(q.inside) : okLook(q))) continue; const d = across(P, c, t); if (d != null && Math.abs(Math.abs(d) - t / 2) < 0.12 && faces(P, c, n)) { look = glass ? q : room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
+      // the end of a wall that stands free wears what its outside wears. Only where it is no other wall's face
+      if (thru) look = thru.glass ? thru.look : room ? (isHue(thru.g.w.look?.inside) ? { face: 'plain', color: thru.g.w.look.inside, course: 0 } : null) : okLook(thru.g.w.look) ? thru.g.w.look : null; else if (!look) for (const { g, P, t, look: q, glass } of W) { if (up && high.on?.length && !high.on.includes(g.w.id) || !(glass || (room ? isHue(q.inside) : okLook(q))) || !atEnd(P, c, n, t)) continue; look = glass ? q : room ? { face: 'plain', color: q.inside, course: 0 } : q; break; } }
     // its top and its foot (not the sill or the head of an opening) are the wall's own too: the top of a garden wall, and of one the next storey stands on
     if (!look && n && Math.abs(n[2]) > 0.99) { const c = [0, 1].map((k) => (m.v[T[0]][k] + m.v[T[1]][k] + m.v[T[2]][k]) / 3 / CELL_IN); const z = m.v[T[0]][2]; for (const { g, P, t, look: q, glass } of W) if (glass || okLook(q)) { const d = across(P, c, t); if (d != null && Math.abs(d) < t / 2 + 0.02 && !edgeOf(g, c, z)) { look = glass ? q : { face: 'plain', color: q.color, course: 0 }; break; } } }
     const k = look ? JSON.stringify(look) : ''; if (!by.has(k)) by.set(k, { look, idx: [] }); by.get(k).idx.push(i);

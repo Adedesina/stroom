@@ -6,17 +6,19 @@
 // keep theirs, and so does everything worked out for them.
 //
 // Which cuts reach what: a cut with no list (`only`) goes through all it touches on its level. A list may hold the ids of shapes and of walls, and the words 'slab' and 'roof'.
-import { shapesOn, solidOf, boxOf, turn, isExact, exactly, metOf } from './solids.js';
+import { shapesOn, solidOf, partsOfShape, boxOf, turn, isExact, exactly, metOf } from './solids.js';
 import { bellyOf, linesUnder, strip, facing } from './roofs.js';
 import { minus, trimmed, shadow, joined, common, READY } from './csg.js';
-import { clipMesh, volume } from './loft.js';
+import { clipMesh, volume, closed } from './loft.js';
 import { raised, project, smoothOf, edgesOf } from './built.js';
-import { shapeFoot } from './shapes.js';
+import { shapeFoot, bentRoof, belowRoof } from './shapes.js';
 import { union, intersect, thickenSq, ringArea, CELL_IN, builtTo } from './walls.js';
 import { wallPrisms } from './prisms.js';
 import { mapped } from './form.js';
 import { stairCuts } from './stairwalls.js';
 import { askedOf, answered } from './fitted.js';
+import { HOUSE } from './shellwalls.js';
+import { grow } from './flat.js';
 import { softCuts } from './softedge.js';
 import { landOf } from './ground.js';
 import { grounded } from './groundbody.js';
@@ -41,6 +43,22 @@ export const bodiesOf = (state) => shapesOf(state).drawn;
 // how a drawing treats it: a floor and a roof as slabs, what stands about in a room as furniture, glass as glass, a plain mass hatched
 // where it is cut and not solid ink: it can be as big as a building
 const lookOf = (b) => (b.as === 'ground' ? `ground-${b.mat}` : b.as === 'fill' ? (b.mat === 'water' ? 'stair-paper' : 'stair-hatch') : b.mat === 'glass' ? 'glass' : b.as === 'floor' || b.as === 'roof' ? 'slab' : b.as === 'planter' || b.as === 'bench' ? 'furn' : b.as === 'mass' ? 'mass' : 'shape');
+
+// ---------- shells ----------
+// A shell (shape.hollow) goes over what stands under it, and nothing that stands under it goes through it: walls, floors and flat roofs end at its inner face, on every level it passes, whichever level it was drawn
+// on. That follows from the shell itself, each time, so a wall drawn or moved later ends there too and nobody has to cut it. What stands outside the ground it covers is left alone.
+// What it takes away: all that is over that ground, from its foot up, less the room inside it. Where its top is an open edge it goes on in another shape, and nothing over that is touched
+const HIGHEST = 2400, FREE = 0.01 /* cells: a face that lies exactly in the outline of the shell is under it too, or a sheet with no thickness would be left of it */, clears = new WeakMap();
+function clearOf(sh) {
+  if (clears.has(sh)) return clears.get(sh); const part = (p) => exactly(() => partsOfShape({ ...sh, hollow: { ...sh.hollow, part: p } })), all = part('whole'), room = part('in'), out = []; if (!all.say && !room.say && READY) all.forEach(({ mesh: m }, i) => {
+    const b = box(m), R = grow(rings(m), FREE, true); if (!R.length) return; const flat = topOpen(sh, m), W = raised(R, b.lo[2], flat ? b.hi[2] : b.hi[2] + HIGHEST).filter((q) => !q.say); for (const w of W) { const q = minus(w, [room[i].mesh]); if (!q.say && q.t.length) out.push({ v: q.v, t: q.t, faces: {} }); } });
+  // slices side by side take away one piece, not one each: between two of them a line would be left on what they leave standing
+  const one = out.length > 1 ? joined(out) : null, r = one && !one.say ? [{ v: one.v, t: one.t, faces: {} }] : out; clears.set(sh, r); return r;
+}
+// is its highest part an open edge that lies level, or one of its two open ends?
+function topOpen(sh, m) { const { o, u, v } = { o: [0, 0, 0], u: [1, 0, 0], v: [0, 1, 0], ...sh.at }, n = u[0] * v[1] - u[1] * v[0]; if (Math.abs(n) > 0.99) return true; const P = sh.profile.pts, z = (c) => u[2] * c.p[0] + v[2] * c.p[1], top = Math.max(...m.v.map((p) => p[2])) - Math.min(...m.v.map((p) => p[2])), lo = Math.min(...P.map(z)); return P.some((c, i) => c.open && z(c) - lo > top - 0.05 && z(P[(i + 1) % P.length]) - lo > top - 0.05); }
+const lift = (m, dz) => (dz ? by(m, `up${dz}`, () => ({ v: m.v.map((p) => [p[0], p[1], p[2] + dz]), t: m.t, faces: m.faces })) : m), has = (st) => Object.values(st?.shapes || {}).filter((sh) => sh.hollow && !sh.cut);
+export function shellCuts(state) { return [...has(state).map((sh) => [sh, 0]), ...(state?.[HOUSE]?.levels || []).flatMap(({ st, dz }) => has(st).map((sh) => [sh, dz]))].flatMap(([sh, dz]) => clearOf(sh).map((m) => ({ id: sh.id, only: null, shell: true, mesh: lift(m, dz) }))); }
 
 // ---------- cutting ----------
 // A mesh less these cuts: [{ id, mesh }]. The same mesh if none touches it. faces[s].id says which cut made a surface. If it cannot be done it stays whole
@@ -83,6 +101,7 @@ const whole = (g) => [...g.rings, ...(g.openings || []).flatMap((o) => o.rings |
 //   a wall that stands on a roof (wall.stands, the front and cheeks of a dormer) begins at the upper face of that roof: all of it that is lower is taken off
 // A hidden roof still ends the walls under it; what it adds to them is hidden with it, unless all is asked for (IFC, and how high an opening may be)
 const standOn = (state, geo) => [...geo.walls.values()].map((g) => g.w?.stands && state?.shapes?.[g.w.stands]).filter((sh) => sh?.slope), roofsOn = (state) => Object.values(state?.shapes || {}).filter((sh) => sh.slope?.on?.length && !sh.cut);
+const bentOn = (state) => Object.values(state?.shapes || {}).filter((sh) => bentRoof(sh));
 const bare_ = (sh) => { const { repeat, wave, slope, ...q } = sh, { on, ...s } = slope; return { q, s }; }, make = (s) => exactly(() => solidOf(s)), good = (L) => L.filter((q) => !q.say && q.t.length);
 // the same roof with every edge moved: to(how far it reaches now). A roof whose edge is flush with its wall ends exactly on the face of that wall, and what is cut there with a rounded number may keep a sheet with no
 // thickness: the walls are fitted to a roof that goes on a hair past them
@@ -102,13 +121,13 @@ const bends = (sh) => sh.profile.smooth || sh.profile.pts.some((c) => c.mid);
 // a parapet stands flush with the edge of its roof: what trims its foot goes on past that edge, or a sheet with no thickness would be left hanging down along it
 const footOn = (sh, geo, g) => onto(sh, `below${uid(geo)}|${g.id}`, () => { const m = bellyOf(g.w.para != null ? edgeTo(sh, (x) => x + 2) : sh, {}, make), t = sh.slope.thick || 0; if (!m) return []; const b = ringBox(whole(g)), x = [b.lo[0] / CELL_IN - 1, b.hi[0] / CELL_IN + 1], y = [b.lo[1] / CELL_IN - 1, b.hi[1] / CELL_IN + 1], R = [[[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]]], B = box(m), z = g.w.para != null ? B.lo[2] + t : (sh.at?.o[2] ?? 0) + t; return good([...raised(R, z, B.hi[2] + t + 1).map((c) => common(c, mapped(m, ([p, q, h]) => [p, q, h + t]))), ...raised(R, -HIGH, z + 0.01)]); });
 function fitOf(state, geo, height, all) {
-  const roofs = roofsOn(state), stood = new Set(standOn(state, geo)); if ((!roofs.length && !stood.size) || !READY) return null; const heads = new Map(), less = new Map(), lost = new Map(), high = new Map(), W = [...geo.walls.values()], add = (m, k, L) => { if (L.length) m.set(k, [...(m.get(k) || []), ...L]); }, base = (sh) => sh.at?.o[2] ?? 0, R0 = metOf(state.shapes);
+  const roofs = roofsOn(state), stood = new Set(standOn(state, geo)), bents = bentOn(state).map((sh) => { const b = belowRoof(sh), m = b && make(b); return m && !m.say ? [sh, m] : null; }).filter(Boolean); if ((!roofs.length && !stood.size && !bents.length) || !READY) return null; const heads = new Map(), less = new Map(), lost = new Map(), high = new Map(), W = [...geo.walls.values()], add = (m, k, L) => { if (L.length) m.set(k, [...(m.get(k) || []), ...L]); }, base = (sh) => sh.at?.o[2] ?? 0, R0 = metOf(state.shapes);
   // where a side ends over a wall of a higher part, what is under the roof goes on over that wall
   const past = (sh) => { const run = { ...(R0?.run.get(sh.id) || {}) }; for (const k of R0?.open.get(sh.id) || []) { const l = sides(sh).find((q) => q.key === k); run[k] = Math.max(0, ...held(sh, k).map((g) => Math.min(g.t * CELL_IN, Math.max(...flatOf(g).flat().map((p) => (p[0] * CELL_IN - l.a[0]) * l.o[0] + (p[1] * CELL_IN - l.a[1]) * l.o[1]))))) + 0.02; } return run; }, sides = (sh) => (bends(sh) ? [] : linesUnder(sh)), on_ = (l, g, x0, x1) => Math.abs(intersect([strip(l, x0, x1).map((p) => p.map((x) => x / CELL_IN))], flatOf(g)).reduce((a, r) => a + ringArea(r), 0)) * CELL_IN * CELL_IN > Math.min(12, l.l / 4), held = (sh, k) => by(sh, `held${k}|${uid(geo)}`, () => { const l = sides(sh).find((q) => q.key === k); return W.filter((g) => on_(l, g, 0, 1.5) || Math.abs(intersect([strip(l, -g.t * CELL_IN + 0.1, 1.5).map((p) => p.map((x) => x / CELL_IN))], flatOf(g)).reduce((a, r) => a + ringArea(r), 0)) * CELL_IN > g.t * (g.t * CELL_IN + 1.5) * 2); });
   // The sides of a roof that a lower part runs into: the wall there may be counted with the lower part, and has to go up to this roof all the same, or it is open over the roof of the lower one
   const beside = (sh) => sides(sh).filter((l) => !l.meets && roofs.some((o) => o !== sh && sides(o).some((m) => m.meets && facing(l, m)))).map((l) => l.key);
   const under_ = new Map(roofs.map((sh) => [sh, belly(sh, past(sh))])), B_ = (sh) => under_.get(sh), rooms = new Map(roofs.map((sh) => [sh, R0?.rooms.get(sh.id) || []]));
-  const seats = new Map(roofs.map((sh) => [sh, sh.slope.on.map((id) => geo.walls.get(id)).filter(Boolean)])), live = roofs.filter((sh) => seats.get(sh).length && B_(sh)); if (!live.length && !stood.size) return null;
+  const seats = new Map(roofs.map((sh) => [sh, sh.slope.on.map((id) => geo.walls.get(id)).filter(Boolean)])), live = roofs.filter((sh) => seats.get(sh).length && B_(sh)); if (!live.length && !stood.size && !bents.length) return null;
   // A wall one can look over (a rail, a porch wall) stays as it is where every slope over it starts higher. Any other one is there to close a room, and rises: beside a higher wall in the same line, or between two parts of the house
   const low_ = (sh, g, h, seat) => { if (h >= Math.min(seat, RAIL) - 0.01 || live.some((o) => o !== sh && sides(o).some((l) => l.meets && held(o, l.key).includes(g)))) return false; const S = sides(sh).filter((l) => !l.meets && on_(l, g, -1.5, 0)); return !S.length || !S.some((l) => l.S.eave == null || base(sh) + l.S.p.find((q) => q[1] != null)[0] <= h + 0.01); };
   for (const sh of live) {
@@ -125,13 +144,20 @@ function fitOf(state, geo, height, all) {
       const inn = T.in.filter(hits), out = mine.has(g.id) || extra.includes(g) || h > seat + 0.05 ? [] : T.out.filter(hits); if (!inn.length && !out.length) continue;
       const q = onto(sh, `off${h}|${uid(T.in)}|${JSON.stringify(flatOf(g))}`, () => { const I = inn.map((x) => [x, part(x)]).filter((x) => x[1].length), O = out.flatMap(part); return { less: [...I.map((x) => x[0]), ...O], lost: [...I.flatMap((x) => x[1]), ...O] }; }); add(less, g.id, q.less); add(lost, g.id, q.lost); }
   }
+  // a bent roof (shapes.js): every wall under it that closes a room goes up to its underside, and none goes through. A rail or a low wall stays as it is, but ends there too
+  for (const [sh, m] of bents) {
+    under_.set(sh, m); const B = box(m), R = rings(m), T = by(m, 'over', () => good(raised(R, 1, B.hi[2] + HIGH)).map((c) => minus(c, [m])).filter((q) => !q.say && q.t.length));
+    for (const g of W) { const h = height(g), r = intersect(flatOf(g), R).filter((q) => Math.abs(ringArea(q)) > 1e-4); if (!r.length) continue;
+      if ((all || !sh.hide) && g.w && g.w.kind !== 'guard' && h >= RAIL && B.hi[2] > h + 0.02) { const L = onto(sh, `up${h}|${JSON.stringify(r)}`, () => good(raised(r, h, B.hi[2] + 1)).map((q) => common(q, m)).filter((q) => !q.say && q.t.length && volume(q) > 1)); if (L.length) { add(heads, g.id, L); add(high, g.id, [sh]); } }
+      const L = onto(sh, `off${h}|${JSON.stringify(r)}`, () => { const hit = T.filter((q) => box(q).lo[2] < h - 0.02), gone = hit.flatMap((q) => within(g, box(q).lo[2], h).map((w) => common(w, q))).filter((x) => !x.say && x.t.length && volume(x) > 1); return { hit: gone.length ? hit : [], gone }; }); add(less, g.id, L.hit); add(lost, g.id, L.gone); }
+  }
   const foot = new Map(); for (const g of W) { const on = g.w?.stands && state.shapes[g.w.stands]; if (!on?.slope) continue; const L = footOn(on, geo, g).filter((q) => box(q).lo[2] < height(g)); add(foot, g.id, L); add(lost, g.id, onto(on, `foot${uid(geo)}|${g.id}|${height(g)}`, () => within(g, 0, height(g)).flatMap((w) => L.map((q) => common(w, q))).filter((x) => !x.say && x.t.length && volume(x) > 1))); }
   if (!heads.size && !less.size && !foot.size) return null; const get = (m, id) => m.get(id) || [], top = (id) => Math.max(height(geo.walls.get(id)), ...get(heads, id).map((q) => box(q).hi[2]));
   // all that is over the top of one wall, a little wider than the wall
   const over = (id) => by(geo, `over|${id}|${uid(heads)}`, () => { const g = geo.walls.get(id), h = height(g), b = ringBox(whole(g)), x = [b.lo[0] / CELL_IN - 4, b.hi[0] / CELL_IN + 4], y = [b.lo[1] / CELL_IN - 4, b.hi[1] / CELL_IN + 4], R = [[[x[0], y[0]], [x[1], y[0]], [x[1], y[1]], [x[0], y[1]]]], up = Math.max(h, ...get(high, id).map((sh) => box(B_(sh)).lo[2])); return good(raised(R, h, top(id) + 2).map((c) => minus(c, [...get(high, id).map(B_), ...(up > h + 0.05 ? raised(R, h, up) : [])]))); }, 200), sheets = [...(R0?.parts.values() || [])], off = (id) => [...get(less, id), ...get(foot, id), ...(heads.has(id) ? [...over(id), ...sheets] : [])];      // what rises may come up beside another roof than its own, and ends at that too
   const piece = (m, id) => { if (!m.t.length || !(heads.has(id) || less.has(id) || foot.has(id))) return m; const L = off(id).filter((q) => meet(box(q), box(m))); return L.length ? by(m, `fit${L.map(uid)}`, () => { const r = minus(m, L); return r.say ? m : { v: r.v, t: r.t }; }) : m; };
   const at = (g, [x, y]) => { let z = Math.max(height(g), ...get(heads, g.id).map((q) => upright(q, x, y).at(-1) ?? 0)); for (const q of get(less, g.id)) { const u = upright(q, x, y)[0]; if (u < z) z = u; } return z; };
-  return { key: `${live.map((sh) => uid(sh))}|${[...stood].map(uid)}|${!!all}`, heads, less: [...new Set([...less.values(), ...foot.values()].flat())], top, off, piece, own: (id) => heads.has(id) || less.has(id) || foot.has(id), taller: (id) => heads.has(id), at, lost: (id) => get(lost, id), marks: (id) => [...get(heads, id), ...get(lost, id)] };
+  return { key: `${live.map((sh) => uid(sh))}|${[...stood].map(uid)}|${!!all}${bents.map(([sh]) => `b${uid(sh)}`)}`, heads, less: [...new Set([...less.values(), ...foot.values()].flat())], top, off, piece, own: (id) => heads.has(id) || less.has(id) || foot.has(id), taller: (id) => heads.has(id), at, lost: (id) => get(lost, id), marks: (id) => [...get(heads, id), ...get(lost, id)] };
 }
 // where an upright line through a point of the plan (cells) goes in and out of a mesh, from below
 function upright(m, X, Y) {
@@ -157,16 +183,22 @@ const limited = new Map();
 const nicheCuts = (geo) => (geo.niches || []).filter((g) => g.body && geo.walls.has(g.wall)).map((g) => { const on = (geo.solids || []).filter((b) => b.body && b.wall === g.wall && b.form?.o.held && meet(box(b.body), box(g.body))); return { id: g.id, only: [g.wall], niche: true, whole: g.body, mesh: on.length ? by(g.body, on.map((b) => uid(b.body)).join(), () => { const r = minus(g.body, on.map((b) => b.body)); return r.say ? g.body : r; }) : g.body }; });
 // a beam that ends in a wall sits in a pocket of its own shape, cut in that wall alone (framing.js)
 export function cutLevel(state, geo, clearIn = null, { all = false } = {}) {
-  const { pockets } = framingOf(state), { cuts: own } = shapesOf(state), cuts = [...own, ...stairCuts(state), ...pockets, ...nicheCuts(geo)], roofs = [...new Set([...roofsOn(state), ...standOn(state, geo)])]; if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
+  const { pockets } = framingOf(state), { cuts: own } = shapesOf(state), cuts = [...own, ...shellCuts(state), ...stairCuts(state), ...pockets, ...nicheCuts(geo)], roofs = [...new Set([...roofsOn(state), ...bentOn(state), ...standOn(state, geo)])]; if ((!cuts.length && !roofs.length) || !READY) return null; return by(geo, `${clearIn}|${all && roofs.some((r) => r.hide)}|${cuts.map((c) => `${uid(c.mesh)}:${c.only || ''}`).join()}|${roofs.map(uid)}`, () => {
     const W = [...geo.walls.values()], height = (g) => builtTo(g, clearIn), fit = fitOf(state, geo, height, all), top = (g) => fit?.top(g.id) ?? height(g), C = [], hit = new Map();
     for (const c of cuts) {
       const B = box(c.mesh), at = W.filter((g) => (!c.only || c.only.includes(g.id)) && B.lo[2] < top(g) && B.hi[2] > 0 && near(ringBox(whole(g)), B)); if (!at.length) continue; for (const g of at) hit.set(g.id, [...(hit.get(g.id) || []), c.id]);
       let mesh = c.mesh; if (c.only) { const other = W.filter((g) => !c.only.includes(g.id) && near(ringBox(whole(g)), B)).flatMap(whole); if (other.length) { const k = `${uid(c.mesh)}|${JSON.stringify(other)}`; mesh = limited.get(k); if (!mesh) { const no = raised(union(other), -2, Math.max(2, B.hi[2]) + 2).filter((q) => !q.say), r = no.length ? minus(c.mesh, no) : c.mesh; mesh = r.say ? c.mesh : r === c.mesh ? r : { v: r.v, t: r.t, faces: Object.fromEntries([...new Set(r.t.map((t) => t.s))].map((s) => [s, r.from?.[s]?.[0] === 0 ? { ...c.mesh.faces?.[r.from[s][1]] } : {}])) }; if (limited.size > 60) limited.delete(limited.keys().next().value); limited.set(k, mesh); } } }
-      C.push({ id: c.id, mesh, only: c.only, ...(c.frame ? { frame: true } : {}), ...(c.niche ? { niche: true, whole: c.whole } : {}) });
+      C.push({ id: c.id, mesh, only: c.only, ...(c.frame ? { frame: true } : {}), ...(c.niche ? { niche: true, whole: c.whole } : {}), ...(c.shell ? { shell: true } : {}) });
     }
     if (!C.length && !fit) return null; const mine = (id) => C.filter((c) => !c.only || c.only.includes(id)).map((c) => (c.whole ? { id: c.id, mesh: c.whole } : c)), piece = (m, id) => { const q = fit ? fit.piece(m, id) : m; return hit.has(id) && q.t.length ? carved(q, mine(id)) : q; };
     return { cuts: C, fit, hits: (id) => hit.get(id) || [], changed: (id) => hit.has(id) || !!fit?.own(id), heads: (id) => (fit?.heads.get(id) || []).map((m) => piece(m, id)).filter((m) => m.t.length), wall: (m, ids) => carved(m, ids && [...ids].every((i) => !geo.walls.has(i)) ? C.filter((c) => !c.only) : C), piece };
   });
+}
+// The walls with only the doors and windows that still have a wall to stand in: where a shell takes all of the wall round one, its frame, boards and glass go with it. The same geometry if that is so for none
+export function openLeft(geo, K) {
+  const C = K?.cuts.filter((c) => c.shell) || []; if (!C.length) return geo; return by(geo, `left${C.map((c) => uid(c.mesh))}`, () => {
+    const gone = (g, o) => { const w = o.of || o, s0 = o.s0 ?? w.s0 ?? w.s, s1 = o.s1 ?? w.s1 ?? s0 + (w.width ?? 0); if (!g.w || !(s1 > s0)) return false; const F = frame(g.w), a = Math.max(0, w.sill ?? 0), b = Math.max(a + 1, Math.min(w.head ?? 80, g.w.height ?? Infinity)); return [[0.5, 0.5], [0.05, 0.05], [0.95, 0.05], [0.05, 0.95], [0.95, 0.95]].every(([p, q]) => { const at = F.at(s0 + (s1 - s0) * p).p, z = a + (b - a) * q; return C.some((c) => upright(c.mesh, at[0] + 1.3e-4, at[1] + 1.7e-4).filter((x) => x < z).length % 2 === 1); }); };
+    let any = false; const W = new Map([...geo.walls].map(([id, g]) => { const L = g.openings?.filter((o) => !gone(g, o)); if (!L || L.length === g.openings.length) return [id, g]; any = true; return [id, { ...g, openings: L }]; })); return any ? { ...geo, walls: W } : geo; });
 }
 // The pieces a wall is made of (prisms.js), as meshes: to show one wall by itself, with what is cut out of it
 export function piecesOf(geo, id, clearIn = null, fit = null) {      // fit: as high as a roof takes it (cutLevel). Its pieces still have to be fitted: piece()
@@ -179,11 +211,19 @@ export function piecesOf(geo, id, clearIn = null, fit = null) {      // fit: as 
 // A slab or a roof with its level's cuts taken out: its solids, or null if no cut touches it. what: 'slab' or 'roof'
 export const slabCuts = (state, what) => shapesOf(state).cuts.filter((c) => !c.only || c.only.includes(what));
 export function slabParts(state, rings, z0, z1, what = 'slab', smooth) {
-  if (!rings?.length || !READY) return null; const soft = what === 'slab' ? softCuts(state, rings, z0, z1) : [], C = [...slabCuts(state, what), ...soft].filter((c) => { const b = box(c.mesh); return b.lo[2] < z1 - 1e-3 && b.hi[2] > z0 + 1e-3; }); if (!C.length) return null;
+  if (!rings?.length || !READY) return null; const soft = what === 'slab' ? softCuts(state, rings, z0, z1) : [], C = [...slabCuts(state, what), ...shellCuts(state), ...soft].filter((c) => { const b = box(c.mesh); return b.lo[2] < z1 - 1e-3 && b.hi[2] > z0 + 1e-3; }); if (!C.length) return null;
   const whole = soft.length && !smooth ? by(rings, `soft${z0},${z1}`, () => raised(rings, z0, z1, (p, turn) => turn < 20).filter((m) => !m.say)) : slabMesh(rings, z0, z1, smooth), cut = whole.map((m) => carved(m, C)); return cut.every((m, i) => m === whole[i]) ? null : cut.filter((m) => m.t.length);
 }
+// a thin sheet over the edge of a floor (its skirt, the siding that runs on over it) ends where that floor does: { v, t }, the sheet less what the cuts take. at: where its face is, in: which way the floor lies
+// what sheetLess would take from it, as text: '' where nothing
+export const shellKey = (state, what = 'slab') => (READY ? [...slabCuts(state, what), ...shellCuts(state)].map((c) => `${uid(c.mesh)}`).join() : '');
+export function sheetLess(state, m, what = 'slab') {
+  const C = [...slabCuts(state, what), ...shellCuts(state)]; if (!C.length || !READY) return m; const [a, b, c] = m.t[0].map((i) => m.v[i]), u = [b[0] - a[0], b[1] - a[1], b[2] - a[2]], w = [c[0] - a[0], c[1] - a[1], c[2] - a[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], l = Math.hypot(...n); if (!(l > 1e-9)) return m;
+  const N = n.map((x) => x / l), k = m.v.length, q = m.v.slice(), t = []; for (const p of m.v) q.push(p.map((x, i) => x - N[i] * 0.05)); const put = (T, s) => { T.s = s; t.push(T); }, E = new Map(); for (const T of m.t) { put([...T], 1); put([T[0] + k, T[2] + k, T[1] + k], 2); for (let i = 0; i < 3; i++) { const x = T[i], y = T[(i + 1) % 3]; if (E.has(`${y},${x}`)) E.delete(`${y},${x}`); else E.set(`${x},${y}`, [x, y]); } } let s = 3; for (const [x, y] of E.values()) { put([y, x, x + k], s); put([y, x + k, y + k], s++); }
+  const solid = { v: q, t, faces: {} }; if (!closed(solid) || !C.some((c) => meet(box(c.mesh), box(solid)))) return m; const r = minus(solid, C.map((c) => c.mesh)); if (r.say) return m; return { v: r.v, t: r.t.filter((T) => r.from[T.s]?.[0] === 0 && r.from[T.s][1] === 1) };
+}
 // the cuts that really take something out of it
-export const slabHits = (state, rings, z0, z1, what = 'slab') => { const W = rings?.length && READY ? slabMesh(rings, z0, z1) : []; return slabCuts(state, what).filter((c) => W.some((m) => carved(m, [c]) !== m && Math.abs(volume(carved(m, [c])) - volume(m)) > 1)); };
+export const slabHits = (state, rings, z0, z1, what = 'slab') => { const W = rings?.length && READY ? slabMesh(rings, z0, z1) : []; return [...slabCuts(state, what), ...shellCuts(state)].filter((c) => W.some((m) => carved(m, [c]) !== m && Math.abs(volume(carved(m, [c])) - volume(m)) > 1)); };
 export const slabMesh = (rings, z0, z1, smooth) => by(rings, `slab${z0},${z1}`, () => raised(rings, z0, z1, smooth).filter((m) => !m.say));
 
 // The holes the cuts make in one straight wall, seen square on: [{ id, rings: [[along the wall in cells from its start, inches up]...] }], at the middle of its thickness
@@ -202,8 +242,8 @@ export function roofOnWall(K, geo, g, F, side = 1, [a, b] = [0, F.L]) {
 }
 // all of it for one level, for the drawings made from built.js (partsOf). null where there is nothing to add or take away
 export function carving(state, geo, clearIn = null) {
-  const q = shapesOf(state), beams = framingOf(state).bodies.filter((b) => !b.hide), K = geo ? cutLevel(state, geo, clearIn) : null; if (!q.drawn.length && !q.cuts.length && !stairCuts(state).length && !beams.length && !K) return null; const smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
-  return { bodies: beams.length ? [...q.drawn, ...beams] : q.drawn, fit: K?.fit || null, cuts: K?.cuts || [], wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
+  const q = shapesOf(state), beams = framingOf(state).bodies.filter((b) => !b.hide), K = geo ? cutLevel(state, geo, clearIn) : null; if (!q.drawn.length && !q.cuts.length && !stairCuts(state).length && !beams.length && !K && !shellCuts(state).length) return null; const smooth = geo ? smoothOf([...geo.walls.values()]) : undefined;
+  return { bodies: beams.length ? [...q.drawn, ...beams] : q.drawn, fit: K?.fit || null, cuts: K?.cuts || [], left: K && geo ? openLeft(geo, K) : null, wall: (m, ids) => (K ? K.wall(m, ids) : m), piece: (m, id) => (K ? K.piece(m, id) : m), slab: (rings, z0, z1, what) => slabParts(state, rings, z0, z1, what, smooth) };
 }
 
 // ---------- what a plan needs of a solid ----------

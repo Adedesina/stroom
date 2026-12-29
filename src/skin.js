@@ -1,5 +1,5 @@
 // skin.js: the edge of a floor, seen from outside (2026-12-26). Where a floor or a roof ends at the outer face of a wall, that wall is what one sees: the edge is drawn as part of the wall,
-// in its paint, with no line above or below it. A floor that goes on past the wall (a balcony, an eave) keeps an edge of its own. Only a way of drawing: the slab, its size and the IFC
+// in its paint, with no line above or below it. A floor that goes on past the wall (a balcony, an eave) keeps an edge of its own; where it runs on in one line with the wall it wears the wall's paint too. Only a way of drawing: the slab, its size and the IFC
 // file are what they were. Behind a wall of glass it is the dark band between two storeys of it, in the paint of its frames. A wall that really runs past the floor is another matter: walls.js, pastBy.
 import { frame } from './openings.js';
 import { glazed, frameLook } from './finish.js';
@@ -29,6 +29,9 @@ function split(L, a, b) {
 export function edgesWorn(rings, low, high) {
   const A = low ? tall(low.geo, low.clear) : [], B = high ? walls(high.geo) : [], all = [...A, ...B], out = [], k = (w) => JSON.stringify(w?.look || 0);
   for (const r of rings) { const turn = Math.sign(ringArea(r)); r.forEach((a, i) => { const P = split(all, a, r[(i + 1) % r.length]); for (let j = 1; j < P.length; j++) { const p = faceOf(A, P[j - 1], P[j]), q = faceOf(B, P[j - 1], P[j]); out.push({ out: turn, a: P[j - 1], b: P[j], look: (p || q)?.look || null, worn: !!(p || q), low: !!p, high: !!q && (!p || k(p) === k(q)) }); } }); }
+  // a stretch with no wall over or under it, in one line with one that has: the terrace or the porch beside a wall. It is the same face of the house, so it wears the same, and keeps its own two lines
+  const inLine = (a, b) => { const u = [a.b[0] - a.a[0], a.b[1] - a.a[1]], w = [b.b[0] - b.a[0], b.b[1] - b.a[1]], l = Math.hypot(...u) * Math.hypot(...w) || 1, touch = [[a.a, b.b], [a.b, b.a]].some(([p, q]) => Math.hypot(p[0] - q[0], p[1] - q[1]) < 0.02); return touch && Math.abs(u[0] * w[1] - u[1] * w[0]) / l < 0.002 && u[0] * w[0] + u[1] * w[1] > 0; };
+  const own = out.filter((e) => e.worn && (e.low || e.high) && e.look); for (const e of out) if (!e.worn) { const o = own.find((q) => inLine(e, q)); if (o) Object.assign(e, { worn: true, side: true, look: o.look }); }
   return out;
 }
 // The underside of a floor where it stands out over the storey below: { rings, look }, or null. It wears the paint of the walls that stand out with it, the longest of them when they differ;

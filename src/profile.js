@@ -18,6 +18,9 @@ export const shaped = (o) => !!(o.shape && (o.shape.k === 'cut' || o.shape.k ===
 // half: true instead of a rise: always a half circle, whatever width it gets (a door with a round top)
 export function riseOf(o) { return o.shape?.k === 'arch' ? Math.max(0, Math.min(o.shape.half ? widthIn(o) / 2 : o.shape.rise, o.head - (o.sill || 0))) : 0; }
 export const springOf = (o) => o.head - riseOf(o);
+// An arch that was made higher than there is room for now, between sill and head: it is drawn as flat as it has to be, and what it was meant to be is kept, so it comes back with the room.
+// { want, have, round } in inches, or null
+export function flattened(o) { const h = o?.shape; if (h?.k !== 'arch' || h.half) return null; const have = o.head - (o.sill || 0); return h.rise - have > 0.05 ? { want: h.rise, have, round: Math.abs(h.rise - widthIn(o) / 2) < 0.1 } : null; }
 export function nameOf(o) {
   if (o.shape?.round) return 'Round window';
   if (o.shape?.k === 'free') return 'Own outline';
