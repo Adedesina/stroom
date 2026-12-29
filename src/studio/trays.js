@@ -378,8 +378,8 @@ export class CheckTray extends Tray {
   // With nothing found: what was looked at, what was not, and one tap that looks at the rest
   unasked() {
     const S = this.S, A = S.A, on = S.ui.lens; if (!['walls', 'furn', 'stairs', 'shapes', 'cases', 'columns', 'beams', 'roofs'].some((k) => Object.keys(S.state[k] || {}).length) && !A.rooms.length) return ['Nothing drawn yet', 'There is nothing to check on this level'];
-    if (on.code) return ['Nothing found', 'in the drawing, the walking room or the code advice'];
-    return ['The drawing holds together', on.clear ? 'No piece was found short of walking room. Code was not checked' : 'Walking room and code were not checked', on.clear ? 'Check code too' : 'Check those too'];
+    if (on.code) return ['Nothing found', `${S.levels().length > 1 ? 'on this level' : 'in the drawing'}, the walking room or the code advice`];
+    return [S.levels().length > 1 ? 'This level holds together' : 'The drawing holds together', on.clear ? 'No piece was found short of walking room. Code was not checked' : 'Walking room and code were not checked', on.clear ? 'Check code too' : 'Check those too'];
   }
   step(d) { const L = this.list; if (!L.length) return; const i = L.indexOf(this.cur()); this.show(L[i < 0 ? 0 : (i + d + L.length) % L.length]); }
   sync() {

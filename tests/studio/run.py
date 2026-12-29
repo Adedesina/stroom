@@ -171,7 +171,29 @@ def _(a):
 @test('SP105', 'Routes: standing in a door is not being in the room behind it')
 def _(a):
     n, t = routes(a, ROOM + [W('m', (20, 0), (20, 32)), {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 26, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addDoor', 'id': 'i', 'wall': 'm', 's': 14, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addFurn', 'id': 's', 'type': 'sofa', 'x': 21, 'y': 10, 'rot': 1}]); a.shot('SP105')
-    return n == '1 of 2' and 'Cut off' in t, f'{n}; {t}'
+    m, u = routes(a, ROOM + [W('m', (0, 5), (12, 5)), W('k', (12, 0), (12, 5)), {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 16, 'width': 6, 'swing': -1, 'hinge': 0}, {'t': 'addDoor', 'id': 'i', 'wall': 'm', 's': 2, 'width': 8, 'swing': 1, 'hinge': 0}, {'t': 'addFurn', 'id': 'w', 'type': 'block', 'x': .5, 'y': .5, 'rot': 0, 'w': 66, 'd': 18, 'h': 36}])      # a closet full of machines is used from its door
+    return n == '1 of 2' and 'Cut off' in t and m == '2 of 2', f'{n}; {t}; the closet: {m}; {u}'
+
+@test('SP106', 'Routes goes by the real width of a door, inside too, and an open arch is a way in')
+def _(a):
+    o = {}; IN = lambda out, inn: ROOM + [W('m', (20, 0), (20, 32)), {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 26, 'width': out, 'swing': 1, 'hinge': 0}, {'t': 'addDoor', 'id': 'i', 'wall': 'm', 's': 10, 'width': inn, 'swing': 1, 'hinge': 0}]; at = lambda n: (a.knob('Room to pass', ['ArrowUp'] * n), a.p.inner_text('.tac .big'), a.p.inner_text('.tac .tr-f'))[1:]
+    routes(a, IN(7, 5.5)); n, t = at(2); o['33 in inside is not 36'] = n == '1 of 2' and 'Cut off' in t; routes(a, IN(7, 6)); n, t = at(2); o['36 in is'] = n == '2 of 2'; routes(a, IN(5.5, 7)); n, t = at(2); o['33 in outside is not 36'] = n == '0' and 'is 33 in wide. Nobody 36 in wide gets in' in t
+    arch = {'t': 'addWin', 'id': 'g', 'wall': 's', 's': 16, 'width': 10, 'sill': 0, 'head': 90, 'fill': 'none'}; n, t = routes(a, ROOM + [arch]); o['an arch'] = n == '1 of 1'; n, t = routes(a, ROOM + [arch, SOFA]); o['a sofa across it'] = 'Sofa blocks the opening in the lower wall' in t; a.shot('SP106')
+    return all(o.values()), str(o)
+
+@test('SP107', 'Walking room: a railing and the side of a stair by name, lit; a sound level does not speak for the one above')
+def _(a):
+    o = {}; said = lambda: (a.ev('(__rg.studio.api.lens({ clear: true }), 0)'), a.w(200), a.ev("__rg.studio.api.problems().filter(c => c.gap).map(c => c.msg)"))[-1]
+    a.reset([{**q, 'kind': 'guard', 'height': 42} if q.get('id') == 'w' else q for q in ONEDOOR] + [BED]); o['railing'] = said() == ['Left railing: 12 in left, 24 in wanted for the queen bed']
+    a.reset([{**q, 's': 4} if q['t'] == 'addDoor' else q for q in ONEDOOR]); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); a.ev("o => (__rg.commit({ t: 'batch', ops: o, label: 'Two beds in one place' }), 0)", [BED, {**BED, 'id': 'c', 'x': 4}]); a.p.locator('.lvls .lv-r').last.click(); a.w(400); a.key('Escape')
+    a.tool('check'); w = a.p.inner_text('.tac .who'); o['this level only'] = 'This level holds together' in w and 'The drawing' not in w; a.key('Escape'); a.tool('stairs'); a.click(6, 20); a.click(30, 20); a.key('Enter'); a.key('Escape'); a.key('Escape')
+    top = min(q[1] for q in a.ev('__rg.A.stairs[0].outline')); a.ev("o => (__rg.commit({ t: 'batch', ops: o, label: 'A sofa' }), 0)", [{**SOFA, 'x': 8, 'y': top - 8.5}]); a.w(300); m = [q for q in said() if q.startswith('Stair: ')]; o['stair'] = m == ['Stair: 15 in left, 18 in wanted for the sofa']
+    a.tool('check')
+    for _ in range(6):
+        a.p.locator('.tac [data-st=n]').click(); a.w(300)
+        if 'Stair: ' in a.p.inner_text('.tac .who'): break
+    k = a.ev('__rg.A.checks.find(c => c.key === __rg.ui.lit)?.gap?.rings?.[0]?.length'); a.shot('SP107'); o['stair lit'] = bool(k)
+    return all(o.values()), f'{o}; {m}'
 
 @test('SP15', 'Levels: add, name, go back, whole building')
 def _(a):
