@@ -51,7 +51,7 @@ export function partsOf(sa, sb) {
   return out;
 }
 
-export function partSentences(sa, sb) {
+export function partSentences(sa, sb, here = false) {
   if (!sa || !sb) return [];
   const out = [], seen = new Map(), put = (k, name, words) => { const key = `${k}|${name}|${words}`; if (!seen.has(key)) seen.set(key, { k, name, words, n: 0 }); seen.get(key).n++; };
   for (const [k, K] of Object.entries(KINDS)) {
@@ -63,7 +63,7 @@ export function partSentences(sa, sb) {
       const rest = [...new Set([...Object.keys(p), ...Object.keys(q)])].filter((f) => !told.has(f) && !LEFT[f] && text(p[f]) !== text(q[f])); if (rest.length) put(k, K.name(p), L.length ? 'changed in other ways too' : 'changed');
     }
   }
-  for (const { k, name, words, n } of seen.values()) { const it = many(n, name, KINDS[k].more ? KINDS[k].more(name) : null); out.push(words === '+' ? `New: ${it}.` : words === '-' ? `Gone: ${it}.` : `${it}: ${words}.`); }
+  for (const { k, name, words, n } of seen.values()) { const more = KINDS[k].more?.(name), it = n === 1 && /s$/.test(name) && more === name ? name : many(n, name, more), at = here ? ' in this version' : ''; out.push(words === '+' ? `New${at}: ${it}.` : words === '-' ? `Gone${at}: ${it}.` : `${it}: ${words}.`); }
   if (text(sa.rooms || {}) !== text(sb.rooms || {})) out.push('Names or uses given to rooms.');
   if (text(sa.site || {}) !== text(sb.site || {})) out.push('North, place or season.');
   if (text(sa.groups || {}) !== text(sb.groups || {})) out.push('What is grouped together.');

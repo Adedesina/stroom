@@ -50,13 +50,13 @@ export const twinsOf = (p, id) => p.levelOrder.filter((x) => sourceOf(p, x) === 
 const STORE = ['shell', 'branches', 'current', 'head'];
 // A copy of a level's history leaves out the steps about the building, not this floor: heights and slabs, levels added, deleted or given their own drawing, a material, the name.
 const BUILDING = new Set(['setLevel', 'dropLevel', 'addLevels', 'ownLevel', 'setName']);
-const take = (st) => {
+const take = (st, born = 0) => {      // born: when a level that is new began, else it is as old as the one it was copied from
   const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
   for (const b of Object.values(c.branches || {})) {
     const mine = (o) => !BUILDING.has(o.t) && !!bare(o), keep = (n) => b.ops.slice(0, n).filter(mine).length;
     if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine).map(bare); if (b.redo) b.redo = b.redo.filter(mine).map(bare);
   }
-  return c;
+  if (born && c.branches?.main) c.branches.main.created = born; return c;
 };
 const renumber = (p) => p.levelOrder.forEach((id, i) => { const c = p.compartments[id]; if (/^Level \d+$/.test(c.levelName || '')) c.levelName = `Level ${i + 1}`; });
 // Repeat a level n times, straight above it. linked: the copies are the same floor; otherwise each is its own.
@@ -65,7 +65,7 @@ export function repeatLevel(p, id, n, linked) {
   const src = sourceOf(p, id), from = p.compartments[id], out = [];
   for (let i = 0; i < n; i++) {
     const nid = rid('level-'); out.push(nid);
-    p.compartments[nid] = { id: nid, kind: 'level', name: 'Level', levelName: 'Level 0', height: from.height || levelHeightDefault(), ...(from.slab ? { slab: from.slab } : {}), access: 'edit', ...(linked ? { sameAs: src } : take(storeOf(p, id))) };
+    p.compartments[nid] = { id: nid, kind: 'level', name: 'Level', levelName: 'Level 0', height: from.height || levelHeightDefault(), ...(from.slab ? { slab: from.slab } : {}), access: 'edit', ...(linked ? { sameAs: src } : take(storeOf(p, id), Date.now())) };
   }
   p.levelOrder.splice(p.levelOrder.indexOf(id) + 1, 0, ...out); renumber(p);
   return out;

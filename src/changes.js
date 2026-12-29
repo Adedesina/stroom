@@ -16,8 +16,9 @@ const roomAt = (A, [x, y]) => { const W = A.W, i = Math.floor(x) - (A.ox || 0), 
 // the rooms a wall stands between
 function between(A, w) { const L = centerline(w), a = L[0], b = L[L.length - 1], m = L.length > 2 ? L[L.length >> 1] : [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], d = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / d, (b[0] - a[0]) / d], R = [...new Set([1.5, -1.5].map((k) => roomAt(A, [m[0] + n[0] * k, m[1] + n[1] * k])).filter(Boolean))]; return R.length > 1 ? `between ${R[0]} and ${R[1]}` : R.length ? `of ${R[0]}` : ''; }
 
-// was, is: { s: the state, A: its analysis }. outline(id, A, s): what a thing covers on the plan
-export function changesOf(was, is, outline) {
+// was, is: { s: the state, A: its analysis }. outline(id, A, s): what a thing covers on the plan. here: `is` is one version and `was` another, and the words say so
+export function changesOf(was, is, outline, here = false) {
+  const at_ = here ? ' in this version' : '';
   const L = [], all = partsOf(was.s, is.s), walls = all.filter((q) => q.k === 'walls' && q.p && q.q), ends = (w) => [[w.x1, w.y1], [w.x2, w.y2]];
   const shift = (q) => { const a = ends(q.p), b = ends(q.q), d = a.map((p, i) => [b[i][0] - p[0], b[i][1] - p[1]]); return near(d[0], d[1]) && !near(d[0], [0, 0]) ? d[0] : null; }, went = walls.filter(shift);
   // a wall that only got longer or shorter because the wall it meets was moved goes with that one
@@ -39,7 +40,7 @@ export function changesOf(was, is, outline) {
     L.push(it);
   }
   // what is gone first, then what is new, what moved, the rest; in each from the top of the plan down
-  const order = { gone: 0, new: 1, moved: 2, other: 3 }; L.sort((a, b) => order[a.how] - order[b.how] || a.at[1] - b.at[1] || a.at[0] - b.at[0]); L.forEach((it, i) => { it.n = i + 1; it.say = `${{ new: 'New: ', gone: 'Gone: ', moved: '', other: '' }[it.how]}${it.how === 'new' || it.how === 'gone' ? it.name.toLowerCase() : it.name}${it.place ? ` ${it.place}` : ''}${it.words.length ? `${it.how === 'moved' || it.how === 'other' ? ':' : ','} ${it.words.join(', ')}` : ''}`; });
+  const order = { gone: 0, new: 1, moved: 2, other: 3 }; L.sort((a, b) => order[a.how] - order[b.how] || a.at[1] - b.at[1] || a.at[0] - b.at[0]); L.forEach((it, i) => { it.n = i + 1; it.say = `${{ new: `New${at_}: `, gone: `Gone${at_}: `, moved: '', other: '' }[it.how]}${it.how === 'new' || it.how === 'gone' ? it.name.toLowerCase() : it.name}${it.place ? ` ${it.place}` : ''}${it.words.length ? `${it.how === 'moved' || it.how === 'other' ? ':' : ','} ${it.words.join(', ')}` : ''}`; });
   return L;
 }
 // a wall as the strip it covers, straight or bent
@@ -79,7 +80,7 @@ export function layout(B, wide = 1000) { const w = B[2] - B[0], h = B[3] - B[1],
 // the lines of a text that fit a width
 export function wrap(g, t, w) { const out = []; let l = ''; for (const q of `${t}`.split(' ')) { const n = l ? `${l} ${q}` : q; if (l && g.measureText(n).width > w) { out.push(l); l = q; } else l = n; } return l ? [...out, l] : out; }
 // levels: [{ name, L, rooms, box, was, is }]; plan(canvas, view, one, size): draws one plan. One picture that says everything by itself: whoever gets it needs nothing else
-export function picture({ title, when, levels, plan, face }) {
+export function picture({ title, when, levels, plan, face, names = ['BEFORE', 'AFTER'] }) {
   const W = 1000, M = 28, k = 2, tall = 40, cv = document.createElement('canvas'), g = cv.getContext('2d'), F = (w, s) => `${w} ${s}px ${face}`, blocks = levels.map((l) => { const y = layout(l.box, W - 2 * M); g.font = F(400, 16); const rows = [...l.L.map((it) => ({ it, t: wrap(g, it.say, W - 2 * M - 40) })), ...l.rooms.map((t) => ({ t: wrap(g, t, W - 2 * M - 40) }))], lh = rows.reduce((s, r) => s + r.t.length * 21 + 9, 0); return { l, y, rows, h: 34 + (y.over ? 2 * (y.H + 30) : y.H + 30) + 14 + lh + 20 }; });
   const H = Math.ceil(M + tall + blocks.reduce((s, b) => s + b.h, 0) + 26); cv.width = W * k; cv.height = H * k; g.scale(k, k); g.fillStyle = '#ffffff'; g.fillRect(0, 0, W, H); g.fillStyle = '#111211'; g.textBaseline = 'alphabetic'; g.font = F(700, 22); g.fillText(`What changed · ${title}`, M, M + 18); g.font = F(400, 13); g.fillStyle = '#6b6b68'; g.textAlign = 'right'; g.fillText(when, W - M, M + 17); g.textAlign = 'left';
   let y = M + tall;
@@ -88,7 +89,7 @@ export function picture({ title, when, levels, plan, face }) {
     for (const now of [false, true]) {
       const x = b.y.over || !now ? M : M + b.y.W + 24, top = b.y.over && now ? y + b.y.H + 30 : y, page = document.createElement('canvas'); Object.defineProperty(page, 'clientWidth', { value: b.y.W }); Object.defineProperty(page, 'clientHeight', { value: b.y.H });
       const v = { scale: b.y.S, ox: (b.y.W - (b.l.box[2] - b.l.box[0]) * b.y.S) / 2 - b.l.box[0] * b.y.S, oy: -b.l.box[1] * b.y.S }; plan(page, v, now ? b.l.is : b.l.was, k); g.drawImage(page, x, top + 20, b.y.W, b.y.H); g.save(); g.beginPath(); g.rect(x, top + 20, b.y.W, b.y.H); g.clip(); mark(g, b.l.L, (q) => x + v.ox + q * b.y.S, (q) => top + 20 + v.oy + q * b.y.S, { now, face }); g.restore();
-      g.strokeStyle = '#d9d8d3'; g.lineWidth = 1; g.strokeRect(x + 0.5, top + 20.5, b.y.W - 1, b.y.H - 1); g.fillStyle = '#6b6b68'; g.font = F(600, 12); g.fillText(now ? 'AFTER' : 'BEFORE', x, top + 13);
+      g.strokeStyle = '#d9d8d3'; g.lineWidth = 1; g.strokeRect(x + 0.5, top + 20.5, b.y.W - 1, b.y.H - 1); g.fillStyle = '#6b6b68'; g.font = F(600, 12); g.fillText(names[+now], x, top + 13);
     }
     y += (b.y.over ? 2 * (b.y.H + 30) : b.y.H + 30) + 14;
     for (const r of b.rows) { if (r.it) { g.beginPath(); g.arc(M + 11, y + 10, 11, 0, 7); g.fillStyle = INK[r.it.how]; g.fill(); g.fillStyle = '#fff'; g.font = F(700, 12); g.textAlign = 'center'; g.fillText(`${r.it.n}`, M + 11, y + 14.500); g.textAlign = 'left'; } g.fillStyle = r.it ? '#111211' : '#4c4c49'; g.font = F(400, 16); r.t.forEach((t, i) => g.fillText(t, M + 34, y + 15 + i * 21)); y += r.t.length * 21 + 9; }
