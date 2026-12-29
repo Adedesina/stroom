@@ -981,10 +981,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // everything that is drawn seen square on from one side, nothing cut away: where a corner is pulled straight up. look as in section; null: back to where the camera was. It only slides and zooms until then
     square(look) {
       endShot(); if (inside.on) this.stand(false); if (sec.at) this.section(null); const unlock = () => { controls.enableRotate = true; sq = null; };
-      if (!look || !extent || !framed) { if (sq && kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); eyeY = sq.eyeY; kept = null; lockIso(iso); } unlock(); bump(); return null; }
+      if (!look || !extent || !framed) { if (sq && kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); eyeY = sq.eyeY; kept = null; lockIso(iso); } unlock(); controls.update(); camera.updateMatrixWorld(); bump(); return null; }      // where things are seen is asked for at once, before the next picture
       const { x0, x1, z0, z1, top } = extent, n = LOOK[look] || LOOK.up, wide = n[0] ? z1 - z0 : x1 - x0; if (!sq) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; } sq = { look, eyeY: sq?.eyeY ?? eyeY }; lockIso(false); aim = null; controls.enableDamping = false; controls.enableRotate = false;
       const d = camera.position.distanceTo(controls.target); eyeY = top / 2 - top * 0.15; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
-      camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.6) / Math.max(wide, 1), ((camera.top - camera.bottom) * 0.4) / Math.max(top, 1)); camera.updateProjectionMatrix(); controls.update(); setWidths(); bump(); return look;
+      camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.6) / Math.max(wide, 1), ((camera.top - camera.bottom) * 0.4) / Math.max(top, 1)); camera.updateProjectionMatrix(); controls.update(); camera.updateMatrixWorld(); setWidths(); bump(); return look;
     },
     squared: () => sq?.look || null,
     // the building cut through from top to bottom, seen square on. o: { look: 'up' | 'right' | 'down' | 'left' as on the plan, at: where, in feet of the plan }; null: as it was. Moving the cut leaves the eye where it is

@@ -208,7 +208,9 @@ let clicks = 1; if (typeof window !== 'undefined') window.addEventListener('mous
 const NEAR = 10, WORD = (v, flat) => (v == null ? (flat ? 'Level' : 'Upright') : `${say(v)}`);
 export class RoofTool extends ShapeTool {
   constructor(S, tell) { super(S, tell); this.next.roof = { pitch: 6, over: 12, thick: 8 }; this.ends = 'slope'; this.offer = null; this.part = 0; this.mark = null; }
-  off() { super.off(); this.offer = null; this.part = 0; this.mark = null; this.at_ = null; this.cue = null; }
+  // put away with a pitch typed and not kept: the next roof has the pitch it had before, as with Esc
+  unpitch() { if (this.offer && this.typed) { this.next.roof.pitch = this.pitch0; this.typed = ''; this.number(''); } }
+  off() { this.unpitch(); super.off(); this.offer = null; this.part = 0; this.mark = null; this.at_ = null; this.cue = null; }
   // the roof in hand, while the Roof tray is open and nothing is being drawn
   get roof() { const sh = this.roofing && !this.offer && !this.drawing() && this.sh; return sh && sh.slope ? sh : null; }
   get form() { const sh = this.roof && this.now; return sh?.slope ? formOf(sh) : null; }
@@ -257,13 +259,13 @@ export class RoofTool extends ShapeTool {
     if (!level(O.F)) return null; if (W) return this.roofOn(W.ring, z, W.ids, W.by, W.holes); const Q = flat(O.profile).map((p) => spot(O.F, p).slice(0, 2)), P = clearOf(this.S.state, bends({ profile: O.profile }) ? Q : toFace(Q, this.S.roofRings().filter((r) => lies(Q, r.ring)).map((r) => r.ring))), A = bends({ profile: O.profile }) ? { P, by: {} } : against(P, [...this.S.roofRings().map((r) => r.ring).filter((r) => !lies(P, r)), ...(this.S.state[ABOVE] || []).map((r) => r.map(([x, y]) => [x * 6, y * 6]))]); return { ...this.roofOn(A.P, z, null, Object.keys(A.by).length < A.P.length && Object.keys(A.by).length ? A.by : null), ...(bends({ profile: O.profile }) ? { profile: O.profile, at: { o: [O.F.o[0], O.F.o[1], z], u: [...O.F.u], v: [...O.F.v] } } : {}) };
   }
   settle(h) { return this.offer ? this.accept() : super.settle(h); }
-  take(k) { if (!this.roofing) return super.take(k); const on = this.draw === k; this.offer = null; this.side = this.mark = null; super.take(k); this.make = 'slope'; if (on) this.S.drop3(); this.sync(); }
+  take(k) { if (!this.roofing) return super.take(k); const on = this.draw === k; this.unpitch(); this.offer = null; this.side = this.mark = null; super.take(k); this.make = 'slope'; if (on) this.S.drop3(); this.sync(); }
   begin(roof = false) {
     this.roofing = !!roof; if (!roof) { this.offer = null; if (this.make0) this.make = this.make0; this.make0 = null; return super.begin(); } this.make0 ??= this.make; this.open = true; this.part = 0; this.mark = null; if (isRoof(this.sh)) { this.make = 'slope'; return this.sync(); }
     this.make = 'slope'; if (this.S.ids().length) this.S.select([]); const id = this.first(); if (this.bare().length || (!id && this.S.now?.[ABOVE]?.length)) return void this.overWalls(); if (id) this.S.select([id]); this.sync();
   }
-  leave() { const was = this.offer; super.leave(); this.offer = null; this.roofing = false; if (was) this.S.drop3(); }
-  drop() { this.offer = null; const r = super.drop(); if (this.roofing) { this.make = 'slope'; this.sync(); } return r; }
+  leave() { this.unpitch(); const was = this.offer; super.leave(); this.offer = null; this.roofing = false; if (was) this.S.drop3(); }
+  drop() { this.unpitch(); this.offer = null; const r = super.drop(); if (this.roofing) { this.make = 'slope'; this.sync(); } return r; }
   born(shape) { const r = super.born(shape); if (r && this.roofing) this.make = 'slope'; return r; }
 
   // ---------- which side ----------
@@ -507,7 +509,7 @@ export class RoofTool extends ShapeTool {
     // a number is asked for: a letter is no number, and it is no other tool either
     if (this.roofing && this.held && !this.typed && /^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { this.S.toast('Type a number, or press Esc first'); return true; }
     const mod = e.metaKey || e.ctrlKey; if (this.roofing && mod && e.key.toLowerCase() === 'z' && !this.typed && !this.drag) { if (this.held) { this.held = null; this.number(''); } this.mark = null; if (this.offer) return e.shiftKey ? false : this.back(); if (!this.drawing()) return false; }
-    if (this.roofing && this.offer && !mod && !e.altKey && !e.target?.closest?.('.tac .kn, .ctx')) { const c = e.key; if (c === 'Backspace' && this.typed) return this.typePitch('\b'); if (c.length === 1 && (/[0-9.\-−]/.test(c) || (this.typed && /[0-9./:° a-z]/i.test(c)))) return this.typePitch(c); }
+    if (this.roofing && this.offer && !mod && !e.altKey && !e.target?.closest?.('.tac .kn, .ctx')) { const c = e.key; if (c === 'Backspace' && this.typed) return this.typePitch('\b'); if (c.length === 1 && (/[0-9.\-−]/.test(c) || (this.typed && /[/:° degrsino]/i.test(c)))) return this.typePitch(c); }
     if (this.roofing && this.offer && e.key === 'Enter' && !mod) return this.accept(); return super.key(e);
   }
 

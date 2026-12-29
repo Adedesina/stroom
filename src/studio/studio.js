@@ -164,7 +164,7 @@ export class Studio {
   take(box) { const q = (s) => box.querySelector(s); this.parts = [q('#evP'), q('#evS'), q('.ev-up'), q('#evO'), q('#evIn')]; this.store.append(this.hold = h('div', { hidden: true }, ...this.parts.slice(0, 4))); }
   // ---- views ----
   go(m, target) {
-    const S = this.api, now = this.mode; this.shutMenu(); this.shutFind(); if (m === 'elev' && now !== 'elev' && !target && this.faces()) return; if (m === 'axon' && this.squared) { S.v3d.square(null); return this.sync(); } if (m === now) { if (m === 'axon' && this.slim) { if (this.trayK === 'view') this.shutTray(); else this.open('view'); this.sync(); } return m === 'elev' ? S.elev.close() : undefined; } if (S.placing) S.disarm(); this.shutShelf();
+    const S = this.api, now = this.mode; this.shutMenu(); this.shutFind(); if (m === 'elev' && now !== 'elev' && !target && this.faces()) return; if (m === 'axon' && this.squared) { S.v3d.square(null); S.shapes.sync(); return this.sync(); } if (m === now) { if (m === 'axon' && this.slim) { if (this.trayK === 'view') this.shutTray(); else this.open('view'); this.sync(); } return m === 'elev' ? S.elev.close() : undefined; } if (S.placing) S.disarm(); this.shutShelf();
     if (now === 'elev') S.elev.close(); const keep = SOLID.has(this.trayK) || this.trayK === 'changes';      // a shape goes on being drawn from the plan into 3D and back
     if (m === 'axon') { if (!keep) this.shutTray(true); S.toggle3D(); if (S.v3d) S.v3d.onframe = (cv) => this.frame(cv); if (S.ui.in3d && !keep && !this.slim) this.open('view'); }
     if (m === 'plan' && S.ui.in3d) { if (!keep) this.shutTray(true); S.toggle3D(); } if (m === 'elev') { if (S.ui.in3d) S.toggle3D(); const id = target || S.facing(); if (!id) { this.sync(); return this.say('Draw a solid wall first, then look at it square on'); } S.showElevation(id); }
@@ -173,7 +173,7 @@ export class Studio {
   // The elevation of a solid, or of a drawing without walls: all of it square on, in 3D, where its corners can be pulled. Asked for again it shows the next side
   faces() {
     const S = this.api, sh = S.state.shapes?.[S.ids()[0]] || (SOLID.has(this.trayK) && S.state.shapes?.[S.shapes.id]), any = Object.values(S.state.shapes || {}).some((q) => !q.hide && !q.cut); if (!this.squared && !(sh || (any && !S.facing()))) return false; if (this.mode !== 'axon') this.go('axon'); if (!S.v3d) return false;
-    const k = ['up', 'left', 'down', 'right'], i = k.indexOf(this.squared), look = k[(i + 1) % 4]; S.v3d.square(look); this.say(`${{ up: 'The front', left: 'The right side', down: 'The back', right: 'The left side' }[look]}, square on. ${i < 0 ? 'Press the same button again for the next side, 3D to go back' : ''}`); this.held(); this.sync(); this.glass.changed(); return true;
+    const k = ['up', 'left', 'down', 'right'], i = k.indexOf(this.squared), look = k[(i + 1) % 4]; S.v3d.square(look); S.shapes.sync(); this.say(`${{ up: 'The front', left: 'The right side', down: 'The back', right: 'The left side' }[look]}, square on. ${i < 0 ? 'Press the same button again for the next side, 3D to go back' : ''}`); this.held(); this.sync(); this.glass.changed(); return true;
   }
   // ---- trays ----
   use(k, keep = false) {

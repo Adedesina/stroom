@@ -1,8 +1,8 @@
 # Changelog
 
 ## 29 Dec 2026 · pull one corner and the form bends
-- **A room in one go.** Wall, then Room: click a corner, type 40 x 30 and press Enter. Or click the corner across, or drag. Four real walls, always square, one undo. With Along the outside chosen, the size is the outside of the house. Drawn against a room that is there, it shares that wall. The next click starts a wall that divides it.
-- **A typed wall comes out level.** Point within 5 degrees of level or straight up, type a length, and the wall is exactly level or upright. Hold Alt to keep the slant.
+- **A room in one go.** Wall, then Room: click a corner, type 40 x 30 and press Enter. 12 x 8 m is metres both ways. Or click the corner across, or drag. Four real walls, always square, one undo. With Along the outside chosen, the size is the outside of the house. Drawn against a room that is there, it shares that wall. The next click starts a wall that divides it.
+- **A typed wall comes out level.** Point within 5 degrees of level or straight up, type a length, and the wall is exactly level or upright. Point with Alt held to keep the slant. A click with a number typed takes the number, as Enter does.
 - **Type how far a door goes.** Drag a door or a window along its wall, type 2' and let go: it has moved 2 ft, to the hair. If there is no room for that, Stroom says so and leaves it. A click in a size on a card now takes the whole old number, so what you type stands in its place.
 - **The arrow raises, the square slides.** Over each corner of a box in 3D stands an arrow, large enough for a finger. The white square under it moves the corner across the plan, and the line below the tools says which is which.
 - **No more hidden windows.** The row of window and door types shows an arrow where it goes on past the edge. The type you chose is marked, and the panel names what the next click will put in the wall.

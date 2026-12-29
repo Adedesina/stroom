@@ -1641,7 +1641,7 @@ cv.addEventListener('pointerdown', (e) => {
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   // what one click puts down goes down where a finger is lifted; until then it slides, and a second finger calls it off (finger.js)
   const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
-  if (e.button === 2 && chain) { endChain(); return; }
+  if (e.button === 2 && chain) { endChain(); return; } if (e.button === 2 && ui.room) { cancelDrag(); if (ui.room) roomDrop(); return; }
   // Control on a Mac makes a press a right click: over a door or a window it is still a press on it, to pull a copy off
   const twin = !spaceDown && e.button !== 1 && (e.ctrlKey || e.metaKey) && ui.tool === 'select' && !placing && !framing() && !shaping() && ['door', 'window'].includes((ui.setIn ? underIn(p) : pickAll(p))[0]?.kind);
   if (e.button === 1 || (e.button === 2 && !twin) || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
@@ -2007,6 +2007,9 @@ function chainCommit(op, snapKind) {
 cv.addEventListener('pointerup', (e) => {
   if (e.pointerType === 'touch') { touches.delete(e.pointerId); if (pinch) { if (touches.size < 2) { pinch = null; setState('idle'); } return; } }
   if (ui.numeric != null && drag?.mode === 'opening' && numericTarget()) { applyNumeric(); if (!drag) return; }      // let go with a number typed: the number is what is meant
+  if (ui.numeric != null && ['room', 'chainClick', 'wallDraw'].includes(drag?.mode)) {      // so it is with a wall or a room: a click or letting go keeps what was typed, not where the hand happens to be
+    if (drag.mode === 'chainClick') { drag = null; if (chain) chainPreview(e); } else if (drag.mode === 'room') roomHover(toCell(e)); if (numericTarget()) applyNumeric(e.shiftKey); if (drag) { drag = null; preview = null; } if (!chain && !ui.room) setState('idle'); studio?.sync(); paint(); return;
+  }
   const d = drag; drag = null; if (!d) return; if (d.mode === 'put') { d.f(toCell(e), e); return; }
   const del = ui.deleting; ui.deleting = false;
   setState(chain ? 'chain' : 'idle');
@@ -2264,10 +2267,10 @@ function meetEnd(a, b) {
   toast(`Joined to the wall end: ${Math.abs(off).toFixed(2)} in ${off > 0 ? 'longer' : 'shorter'} than typed`);
   return [a[0] + d[0] * t, a[1] + d[1] * t];
 }
-// The way a typed wall goes. Pointed within 5 degrees of level or plumb it is meant to be just that, and a hand is seldom exact; unless Alt or Shift is held, or the snap has given it a direction or a point of its own
+// The way a typed wall goes. Pointed within 5 degrees of level or plumb it is meant to be just that, and a hand is seldom exact; unless it was pointed with Alt or Shift held (a Mac types other signs than numbers with Alt, so one may let go of it first), or the snap has given it a direction or a point of its own
 const POINTS = new Set(['end', 'mid', 'cross', 'center', 'ref', 'corner', 'gcross', 'perp']);
 function squarely(from, to) {
-  if (altDown || lockDir || !ui.snap || ui.snap.d || POINTS.has(ui.snap.kind) || ui.cs?.free) return to;
+  if (altDown || lastMove?.altKey || lockDir || !ui.snap || ui.snap.d || POINTS.has(ui.snap.kind) || ui.cs?.free) return to;
   const u = ui.cs?.u || [1, 0], v = ui.cs?.v || [0, 1], d = [to[0] - from[0], to[1] - from[1]], a = d[0] * u[0] + d[1] * u[1], b = d[0] * v[0] + d[1] * v[1], K = Math.tan((5 * Math.PI) / 180);
   if (Math.abs(b) <= Math.abs(a) * K) return [from[0] + u[0] * a, from[1] + u[1] * a]; if (Math.abs(a) <= Math.abs(b) * K) return [from[0] + v[0] * b, from[1] + v[1] * b]; return to;
 }
@@ -2356,12 +2359,12 @@ window.addEventListener('keydown', (e) => {
   if (mod && k === 'g') { e.preventDefault(); e.shiftKey ? ungroupSel() : groupSel(); return; }
   if (mod) return;
   // a number being typed
-  const nt = numericTarget();
-  if (ui.numeric != null || (nt && /^[0-9.]$/.test(e.key))) {
+  const nt = numericTarget(), ch = e.altKey && !e.shiftKey && /^(Digit|Numpad)\d$/.test(e.code) ? e.code.slice(-1) : e.key;      // with Alt held a Mac makes ™ of a 2: the key is what is meant
+  if (ui.numeric != null || (nt && /^[0-9.]$/.test(ch))) {
     if (e.key === 'Enter') { e.preventDefault(); applyNumeric(e.shiftKey); return; }
     if (e.key === 'Escape') { ui.numeric = null; if (ui.numPrompt === 'Offset') ui.numPrompt = null; paint(); return; }
     if (e.key === 'Backspace') { e.preventDefault(); ui.numeric = ui.numeric.slice(0, -1); if (!ui.numeric && ui.numPrompt !== 'Offset') ui.numeric = null; paint(); return; }
-    if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
+    if (ch.length === 1 && NUMKEY.test(ch)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + ch; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
   }
   if (e.key === 'Escape') {
     if (ui.room) { cancelDrag(); if (ui.room) roomDrop(); return; }

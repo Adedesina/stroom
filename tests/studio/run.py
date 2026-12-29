@@ -5161,6 +5161,31 @@ def _(a):
     a.reset(); a.tool('stairs'); a.p.mouse.move(*a.at(8, 8), steps=3); a.w(150); one_ = a.ev('__rg.ui.stairTip?.text || ""'); o = {'none above': 'level you add above' in one_}; a.key('Escape'); a.key('Escape'); a.ev('(__rg.studio.api.addLevel(), 0)'); a.w(500); L = lambda: a.ev('__rg.studio.api.project.activeLevel'); up = L(); a.tool('stairs'); low = L(); o['the level below'] = low != up and 'Level 2' in a.ev('document.body.innerText'); a.key('Escape'); a.key('Escape'); o['back up'] = L() == up
     a.tool('stairs'); a.click(8, 8); a.click(37, 8); a.w(300); o['drawn below'] = L() == low and a.n('stairs') == 1; a.shot('QK09'); a.ev('i => (__rg.studio.api.switchLevel(i), 0)', up); a.w(300); a.tool('stairs'); o['one is there: it stays up'] = L() == up; return res(o)
 
+@test('QK13', 'A solid seen square on: no arrows are left over its corners and the hint does not name them; back in 3D they stand there again, before the hand moves')
+def _(a):
+    make(a); box(a, '6', (0, 0), (30, 22)); in3(a); a.p.click('#sElev'); a.w(500); K = lambda: a.ev("__rg.studio.api.shapes.handles().filter(h => h.from).length"); up = lambda: a.ev("(() => { let n = 0; const v = __rg.v3d, S = __rg.studio.api.shapes, was = v.draft; v.draft = (P, o) => { n = (o?.ups || []).length; return was.call(v, P, o); }; S.show(); v.draft = was; return n; })()"); a.shot('QK13-side'); o = {'the hint fits what is there': K() == 0 and 'arrow over' not in tray(a) and 'white square' not in tray(a) and 'up or down' in tray(a)}
+    a.p.click('#s3d'); a.w(500); a.shot('QK13'); o['back, and told so'] = K() == 4 and up() == 4 and 'arrow over' in tray(a); return res(o)
+
+@test('QK10', 'A number typed and then a click, or letting go, is what counts, for a wall and a room; metres said once hold for both sides; a right click drops the room')
+def _(a):
+    def new(k): a.reset(ops=None); a.tool('wall'); a.tile(k)
+    def far(): L = lines(a); X = [q for l in L for q in l[::2]]; Y = [q for l in L for q in l[1::2]]; return len(L), round((max(X) - min(X)) * 6, 2), round((max(Y) - min(Y)) * 6, 2)
+    new('Room'); a.p.mouse.click(300, 150); a.p.mouse.move(500, 243, steps=5); a.p.keyboard.type('20 x 10'); a.p.mouse.click(520, 250); a.w(300); o = {'a room, clicked': far() == (4, 240, 120)}
+    new('Room'); a.p.mouse.move(300, 150); a.p.mouse.down(); a.p.mouse.move(500, 243, steps=5); a.p.keyboard.type('20 x 10'); a.p.mouse.up(); a.w(300); o['a room, let go'] = far() == (4, 240, 120)
+    new('Room'); a.p.mouse.click(300, 150); a.p.mouse.move(400, 243, steps=5); a.p.keyboard.type('6 x 4m'); a.key('Enter'); a.w(300); o['metres both ways'] = far() == (4, 236.22, 157.48)
+    new('Room'); a.p.mouse.click(300, 150); a.p.mouse.move(500, 243, steps=5); a.p.mouse.click(500, 243, button='right'); o['a right click drops it'] = not a.ev('!!__rg.ui.room') and a.n('walls') == 0
+    new('Straight'); a.p.mouse.click(300, 150); a.p.mouse.move(500, 156, steps=5); a.p.keyboard.type('20'); a.p.mouse.click(505, 156); a.w(300); o['a wall, clicked'] = far() == (1, 240, 0) and a.ev('__rg.ui.numeric == null && !!__rg.studio.api.chain'); a.key('Escape')
+    new('Straight'); a.p.mouse.move(300, 150); a.p.mouse.down(); a.p.mouse.move(500, 156, steps=5); a.p.keyboard.type('20'); a.p.mouse.up(); a.w(300); o['a wall, let go'] = far() == (1, 240, 0)
+    new('Straight'); a.p.mouse.click(300, 150); a.p.mouse.move(500, 156, steps=5); a.p.keyboard.type('20abc'); a.p.mouse.click(505, 156); a.w(200); o['one that cannot be read draws nothing'] = a.n('walls') == 0 and 'Type a length' in a.ev('document.body.innerText'); return res(o)
+
+@test('QK11', 'Pointed with Alt held a typed wall keeps its slant, also where Alt makes other signs of the numbers, and when Alt is let go before typing')
+def _(a):
+    a.reset(ops=None); a.tool('wall'); a.p.mouse.click(300, 150); a.p.keyboard.down('Alt'); a.p.mouse.move(600, 163, steps=5); a.ev("[['™', 'Digit2'], ['º', 'Digit0']].forEach(([key, code]) => document.body.dispatchEvent(new KeyboardEvent('keydown', { key, code, altKey: true, bubbles: true, cancelable: true })))"); o = {'the number is read': a.ev('__rg.ui.numeric') == '20'}; a.p.keyboard.up('Alt'); a.key('Enter'); w = lines(a); o['the slant stays'] = len(w) == 1 and w[0][1] != w[0][3] and round(math.dist(w[0][:2], w[0][2:]), 3) == 40; return res(o)
+
+@test('QK12', 'A pitch typed for a roof on offer and not kept is not the pitch of the next one; a letter no pitch has is no part of it')
+def _(a):
+    a.reset(); P = lambda: a.ev('__rg.studio.api.shapes.next.roof.pitch'); a.tool('roof'); a.w(200); was = P(); a.p.keyboard.type('9'); a.w(100); a.tool('wall'); o = {'the old one': was != 9 and P() == was and a.n('shapes') == 0}; a.key('Escape'); a.tool('roof'); a.w(200); a.p.keyboard.type('34 deg'); o['degrees'] = abs(P() - 8.0941) < .001; a.key('Escape'); a.p.keyboard.type('9'); a.key('v'); o['V puts it away'] = P() == was and not a.ev('!!__rg.studio.api.shapes.offer') and a.n('shapes') == 0; return res(o)
+
 # ---------- what to order ----------
 @test('TK01', 'Materials: the drywall of a room, by hand: 302.25 sq ft of ceiling and 630 of wall are 33 sheets of 4 by 8; a door drawn while the sheet is open comes off; a typed price, the size and the crew count at once and are kept; nothing in the drawing changes')
 def _(a):
