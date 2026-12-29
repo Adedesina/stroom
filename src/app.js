@@ -320,6 +320,7 @@ function levelState(id) {
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
   s.overH = project.compartments[project.levelOrder?.[at + 1]] ? over.slab || lv.slabDefault() : 0;      // what a wall that runs past the floor goes on up by (walls.js, pastBy)
   s.ups = upsOf(at);
+  { const k = stack ? stack.levels.findIndex((l) => l.id === id) : -1; s[ABOVE] = (k >= 0 && stack.levels[k + 1]?.fp) || null; }      // the floor over it, as it was solved last: a bent roof and the walls under it end there (carve.js)
   s[HOUSE] = { get levels() { const L = lv.levelList(project), me = L.find((q) => q.id === id)?.elev || 0; return L.filter((q) => q.id !== id).map((q) => ({ st: q.id === project.activeLevel ? state : levelState(q.id), dz: q.elev - me })); } };
   return s;
 }
@@ -357,7 +358,7 @@ function decked(levels, k = -1, geo = null) { const G = (i) => (i === k ? geo : 
 // after the active level is analysed: its own footprint, and the slabs (they depend on it)
 function finishStack() {
   if (!stack) return;
-  const me = stack.levels[stack.cur]; me.geo = A.geo; me.own = lv.footprint(A.geo); decked(stack.levels); stack.levels.forEach((l, i) => { if (l !== me) levelState(l.id)[ABOVE] = stack.levels[i + 1]?.fp || null; }); me.cover = coverOf(state, A.geo, me.own); me.opens = opensOf(state, A.geo);
+  const me = stack.levels[stack.cur]; me.geo = A.geo; me.own = lv.footprint(A.geo); decked(stack.levels); me.cover = coverOf(state, A.geo, me.own); me.opens = opensOf(state, A.geo);
   me.stairPlans = (A.stairs || []).filter((p) => !p.lift);
   const sl = lv.slabsOf(stack.levels.map((l) => l.fp), wellsOf(stack.levels), stack.levels.map((l) => l.cover)); stack.slabs = sl.slabs; stack.roof = sl.roof; if (stack.levels.length === 1 && stack.roof.length) { const g = gardenWells(state); if (g.length) stack.roof = difference(stack.roof, g); }
   // a shaft that needs more height than the top storey has goes up through the roof
@@ -482,8 +483,8 @@ function twinNote(l) {
 // one step in the open level's history, so undo takes back this and not the drawing edit before it
 // Deleting a level is a step on the level you land on, holding the whole level: undo puts it back, redo deletes it again
 function dropLevel(l) {
-  const back = lv.levelBack(project, l.id); if (!lv.removeLevel(project, l.id)) return; lvCache.clear(); ui.selSet.clear();
-  commit({ t: 'dropLevel', id: l.id, back, label: `Deleted ${l.name}` }); renderLevels(); toast(`${l.name} deleted. Undo brings it back`);
+  const on = levelState(l.id), roof = Object.values(on.shapes || {}).some((sh) => !sh.cut && sh.as === 'roof') || Object.keys(on.roofs || {}).length > 0, back = lv.levelBack(project, l.id); if (!lv.removeLevel(project, l.id)) return; lvCache.clear(); ui.selSet.clear();
+  commit({ t: 'dropLevel', id: l.id, back, label: `Deleted ${l.name}` }); renderLevels(); toast(`${l.name} deleted${roof ? ', with the roof on it. Undo brings both back' : '. Undo brings it back'}`);
 }
 // The walls of a level get higher or lower with it: the roofs that rest on them go along
 const restsOn = (sh) => sh.slope?.on || (bentRoof(sh) && sh.bend?.on) || null;
@@ -2441,7 +2442,10 @@ function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring)
 function doUndo() {
   if (ui.lotOn && lastSite(0)) { siteC.siteUndo(project); recompute(); return; }      // with the lot picked, what is undone is its last setback
   if (asking) { leaveIt(); return; } const by = lv.bornBy(project, project.activeLevel); if (by) project.activeLevel = by.from;      // nothing was drawn on this level yet: what there is to undo is the level
-  const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set');
+  const op = tipOf();
+  // the roof went up with that level, and the level was drawn on since, so it would stay: taken back here, the house would have the roof twice
+  if (op?.t === 'addLevels' && op.ops) { const on = op.ids.find((id) => project.compartments[id] && !lv.untouched(project, op, id)); if (on) { const n = project.compartments[on].levelName; toast(`The roof went up to ${n}, and ${n} was changed since. Undo that first, on ${n}`); return; } }
+  hist.undo(L()); settle(op, 'was', 'set');
 }
 function doRedo() {
   if (ui.lotOn && lastSite(1)) { siteC.siteRedo(project); recompute(); return; }
