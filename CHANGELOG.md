@@ -1,6 +1,6 @@
 # Changelog
 
-## Not released yet · your wall pieces go with the drawing
+## 29 Dec 2026 · your wall pieces go with the drawing
 - **A piece you save from a wall is kept in the drawing itself.** Save the drawing to a file, open it on another computer or on your phone, and your pieces are there, ready to tap onto a wall.
 - Your pieces show as soon as you face a wall, on a phone as well. You no longer have to choose Solid first.
 - They are still in this browser too, for every other drawing you make here. Put one of those on a wall and it is kept with that drawing from then on.
