@@ -29,7 +29,6 @@ const LINES = `
             else if (uWay > 8.5) { float a = fwidth(up), f = fract(up), q = al / 0.2222, b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.03, 0.03 + a * 1.2, f)) * (1.0 - smoothstep(0.25, 0.8, a)), (1.0 - smoothstep(0.06, 0.06 + b * 1.2, e)) * (1.0 - smoothstep(0.3, 0.9, b))) * 0.3; }
             else { float a = fwidth(up), f = fract(up), q = al / 0.6667 + 0.5 * mod(floor(up), 2.0), b = fwidth(q), e = fract(q); joint = max((1.0 - smoothstep(0.08, 0.08 + a * 1.2, f)), (1.0 - smoothstep(0.03, 0.03 + b * 1.2, e))) * -0.22 * (1.0 - smoothstep(0.25, 0.8, a)); } }`;
 import { shapesOf, wallPrisms, DOOR_H, SILL, HEAD, CUT } from './prisms.js';
-import { doorPieces } from './doors.js';
 import { furnArt } from './render.js';
 import { isGrown, treeOf } from './trees.js';
 import { treeMeshes, bedMeshes } from './treelook.js';
@@ -37,7 +36,7 @@ import { bedPieces } from './planting.js';
 import { liftPiece } from './lift3d.js';
 import { goodOf, goodSolids, colorOf, seeThrough, normalsOf } from './goods.js';
 import { STUFF } from './furn3d.js';
-import { builtSoon, edgesOf, fillOf, fittings } from './built.js';
+import { builtSoon, edgesOf, fillOf, fittings, doorsUnder } from './built.js';
 import { upOf } from './dormer.js';
 import { shapesOf as solidsOf, cutLevel, piecesOf, sheetLess, shellKey, openLeft, slabParts, slabMesh, solidOf, boxOf, seams } from './carve.js';
 import { framed as members, framingOf, sagged } from './framing.js';
@@ -521,7 +520,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       else for (const [x0, y0, z0, x1, y1, z1, k] of wallEdges(LA.geo, prisms)) (wallCls[k === 'top' ? (cutHere ? 'section' : 'silhouette') : k === 'base' ? 'silhouette' : k] || wallCls.crease).push(x0 * FT, y0 + y, z0 * FT, x1 * FT, y1 + y, z1 * FT);
       const trees = LA.furn.filter((p) => isGrown(p.f)).length, beds = bedPieces(st); if (beds.length) { const L_ = beds.map((p) => ({ q: treeOf(p, st), tint: active && isSel(p.f.bed) ? L.accent : null, id: p.f.bed })); gFurn.add(...faint(bedMeshes(L_, y, { month: st.site?.season ?? null }))); topFt = Math.max(topFt, ...L_.map(({ q }) => y + q.stand / 12 + q.h)); }
       // the doors (doors.js): shut in their frames; open, as on the plan, where the walls are cut. All the pieces of one colour are one mesh
-      const lit = active ? [...LA.geo.walls.values()].flatMap((g) => g.openings).filter((o) => isSel(o.id)).map((o) => o.id) : [], D = keepMade(LEFT, `doors${y},${!!cutHere},${clearIn},${lit}`, () => merged(doorPieces(LEFT, { open: !!cutHere, cut: !!cutHere, clearIn }), y, (q) => `${q.m}|${q.color || ''}|${lit.includes(q.id) ? 1 : ''}`));
+      const lit = active ? [...LA.geo.walls.values()].flatMap((g) => g.openings).filter((o) => isSel(o.id)).map((o) => o.id) : [], D = keepMade(LEFT, `doors${y},${!!cutHere},${clearIn},${lit}|${K?.fit?.key || ''}`, () => merged(doorsUnder(LEFT, { open: !!cutHere, cut: !!cutHere, clearIn }, K), y, (q) => `${q.m}|${q.color || ''}|${lit.includes(q.id) ? 1 : ''}`));
       for (const [k, g] of D.by) { const [m, color, on] = k.split('|'), mesh = new THREE.Mesh(g, m === 'glass' ? glassM : m === 'metal' ? liftM.bold : color ? paint(color, null, !!on) : on ? selM : doorM); mesh.castShadow = m !== 'glass'; mesh.receiveShadow = true; mesh.userData.door = m; gWall.add(mesh); }
       for (let i = 0; i < D.segs.length; i++) doorSegs.push(D.segs[i]);
       // closets and cabinets drawn as one run: all the pieces of one colour are one mesh. They are built in, so they are cut where the walls are: nothing hangs in the air above a cut wall

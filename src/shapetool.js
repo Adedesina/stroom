@@ -65,7 +65,7 @@ export const middles = (P) => { const n = P.pts.length; if (P.smooth) return [];
 export function section(P, F) { const [x0, y0, x1, y1] = boxOf(P), m = (x0 + x1) / 2; return level(F) ? mapped(P, ([x, y]) => [x - m, y1 - y]) : mapped(P, ([x, y]) => [m - x, y - y0]); }
 // Turned about its own left side, hollow by r. Where it was drawn it stays
 export function turnedFrom(P, F, r = 0, angle = 360) { const [x0, y0, , y1] = boxOf(P), up = level(F), o = spot(F, [x0 - r, up ? y1 : y0]); return { make: 'revolve', at: { o: T3(o), u: [...F.u], v: up ? [0, 0, 1] : [...F.v] }, profile: mapped(P, ([x, y]) => [Math.max(0, x - x0 + r), up ? y1 - y : y - y0]), angle }; }
-const BARE = { h: null, edge: null, taper: null, twist: null, slope: null, sections: null, smooth: null, path: null, angle: null };
+const BARE = { h: null, bend: null, edge: null, taper: null, twist: null, slope: null, sections: null, smooth: null, path: null, angle: null };
 // the base outline of any shape, flat on a plane, and how tall it is
 export function baseOf(sh) { const F = frameOf(sh); if (sh.make === 'sweep') { const p = sh.path.pts[0].p; return { F: { ...FLOOR, o: [p[0], p[1], p[2]] }, P: mapped(sh.profile, ([a, b]) => [a, -b]), h: 96 }; } if (sh.make === 'revolve') return { F: level(F) ? F : { o: F.o, u: F.u, v: Math.abs(F.v[2]) > 0.9 ? cross([0, 0, 1], F.u) : F.v }, P: circleOf([0, 0], Math.max(...flat(sh.profile).map((p) => p[0]))), h: 96 }; const d = sh.make === 'loft' ? sh.sections.reduce((m, s) => (Math.abs(s.d) > Math.abs(m) ? s.d : m), 0) : sh.slope ? 96 : sh.h; return { F: { o: F.o, u: F.u, v: F.v }, P: sh.profile, h: d }; }
 // the far end of a pulled shape as an outline of its own
