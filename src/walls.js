@@ -93,12 +93,25 @@ const toPaths = (rings) => { const ps = new Paths64(); for (const r of rings) if
 const fromPaths = (ps) => [...ps].map((p) => [...p].map((q) => [q.x / SCALE, q.y / SCALE])).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map((r) => tidyRing(r));
 // what is inside by the nonzero rule, whichever way each ring runs. Manifold fills only what runs anticlockwise, whatever rule it is given, so it is asked both ways round
 const even = (rings) => rings.filter((r) => r.length > 2).map((r) => r.map(([x, y]) => [Math.round(x * SCALE) / SCALE, Math.round(y * SCALE) / SCALE]));
-function filled(rings) { const R = even(rings), a = new M.CrossSection(R, 'Positive'), b = new M.CrossSection(R.map((r) => [...r].reverse()), 'Positive'); try { return b.isEmpty() ? a : a.add(b); } finally { if (!b.isEmpty()) a.delete(); b.delete(); } }
+// a ring that runs anticlockwise and never crosses itself has no part that runs the other way round: then one way of asking is enough. Longer rings are asked both ways, which is always right
+const once = new WeakMap(), side = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+function plain(r) {
+  let v = once.get(r); if (v != null) return v; const n = r.length; v = n <= 80 && ringArea(r) > 0;
+  for (let i = 0; v && i < n; i++) for (let j = i + 2; j < n; j++) { if (!i && j === n - 1) continue; const a = r[i], b = r[i + 1], c = r[j], d = r[(j + 1) % n]; if (Math.max(a[0], b[0]) < Math.min(c[0], d[0]) || Math.max(c[0], d[0]) < Math.min(a[0], b[0]) || Math.max(a[1], b[1]) < Math.min(c[1], d[1]) || Math.max(c[1], d[1]) < Math.min(a[1], b[1])) continue; if (side(a, b, c) * side(a, b, d) <= 0 && side(c, d, a) * side(c, d, b) <= 0) { v = false; break; } }
+  once.set(r, v); return v;
+}
+function filled(rings) { const R = even(rings), a = new M.CrossSection(R, 'Positive'); if (rings.every((r) => r.length < 3 || plain(r))) return a; const b = new M.CrossSection(R.map((r) => [...r].reverse()), 'Positive'); try { return b.isEmpty() ? a : a.add(b); } finally { if (!b.isEmpty()) a.delete(); b.delete(); } }
+// A side of an outline is known by its number: a roof keeps for each side whether it slopes. So the same outline always begins at the same corner, the one after its topmost (of a flat top the right one), and the
+// outline that reaches lowest comes first. That is how the older port gave them, so roofs drawn before keep their sides
+function inOrder(rings) {
+  const e = 1e-3, top = (r) => r.reduce((m, p, i) => (p[1] < r[m][1] - e || (p[1] < r[m][1] + e && p[0] > r[m][0]) ? i : m), 0), low = (r) => r.reduce((m, p) => Math.max(m, p[1]), -Infinity);
+  return rings.map((r) => { const k = (top(r) + 1) % r.length; return { r: k ? [...r.slice(k), ...r.slice(0, k)] : r, y: low(r) }; }).sort((a, b) => (Math.abs(a.y - b.y) > e ? b.y - a.y : 0)).map((q) => q.r);
+}
 const HOW = { Union: null, Difference: 'subtract', Intersect: 'intersect' };
 export function solve(how, a, b, old = !M) {
   if (old) return fromPaths(Clipper[how](toPaths(a), toPaths(b), FillRule.NonZero)); if (!a.length) return how === 'Union' && b.length ? solve(how, b, []) : [];
   const A = filled(HOW[how] ? a : [...a, ...b]), B = HOW[how] ? filled(b) : null, C = B ? A[HOW[how]](B) : A;
-  try { return even(C.toPolygons()).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map(tidyRing); } finally { for (const x of new Set([A, B, C])) x?.delete(); }
+  try { return inOrder(even(C.toPolygons()).filter((r) => Math.abs(ringArea(r)) > AREA_EPS).map(tidyRing)); } finally { for (const x of new Set([A, B, C])) x?.delete(); }
 }
 export function ringArea(r) { let a = 0; for (let i = 0; i < r.length; i++) { const p = r[i], q = r[(i + 1) % r.length]; a += p[0] * q[1] - q[0] * p[1]; } return a / 2; }
 export const area = (rings) => rings.reduce((s, r) => s + ringArea(r), 0);     // outers and holes come with opposite signs

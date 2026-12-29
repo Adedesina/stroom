@@ -2,6 +2,7 @@
 
 ## 28 Dec 2026 · curved shells
 - **No more lines or pale strips where two floors meet.** From outside, a wall that runs up two storeys now looks like one wall. Siding covers the edge of the floor on every side, the edge of a terrace in line with a wall wears that wall's finish, and a curved roof made in two pieces shows no line between them. Checked on 200 random houses turned every way.
+- **Roofs keep their sides.** Since the wall outlines got a new engine, a side of a roof could answer for the one next to it: a gable turned up on the wrong side. An outline now always begins at the same corner, as it did before.
 - **The ground goes on under a curved roof.** A driveway, path or planting bed under a hood or a vault used to be cut away as if it were indoors. Now only the strip where the roof stands is taken out.
 - **Stroom tells you when two pieces go through each other.** A panel laid over a wall, or a deck laid into a floor that is already there, leaves lines that cross where everything should be one smooth surface. Each one is now found, measured and named, with the place to look. It is a remark: nothing is moved. Checked on random drawings against plain arithmetic.
 - **The rim of a curved roof goes on to the ground.** Where a shell turns into a straight wall, that wall now runs through to the outside at both ends and wears its own color there, whichever way it was drawn.
