@@ -16,6 +16,8 @@
 - **Prices that are missing are named.** Materials and cost says how many lines have no price, which ones, and that the total leaves them out. One file now holds foundation, framing and drywall together, with the same total and the same note.
 - **The plan as a PDF, true to scale.** Beside Print in the menu, or type pdf, print or scale in Find. Choose the scale and the paper; the outside sizes of the house stand along the bottom and the left side. Print it at 100% and a ruler on it is right.
 - **A section has widths.** Along the bottom, from wall face to wall face on the lowest floor and over all, on the screen and in its PDF.
+- **Throwing away the version you are in works, and nothing is forgotten.** What changed since this morning is still counted right after it.
+- **A low wall in the garden is not the house.** The sizes on the plan PDF and under a section are those of the building.
 - **Searching for a fence in Find works again.** It had stopped on a missing picture.
 
 ## 29 Dec 2026 · a broken drawing says so

@@ -4,6 +4,7 @@ import * as THREE from '../vendor/three.module.js';
 import { insideOf } from './trimwork.js';
 import { fmtIn } from './units.js';
 import { lowWall } from './loads.js';
+import { LOW } from './levels.js';
 import { EARTH } from './cutaway.js';
 import { dimRow, rowTall, joined } from './dimrow.js';
 
@@ -44,10 +45,10 @@ export function roomsOn(A, side, at) {
   return out;
 }
 // The widths along the lowest floor that the plane goes through: the walls it meets there, one after the other, [[a, b]] in feet, and all of the building's walls together, on every level that is drawn.
-// Taken from the walls themselves, so a room that is open at one side has its width too. null: no wall is cut
+// Taken from the walls themselves, so a room that is open at one side has its width too. A low wall in the garden, outside of all the others, is not the building's. null: no wall is cut
 export function widthsOn(levels, side, at) {
-  const c = at / FT, k = side ? 0 : 1, cut = (l) => joined([...(l.A?.geo?.walls.values() || [])].filter((g) => g.w && !lowWall(g.w)).flatMap((g) => { const X = []; for (const R of g.rings || []) R.forEach((p, i) => { const q = R[(i + 1) % R.length]; if ((p[k] > c) !== (q[k] > c)) X.push((p[1 - k] + ((c - p[k]) / (q[k] - p[k])) * (q[1 - k] - p[1 - k])) * FT); }); X.sort((a, b) => a - b); return X.flatMap((x, i) => (i % 2 ? [[X[i - 1], x]] : [])); }));
-  const all = levels.map((l) => ({ name: l.name, walls: cut(l) })).filter((l) => l.walls.length); if (!all.length) return null; const E = all.flatMap((l) => l.walls.flat());
+  const c = at / FT, k = side ? 0 : 1, cut = (l, ok) => joined([...(l.A?.geo?.walls.values() || [])].filter((g) => g.w && !lowWall(g.w) && ok(g.w)).flatMap((g) => { const X = []; for (const R of g.rings || []) R.forEach((p, i) => { const q = R[(i + 1) % R.length]; if ((p[k] > c) !== (q[k] > c)) X.push((p[1 - k] + ((c - p[k]) / (q[k] - p[k])) * (q[1 - k] - p[1 - k])) * FT); }); X.sort((a, b) => a - b); return X.flatMap((x, i) => (i % 2 ? [[X[i - 1], x]] : [])); }));
+  const ends = (f) => { const E = levels.flatMap((l) => cut(l, f).flat()); return E.length ? [Math.min(...E), Math.max(...E)] : null; }, [lo, hi] = ends((w) => !((w.height ?? LOW) < LOW)) || [-Infinity, Infinity], all = levels.map((l) => ({ name: l.name, walls: cut(l, () => true).filter(([a, b]) => b > lo && a < hi) })).filter((l) => l.walls.length); if (!all.length) return null; const E = all.flatMap((l) => l.walls.flat());
   return { ...all[0], many: levels.length > 1, from: Math.min(...E), to: Math.max(...E) };
 }
 // levels: [{ name, elev in feet, A }]

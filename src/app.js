@@ -3216,7 +3216,7 @@ const PDF_SCALES = [[1 / 2, '1/2'], ...SCALES], planPdf = {
   choices() { const { fits, pick } = planFit([[17, 11], [24, 18], [36, 24]], true), scales = PDF_SCALES.filter(([k]) => PDF_SHEETS.some((p) => fits(p, k))).slice(0, 5); if (!scales.length) scales.push(pick[1]);
     const F = PDF_SHEETS.map((p) => scales.map(([k]) => fits(p, k))), at = (p) => PDF_SHEETS.findIndex((q) => q[0] === p[0]), letter = scales.findIndex(([k]) => k === 1 / 4), small = letter >= 0 && F[0][letter]; if (!F.some((f) => f.some(Boolean))) F.at(-1)[0] = true; this.scales = scales;
     return { sheets: PDF_SHEETS, scales, fits: F, paper: small ? 0 : at(pick[0]), scale: small ? letter : Math.max(0, scales.findIndex(([k]) => k === pick[1][0])), sized: !!stack.levels[stack.cur].own.length }; },
-  page(i, j, dpr) { return exactly(() => { const q = printNow(null, [PDF_SHEETS[i], this.scales[j], dpr]), name = `${drawingName() || 'New drawing'} · ${q.print.level}`, b = planBox(); return { name, ...planPage(q, { rings: stack.levels[stack.cur].own, box: b || [0, 0, 0, 0], name, sheet: ui.sheet, ...(ui.sheet ? { ink: hexStr(ui.look.deep), paper: hexStr(ui.look.paper) } : {}) }) }; }); },
+  page(i, j, dpr) { return exactly(() => { const q = printNow(null, [PDF_SHEETS[i], this.scales[j], dpr]), name = `${drawingName() || 'New drawing'} · ${q.print.level}`, b = planBox(); return { name, ...planPage(q, { rings: lv.housePart(A.geo, stack.levels[stack.cur].own), box: b || [0, 0, 0, 0], name, sheet: ui.sheet, ...(ui.sheet ? { ink: hexStr(ui.look.deep), paper: hexStr(ui.look.paper) } : {}) }) }; }); },
   look(i, j) { return this.page(i, j, 0.75).flat(); },
   async save(i, j) { const q = this.page(i, j, PDF_SHEETS[i][0] > 18 ? 2 : 3), f = `${project.name ? fileName('-plan') : 'stroom-plan'}.pdf`; give(await pdfOf([q], q.name), f); toast(`Saved ${f}: ${this.scales[j][1]} in to the foot, on ${q.w} × ${q.h} in. Print it at 100%`); },
 };
@@ -3292,7 +3292,7 @@ $('file').onchange = async (e) => {
     // the drawing that was open is put aside first, and offered again: opening a file never replaces work
     const blank = blankNow(); if (!p.name) { const n = f.name.replace(/(\.stroom)?\.json$/i, '').replace(/-/g, ' ').trim(); if (!/^(stroom|x$)/i.test(n)) p.name = n; }
     if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return; } }
-    openProject(p); for (const c of Object.values(project.compartments || {})) if (c.branches) hist.countFrom(c, false); hist.countFrom(project, false);      // what is changed is counted from the file as it came
+    hist.fromFile(); openProject(p); for (const c of Object.values(project.compartments || {})) if (c.branches) hist.countFrom(c, false); hist.countFrom(project, false);      // what is changed is counted from the file as it came
     renderLevels(); ui.sel = null; recompute(); fit(); paint(); fit(); renderAll(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
   } catch { toast("That file isn't a Stroom project"); }
 };

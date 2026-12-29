@@ -100,7 +100,7 @@ export const activeLevel = (p) => levelList(p).find((l) => l.id === p.activeLeve
 export function addLevel(p, ops = [], label = 'New level') {
   ensureLevels(p);
   const id = rid('level-'), n = p.levelOrder.length + 1;
-  const store = newProject(OPEN_SITE, ops.length ? [{ t: 'batch', ops, label }] : []);
+  const store = newProject(OPEN_SITE, ops.length ? [{ t: 'batch', ops, label, time: Date.now() }] : []);
   p.compartments[id] = { id, kind: 'level', name: `Level ${n}`, levelName: `Level ${n}`, height: levelHeightDefault(), ...(p.compartments[p.levelOrder[p.levelOrder.length - 1]]?.slab ? { slab: p.compartments[p.levelOrder[p.levelOrder.length - 1]].slab } : {}), access: 'edit', ...store };
   p.levelOrder.push(id); p.activeLevel = id;
   return id;
@@ -320,6 +320,11 @@ export function underCover(s, geo, fp) {
 }
 export const slabArea = (rings) => Math.abs(rings.reduce((a, r) => a + ringArea(r), 0));      // holes count against it
 
+// of a level's outline, the parts that are a building: a low wall that stands free in the garden is none. All of it when nothing else stands there
+export function housePart(geo, rings) {
+  const P = [...geo.walls.values()].filter((g) => g.w && !['guard', 'rail'].includes(g.w.kind) && !((g.w.height ?? LOW) < LOW)).map((g) => { const c = centerline(g.w), n = c.length; return n % 2 ? c[n >> 1] : [0, 1].map((k) => (c[n / 2 - 1][k] + c[n / 2][k]) / 2); }), on = rings.filter((r) => P.some((p) => insideAny(p, [r]))); return on.length ? on : rings;
+}
+export const LOW = 72;      // inches: a wall lower than this does not close a building
 export function insideAny([x, y], rings) {
   let c = 0;
   for (const r of rings) { let k = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const [xi, yi] = r[i], [xj, yj] = r[j]; if ((yi > y) !== (yj > y) && x < ((xj - xi) * (y - yi)) / (yj - yi) + xi) k = !k; } if (k) c++; }

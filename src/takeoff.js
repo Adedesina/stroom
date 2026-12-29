@@ -65,7 +65,7 @@ export function spread(O, W, mine = {}) {
   return { rows: [...rows, ...extra], cost: [0, 1, 2].map((i) => rows.reduce((a, r) => a + (r.cost?.[i] || 0), 0)), labor: [W.cost[0], (W.cost[0] + W.cost[1]) / 2, W.cost[1]] };
 }
 // what has no price yet, said wherever a sum is shown. rows: from any of the trades. '' when all have one
-export const unpriced = (rows) => { const L = rows.filter((r) => !r.cost && r.n > 0).map((r) => r.name[0].toLowerCase() + r.name.slice(1)); return L.length ? `${L.length} ${L.length === 1 ? 'line has' : 'lines have'} no price: ${L.join(', ')}. The total leaves ${L.length === 1 ? 'it' : 'them'} out.` : ''; };
+export const unpriced = (rows) => { const L = rows.filter((r) => !r.cost && r.n > 0).map((r) => r.name[0].toLowerCase() + r.name.slice(1)); return L.length ? `${L.length} ${L.length === 1 ? 'line has' : 'lines have'} no price: ${L.join('; ')}. The total leaves ${L.length === 1 ? 'it' : 'them'} out.` : ''; };
 // how long it takes and what the work costs, as ranges: [least, most]. Days are the working days of n people, without the days the compound dries
 export function work(D, n = R.crew.value) { const hours = R.hours.value.map((v) => (D.sf / 1000) * v); return { hours, days: hours.map((v) => Math.ceil(v / (n * R.crew.day))), cost: R.labor.value.map((v) => v * D.sf) }; }
 // all of it for a spreadsheet, one line for each thing to order. trades: [{ name, rows, cost, labor, not }]; D: the rooms

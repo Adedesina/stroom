@@ -48,11 +48,13 @@ export const countFrom = (p, now = true) => { if (now) p.since = { b: p.current,
 // At the first change of a day a mark is set: the drawing as it stood when that day began. sure: whether that is known. A step with no time may have been made this very morning,
 // unless the drawing it is in was last saved before today. What is not known is never guessed: yesterday() is null then
 const midnight = () => new Date().setHours(0, 0, 0, 0); let opened = 0;      // opened: when the drawing that was loaded had last been saved
-const known = (ops, t) => !ops.length || ops[ops.length - 1].time < t || (opened > 0 && opened < t);
-function dayMark(p) { const t = midnight(), { id, ops } = branch(p); if (p.day?.at !== t) p.day = { at: t, b: id, n: ops.length, lost: [], sure: known(ops, t) }; }
+// how many steps there were when the day began; -1: not known, for the last one before today's does not say when it was made
+const stood = (ops, t) => { let n = ops.length; while (n && ops[n - 1].time >= t) n--; return !n || ops[n - 1].time < t || (opened > 0 && opened < t) ? n : -1; };
+export const fromFile = () => { opened = 0; };      // a drawing that came in from a file: when it was last saved is not known
+function dayMark(p) { const t = midnight(), { id, ops } = branch(p); if (p.day?.at !== t) { const n = stood(ops, t); p.day = { at: t, b: id, n: n < 0 ? ops.length : n, lost: [], sure: n >= 0 }; } }
 export function yesterday(p) {
   const t = midnight(), { id, ops } = branch(p); if (p.branches.main?.created >= t) return { ...p, current: 'was', head: 0, branches: { was: { id: 'was', ops: [] } } };      // begun today
-  if (p.day?.at === t) return p.day.sure ? before(p, p.day) : null; return known(ops, t) ? before(p, { b: id, n: ops.length, lost: [] }) : null;
+  if (p.day?.at === t) return p.day.sure ? before(p, p.day) : null; const n = stood(ops, t); return n < 0 ? null : before(p, { b: id, n, lost: [] });
 }
 export const whenOf = (op) => (op?.time ? new Date(op.time).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
 
@@ -81,10 +83,10 @@ export function redo(p) {
 }
 
 export function removeBranch(p, id) {
-  if (id === 'main') return;
+  if (id === 'main') return; if (p.current === id) switchTo(p, 'main'); else dayMark(p);
+  for (const q of [p.since, p.day]) if (q?.b === id) { const L = before(p, q).branches.was.ops; Object.assign(q, { b: 'main', n: 0, lost: L }); }      // changes are counted from it: its steps are kept, or there would be no before
   for (const b of Object.values(p.branches)) if (b.parent === id) b.parent = p.branches[id].parent;
   delete p.branches[id];
-  if (p.current === id) switchTo(p, 'main');
 }
 
 // Family tree order: parents before children.
