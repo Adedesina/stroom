@@ -59,13 +59,22 @@ export function drywall(levels) {
   if (levels.some((L) => Object.keys(L.st?.stairs || {}).length)) say.add('The underside of a stair that stands in the open, and boxes built round pipes, ducts and beams, are not counted.');
   return { rooms, kinds, wall, ceiling: rooms.reduce((a, q) => a + q.ceiling, 0), sf: kinds.reduce((a, q) => a + q.sf, 0), not: [...say] };
 }
-// what the drywall may cost, [low, likely, high]: the boards by what was seen, or by the price typed, and the work. null: a size nobody gave a price for
-export function spread(O, W, mine = {}) { if (O.cost == null) return null; const m = [0, 1, 2].map((i) => O.rows.reduce((a, r) => a + r.sheets * (mine[r.k] || [R.price[r.k].seen[0], r.each, R.price[r.k].seen[1]][i]), 0)); return { cost: m, labor: [W.cost[0], (W.cost[0] + W.cost[1]) / 2, W.cost[1]] }; }
+// what the drywall may cost, [low, likely, high]: the boards by what was seen, or by the price typed, and the work. A board nobody gave a price for has none, and is not in the sum
+export function spread(O, W, mine = {}) {
+  const rows = O.rows.map((r) => ({ ...r, n: r.sheets, unit: `sheet, ${O.size.name}`, cost: r.each == null ? null : [0, 1, 2].map((i) => r.sheets * (mine[r.k] || [R.price[r.k].seen[0], r.each, R.price[r.k].seen[1]][i])) })), extra = [['Screws', O.extra.screws, 'piece'], ['Joint compound', O.extra.mud, 'gallon'], ['Tape', O.extra.tape, 'ft']].map(([name, n, unit]) => ({ name, n, unit, where: 'to put the boards up, rough', cost: null }));
+  return { rows: [...rows, ...extra], cost: [0, 1, 2].map((i) => rows.reduce((a, r) => a + (r.cost?.[i] || 0), 0)), labor: [W.cost[0], (W.cost[0] + W.cost[1]) / 2, W.cost[1]] };
+}
+// what has no price yet, said wherever a sum is shown. rows: from any of the trades. '' when all have one
+export const unpriced = (rows) => { const L = rows.filter((r) => !r.cost && r.n > 0).map((r) => r.name[0].toLowerCase() + r.name.slice(1)); return L.length ? `${L.length} ${L.length === 1 ? 'line has' : 'lines have'} no price: ${L.join('; ')}. The total leaves ${L.length === 1 ? 'it' : 'them'} out.` : ''; };
 // how long it takes and what the work costs, as ranges: [least, most]. Days are the working days of n people, without the days the compound dries
 export function work(D, n = R.crew.value) { const hours = R.hours.value.map((v) => (D.sf / 1000) * v); return { hours, days: hours.map((v) => Math.ceil(v / (n * R.crew.day))), cost: R.labor.value.map((v) => v * D.sf) }; }
-export function csvOf(D, O) {
-  const q = (v) => (/[",\n]/.test(`${v}`) ? `"${`${v}`.replace(/"/g, '""')}"` : `${v}`), r = Math.round;
-  const L = [['To order', 'Sheets', 'Size', 'Sq ft', 'Each', 'Cost'], ...O.rows.map((x) => [x.name, x.sheets, O.size.name, r(x.sf), x.each ?? '', x.cost == null ? '' : x.cost.toFixed(2)]), [], ['Level', 'Room', 'Walls sq ft', 'Doors and windows sq ft', 'Ceiling sq ft', 'Board sq ft'], ...D.rooms.map((x) => [x.level, x.name, r(x.wall), r(x.open), r(x.ceiling), r(x.net + x.ceiling)]), [], ...D.not.map((s) => [s])];
+// all of it for a spreadsheet, one line for each thing to order. trades: [{ name, rows, cost, labor, not }]; D: the rooms
+export function csvAll(trades, D) {
+  const q = (v) => (/[",\n]/.test(`${v}`) ? `"${`${v}`.replace(/"/g, '""')}"` : `${v}`), r = Math.round, c = (x) => (x == null ? '' : x.toFixed(2)), three = (f) => [0, 1, 2].map(f), sum = (t) => three((i) => t.cost[i] + t.labor[i]), bare = unpriced(trades.flatMap((t) => t.rows));
+  const L = [['Trade', 'To order', 'How many', 'Unit', 'For', 'Each', 'Low', 'Likely', 'High', 'Note'],
+    ...trades.flatMap((t) => [...t.rows.map((x) => [t.name, x.name, x.n, x.unit, x.where, c(x.each), ...three((i) => c(x.cost?.[i])), x.cost ? '' : 'No price, not in the total']), [t.name, 'Labor', '', '', '', '', ...t.labor.map(c), ''], [t.name, `${t.name}, material and labor`, '', '', '', '', ...sum(t).map(c), 'Sum of the lines above']]),
+    ['All', 'Total', '', '', '', '', ...three((i) => c(trades.reduce((a, t) => a + sum(t)[i], 0))), bare || 'Every line has a price'], [], ['These trades only, not the whole house. Sales tax is not in it.'], [],
+    ['Level', 'Room', 'Walls sq ft', 'Doors and windows sq ft', 'Ceiling sq ft', 'Board sq ft'], ...D.rooms.map((x) => [x.level, x.name, r(x.wall), r(x.open), r(x.ceiling), r(x.net + x.ceiling)]), [], ...trades.flatMap((t) => t.not.map((s) => [t.name, s]))];
   return '\ufeff' + L.map((x) => x.map(q).join(',')).join('\r\n');
 }
 // from square feet to what is bought. size: 'eight' or 'twelve' ft long; price: { plain, damp, fire } for a sheet of that size, null where none is known

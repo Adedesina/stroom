@@ -3,6 +3,10 @@
 import * as THREE from '../vendor/three.module.js';
 import { insideOf } from './trimwork.js';
 import { fmtIn } from './units.js';
+import { lowWall } from './loads.js';
+import { LOW } from './levels.js';
+import { EARTH } from './cutaway.js';
+import { dimRow, rowTall, joined } from './dimrow.js';
 
 const FT = 0.5, signs = new WeakMap(), say = (ft) => fmtIn(Math.round(ft * 12)), med = (L) => { const s = [...L].sort((a, b) => a - b), n = s.length; return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2; };
 // The undersides that an upright plane goes through, as [u0, y0, u1, y1] in feet. side: the plane stands at one x (else at one y of the plan). A solid drawn inside out is read the right way round
@@ -40,10 +44,17 @@ export function roomsOn(A, side, at) {
   for (const rm of A?.rooms || []) { if (rm.out || !rm.label) continue; const X = []; for (const R of insideOf(A.geo, rm)) R.forEach((p, i) => { const q = R[(i + 1) % R.length]; if ((p[k] > c) !== (q[k] > c)) X.push((p[1 - k] + ((c - p[k]) / (q[k] - p[k])) * (q[1 - k] - p[1 - k])) * FT); }); X.sort((a, b) => a - b); for (let i = 0; i + 1 < X.length; i += 2) if (X[i + 1] - X[i] > 0.5) out.push({ name: rm.name || '', a: X[i], b: X[i + 1] }); }
   return out;
 }
+// The widths along the lowest floor that the plane goes through: the walls it meets there, one after the other, [[a, b]] in feet, and all of the building's walls together, on every level that is drawn.
+// Taken from the walls themselves, so a room that is open at one side has its width too. A low wall in the garden, outside of all the others, is not the building's. null: no wall is cut
+export function widthsOn(levels, side, at) {
+  const c = at / FT, k = side ? 0 : 1, cut = (l, ok) => joined([...(l.A?.geo?.walls.values() || [])].filter((g) => g.w && !lowWall(g.w) && ok(g.w)).flatMap((g) => { const X = []; for (const R of g.rings || []) R.forEach((p, i) => { const q = R[(i + 1) % R.length]; if ((p[k] > c) !== (q[k] > c)) X.push((p[1 - k] + ((c - p[k]) / (q[k] - p[k])) * (q[1 - k] - p[1 - k])) * FT); }); X.sort((a, b) => a - b); return X.flatMap((x, i) => (i % 2 ? [[X[i - 1], x]] : [])); }));
+  const ends = (f) => { const E = levels.flatMap((l) => cut(l, f).flat()); return E.length ? [Math.min(...E), Math.max(...E)] : null; }, [lo, hi] = ends((w) => !((w.height ?? LOW) < LOW)) || [-Infinity, Infinity], all = levels.map((l) => ({ name: l.name, walls: cut(l, () => true).filter(([a, b]) => b > lo && a < hi) })).filter((l) => l.walls.length); if (!all.length) return null; const E = all.flatMap((l) => l.walls.flat());
+  return { ...all[0], many: levels.length > 1, from: Math.min(...E), to: Math.max(...E) };
+}
 // levels: [{ name, elev in feet, A }]
 export function heightsOn(levels, roots, { side, at, ground = 0, skip }) {
   const { list, top, from, to } = undersides(roots, side, at, skip);
-  return { list, top, from, to, ground, floors: levels.map((l) => ({ name: l.name, y: l.elev })), rooms: levels.flatMap((l) => roomsOn(l.A, side, at).map((r) => ({ ...r, y: l.elev, h: heightOf(list, r.a, r.b, l.elev) }))) };
+  return { list, top, from, to, ground, wide: widthsOn(levels, side, at), floors: levels.map((l) => ({ name: l.name, y: l.elev })), rooms: levels.flatMap((l) => roomsOn(l.A, side, at).map((r) => ({ ...r, y: l.elev, h: heightOf(list, r.a, r.b, l.elev) }))) };
 }
 export const words = (h) => (!h ? 'open to the sky' : say(h.ends[0]) === say(h.ends[1]) ? say(h.ends[0]) : `${say(Math.min(...h.ends))} to ${say(Math.max(...h.ends))}`);
 // the middle of a room as it is cut: of a slanted one, the middle of what is under the slope
@@ -53,6 +64,13 @@ const wrap = (g, t, w) => { if (g.measureText(t).width <= w) return [t]; const W
 export function paintBase(g, F, at, { ink, paper, k = 1 }) {
   if (!F?.runs.length) return; const a = Math.min(...F.runs.map((r) => r.a)), b = Math.max(...F.runs.map((r) => r.b)), low = Math.max(...F.runs.map((r) => r.d)) / 12, [x0, y] = at(a, F.y - low), [x1] = at(b, F.y - low);
   g.save(); g.font = `500 ${11 * k}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'center'; g.textBaseline = 'alphabetic'; const t = F.say.find((q) => g.measureText(q).width < Math.abs(x1 - x0) * 1.3) || F.say.at(-1); g.lineWidth = 4 * k; g.strokeStyle = paper; g.lineJoin = 'round'; g.strokeText(t, (x0 + x1) / 2, y + 15 * k); g.fillStyle = ink; g.fillText(t, (x0 + x1) / 2, y + 15 * k); g.restore();
+}
+// under the ground and the foundation: from wall face to wall face on the lowest floor, and over all. H, F: the heights and the foundation, either may be missing
+export function paintWidths(g, H, F, at, o) {
+  const W = H?.wide; if (!W) return; const k = o.k || 1, d = F?.runs.length ? Math.max(...F.runs.map((r) => r.d)) / 12 : 0, X = (u) => at(u, 0)[0], row = (a, b, t) => { const [p, q] = [X(a), X(b)].sort((m, n) => m - n); return { a: p, b: q, t }; }, by = (L) => L.sort((p, q) => p.a - q.a);
+  let y = Math.max(at(0, H.ground - EARTH)[1], d ? at(0, F.y - d)[1] + 18 * k : 0) + 22 * k; const L = by(W.walls.flatMap(([a, b], i) => [row(a, b, b - a > 2 ? fmtIn((b - a) * 12) : ''), ...(W.walls[i + 1] ? [row(b, W.walls[i + 1][0], fmtIn((W.walls[i + 1][0] - b) * 12))] : [])]));
+  if (W.walls.length > 1) { if (W.many) { g.save(); g.font = `500 ${11 * k}px "Helvetica Neue", Arial, sans-serif`; g.textAlign = 'left'; g.textBaseline = 'alphabetic'; g.fillStyle = o.ink; g.fillText(W.name, L.at(-1).b + 12 * k, y + 4 * k); g.restore(); } dimRow(g, y, L, o); y += rowTall(g, L, o); }
+  dimRow(g, y, [row(W.from, W.to, fmtIn((W.to - W.from) * 12))], { ...o, bold: true });
 }
 // g: a 2D canvas; at(u, y): where a point of the cut is on it, in its own pixels; k: how large a pixel of the screen is on it
 export function paint(g, H, at, { ink, paper, k = 1 }) {

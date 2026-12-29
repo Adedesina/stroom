@@ -16,6 +16,14 @@
 - **Routes names what blocks the door.** With a sofa across the only door it says so, and which door. It also says when a door is too narrow, and when a level has no stair yet. A second door to the outside now counts as a way in, and standing in a doorway no longer counts as having reached the room behind it.
 - **Routes goes by the real width of a door.** A 33 in door used to pass for one of 36 in, outside and inside the house. An open arch in an outside wall counts as a way in too, and red no longer spreads over the ground outside.
 - **The side of a stair, a railing, a column.** Walking room is measured to them as well, they are called by their name and they light up. With more than one level, Check speaks for this level only.
+- **Comparing two versions reads the right way round.** What you deleted in the version you have open is "Gone in this version", what you added is new in it. The plan shows it in colour as well: red is gone, green is new, blue moved, walls too.
+- **History has dates.** Each step says the day and the time it was made. Steps from before today's release carry no time, and Stroom says so instead of guessing. What changed can also count since yesterday, when that is known.
+- **Prices that are missing are named.** Materials and cost says how many lines have no price, which ones, and that the total leaves them out. One file now holds foundation, framing and drywall together, with the same total and the same note.
+- **The plan as a PDF, true to scale.** Beside Print in the menu, or type pdf, print or scale in Find. Choose the scale and the paper; the outside sizes of the house stand along the bottom and the left side. Print it at 100% and a ruler on it is right.
+- **A section has widths.** Along the bottom, from wall face to wall face on the lowest floor and over all, on the screen and in its PDF.
+- **Throwing away the version you are in works, and nothing is forgotten.** What changed since this morning is still counted right after it.
+- **A low wall in the garden is not the house.** The sizes on the plan PDF and under a section are those of the building.
+- **Searching for a fence in Find works again.** It had stopped on a missing picture.
 
 ## 29 Dec 2026 · a broken drawing says so
 - **Three things now turn red the moment they happen, with the place marked.** A floor you drew that goes through a wall. A wall too thick for its own curve, or a curved wall that crosses itself. And after every edit Stroom checks its own work: each floor it makes has to end where its walls do, on every level. If it got one wrong it says so, and that it is Stroom's mistake and not yours. Nothing is blocked or moved. Checked on 3,000 random houses, with faults put in on purpose: all found, no false alarms.

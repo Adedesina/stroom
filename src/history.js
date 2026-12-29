@@ -28,8 +28,9 @@ export function stateAt(p, n = p.head, up = null) {
 }
 
 export function commit(p, op) {
+  dayMark(p); if (op.time) op = { ...op }; op.time = Date.now();      // when a step was made. Steps from before 29 December 2026 do not say
   let forked = null; if (!p.since) p.since = { b: p.current, n: p.head, lost: [] };      // the first change since the drawing was opened: what is shown as changed is counted from here
-  { const b = branch(p), q = p.since; if (q.b === b.id && b.ops.length < q.n) { q.lost = [...(b.redo || [])].reverse().slice(0, q.n - b.ops.length).concat(q.lost); q.n = b.ops.length; } }      // undone past that moment, and now another way: its steps are kept, or there would be no before
+  for (const q of [p.since, p.day]) { const b = branch(p); if (q.b === b.id && b.ops.length < q.n) { q.lost = [...(b.redo || [])].reverse().slice(0, q.n - b.ops.length).concat(q.lost); q.n = b.ops.length; } }      // undone past that moment, and now another way: its steps are kept, or there would be no before
   if (p.head < branch(p).ops.length) forked = fork(p, `${branch(p).name} @ step ${p.head}`);
   branch(p).ops.push(op);
   p.head = branch(p).ops.length;
@@ -38,27 +39,43 @@ export function commit(p, op) {
 }
 
 // the drawing as it was at that moment, to be read with stateAt: null when nothing was changed since
-export function before(p) {
-  const q = p.since, b = q && p.branches[q.b]; if (!b) return null; const L = [...b.ops, ...[...(b.redo || [])].reverse()].slice(0, q.n).concat(q.lost); return { ...p, current: 'was', head: L.length, branches: { was: { id: 'was', ops: L } } };
+export function before(p, q = p.since) {
+  const b = q && p.branches[q.b]; if (!b) return null; const L = [...b.ops, ...[...(b.redo || [])].reverse()].slice(0, q.n).concat(q.lost); return { ...p, current: 'was', head: L.length, branches: { was: { id: 'was', ops: L } } };
 }
 export const countFrom = (p, now = true) => { if (now) p.since = { b: p.current, n: p.head, lost: [] }; else delete p.since; };
 
+// ---- since yesterday ----
+// At the first change of a day a mark is set: the drawing as it stood when that day began. sure: whether that is known. A step with no time may have been made this very morning,
+// unless the drawing it is in was last saved before today. What is not known is never guessed: yesterday() is null then
+const midnight = () => new Date().setHours(0, 0, 0, 0); let opened = 0;      // opened: when the drawing that was loaded had last been saved
+// how many steps there were when the day began; -1: not known, for the last one before today's does not say when it was made
+const stood = (ops, t) => { let n = ops.length; while (n && ops[n - 1].time >= t) n--; return !n || ops[n - 1].time < t || (opened > 0 && opened < t) ? n : -1; };
+export const fromFile = () => { opened = 0; };      // a drawing that came in from a file: when it was last saved is not known
+function dayMark(p) { const t = midnight(), { id, ops } = branch(p); if (p.day?.at !== t) { const n = stood(ops, t); p.day = { at: t, b: id, n: n < 0 ? ops.length : n, lost: [], sure: n >= 0 }; } }
+export function yesterday(p) {
+  const t = midnight(), { id, ops } = branch(p); if (p.branches.main?.created >= t) return { ...p, current: 'was', head: 0, branches: { was: { id: 'was', ops: [] } } };      // begun today
+  if (p.day?.at === t) return p.day.sure ? before(p, p.day) : null; const n = stood(ops, t); return n < 0 ? null : before(p, { b: id, n, lost: [] });
+}
+export const whenOf = (op) => (op?.time ? new Date(op.time).toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) : '');
+
 export function fork(p, name) {
-  const b = branch(p), id = rid('b');
+  dayMark(p); const b = branch(p), id = rid('b');
   p.branches[id] = { id, name: name || `${b.name} fork`, parent: b.id, forkAt: p.head, ops: b.ops.slice(0, p.head), created: Date.now() };
   p.current = id;
   return p.branches[id];
 }
 
-export function switchTo(p, id) { p.current = id; p.head = p.branches[id].ops.length; }
+export function switchTo(p, id) { dayMark(p); p.current = id; p.head = p.branches[id].ops.length; }
 
 export function undo(p) {
+  dayMark(p);
   const b = branch(p);
   if (p.head < b.ops.length) { p.head = Math.max(0, p.head - 1); return; }
   if (b.ops.length) { (b.redo ||= []).push(b.ops.pop()); p.head = b.ops.length; }
 }
 // Redo puts back what undo took off the tip of this branch (saved with the project, so it survives a reload).
 export function redo(p) {
+  dayMark(p);
   const b = branch(p);
   if (p.head < b.ops.length) { p.head++; return true; }
   if (b.redo && b.redo.length) { b.ops.push(b.redo.pop()); p.head = b.ops.length; return true; }
@@ -66,10 +83,10 @@ export function redo(p) {
 }
 
 export function removeBranch(p, id) {
-  if (id === 'main') return;
+  if (id === 'main') return; if (p.current === id) switchTo(p, 'main'); else dayMark(p);
+  for (const q of [p.since, p.day]) if (q?.b === id) { const L = before(p, q).branches.was.ops; Object.assign(q, { b: 'main', n: 0, lost: L }); }      // changes are counted from it: its steps are kept, or there would be no before
   for (const b of Object.values(p.branches)) if (b.parent === id) b.parent = p.branches[id].parent;
   delete p.branches[id];
-  if (p.current === id) switchTo(p, 'main');
 }
 
 // Family tree order: parents before children.
@@ -139,10 +156,10 @@ async function newest() {
   for (const r of B && (!A || b.at >= time(rev)) ? [B, A] : [A, B]) try { if (r) return { ...r, p: JSON.parse(r.text) }; } catch (e) { /* damaged: try the other */ }
   return null;
 }
-export async function load() { const r = await newest(); if (!r) return null; seen = r.rev; last = r.text; return r.p; }
+export async function load() { const r = await newest(); if (!r) return null; seen = r.rev; last = r.text; opened = time(r.rev); return r.p; }
 // What another window saved since, if this one may follow: it has nothing of its own that isn't saved.
 export async function news(now) { if (mine || (stamp() === seen && (!heard || time(heard) <= time(seen)))) return null; const r = await newest(); return r && time(r.rev) > time(seen) && JSON.stringify(now()) === last ? r : null; }
-export function follow(r, p) { seen = r.rev; last = JSON.stringify(p); }
+export function follow(r, p) { seen = r.rev; opened = time(r.rev); last = JSON.stringify(p); }
 // the kept copies, newest first (not this window's own)
 export async function copies() {
   let out = [];
@@ -156,14 +173,14 @@ export async function dropCopy(key) { try { localStorage.removeItem(key); } catc
 const nothing = (text) => { try { const p = JSON.parse(text), B = Object.values(p.branches); return !p.name && !p.compartments?.site?.ops?.length && !p.compartments?.site?.data && B.length === 1 && !B[0].ops.length && (p.levelOrder?.length ?? 1) < 2; } catch (e) { return false; } };
 export async function swapIn(text, key) {
   const r = await newest(); if (r && r.text !== text && !nothing(r.text) && !(await keep(r.text, COPY + rid('t')))) return false;
-  seen = stamp() || r?.rev || null; heard = null; last = null; const was = mine; mine = null; const p = JSON.parse(text); save(p); if (key || was) await dropCopy(key || was); return p;
+  seen = stamp() || r?.rev || null; opened = 0; heard = null; last = null; const was = mine; mine = null; const p = JSON.parse(text); save(p); if (key || was) await dropCopy(key || was); return p;
 }
 // Leave this window's copy where it is and go back to the saved version.
 export async function leaveSplit() { mine = null; return load(); }
 export function loadOldSite() { try { const t = localStorage.getItem(OLD); const p = t && JSON.parse(t); return p && p.compartments && p.compartments.site || null; } catch (e) { return null; } }
 
-// Diff two analyses as plain sentences. sa, sb: the two states, for what no analysis knows about (the shapes).
-export function diffSentences(A, B, sa = null, sb = null) {
+// Diff two analyses as plain sentences, from the first to the second. here: the second is the version that is open, and the words say so. sa, sb: the two states, for what no analysis knows about (the shapes).
+export function diffSentences(A, B, sa = null, sb = null, here = false) {
   const out = [];
   if (A.header !== B.header) out.push(`Unit changes from ${A.header} to ${B.header}.`);
   const ra = new Map(A.rooms.map((r) => [r.name, r])), rb = new Map(B.rooms.map((r) => [r.name, r]));
@@ -179,7 +196,7 @@ export function diffSentences(A, B, sa = null, sb = null) {
   const ea = Math.round(A.metrics.efficiency * 100), eb = Math.round(B.metrics.efficiency * 100);
   if (ea !== eb) out.push(`Efficiency ${ea}% to ${eb}%.`);
   if (A.metrics.newRisers !== B.metrics.newRisers) out.push(`New plumbing risers ${A.metrics.newRisers} to ${B.metrics.newRisers}.`);
-  out.push(...partSentences(sa, sb), ...shapeSentences(sa?.shapes, sb?.shapes)); if (out.length) return out;
+  out.push(...partSentences(sa, sb, here), ...shapeSentences(sa?.shapes, sb?.shapes)); if (out.length) return out;
   if (!sa || !sb) return ['No difference in rooms, checks or metrics.'];
   return [isSame(sa, sb) ? 'No difference: the two are drawn the same.' : 'Something small is different that this list has no words for yet.'];      // never "the same" of two that are not
 }

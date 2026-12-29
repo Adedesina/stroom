@@ -58,10 +58,6 @@ export function framing(levels) {
   return { rows, length, count, rule: R.rule.value.map((v) => v * length), floor, roof, skin: Math.max(0, skin), loose, tall, wide, not: [...not] };
 }
 // what is bought, and what it may cost: [low, likely, high]. A price that was typed is all three. sf: the floor area the crew is paid by
-export function csvFrame(O) {
-  const q = (v) => (/[",\n]/.test(`${v}`) ? `"${`${v}`.replace(/"/g, '""')}"` : `${v}`), c = (x) => (x == null ? '' : x.toFixed(2));
-  return '\ufeff' + [['To order', 'How many', 'Unit', 'For', 'Each', 'Low', 'Likely', 'High'], ...O.rows.map((r) => [r.name, r.n, r.unit, r.where, c(r.each), ...[0, 1, 2].map((i) => c(r.cost?.[i]))]), ['Labor', '', '', '', '', ...O.labor.map(c)]].map((l) => l.map(q).join(',')).join('\r\n');
-}
 export function orderFrame(D, { price = {}, sf = 0 } = {}) {
   const rows = D.rows.map((q) => { const n = R.waste.value.map((x) => Math.ceil(q.need * (1 + x) - 1e-9)), p = price[q.k] ? [price[q.k], price[q.k], price[q.k]] : q.per; return { ...q, n: n[1], each: p ? p[1] : null, mine: !!price[q.k], cost: p ? p.map((v, i) => v * n[i]) : null }; });
   return { rows, cost: [0, 1, 2].map((i) => rows.reduce((a, r) => a + (r.cost?.[i] || 0), 0)), open: rows.some((r) => !r.cost), labor: R.labor.value.map((v) => v * sf) };

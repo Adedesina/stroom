@@ -4670,6 +4670,90 @@ def _(a):
     was = a.ev('[__rg.studio.api.v3d.canvas.width / __rg.studio.api.v3d.canvas.clientWidth, document.querySelector(".cut-heights").hidden]'); o['the view is as it was'] = 0.9 < was[0] <= 3 and not was[1]; o['no error'] = not a.errors
     return all(o.values()), f'{o}; {said}; {was}; {a.errors[:1]}'
 
+BINS = {'t': 'addFurn', 'id': 'bn', 'type': 'block', 'name': 'Bins', 'w': 24, 'd': 24, 'h': 40, 'x': 28, 'y': 22, 'rot': 0}
+STEP = [W('n', (0, 0), (72, 0)), W('e', (72, 0), (72, 40)), W('s1', (72, 40), (44, 40)), W('j', (44, 40), (44, 56)), W('s2', (44, 56), (0, 56)), W('w', (0, 56), (0, 0)), W('m', (30, 0), (30, 56))]
+def versions(a):
+    if not a.p.locator('#cmp').is_visible(): a.p.click('#sFind'); a.p.keyboard.type('versions'); a.p.keyboard.press('Enter'); a.w(400)
+
+@test('CM01', 'Two versions, by hand: bins deleted in the open one are gone in this version, not new; a wall dragged in it has moved; the coloured plan of What changed opens with the other version as the before; from the other side the same bins are new')
+def _(a):
+    a.reset(ROOM + [W('i', (0, 14), (40, 14)), BINS]); o = {}; versions(a); a.p.click('#bFork2'); a.w(500); a.click(30, 24); a.p.keyboard.press('Backspace'); a.w(400); o['deleted'] = a.st('furn') == {} or a.st('furn')
+    a.click(12, 14); a.w(200); a.drag((12, 14), (12, 18)); a.w(500); w = a.st('walls')['i']; o['dragged'] = w['y1'] == 18 or w; a.p.keyboard.press('Escape'); a.p.keyboard.press('Escape'); a.w(200); versions(a); a.p.select_option('#cmp', index=1); a.w(800); T = lambda q: a.p.inner_text(q); d = T('#diff')
+    o['said from here'] = 'Gone in this version: bins.' in d and 'New' not in d or d; o['the wall too'] = 'moved' in d or d; c = T('.tac-changes'); o['on the plan'] = 'Gone in this version: bins' in c and 'moved 2′ down' in c and 'against main' in c or c
+    L = a.ev('__rg.studio.api.changes.L.flatMap((l) => l.L.map((c) => c.how))'); o['a red mark and a blue one'] = sorted(L) == ['gone', 'moved'] or L; a.shot('CM01')
+    x = a.ev("""async () => { const H = await import('/src/history.js'), AN = await import('/src/analyze.js'), p = __rg.project, m = H.stateAt({ ...p, current: 'main', head: p.branches.main.ops.length }); return H.diffSentences(AN.analyze(__rg.state), AN.analyze(m), __rg.state, m, true); }"""); o['from the other side'] = any('New in this version: bins' in s for s in x) or x; o['no error'] = not a.errors or a.errors; return yes(o)
+
+@test('CM02', 'Steps say when they were made; one from before that was kept says its time is not known; Since yesterday shows only what was done today, by a clock moved on a day, and says so when it cannot be known')
+def _(a):
+    a.reset(); o = {}; T = lambda q: a.p.inner_text(q); hist = lambda: (a.p.click('#sJob'), a.p.click('#mHistory'), a.w(400)); t = a.ev('__rg.project.branches.main.ops.at(-1).time'); o['a time on the step'] = abs(t - time.time() * 1000) < 60000 or t; hist(); o['and in words'] = bool(re.search(r'[A-Z][a-z]{2} \d+, 20\d\d, \d+:\d\d', T('#sWhen'))) or T('#sWhen'); a.shot('CM02'); a.p.keyboard.press('Escape')
+    a.ev("(() => { const p = __rg.project, m = p.branches.main; for (const q of m.ops) q.time -= 864e5; m.created = Date.now() - 2 * 864e5; delete p.day; delete p.since; })()"); a.ev("(o) => (__rg.commit(o), __rg.recompute(), 0)", {'t': 'addFurn', 'id': 'f', 'type': 'sofa', 'x': 10, 'y': 20, 'rot': 0}); a.w(300)
+    a.p.click('#sJob'); a.p.click('#mChanges'); a.w(500); a.p.click('.tac-changes [data-k=day]'); a.w(400); c = T('.tac-changes'); o['only today'] = 'sofa' in c.lower() and 'wall' not in c.lower() or c; a.shot('CM02b')
+    a.ev("(() => { const p = __rg.project, m = p.branches.main; for (const q of m.ops) delete q.time; m.created = 0; delete p.day; })()"); a.p.click('.tac-changes [data-k=open]'); a.w(200); a.p.click('.tac-changes [data-k=day]'); a.w(400); c = T('.tac-changes'); o['not known, said'] = 'not known' in c.lower() or c; a.p.keyboard.press('Escape'); hist(); o['no time made up'] = 'not known' in T('#sWhen').lower() or T('#sWhen'); o['no error'] = not a.errors or a.errors; return yes(o)
+
+@test('TK11', 'What has no price is said: 2 by 8 lumber is named as left out of the total on the sheet and in the file, no price is made up, and one typed for it joins the total; one file holds all trades and adds up to the sum on the sheet')
+def _(a):
+    import csv, io
+    a.reset([{**ROOM[0], 'thick': 9}] + ROOM[1:] + [{'t': 'addWin', 'id': 'g', 'wall': 'n', 's': 12, 'width': 9, 'sill': 30, 'head': 84}]); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o = {}; V = lambda q: [int(x.replace(',', '')) for x in re.findall(r'[$]([0-9,]+)', a.p.inner_text(q))]; T = lambda q: a.p.inner_text(q)
+    def file():
+        with a.p.expect_download() as d: a.p.click('#toCsv')
+        return list(csv.reader(io.StringIO(Path(d.value.path()).read_text(encoding='utf-8-sig'))))
+    a.p.click('[data-trade=framing]'); a.w(300); s = V('#toSum'); R = file(); n = lambda v: float(v or 0); rows = [r for r in R if len(r) == 10 and r[0] != 'Trade']; bare = [r for r in rows if r[9] == 'No price, not in the total']; tot = next(r for r in rows if r[1] == 'Total'); a.shot('TK11')
+    o['2 by 8, left out by name'] = '2 × 8' in T('#toBare') and 'leaves them out' in T('#toBare') and f'{len(bare)} lines have no price' in T('#toBare') or T('#toBare'); o['and in the file'] = any('2 × 8' in r[1] for r in bare) and all(r[5:9] == [''] * 4 for r in bare) and T('#toBare') == tot[9] or [bare, tot]
+    lines = [r for r in rows if 'material and labor' not in r[1] and r[1] != 'Total']; o['all trades'] = {r[0] for r in lines} == {'Foundation', 'Framing', 'Drywall'}; o['adds up'] = all(abs(sum(n(r[i]) for r in lines) - n(tot[i])) < 0.05 and abs(n(tot[i]) - s[i - 6]) <= 50.01 for i in (6, 7, 8)) or [tot, s]
+    k = a.p.locator('[data-price="flat-2x8"]'); k.fill('2'); k.press('Enter'); a.w(300); z = V('#toSum'); o['a typed price joins'] = z[1] >= s[1] and '2 × 8, by the foot' not in T('#toBare') or [s, z, T('#toBare')]
+    a.p.click('[data-trade=drywall]'); a.w(200); a.p.click('[data-size=twelve]'); a.w(300); o['boards with no price'] = 'drywall' in T('#toBare') and T('#toCost') == '' or T('#toBare'); o['no error'] = not a.errors or a.errors; return yes(o)
+
+@test('PP01', 'The plan as a PDF, measured in the file itself: found by pdf, print and scale; a house 36 ft 6 in wide over its walls is 9.125 in at a quarter inch to the foot, in the picture and along its row of sizes, and half that at an eighth; the outside sizes are written, a real sheet, not to be fitted')
+def _(a):
+    import zlib
+    a.reset(STEP); o = {}; said = []
+    for w in ('pdf', 'print', 'scale'): a.p.click('#sFind'); a.p.keyboard.type(w); a.w(250); o[f'found by {w}'] = a.p.get_by_text('Plan as a PDF, to scale').is_visible(); a.p.keyboard.press('Escape'); a.w(150)
+    a.p.click('#sMore'); a.w(300); a.p.click('#mPlanPdf'); a.w(700); on = lambda g: a.p.locator(f'.s-planpdf [aria-label={g}] [aria-checked=true]').inner_text(); o['a quarter inch to begin with'] = on('Scale') == '1/4 in' or on('Scale'); a.shot('PP01')
+    for k, t in ((1 / 4, '1/4 in'), (1 / 8, '1/8 in')):
+        a.p.locator('.s-planpdf').get_by_text(t, exact=True).click(); a.w(400); paper = tuple(round(float(x) * 72) for x in on('Paper').split(' × '))
+        with a.p.expect_download(timeout=60000) as d: a.p.click('#ppSave')
+        f = SHOTS / f'PP01-{int(1 / k)}.pdf'; d.value.save_as(f); b = f.read_bytes(); flat = lambda q: zlib.decompress(b[q.end():q.end() + int(q.group('n'))]); box = re.search(rb'/MediaBox \[0 0 ([\d.]+) ([\d.]+)\]', b); o[f'{t}: the sheet it says'] = tuple(round(float(x)) for x in box.groups()) == paper or paper
+        pic = re.search(rb'/Subtype /Image /Width (?P<w>\d+) /Height (?P<h>\d+)[^>]*?/Length (?P<n>\d+) >>\nstream\n', b); wd, hi = int(pic['w']), int(pic['h']); px = flat(pic); body = flat(re.search(rb'<< /Filter /FlateDecode /Length (?P<n>\d+) >>\nstream\n', b)).decode('latin1'); wide, high = (float(x) for x in re.search(r'q ([\d.]+) 0 0 ([\d.]+) ', body).groups())
+        dark = lambda x, y: sum(px[(y * wd + x) * 3:(y * wd + x) * 3 + 3]) < 135
+        def most(L, across):      # the widest stretch from the first dark dot to the last that the lines in L have, looking away from the foot of the sheet
+            best = 0
+            for v in L:
+                X = [x for x in range(0, (wd if across else int(hi * .9)), 1) if (dark(x, v) if across else dark(v, x))]; best = max(best, X[-1] - X[0] + 1) if len(X) > 200 * k else best
+            return best
+        W_, H_ = most(range(int(hi * .15), int(hi * .85), 9), True) * wide / wd / 72, most(range(int(wd * .2), int(wd * .8), 9), False) * high / hi / 72; said.append([W_, H_]); o[f'{t}: true on paper'] = abs(W_ - 36.5 * k) < .015 and abs(H_ - 28.5 * k) < .015 or [W_, H_, 36.5 * k, 28.5 * k]
+        words = lambda s: s.encode('latin1').hex() in body.lower(); o[f'{t}: the outside sizes'] = all(words(s) for s in ("36'-6\"", "28'-6\"", "22'-6\"", "20'-6\"")) or body[:300]; o[f'{t}: its own size'] = words('PRINT AT 100%') and b'/PrintScaling /None' in b
+    o['no error'] = not a.errors or a.errors; r = yes(o); return (r[0], f'{r[1]}; {said}') if isinstance(r, tuple) else r
+
+@test('CS04', 'A section says its widths along the bottom: wall face to wall face and over all, taken from the walls, clear of the tray, the ground and the foundation; the same words are in its PDF')
+def _(a):
+    import zlib
+    a.reset(STEP); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}
+    r = a.ev("""async () => { const H = await import('/src/cutheights.js'), L = __rg.studio.api.building(), lv = [{ name: 'Level 1', elev: 0, A: __rg.A }]; return [H.widthsOn(lv, false, 10), H.widthsOn(lv, true, 30)]; }"""); near = lambda p, q: len(p) == len(q) and all(abs(x - y) < .01 for u, v in zip(p, q) for x, y in zip(u, v))
+    o['up the plan: three walls'] = near(r[0]['walls'], [[-.25, .25], [14.75, 15.25], [35.75, 36.25]]) and abs(r[0]['to'] - r[0]['from'] - 36.5) < .01 or r[0]; o['to the right'] = near(r[1]['walls'], [[-.25, .25], [19.75, 20.25]]) or r[1]
+    P = "(() => { const F = CanvasRenderingContext2D.prototype, f = F.fillText; window.__said = []; F.fillText = function (t, x, y) { const m = this.getTransform(), d = devicePixelRatio; window.__said.push([t, (m.a * x + m.c * y + m.e) / d, (m.b * x + m.d * y + m.f) / d]); return f.apply(this, arguments); }; })()"; a.ev(P); a.p.locator('.tac').get_by_text('Up the plan', exact=True).click(); a.w(900); S = {t: (x, y) for t, x, y in a.ev('window.__said')}
+    top = a.p.locator('.tac').bounding_box()['y']; o['on the screen'] = all(t in S for t in ('14′-6″', '20′-6″', '36′-6″')) and S['14′-6″'][1] < S['36′-6″'][1] < top - 4 or [S, top]; low = max((y for t, (x, y) in S.items() if 'Foundation' in t), default=0); o['under the foundation'] = 0 < low < S['14′-6″'][1] - 10 or [low, S]; a.shot('CS04')
+    with a.p.expect_download(timeout=60000) as d: a.p.locator('.tx[data-k=pdf1]').click()
+    f = SHOTS / 'CS04.pdf'; d.value.save_as(f); b = f.read_bytes(); q = re.search(rb'<< /Filter /FlateDecode /Length (?P<n>\d+) >>\nstream\n', b); body = zlib.decompress(b[q.end():q.end() + int(q['n'])]).decode('latin1').lower(); o['in the PDF'] = all(s.encode('latin1').hex() in body for s in ("14'-6\"", "20'-6\"", "36'-6\"")); o['no error'] = not a.errors or a.errors; return yes(o)
+
+@test('CM03', 'Since yesterday tells no lies: a file opened on an empty sheet whose steps have no time is not known, not "nothing changed"; a version that is thrown away keeps what was there this morning; walls copied up to a new level say when, read whole on a phone too; a level given today is all new')
+def _(a):
+    a.reset(); o = {}; T = lambda q: a.p.inner_text(q); day = lambda: (a.p.click('#sJob'), a.p.click('#mChanges'), a.w(400), a.p.click('.tac-changes [data-k=day]'), a.w(400), T('.tac-changes'))[-1]; shut = lambda: (a.p.keyboard.press('Escape'), a.w(200))
+    p = a.ev('JSON.parse(JSON.stringify(__rg.project))'); [q.pop('time', None) for q in p['branches']['main']['ops']]; p.pop('day', None); p.pop('since', None); p['branches']['main']['created'] = 1
+    a.reset(ops=None); a.w(1500); a.ev("""async () => { const H = await import('/src/history.js'), k = 'stroom.project.v2', D = Date; window.Date = class extends D { constructor(...q) { super(...(q.length ? q : [D.now() - 2 * 864e5])); } static now() { return D.now() - 2 * 864e5; } }; H.save(__rg.project); await new Promise((r) => setTimeout(r, 300)); window.Date = D; }"""); a.p.reload(); a.p.wait_for_function('window.__rg && __rg.A && __rg.studio'); a.w(300)
+    a.p.set_input_files('#file', files=[{'name': 'old.stroom.json', 'mimeType': 'application/json', 'buffer': json.dumps({'project': p}).encode()}]); a.w(900); c = day(); o['a file with no times'] = a.n('walls') == 4 and 'is not known' in c and 'do not say when' in c or c; shut()
+    a.reset(ROOM + [BINS]); a.ev("(() => { const p = __rg.project, m = p.branches.main; for (const q of m.ops) q.time -= 864e5; m.created = Date.now() - 2 * 864e5; delete p.day; delete p.since; })()"); versions(a); a.p.click('#bFork2'); a.w(400)
+    a.ev("(() => { const p = __rg.project; p.day = { at: new Date().setHours(0, 0, 0, 0), b: p.current, n: p.head, lost: [], sure: true }; p.since = { b: p.current, n: p.head, lost: [] }; __rg.commit({ t: 'addFurn', id: 'f', type: 'sofa', x: 10, y: 20, rot: 0 }); __rg.recompute(); })()"); a.w(300); a.p.locator('.tree [data-del]').click(); a.w(400); a.p.click('.s-versions [aria-label=Close]'); a.w(200); c = day(); o['its version thrown away'] = 'Nothing is changed since yesterday' in c or c; shut()
+    a.ev('(__rg.addLevelAbove(), 0)'); a.w(500); a.p.click('#sJob'); a.p.click('#mHistory'); a.w(400); o['walls copied up'] = bool(re.search(r'20\d\d, \d+:\d\d', T('#sWhen'))) or T('#sWhen'); a.p.set_viewport_size({'width': 390, 'height': 844}); a.w(500); o['read whole on a phone'] = a.ev('(() => { const q = document.querySelector("#sWhen"), r = document.createRange(); r.selectNodeContents(q); return r.getBoundingClientRect().right <= document.querySelector(".tac").getBoundingClientRect().right - 8; })()'); a.shot('CM03'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(400); shut(); c = day(); o['a new level is new'] = '4 changes since yesterday' in c or c; o['no error'] = not a.errors or a.errors; return yes(o)
+
+@test('PP02', 'A low garden wall is not the house: a house 20 ft 6 in by 16 ft 6 in with a wall 3 ft high out in the yard keeps its own sizes on the plan PDF and in a section; the scale one chose stays when the drawing is changed')
+def _(a):
+    import zlib
+    a.reset(ROOM + [W('gw', (-16, -2), (-16, 44), height=36), W('gs', (-16, 44), (40, 44), height=36)]); o = {}; a.p.click('#sMore'); a.w(300); a.p.click('#mPlanPdf'); a.w(700); a.p.locator('.s-planpdf').get_by_text('1/8 in', exact=True).click(); a.w(300)
+    a.ev("(__rg.commit({ t: 'addFurn', id: 'f', type: 'sofa', x: 10, y: 20, rot: 0 }), __rg.recompute(), 0)"); a.w(500); q = a.p.locator('.s-planpdf [aria-label=Scale] [aria-checked=true]').inner_text(); o['still an eighth'] = q == '1/8 in' or q; a.shot('PP02')
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ppSave')
+    f = SHOTS / 'PP02.pdf'; d.value.save_as(f); b = f.read_bytes(); q = re.search(rb'<< /Filter /FlateDecode /Length (?P<n>\d+) >>\nstream\n', b); body = zlib.decompress(b[q.end():q.end() + int(q['n'])]).decode('latin1').lower(); has = lambda t: t.encode('latin1').hex() in body; o['the house on paper'] = has("20'-6\"") and has("16'-6\"") and not has("28'-6\"") or [t for t in ("20'-6\"", "16'-6\"", "28'-6\"", "28'-3\"") if has(t)]
+    r = a.ev("async () => { const H = await import('/src/cutheights.js'), w = (id) => ({ name: 'Level 1', elev: 0, A: __rg.A }); return H.widthsOn([w()], false, 8); }"); o['the house in a section'] = abs(r['from'] + .25) < .01 and abs(r['to'] - 20.25) < .01 or r; o['no error'] = not a.errors or a.errors; return yes(o)
+
 @test('LG24', 'The foundation in a section, by hand: under a room of 20 by 16 ft a cut meets three beams, 30 in deep, and a 4 in slab between them; it says that it is a guess; a depth typed from an engineer shows; hidden, the plain floor is back; on the PDF it stands clear of the foot; its switch is in reach')
 def _(a):
     a.reset(ROOM); in3(a); a.w(500); a.p.locator('[data-k=section]').click(); a.w(900); o = {}; F = lambda: a.ev('(() => { const s = __rg.studio.api.v3d.sectioned(), F = s.base(s); return F && { runs: F.runs, say: F.say[0] }; })()'); q = F(); D = [r for r in q['runs'] if r['d'] == 30]; T = [r for r in q['runs'] if r['d'] == 4]
@@ -5296,7 +5380,7 @@ def _(a):
     o['three figures, in order'] = len(s) == 3 and s[0] < s[1] < s[2] or s; o['studs'] = a.p.inner_text('#toStuds') == '73' or a.p.inner_text('#toStuds'); o['framing is part of the sum'] = all(m[i] + w[i] < s[i] for i in range(3)) or [m, w, s]
     a.p.fill('[data-price="stud-2x4-10"]', '6'); a.p.press('[data-price="stud-2x4-10"]', 'Enter'); a.w(300); z = V('#toWood'); o['narrower'] = z[2] - z[0] < m[2] - m[0] or [m, z]; a.shot('TK06'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toWood') == z or V('#toWood')
     with a.p.expect_download() as d: a.p.click('#toCsv')
-    o['a list to save'] = 'Labor' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'framing.csv'; return yes(o)
+    o['a list to save'] = 'Labor' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'materials-and-cost.csv'; return yes(o)
 
 @test('TK07', 'Foundation by hand: under a room of 20 by 16 ft a slab of 338 sq ft with 89 ft of beams is 9.9 yards of concrete and 874 lb of steel; an inside wall that carries another gets a beam under it, one that carries nothing does not; sizes typed by an engineer count in all three figures')
 def _(a):
@@ -5313,7 +5397,7 @@ def _(a):
     put('[data-eng=deep]', '48'); z = V('#toMix'); o['deeper costs more'] = z[1] > m[1] and '48 in deep' in a.p.inner_text('#toSlabSay') or [m, z]; put('[data-eng=piers]', '10'); o['no price, said'] = V('#toMix') == z and 'not in the sum' in a.p.inner_text('.s-takeoff') or V('#toMix')
     put('[data-price=pier]', '500'); y = V('#toMix'); o['ten piers at $500'] = all(abs(y[i] - z[i] - 5000) <= 100 for i in range(3)) or [z, y]; a.shot('TK08'); a.p.click('.s-takeoff [aria-label=Close]'); a.w(200); a.ev('(__rg.studio.takeoff(), 0)'); a.w(400); o['kept'] = V('#toMix') == y or V('#toMix')
     with a.p.expect_download() as d: a.p.click('#toCsv')
-    o['a list to save'] = 'Concrete' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'foundation.csv'; return yes(o)
+    o['a list to save'] = 'Concrete' in Path(d.value.path()).read_text() and d.value.suggested_filename == 'materials-and-cost.csv'; return yes(o)
 
 @test('TK09', 'Which walls hold a floor up, by hand: over a room of 20 by 16 ft the two long walls do, and an inside wall that is not needed is let go; over 36 by 36 ft the wall down the middle is needed; marked, they bring 16,000 lb of floor down, or 9,600 lb of flat roof, and none of it twice when all four are marked')
 def _(a):
