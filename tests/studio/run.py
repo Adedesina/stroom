@@ -131,6 +131,48 @@ def _(a):
 def _(a):
     a.reset(ROOM + [{'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': 34, 'y': 8, 'rot': 0}]); n = a.ev('__rg.studio.count'); a.tool('check'); a.shot('SP14'); b = a.p.inner_text('.tac .big, .tac .cnt') if a.p.locator('.tac .big, .tac .cnt').count() else ''; a.p.locator('.tac').get_by_role('switch', name='Clearances').click(); a.w(200); c = a.ev('__rg.ui.lens.clear'); a.p.click('#sAllChecks'); a.w(400); s = a.p.is_visible('.s-checks'); return n > 0 and str(n) in b and c and s, f'{n} found, tray says {b}; clearances {c}; list {s}'
 
+ONEDOOR = ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 16, 'width': 6, 'swing': -1, 'hinge': 0}]; BED = {'t': 'addFurn', 'id': 'b', 'type': 'bed_queen', 'x': 2.5, 'y': 10, 'rot': 0}; SOFA = {'t': 'addFurn', 'id': 's', 'type': 'sofa', 'x': 12, 'y': 25, 'rot': 0}
+def routes(a, ops): a.reset(ops); a.tool('light'); a.tile('Routes'); a.w(300); return a.p.inner_text('.tac .big'), a.p.inner_text('.tac .tr-f')
+
+@test('SP101', 'Check with nothing found says what it did not look at, and one tap looks at it')
+def _(a):
+    o = {}
+    for size in ((1440, 900), (1280, 800), (390, 844)):
+        a.reset(ONEDOOR + [BED], size=size); (a.p.click('.dock [data-k=all]'), a.w(300)) if size[0] < 500 else None; a.tool('check'); w = a.p.inner_text('.tac .who'); q = a.p.locator('#sAsk'); o[f'{size[0]} says it'] = a.p.inner_text('.tac .big') == '0' and 'holds together' in w and 'Walking room and code were not checked' in w and 'All clear' not in w and 'needs you' not in w; a.shot(f'SP101-{size[0]}')
+        q.click(); a.w(300); o[f'{size[0]} one tap'] = a.ev('__rg.ui.lens.clear && __rg.ui.lens.code') and int(a.p.inner_text('.tac .big')) > 0
+    a.reset(ONEDOOR + [{**BED, 'x': 15}]); a.tool('check'); a.p.locator('.tac').get_by_role('switch', name='Clearances').click(); a.w(200); w = a.p.inner_text('.tac .who'); o['walking room asked, code not'] = 'No piece was found short of walking room. Code was not checked' in w; a.reset(None); a.key('Escape'); a.tool('check'); o['an empty drawing holds nothing together'] = 'Nothing drawn yet' in a.p.inner_text('.tac .who')
+    return all(o.values()), str(o)
+
+@test('SP102', 'Clearances by itself names the wall and the inches, and lights up the wall and the piece')
+def _(a):
+    a.reset(ONEDOOR + [BED]); a.tool('check'); a.p.locator('.tac').get_by_role('switch', name='Clearances').click(); a.w(250); o = {'found': a.p.inner_text('.tac .big') == '1', 'code stays off': not a.ev('__rg.ui.lens.code')}
+    px = lambda x, y: a.ev('([x, y]) => { const p = __rg.toScreen(x, y), c = __rg.studio.api.cv, r = c.getBoundingClientRect(), k = c.width / r.width; return [...c.getContext("2d").getImageData((p[0] - r.left) * k, (p[1] - r.top) * k, 1, 1).data].slice(0, 3); }', [x, y]); amber = lambda c: c[0] - c[2] > 60; o['wall dark before'] = not amber(px(0, 20))
+    a.p.locator('.tac [data-st=n]').click(); a.w(400); a.still(); w = a.p.inner_text('.tac .who'); a.shot('SP102'); o['said'] = 'Left wall: 12 in left, 24 in wanted' in w and 'queen bed' in w; o['piece picked'] = a.ids() == ['b']; o['wall lit'] = amber(px(0, 20)) and not amber(px(40, 20))
+    a.p.click('#sAllChecks'); a.w(400); s = a.p.inner_text('.s-checks'); o['in the list, not under code'] = 'WALKING ROOM · 1' in s.upper() and s.index('Left wall') < s.upper().index('BUILDING CODE'); a.key('Escape'); a.tool('check'); o['light goes out'] = a.ev('!__rg.ui.lit')
+    return all(o.values()), f'{o}; {w!r}'
+
+@test('SP103', 'Room is measured to the face of the wall, and a chair at its table is not in the way')
+def _(a):
+    o = {}; said = lambda ops: (a.reset(ONEDOOR + ops), a.ev('(__rg.studio.api.lens({ clear: true }), 0)'), a.w(200), a.ev("__rg.studio.api.problems().filter(c => c.gap).map(c => c.msg)"))[-1]
+    o['21 in is not 24'] = said([{**BED, 'x': 4}]) == ['Left wall: 21 in left, 24 in wanted for the queen bed']; o['24 in is enough, 30 is better'] = said([{**BED, 'x': 4.5}]) == ['Left wall: 24 in left, 30 in is comfortable for the queen bed']; o['30 in: nothing'] = said([{**BED, 'x': 5.5}]) == []
+    o['by name'] = 'Wardrobe: 12 in left, 24 in wanted for the queen bed' in said([{**BED, 'x': 12}, {'t': 'addFurn', 'id': 'w', 'type': 'wardrobe', 'x': 24, 'y': 10, 'rot': 1}])
+    o['its own chair'] = said([{'t': 'addFurn', 'id': 't', 'type': 'dining4', 'x': 15, 'y': 12, 'rot': 0}, {'t': 'addFurn', 'id': 'c', 'type': 'block', 'sym': 'chair_dining', 'x': 17, 'y': 18.5, 'rot': 0, 'w': 18, 'd': 20, 'h': 34}]) == []
+    return all(o.values()), str(o)
+
+@test('SP104', 'Routes: a sofa across the only door is named, with the door; no door is said only where there is none')
+def _(a):
+    o = {}; n, t = routes(a, ONEDOOR + [SOFA]); a.shot('SP104'); o['sofa'] = n == '0' and 'Sofa blocks the door in the lower wall' in t and 'Draw a door' not in t; n, t = routes(a, ROOM); o['no door'] = 'There is no way in yet. Draw a door in an outside wall' in t
+    n, t = routes(a, ONEDOOR + [{'t': 'addDoor', 'id': 'e', 'wall': 'n', 's': 16, 'width': 6, 'swing': 1, 'hinge': 0}, SOFA]); o['another door'] = n == '1 of 1' and 'Every room can be reached' in t
+    G = lambda i, p, q: W(i, p, q, kind='guard', height=42); n, t = routes(a, ONEDOOR + [G('g1', (0, 32), (0, 44)), G('g2', (0, 44), (40, 44)), G('g3', (40, 44), (40, 32))]); o['onto a closed terrace'] = 'leads to Terrace, and nothing leads there from outside' in t
+    a.reset(ONEDOOR); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(600); a.tool('light'); a.tile('Routes'); o['upstairs it is the stair'] = 'No stair reaches this level yet' in a.p.inner_text('.tac .tr-f')
+    a.reset([{**q, 'width': 5} if q['t'] == 'addDoor' else q for q in ONEDOOR]); a.tool('light'); a.tile('Routes'); a.knob('Room to pass', ['ArrowUp'] * 3); t = a.p.inner_text('.tac .tr-f'); o['too narrow'] = 'is 30 in wide. Nobody' in t
+    return all(o.values()), f'{o}; {t!r}'
+
+@test('SP105', 'Routes: standing in a door is not being in the room behind it')
+def _(a):
+    n, t = routes(a, ROOM + [W('m', (20, 0), (20, 32)), {'t': 'addDoor', 'id': 'd', 'wall': 's', 's': 26, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addDoor', 'id': 'i', 'wall': 'm', 's': 14, 'width': 6, 'swing': 1, 'hinge': 0}, {'t': 'addFurn', 'id': 's', 'type': 'sofa', 'x': 21, 'y': 10, 'rot': 1}]); a.shot('SP105')
+    return n == '1 of 2' and 'Cut off' in t, f'{n}; {t}'
+
 @test('SP15', 'Levels: add, name, go back, whole building')
 def _(a):
     a.reset(); a.p.click('#sLevel'); a.w(); a.p.click('#mAddLevel'); a.w(500); n = a.ev('__rg.studio.api.levels().map(l => l.name)'); w = a.n('walls'); a.p.click('#mThisLevel'); a.w(400); a.shot('SP15'); i = a.p.locator('.s-level input[type=text]').first; i.fill('Guest rooms'); i.press('Enter'); a.w(400); m = a.ev('__rg.studio.api.levels().map(l => l.name)'); return len(n) == 2 and w == 4 and 'Guest rooms' in m, f'{n} with {w} walls copied; renamed {m}'

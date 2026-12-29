@@ -11,6 +11,10 @@
 - **Looking is not choosing.** An arrangement you only point at gets an outline. Solid black is the one you have. The sill of the old window no longer shows through while you look.
 - **Real corner heights under a sloping roof.** The height of the level is called level, and each end of the wall has its own height.
 - **Isometric goes dark on a flat view.** Press it there and you are back in the isometric view.
+- **Check says what it did not look at.** With nothing found it used to say "All clear", even with a bed 12 in from a wall. Now it says that the drawing holds together and that walking room and code were not checked, and one tap checks those too. Advice stays off until you ask for it.
+- **Walking room in plain inches.** Turn on Clearances and it says "Left wall: 12 in left, 24 in wanted for the queen bed". The wall and the piece light up, with the measure drawn between them. It measures from the piece to the face of the wall. Before, it could be 3 in off, so some beds that passed no longer do. The chair at a table no longer counts as being in its own way.
+- **Routes names what blocks the door.** With a sofa across the only door it says so, and which door. It also says when a door is too narrow, and when a level has no stair yet. A second door to the outside now counts as a way in, and standing in a doorway no longer counts as having reached the room behind it.
+- Known gap: walking room is not measured to the side of a stair yet.
 
 ## 29 Dec 2026 · a broken drawing says so
 - **Three things now turn red the moment they happen, with the place marked.** A floor you drew that goes through a wall. A wall too thick for its own curve, or a curved wall that crosses itself. And after every edit Stroom checks its own work: each floor it makes has to end where its walls do, on every level. If it got one wrong it says so, and that it is Stroom's mistake and not yours. Nothing is blocked or moved. Checked on 3,000 random houses, with faults put in on purpose: all found, no false alarms.
