@@ -15,7 +15,7 @@ import { minus, joined, shadow } from './csg.js';
 import { garageShape } from './garage.js';
 import { slideShape } from './sidedoor.js';
 import { isSpline, isCurved, splineFrame } from './curve.js';
-import { shaped, outline, facets } from './profile.js';
+import { springOf, shaped, outline, facets } from './profile.js';
 import { wallOutline, ringArea, arcInfo, centerline, arcStep, closest, dist, wallT, wallHs, shellWalls, JOIN_EPS, GEO_EPS, CELL_IN, peers } from './walls.js';
 
 export const JAMB = 2 / CELL_IN;        // the least wall left beside an opening, against a joined wall's face (2 in)
@@ -278,7 +278,7 @@ function roomFor(o, width) {
 }
 export function doorIn(o) {
   if (!o.door || o.fill === 'none' || isSolid(o) || (o.sill ?? DEF_SILL) > 0.05) return null;
-  const width = Math.min(o.door.width, o.width - 2 * FRAME), head = Math.min(o.door.head, shaped(o) && o.shape.k === 'arch' ? o.head - o.shape.rise : o.shape?.k === 'free' ? roomFor(o, width) : o.head); if (width < 1 || head < 12) return null;
+  const width = Math.min(o.door.width, o.width - 2 * FRAME), head = Math.min(o.door.head, shaped(o) && o.shape.k === 'arch' ? springOf(o) : o.shape?.k === 'free' ? roomFor(o, width) : o.head); if (width < 1 || head < 12) return null;
   return { id: `in:${o.id}`, wall: o.wall, s: o.s + (o.width - width) / 2, width, head, swing: o.door.swing ?? 1, hinge: 0, ...(o.deep != null ? { deep: o.deep } : {}) };
 }
 // where a shape is solid along a level line: [from, to] pairs

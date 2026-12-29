@@ -5,7 +5,7 @@ import { solveWalls, closest, wallT, wallHs, ringArea, union, difference, floorO
 import { ABOVE } from './model.js';
 import { footprint } from './levels.js';
 import { enclosure } from './spaces.js';
-import { frameOf, flat, inSpace } from './shapes.js';
+import { frameOf, flat, inSpace, bentRoof } from './shapes.js';
 import { outward, sideOf, withSide } from './slope.js';
 import { against as beside, into } from './roofs.js';
 
@@ -255,10 +255,10 @@ export function leftBehind(s, t) {
 // A roof on walls: a hair wider, so that nothing thin is left along them. One drawn free counts if it starts where the walls end; it may be drawn along their middle, so with its eaves, up to a foot
 const covers = new WeakMap();
 export function roofedOver(s) {
-  const on = Object.values(s?.shapes || {}).filter((sh) => sh.slope && !sh.cut && sh.make === 'extrude' && (sh.slope.on?.length || Math.abs((sh.at?.o?.[2] ?? 0) - (s.clearH ?? Infinity)) <= 6)); if (!on.length) return [];
+  const on = Object.values(s?.shapes || {}).filter((sh) => bentRoof(sh) || sh.slope && !sh.cut && sh.make === 'extrude' && (sh.slope.on?.length || Math.abs((sh.at?.o?.[2] ?? 0) - (s.clearH ?? Infinity)) <= 6)); if (!on.length) return [];
   return union(on.flatMap((sh) => {
     if (covers.has(sh)) return covers.get(sh);
-    const F = frameOf(sh), P = flat(sh.profile).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / CELL_IN, q[1] / CELL_IN]; }), w = (sh.slope.on?.length ? 0.1 : Math.max(0.1, Math.min(12, sh.slope.over ?? 0))) / CELL_IN, out = [P];
+    const F = frameOf(sh), P = flat(sh.profile).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / CELL_IN, q[1] / CELL_IN]; }), w = (sh.slope?.on?.length ? 0.1 : Math.max(0.1, Math.min(12, sh.slope?.over ?? 0))) / CELL_IN, out = [P];
     P.forEach((a, i) => { const b = P[(i + 1) % P.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]); if (L < 1e-6) return; const u = [((b[0] - a[0]) / L) * w, ((b[1] - a[1]) / L) * w], c = [a[0] - u[0], a[1] - u[1]], d = [b[0] + u[0], b[1] + u[1]]; out.push([[c[0] + u[1], c[1] - u[0]], [d[0] + u[1], d[1] - u[0]], [d[0] - u[1], d[1] + u[0]], [c[0] - u[1], c[1] + u[0]]]); });
     let r = union(out.map((q) => (ringArea(q) < 0 ? [...q].reverse() : q))); const no = (sh.holes || []).map((h) => flat(h).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / CELL_IN, q[1] / CELL_IN]; })); if (no.length) r = difference(r, no.map((q) => (ringArea(q) < 0 ? [...q].reverse() : q))); covers.set(sh, r); return r;
   }));

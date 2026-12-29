@@ -48,13 +48,14 @@ export function shapeSay(sh) {
   const tip = (P) => sh.make === 'loft' && Array.isArray(P?.pts) && P.pts.length === 1 && list(P.pts[0]?.p, 2);
   const say = tip(sh.profile) ? null : outlineSay(sh.profile, 'The outline', sh.make === 'revolve'); if (say) return say;
   if (sh.holes != null) { if (!Array.isArray(sh.holes)) return 'The holes have to be outlines'; for (const h of sh.holes) { const s = outlineSay(h, 'A hole', sh.make === 'revolve'); if (s) return s; } }
-  if (sh.hollow != null && (sh.make !== 'extrude' || sh.slope || sh.cut || !num(sh.hollow.t) || sh.hollow.t < 0.1 || sh.holes?.length || (sh.taper ?? 1) !== 1 || sh.twist)) return 'Only a shape pulled straight, with no holes, can be a shell, and it needs a thickness';
+  if (sh.hollow != null && (sh.make !== 'extrude' || sh.slope || sh.cut || !num(sh.hollow.t) || sh.hollow.t < 0.1 || sh.holes?.length || (sh.taper ?? 1) !== 1 || sh.twist || sh.profile.pts?.some((c) => c.up || c.low))) return 'Only a shape pulled straight, with no holes, can be a shell, and it needs a thickness';
   if (sh.make === 'extrude' && sh.slope != null) {
     const q = sh.slope, ok = (x) => num(x) && x > 0; if (!num(q.pitch)) return 'The slope needs a pitch: how far it rises in 12';
     for (const x of Object.values(q.by || {})) { const say = sideSay(x); if (say) return say[0].toUpperCase() + say.slice(1); } if ([q.thick, q.over, q.rake].some((x) => x != null && (!num(x) || x < 0))) return 'The eaves and the thickness cannot be less than nothing';
     if (q.stands && (typeof q.stands.on !== 'string' || !ok(q.stands.h) || !num(q.stands.wall ?? 0) || q.stands.on === sh.id)) return 'A dormer has to say on which roof it stands, and how high its front is';
   } else if (sh.make === 'extrude') {
     if (!num(sh.h) || Math.abs(sh.h) < 0.01) return 'It has no height yet: pull it up or down';
+    if (sh.profile.pts.some((c) => (c.up != null && !num(c.up)) || (c.low != null && !num(c.low)))) return 'A corner that is pulled up needs a height';
     if (sh.taper != null && (!num(sh.taper) || sh.taper < 0)) return 'The far end cannot be smaller than a point';
     if (sh.twist != null && !num(sh.twist)) return 'The twist has to be a number';
   }
@@ -161,7 +162,7 @@ function facesOf(sh) {
   const w = Math.sign(hi), D = [[0, 0, 0]], S = r?.step || [0, 0, 0]; if (r && !r.turn && !r.own && !r.alt && (r.scale ?? 1) === 1) for (let i = 1; i < Math.min(r.n, 60); i++) D.push(S.map((x) => x * i));
   const inn = (P) => { const L = P.pts.length > 1 ? flat(P) : []; return (a, b) => { let c = false; for (let i = 0, j = L.length - 1; i < L.length; j = i++) if ((L[i][1] > b) !== (L[j][1] > b) && a < ((L[j][0] - L[i][0]) * (b - L[i][1])) / (L[j][1] - L[i][1]) + L[i][0]) c = !c; return c; }; }, lo_ = inn(sh.profile), hi_ = inn(P1), to = (q, d) => { const x = q.map((y, k) => y - F.o[k] - d[k]); return [dot(x, F.u), dot(x, F.v), dot(x, F.n)]; };
   D.forEach((d, i) => {
-    const at = (a, b, z) => inSpace(F, a, b, z).map((x, k) => x + d[k]); out.set(`far${i}`, { n: F.n.map((x) => x * w), p: at(0, 0, hi), on: (q) => { const [a, b] = to(q, d); return hi_(a, b) || (sh.taper != null && lo_(a, b)); } }); out.set(`near${i}`, { n: F.n.map((x) => -x * w), p: at(0, 0, 0), on: (q) => { const [a, b] = to(q, d); return lo_(a, b); } });
+    const at = (a, b, z) => inSpace(F, a, b, z).map((x, k) => x + d[k]), C = sh.make === 'extrude' ? sh.profile.pts : []; if (!C.some((c) => c.up)) out.set(`far${i}`, { n: F.n.map((x) => x * w), p: at(0, 0, hi), on: (q) => { const [a, b] = to(q, d); return hi_(a, b) || (sh.taper != null && lo_(a, b)); } }); if (!C.some((c) => c.low)) out.set(`near${i}`, { n: F.n.map((x) => -x * w), p: at(0, 0, 0), on: (q) => { const [a, b] = to(q, d); return lo_(a, b); } });
     if (sh.make !== 'extrude' || sh.profile.smooth || sh.wave || sh.twist || (sh.taper ?? 1) !== 1) return; const L = sh.profile.pts, sg = (() => { const f = flat(sh.profile); let s = 0; f.forEach((a, k) => { const b = f[(k + 1) % f.length]; s += a[0] * b[1] - b[0] * a[1]; }); return s > 0 ? 1 : -1; })();
     L.forEach((c, e) => { if (c.mid) return; const a = c.p, b = L[(e + 1) % L.length].p, l = Math.hypot(b[0] - a[0], b[1] - a[1]), t = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], m = [t[1] * sg, -t[0] * sg]; out.set(`${e}/${L.length}:${i}`, { n: [0, 1, 2].map((k) => F.u[k] * m[0] + F.v[k] * m[1]), p: at(...a, 0), on: (q) => { const [x, y, z] = to(q, d), s = (x - a[0]) * t[0] + (y - a[1]) * t[1]; return s > -0.05 && s < l + 0.05 && z * w > -0.05 && z * w < Math.abs(hi) + 0.05; } }); });
   }); return out;
@@ -228,7 +229,7 @@ export function shapeFoot(sh) {
   if (sh.make === 'extrude') {
     if (sh.slope) { const { pitch } = sh.slope, S = [pitch, ...Object.keys(sh.slope.by || {})].map((k, i) => sideOf(sh.slope, i ? k : '')), over = Math.max(...S.map((q) => q.over)), foot = Math.min(...S.map((q) => q.eave ?? 0)), x = P.map((p) => p[0]), y = P.map((p) => p[1]), w = Math.min(Math.max(...x) - Math.min(...x), Math.max(...y) - Math.min(...y)) / 2, c = mid(P), far = P.map((p) => [p[0] + Math.sign(p[0] - c[0]) * over, p[1] + Math.sign(p[1] - c[1]) * over]); put([...far.map((p) => inSpace(F, p[0], p[1], foot)), inSpace(F, c[0], c[1], (w * Math.abs(pitch)) / 12)]); } else {
     const [ca, cb] = mid(P), k = sh.taper ?? 1, t = ((sh.twist || 0) * Math.PI) / 180, far = P.map(([x, y]) => { const X = (x - ca) * k, Y = (y - cb) * k; return [ca + X * Math.cos(t) - Y * Math.sin(t), cb + X * Math.sin(t) + Y * Math.cos(t)]; });
-    const lo = P.map((p) => inSpace(F, p[0], p[1])), hi = far.map((p) => inSpace(F, p[0], p[1], sh.h)); put([...lo, ...hi], k === 1 && !t && Math.abs(F.n[2]) > 1 - 1e-9 ? lo.map((p) => [p[0], p[1]]) : null); }
+    const lo = P.map((p) => inSpace(F, p[0], p[1])), hi = far.map((p) => inSpace(F, p[0], p[1], sh.h)), C = sh.profile.pts; for (const c of C) for (const [v, z] of [[c.up, sh.h], [c.low, 0]]) if (v) { const q = inSpace(F, c.p[0], c.p[1], z + v); if (Math.abs(F.n[2]) > 0.99) { z0 = Math.min(z0, q[2]); z1 = Math.max(z1, q[2]); } else hi.push(q); } put([...lo, ...hi], k === 1 && !t && Math.abs(F.n[2]) > 1 - 1e-9 ? lo.map((p) => [p[0], p[1]]) : null); }
   } else if (sh.make === 'loft') put([...P.map((p) => inSpace(F, p[0], p[1])), ...sh.sections.flatMap((c) => flat(c.profile).map((p) => inSpace(F, p[0], p[1], c.d)))]);
   else if (sh.make === 'revolve') { const A = ((sh.angle ?? 360) * Math.PI) / 180, N = Math.max(2, Math.ceil(Math.abs(A) / (TAU / 48))), pts = []; for (let i = 0; i <= N; i++) for (const [x, y] of P) pts.push(inSpace(F, x * Math.cos((A * i) / N), y, x * Math.sin((A * i) / N))); put(pts); }
   else {
@@ -262,3 +263,16 @@ export function shapeSentences(a = {}, b = {}) {
   if (add.length) out.push(`New shapes: ${by(add)}.`); if (gone.length) out.push(`Shapes gone: ${by(gone)}.`); if (diff.length) out.push(`Shapes changed: ${by(diff)}.`); return out;
 }
 const sorted = (x) => (Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sorted(x[k])])) : x);
+
+// ---------- a bent roof ----------
+// A roof plate with a corner pulled up or down (29 Dec 2026). The walls under it grow up to its underside or end at it (carve.js), and no flat roof is laid under it. That follows from the shape itself, each time
+export const bentRoof = (sh) => !!sh && sh.as === 'roof' && sh.make === 'extrude' && !sh.slope && !sh.hollow && !sh.cut && !sh.wave && !sh.twist && (sh.taper ?? 1) === 1 && !((sh.repeat?.n ?? 1) > 1) && sh.profile.pts.some((c) => c.up || c.low) && Math.abs(frameOf(sh).n[2]) > 0.999;
+// all that is under it, from the floor up, as a shape: its far end is the underside of the roof. null: it comes down to the floor somewhere
+const belows = new WeakMap();
+export function belowRoof(sh) {
+  if (belows.has(sh)) return belows.get(sh); const F = frameOf(sh), up = F.n[2] > 0, z = F.o[2] + Math.min(0, sh.h * F.n[2]), near = sh.h * F.n[2] > 0, P = sh.profile.pts.map(({ up: a, low: b, ...c }) => { const v = (near ? b : a) || 0; return v ? { ...c, up: v } : c; }), ok = z + Math.min(...P.map((c) => (c.up || 0) * F.n[2])) > 1;
+  // the plane keeps its two directions, so it is pulled along them: down from the underside is the same as up from the floor
+  const r = ok ? { id: `${sh.id}~under`, make: 'extrude', as: 'mass', at: { o: [F.o[0], F.o[1], 0], u: F.u, v: F.v }, profile: { ...sh.profile, pts: P }, ...(sh.holes ? { holes: sh.holes } : {}), h: up ? z : -z } : null; belows.set(sh, r); return r;
+}
+// the walls it stands over: those whose middle is under it
+export function wallsBelow(s, sh, path) { const F = frameOf(sh), R = flat(sh.profile).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / 6, q[1] / 6]; }), inn = ([x, y]) => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) if ((R[i][1] > y) !== (R[j][1] > y) && x < ((R[j][0] - R[i][0]) * (y - R[i][1])) / (R[j][1] - R[i][1]) + R[i][0]) c = !c; return c; }; return Object.values(s.walls || {}).filter((w) => !w.kind && inn(path(w))).map((w) => w.id); }

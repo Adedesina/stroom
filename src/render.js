@@ -44,7 +44,7 @@ export const WEIGHTS = { walls: 100, furniture: 40, floors: 100 };
 let LW = WEIGHTS, WI = INK, FI = INK, BI = INK;
 const faded = (ink, paper, k) => hexStr(labMix(parseInt(ink.slice(1), 16), parseInt(paper.slice(1), 16), Math.max(0, Math.min(0.9, k))));
 const setWeights = (w, SH) => { LW = { ...WEIGHTS, ...(w || {}) }; const p = SH ? SHEET.paper : '#f8f7f5', f = LW.furniture / 100; WI = faded(INK, p, 0.75 * (1 - LW.walls / 100)); FI = faded(INK, p, 0.68 * (1 - f)); BI = faded(INK, p, 0.42 * (1 - f)); };
-const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', HALO = 'rgba(17,18,17,0.16)';
+const RED = '#d24a3a', AMBER = '#e0a23a', GREEN = '#2f8a5b', MUT = '#8a8b86', SAID = '#55564f', HALO = 'rgba(17,18,17,0.16)';
 // Sheet mode (presentation drawing, like a printed floor-plan sheet): warm paper, ONE ink colour (looks.js) for poché and
 // monoline drawing, hatched living floors, tiled wet rooms. The ink is a choice; the method is the style.
 let SHEET = null, SHEETMODE = false, SHEETF = { hatch: 0, shadows: false }, GRAIN = null;
@@ -87,8 +87,8 @@ export function draw(cv, view, s, A, ui) {
     g.fillStyle = 'rgba(17,18,17,0.04)'; g.fillRect(X(W), Y(nb.wet.y0), 10 * S, (nb.wet.y1 - nb.wet.y0) * S);
     g.strokeRect(X(W), Y(nb.wet.y0), 10 * S, (nb.wet.y1 - nb.wet.y0) * S);
     g.restore();
-    label(g, nb.name.toUpperCase(), X(W + 9), Y(4), 9, MUT, 400, MONO);
-    label(g, 'THEIR BATH', X(W + 5), Y((nb.wet.y0 + nb.wet.y1) / 2), 9, MUT, 400, MONO);
+    label(g, nb.name.toUpperCase(), X(W + 9), Y(4), 10, SAID, 400, MONO);
+    label(g, 'THEIR BATH', X(W + 5), Y((nb.wet.y0 + nb.wet.y1) / 2), 10, SAID, 400, MONO);
   }
 
   // rooms
@@ -382,7 +382,7 @@ export function draw(cv, view, s, A, ui) {
   if (en && !A.open) {
     const ex = en.v ? X(en.c) : X((en.lo + en.hi) / 2), ey = en.v ? Y((en.lo + en.hi) / 2) : Y(en.c);
     g.fillStyle = INK; g.beginPath(); g.moveTo(ex, ey + 8); g.lineTo(ex - 6, ey + 18); g.lineTo(ex + 6, ey + 18); g.closePath(); g.fill();
-    label(g, 'ENTRY', ex, ey + 30, 9, MUT, 400, MONO);
+    label(g, 'ENTRY', ex, ey + 30, 10, SAID, 400, MONO);
   } else if (en && A.entryMark) fixed('ENTRY', X(A.entryMark.x), Y(A.entryMark.y), 9, MUT, 400);
 
   // stacks
@@ -431,7 +431,7 @@ export function draw(cv, view, s, A, ui) {
     const b = L.box; if (dims.some((d) => hits(org(d.box), b))) continue;
     const x = X(L.at[0]), y = Y(L.at[1]); if (x < -200 || y < -60 || x > Wpx + 200 || y > Hpx + 60) { texts.push({ kind: 'room', id: L.id, rank: L.rank, box: b, off: true }); continue; }
     if (L.sel) { g.fillStyle = SH ? SHEET.paper : 'rgba(255,255,255,0.94)'; g.beginPath(); g.roundRect(b[0] + view.ox - 1, b[1] + view.oy - 1, b[2] - b[0] + 2, b[3] - b[1] + 2, 4); g.fill(); }
-    for (const r of L.rows) label(g, r.text, x, y + r.dy, r.size, r.kind === 'area' ? MUT : INK, r.kind === 'area' ? 400 : 500, r.kind === 'area' ? MONO : SANS, halo);
+    for (const r of L.rows) label(g, r.text, x, y + r.dy, r.size, r.kind === 'area' ? SAID : INK, r.kind === 'area' ? 400 : 500, r.kind === 'area' ? MONO : SANS, halo);
     texts.push({ kind: 'room', id: L.id, rank: L.rank, text: L.rows.map((r) => r.text).join(' / '), size: L.rows[0].size, box: b });
   }
   for (const d of dims) texts.push({ kind: 'dim', text: d.text, size: 10, box: org(d.box) });
@@ -655,19 +655,19 @@ function poly(g, pts, X, Y) { g.beginPath(); pts.forEach(([x, y], i) => (i ? g.l
 function layoutDims(g, list, X, Y) {
   const out = [];
   for (const { a, b, n: nrm, text } of list) {
-    const off = 16, ax = X(a[0]) + nrm[0] * off, ay = Y(a[1]) + nrm[1] * off, bx = X(b[0]) + nrm[0] * off, by = Y(b[1]) + nrm[1] * off, w = textWidth(g, text, 10, 500, MONO) + 8;
+    const off = 16, ax = X(a[0]) + nrm[0] * off, ay = Y(a[1]) + nrm[1] * off, bx = X(b[0]) + nrm[0] * off, by = Y(b[1]) + nrm[1] * off, size = SHEETMODE ? 10 : 12, w = textWidth(g, text, size, 500, MONO) + 8;
     let mx, my, box;
-    for (let k = 0; k < 6; k++) { const d = 11 + k * (Math.abs(nrm[0]) > 0.7 ? w + 2 : 16); mx = (ax + bx) / 2 + nrm[0] * d; my = (ay + by) / 2 + nrm[1] * d; box = [mx - w / 2, my - 7, mx + w / 2, my + 7]; if (!out.some((o) => hits(o.box, box))) break; }
-    out.push({ nrm, text, ax, ay, bx, by, mx, my, w, box });
+    for (let k = 0; k < 6; k++) { const d = 11 + k * (Math.abs(nrm[0]) > 0.7 ? w + 2 : size + 6); mx = (ax + bx) / 2 + nrm[0] * d; my = (ay + by) / 2 + nrm[1] * d; box = [mx - w / 2, my - size * 0.7, mx + w / 2, my + size * 0.7]; if (!out.some((o) => hits(o.box, box))) break; }
+    out.push({ nrm, text, size, ax, ay, bx, by, mx, my, w, box });
   }
   return out;
 }
-function dimLine(g, { nrm, text, ax, ay, bx, by, mx, my, w }) {
+function dimLine(g, { nrm, text, size = 10, ax, ay, bx, by, mx, my, w }) {
   g.save(); g.strokeStyle = INK; g.lineWidth = 1;
   line(g, ax, ay, bx, by);
   for (const [x, y] of [[ax, ay], [bx, by]]) line(g, x - nrm[0] * 5 - nrm[1] * 3, y - nrm[1] * 5 + nrm[0] * 3, x + nrm[0] * 5 + nrm[1] * 3, y + nrm[1] * 5 - nrm[0] * 3);
-  g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(mx - w / 2, my - 7, w, 14);
-  g.restore(); label(g, text, mx, my, 10, INK, 500, MONO);
+  g.fillStyle = 'rgba(255,255,255,0.92)'; g.fillRect(mx - w / 2, my - size * 0.7, w, size * 1.4);
+  g.restore(); label(g, text, mx, my, size, INK, 500, MONO);
 }
 
 // The engine's plain types stand in the plan as the detailed piece of the same kind (2026-12-21). What is stored and what the checks see stay as they were.

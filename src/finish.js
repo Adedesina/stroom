@@ -6,6 +6,7 @@
 // the corners, so they move with them and are never drawn. No product and no maker is meant by any of it.
 import { CELL_IN, centerline, ringArea } from './walls.js';
 import { isCurved } from './curve.js';
+import { bentRoof } from './shapes.js';
 import { frame } from './openings.js';
 import { normals, triangulate } from './loft.js';
 import { doorTop, shapesOf } from './prisms.js';
@@ -65,7 +66,7 @@ export function cutAtHeight(m, z) {
 }
 // high.on: the walls that go on up. Above the ceiling only they are there
 // where the slanted roofs of a level cover it, without what stands out past the walls, in cells
-export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => s.slope && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
+export const slantsOver = (shapes) => Object.values(shapes || {}).filter((s) => (s.slope || bentRoof(s)) && s.profile?.pts?.length > 2 && !s.hide).map(({ at: { o, u, v }, profile }) => profile.pts.map(({ p }) => [0, 1].map((k) => (o[k] + u[k] * p[0] + v[k] * p[1]) / CELL_IN)));
 // a level's wall solid, sorted by what each face wears: [{ look, mesh }], look null for a plain face. high: { top, under }, the ceiling in inches and what the slanted roofs cover
 export function dress(m, geo, fp, high = null) {
   const W = dressed(geo, (k) => isHue(k?.inside)); if (!W.length) return [{ look: null, mesh: m }]; m = cutAtMeets(m, W); if (high?.under.length) m = cutAtHeight(m, high.top); const N = normals(m), by = new Map();

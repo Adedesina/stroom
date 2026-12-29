@@ -1,5 +1,17 @@
 # Changelog
 
+## 29 Dec 2026 · pull one corner and the form bends
+- **Take one corner of a box and pull it up.** Each top corner of a solid has a dot of its own now. Drag it up or down, or type a height, and the top bends to meet it while the sides stay flat. Every corner can stand at its own height, on any outline. Double-click a dot and that corner is level again. On a box with straight sides the bent top is one that straight boards can cover.
+- **A flat roof that bends, on a real house.** Pick a flat roof, press Bend it, and pull its corners. The walls under it grow up to the roof or end at it, inside walls too, and section, elevation and 3D all agree. Tried on 400 random houses at every angle, over 15,000 places measured: every wall ended at the roof.
+- **A solid seen square on.** Elevation used to need a wall. With a solid or a roof picked, press the elevation button to see its front square on, press it again for the next side, and 3D to go back.
+- **The wall gets the room.** Square on to a wall, the Opening panel now starts small: only what to draw. The sizes and the arrangements come with the first opening, and kinds of window, sills and trim wait behind one button, Style and trim.
+- **Dimensions are the easiest thing to read.** Sizes on walls, plans and lots are larger and darker. A height never sits on a roof line any more: it moves clear, and a thin line leads back to the spot it measures.
+- **Click any knob's number and type.** It always worked, but nothing showed it. The number is underlined now. A size that means nothing yet shows a dash.
+- **An arch that has no room says so.** Make a round window wider and its arch follows. When a half circle no longer fits between sill and head, Stroom draws it flatter, says why, and offers to raise the head or lower the sill. Make it narrower and it is round again. While you drag an edge on the wall, every knob follows your hand.
+- **Looking is not choosing.** An arrangement you only point at gets an outline. Solid black is the one you have. The sill of the old window no longer shows through while you look.
+- **Real corner heights under a sloping roof.** The height of the level is called level, and each end of the wall has its own height.
+- **Isometric goes dark on a flat view.** Press it there and you are back in the isometric view.
+
 ## 29 Dec 2026 · a broken drawing says so
 - **Three things now turn red the moment they happen, with the place marked.** A floor you drew that goes through a wall. A wall too thick for its own curve, or a curved wall that crosses itself. And after every edit Stroom checks its own work: each floor it makes has to end where its walls do, on every level. If it got one wrong it says so, and that it is Stroom's mistake and not yours. Nothing is blocked or moved. Checked on 3,000 random houses, with faults put in on purpose: all found, no false alarms.
 

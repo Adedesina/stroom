@@ -48,6 +48,8 @@ import { hue } from './materials.js';
 import { roofOf } from './roofbuilt.js';
 import { hasPieces } from './bay.js';
 import { finishesOf } from './trimwork.js';
+import { bentRoof, wallsBelow } from './shapes.js';
+import { pointAt as midAt, centerline as lineOf } from './walls.js';
 import { aprons, dressSlope, dress, slantsOver, dressRoof, trims, okLook, FACES } from './finish.js';
 import { liftMesh } from './liftparts.js';
 import { escMesh } from './escalator.js';
@@ -90,8 +92,8 @@ const within = (box, p) => box.t.every(([i, j, k]) => { const a = box.v[i], b = 
 // how much of the line from a to b lies in such a box: [from, to] of its length, or null
 const inBox = (box, a, b) => { let t0 = 0, t1 = 1; for (const [i, j, k] of box.t) { const o = box.v[i], p = box.v[j], q = box.v[k], u = [p[0] - o[0], p[1] - o[1], p[2] - o[2]], w = [q[0] - o[0], q[1] - o[1], q[2] - o[2]], n = [u[1] * w[2] - u[2] * w[1], u[2] * w[0] - u[0] * w[2], u[0] * w[1] - u[1] * w[0]], f = (x) => n[0] * (x[0] - o[0]) + n[1] * (x[1] - o[1]) + n[2] * (x[2] - o[2]), A = f(a), B = f(b); if (A > 0 && B > 0) return null; if (A > 0) t0 = Math.max(t0, A / (A - B)); else if (B > 0) t1 = Math.min(t1, A / (A - B)); } return t0 < t1 ? [t0, t1] : null; };
 const lined = new WeakMap(); function linesOf(m) {
-  let K = lined.get(m); if (K) return K; const set = () => ({ p: [], nA: [], nB: [] }); K = { top: set(), foot: set(), other: set(), curve: set() }; const top = m.v.reduce((a, p) => Math.max(a, p[2]), -Infinity), P = (p) => [(p[0] / 6) * FT, p[2] / 12, (p[1] / 6) * FT], { N, list } = edgesOf(m);
-  for (const e of list) { if (e.cls === 'tangent' || (e.cls === 'curve' && e.turn < 0.05)) continue; let a = m.v[e.a], b = m.v[e.b]; if (m.hollow?.some((h) => within(h, a) && within(h, b))) continue; let gone = false; for (const h of m.trim || []) { const q = inBox(h, a, b); if (!q) continue; const A = a, B = b, P_ = (t) => A.map((x, i) => x + (B[i] - x) * t); if (q[0] < 1e-6 && q[1] > 1 - 1e-6) gone = true; else if (q[0] < 1e-6) a = P_(q[1]); else if (q[1] > 1 - 1e-6) b = P_(q[0]); } if (gone) continue; const [n, k] = e.f.map((f) => N[f] || [0, 0, 1]), level = Math.abs(a[2] - b[2]) < 1e-3, G = e.cls === 'curve' ? K.curve : level && Math.abs(a[2] - top) < 1e-3 ? K.top : level && Math.abs(a[2]) < 1e-3 ? K.foot : K.other; G.p.push(...P(a), ...P(b)); G.nA.push(n[0], n[2], n[1]); G.nB.push(k[0], k[2], k[1]); }
+  let K = lined.get(m); if (K) return K; const set = () => ({ p: [], nA: [], nB: [] }); K = { top: set(), foot: set(), other: set(), curve: set() }; const top = m.v.reduce((a, p) => Math.max(a, p[2]), -Infinity), P = (p) => [(p[0] / 6) * FT, p[2] / 12, (p[1] / 6) * FT], { N, C, list } = edgesOf(m);
+  for (const e of list) { if (e.cls === 'tangent' || (e.cls === 'curve' && e.turn < 0.05 && !e.wave)) continue; let a = m.v[e.a], b = m.v[e.b]; if (m.hollow?.some((h) => within(h, a) && within(h, b))) continue; let gone = false; for (const h of m.trim || []) { const q = inBox(h, a, b); if (!q) continue; const A = a, B = b, P_ = (t) => A.map((x, i) => x + (B[i] - x) * t); if (q[0] < 1e-6 && q[1] > 1 - 1e-6) gone = true; else if (q[0] < 1e-6) a = P_(q[1]); else if (q[1] > 1 - 1e-6) b = P_(q[0]); } if (gone) continue; const [n, k] = e.f.map((f) => (e.cls === 'curve' ? C : N)[f] || [0, 0, 1]), level = Math.abs(a[2] - b[2]) < 1e-3, G = e.cls === 'curve' ? K.curve : level && Math.abs(a[2] - top) < 1e-3 ? K.top : level && Math.abs(a[2]) < 1e-3 ? K.foot : K.other; G.p.push(...P(a), ...P(b)); G.nA.push(n[0], n[2], n[1]); G.nB.push(k[0], k[2], k[1]); }
   for (const G of Object.values(K)) { G.nA = Float32Array.from(G.nA); G.nB = Float32Array.from(G.nB); } lined.set(m, K); return K;
 }
 const shaded = new WeakMap();      // worked out once for each solid: picking a wall or another level changing does not do it again
@@ -481,7 +483,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const prisms = keepMade(LA.geo, `walls${!!cutHere},${clearIn}`, () => wallPrisms(LA.geo, cutHere, clearIn)), built = builtSoon(LA.geo, clearIn, again, K?.fit), one = built && !built.say.length && built.list.length ? built.list.map((p) => cut4(K ? K.wall(p.mesh, p.ids) : p.mesh)) : null;
       const solid = (m, mat, cls) => { if (!m.t.length) return; const [g] = keepMade(m, `solid${y}`, () => lifted([builtGeometry(m)], y)), mesh = new THREE.Mesh(g, mat); mesh.castShadow = mat !== glassM; mesh.receiveShadow = true; gWall.add(mesh); if (cls) turned.push({ y, cutHere, m, cls }); };
       // siding, brick and paint: the same solid, each face in what it wears. While it is seen through (Simulate) it is plain
-      const high = { top: clearIn, under: slantsOver(st?.shapes), on: Object.values(st?.shapes || {}).flatMap((q) => (!q.hide && q.slope?.on) || []) }, worn = !thinM && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}|${JSON.stringify(high)}`, () => dress(m, LA.geo, fpOf(LA), high).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = mesh.userData.shell = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
+      const high = { top: clearIn, under: slantsOver(st?.shapes), on: Object.values(st?.shapes || {}).flatMap((q) => (!q.hide && (q.slope?.on || (bentRoof(q) && wallsBelow(st, q, (w) => midAt(lineOf(w), 0.5))))) || []) }, worn = !thinM && [...LA.geo.walls.values()].some((g) => okLook(g.w?.look)), wear = (m) => { if (!worn || !m.t.length) return solid(m, wallM, true); for (const { look, g } of keepMade(m, `worn${y}|${JSON.stringify(high)}`, () => dress(m, LA.geo, fpOf(LA), high).map((q) => ({ look: q.look, g: lifted([builtGeometry(q.mesh)], y)[0] })))) { const f = look && FACES[look.face], mesh = new THREE.Mesh(g, look ? paint(look.color, f?.way ? { way: f.way, step: look.course || f.course } : null) : wallM); if (look && wallX !== X_) Object.assign(mesh.material, wallX); mesh.castShadow = mesh.receiveShadow = mesh.userData.shell = true; gWall.add(mesh); } turned.push({ y, cutHere, m, cls: true }); };
       const Fr = framingOf(st), hollow = [...Fr.pockets.filter((p) => p.inside), ...Fr.ends].map((p) => p.mesh);
       if (one) for (const { m, caps } of one) { if (!m.t.length) continue; if (hollow.length && !cutHere) { m.hollow = hollow; m.trim = Fr.ends.map((p) => p.deep); } wear(m); if (caps.length) caps4(caps, y); targets.push({ kind: 'wall', y, lvl, geo: LA.geo, mesh: m }); }
       else if (LA.geo.walls.size) targets.push({ kind: 'wall', y, lvl, geo: LA.geo, of: LA.geo, key: `pieces${clearIn}|${K?.fit?.key || ''}`, make: () => gathered([...LA.geo.walls.keys()].flatMap((id) => piecesOf(LA.geo, id, clearIn, K?.fit).map((m) => [K ? K.piece(m, id) : m, id]))) });
@@ -932,7 +934,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // the stairs of this level, the picked one first, then the longest
     stairs: () => { const sel = last?.[3], L = (last?.[1]?.stairs || []).filter((p) => !p.lift && p.path?.length > 1); return L.sort((a, b) => (sel?.has?.(b.id) ? 1 : 0) - (sel?.has?.(a.id) ? 1 : 0) || b.n - a.n).map((p) => { const [a, b] = p.path, l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, X = p.path.map((q) => q[0]), Z = p.path.map((q) => q[1]), mid = (Q) => (Math.min(...Q) + Math.max(...Q)) / 2; return { foot: new THREE.Vector3(a[0] * FT, toolY, a[1] * FT), way: new THREE.Vector3((b[0] - a[0]) / l, 0, (b[1] - a[1]) / l), mid: new THREE.Vector3(mid(X) * FT, toolY + p.rise / 24, mid(Z) * FT) }; }); },
   });
-  const LOOK = { up: [0, 1], right: [-1, 0], down: [0, -1], left: [1, 0] };      // towards the eye, in plan
+  let sq = null; const LOOK = { up: [0, 1], right: [-1, 0], down: [0, -1], left: [1, 0] };      // towards the eye, in plan
   const lens = () => (inside.on && !kept ? inside.cam : camera);
   const api = {
     ...tool,
@@ -945,21 +947,30 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     doors() { for (const d of moving3) d.fill(); setWidths(); turn++; },
     doorAt(x, y) { const r = rayAt(x, y), c = new THREE.Raycaster(new THREE.Vector3(r.o[0] / 12, r.o[2] / 12 + toolY, r.o[1] / 12), new THREE.Vector3(r.d[0], r.d[2], r.d[1])), h = c.intersectObjects(gFloor.children, true).find((q) => q.object.userData.garage), p = h && pick(x, y); return h && (!p || p.kind === 'ground' || (p.point[0] - r.o[0]) * r.d[0] + (p.point[1] - r.o[1]) * r.d[1] + (p.point[2] - r.o[2]) * r.d[2] > h.distance * 12 - 2) ? h.object.userData.garage : null; },
     show(s, A, cut, sel, G, ST) { turn++; if (shade.slow) bump(); resize(); update(s, A, cut, sel, G, ST); if (!running) { running = true; loop(); } },
-    hide() { endShot(); running = false; },
+    hide() { endShot(); if (sq) this.square(null); running = false; },
     resize,
     // look at one wall from its side n while its elevation is open, filling the view; null: back to where the camera was
     face(P, n, room, high = 0) {
       endShot();
-      if (P) this.stand(false); if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
+      if (sq) this.square(null); if (P) this.stand(false); if (!P) { if (kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.clearViewOffset(); camera.updateProjectionMatrix(); kept = null; lockIso(iso); } return; }
       if (!framed) return; kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null;
       const a = P[0], b = P[P.length - 1], len = Math.hypot(b[0] - a[0], b[1] - a[1]) * FT || 1, t = new THREE.Vector3((a[0] + b[0]) / 2 * FT, Math.max(5, high / 2 - 2), (a[1] + b[1]) / 2 * FT), d = camera.position.distanceTo(controls.target);
       const along = [(b[0] - a[0]) * FT / len, (b[1] - a[1]) * FT / len], v = new THREE.Vector3(n[0] + along[0] * 0.32, 0.42, n[1] + along[1] * 0.32).normalize();
       controls.target.copy(t); camera.position.copy(t).add(v.multiplyScalar(d)); const w = el.clientWidth, h = el.clientHeight, [x0, y0, x1, y1] = room || [0, 0, w, h];      // the part of the view no panel covers
       camera.zoom = Math.min(8, (camera.right - camera.left) * ((x1 - x0) / w) * 0.82 / len, (camera.top - camera.bottom) * ((y1 - y0) / h) / (len * 0.2 + Math.max(18, high * 1.1 + 4))); camera.setViewOffset(w, h, (w - x0 - x1) / 2, (h - y0 - y1) / 2, w, h); camera.updateProjectionMatrix();
     },
+    // everything that is drawn seen square on from one side, nothing cut away: where a corner is pulled straight up. look as in section; null: back to where the camera was. It only slides and zooms until then
+    square(look) {
+      endShot(); if (inside.on) this.stand(false); if (sec.at) this.section(null); const unlock = () => { controls.enableRotate = true; sq = null; };
+      if (!look || !extent || !framed) { if (sq && kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); eyeY = sq.eyeY; kept = null; lockIso(iso); } unlock(); bump(); return null; }
+      const { x0, x1, z0, z1, top } = extent, n = LOOK[look] || LOOK.up, wide = n[0] ? z1 - z0 : x1 - x0; if (!sq) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; } sq = { look, eyeY: sq?.eyeY ?? eyeY }; lockIso(false); aim = null; controls.enableDamping = false; controls.enableRotate = false;
+      const d = camera.position.distanceTo(controls.target); eyeY = top / 2 - top * 0.15; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
+      camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.6) / Math.max(wide, 1), ((camera.top - camera.bottom) * 0.4) / Math.max(top, 1)); camera.updateProjectionMatrix(); controls.update(); setWidths(); bump(); return look;
+    },
+    squared: () => sq?.look || null,
     // the building cut through from top to bottom, seen square on. o: { look: 'up' | 'right' | 'down' | 'left' as on the plan, at: where, in feet of the plan }; null: as it was. Moving the cut leaves the eye where it is
     section(o) {
-      const was = sec.at; endShot(); if (inside.on) this.stand(false); if (!o || !extent) { sec.set(null); if (was && kept) { eyeY = was.eyeY; controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); kept = null; lockIso(iso); } bump(); return null; }
+      if (o && sq) this.square(null); const was = sec.at; endShot(); if (inside.on) this.stand(false); if (!o || !extent) { sec.set(null); if (was && kept) { eyeY = was.eyeY; controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); kept = null; lockIso(iso); } bump(); return null; }
       exTarget = ex = exV = 0; const { x0, x1, z0, z1, top } = extent, n = LOOK[o.look] || LOOK.up, side = !!n[0], a = side ? x0 : z0, b = side ? x1 : z1, at = Math.max(a, Math.min(b, o.at ?? (a + b) / 2));
       sec.set({ n, at, look: o.look, low: a, high: b, eyeY: was?.eyeY ?? eyeY, ink: L0.poche, soft: labMix(L0.poche, L0.surfLit, 0.78), paper: L0.paper, ground: o.ground || 0, base: o.base || null, span: Math.max(x1 - x0, z1 - z0) * 3, mid: [(x0 + x1) / 2, (z0 + z1) / 2] });
       if (was?.look !== o.look) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; lockIso(false); aim = null; controls.enableDamping = false; const d = camera.position.distanceTo(controls.target), wide = side ? z1 - z0 : x1 - x0; eyeY = top / 2 - top * 0.15; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
