@@ -84,7 +84,8 @@ import { read } from './studio/dom.js';
 import { foundation, slabCut } from './takeoffslab.js';
 import { around as seatRound } from './studio/seat.js';
 import { moveOp, rotateOp, mirrorOp, duplicateOp, openingCopyOp, copyOf, pasteOp, splitOp, extendOp, offsetOp, thickOp, setInOf, setInOp, lengthAngleOp, stretchOp, alignToWallOp, groupOf, locked, what, bounds, kindOf } from './edit.js';
-import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried } from './shapes.js';
+import { shapeTrouble, wordOf, shapeFoot, hangsOn, withCarried, bentRoof } from './shapes.js';
+import { roofUp } from './roofup.js';
 import { leftBehind, withRoofs, outlinesOf as wallOutlines, straight, under, topOf, restarted, roofedOver, drawnOver } from './follow.js';
 import { middleOf } from './shapetool.js';
 import { withOffset } from './shapeoffset.js';
@@ -320,6 +321,7 @@ function levelState(id) {
   s.clearH = (project.compartments[id]?.height || lv.levelHeightDefault()) - (over?.slab || lv.slabDefault());
   s.overH = project.compartments[project.levelOrder?.[at + 1]] ? over.slab || lv.slabDefault() : 0;      // what a wall that runs past the floor goes on up by (walls.js, pastBy)
   s.ups = upsOf(at);
+  { const k = stack ? stack.levels.findIndex((l) => l.id === id) : -1; s[ABOVE] = (k >= 0 && stack.levels[k + 1]?.fp) || null; }      // the floor over it, as it was solved last: a bent roof and the walls under it end there (carve.js)
   s[HOUSE] = { get levels() { const L = lv.levelList(project), me = L.find((q) => q.id === id)?.elev || 0; return L.filter((q) => q.id !== id).map((q) => ({ st: q.id === project.activeLevel ? state : levelState(q.id), dz: q.elev - me })); } };
   return s;
 }
@@ -441,12 +443,14 @@ function switchLevel(id) {
 const onLevel = (at, op) => hist.commit(lv.storeOf(project, at), stamp(op));
 function addLevelAbove() {
   const list = lv.levelList(project), top = list[list.length - 1];
-  const s = levelState(top.id), a = top.id === project.activeLevel ? A : analyze(s);
-  const r = lv.outsideWallOps(s, a, top.height), from = project.activeLevel, id = lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
-  onLevel(from, lv.addedStep(project, [id], from, true, `Added ${lv.activeLevel(project).name}`));
+  const was = project.activeLevel, s = levelState(top.id), a = top.id === project.activeLevel ? A : analyze(s);
+  const r = lv.outsideWallOps(s, a, top.height), id = lv.addLevel(project, r.ops, r.ops.length ? `Copied the outside walls of ${top.name}` : 'New level');
+  // the roof goes up with it, on the copies of its walls (roofup.js). The step then lies on the level the roof was on, so that one undo takes back both
+  const t = levelState(id), roof = r.ops.length ? roofUp(s, t, r.map, lv.footprint(analyze(t).geo)) : null, st = lv.storeOf(project, id), b = hist.branch(st); if (roof) { b.ops[0] = { ...b.ops[0], ops: [...b.ops[0].ops, ...roof.up] }; lvCache.clear(); }
+  const from = roof ? top.id : was; onLevel(from, lv.addedStep(project, [id], from, true, `Added ${lv.activeLevel(project).name}${roof ? ', and the roof went up on it' : ''}`, roof?.down));
   ui.selSet.clear(); preview = null;
   recompute(); renderLevels();
-  toast(r.ops.length ? `${lv.activeLevel(project).name}: ${r.walls} ${r.all ? '' : 'outside '}wall${r.walls === 1 ? '' : 's'} copied from ${top.name}, with their windows` : `${lv.activeLevel(project).name} added`);
+  toast(r.ops.length ? `${lv.activeLevel(project).name}: ${r.walls} ${r.all ? '' : 'outside '}wall${r.walls === 1 ? '' : 's'} copied from ${top.name}, with their windows${roof ? `. The roof${roof.n > 1 ? 's' : ''} went up on top${roof.stay ? `; ${roof.stay > 1 ? 'those' : 'the one'} over a part it does not cover stay${roof.stay > 1 ? '' : 's'}` : ''}` : ''}` : `${lv.activeLevel(project).name} added`);
 }
 function renderLevels() {
   const el = $('levels'); if (!el) return;
@@ -480,13 +484,14 @@ function twinNote(l) {
 // one step in the open level's history, so undo takes back this and not the drawing edit before it
 // Deleting a level is a step on the level you land on, holding the whole level: undo puts it back, redo deletes it again
 function dropLevel(l) {
-  const back = lv.levelBack(project, l.id); if (!lv.removeLevel(project, l.id)) return; lvCache.clear(); ui.selSet.clear();
-  commit({ t: 'dropLevel', id: l.id, back, label: `Deleted ${l.name}` }); renderLevels(); toast(`${l.name} deleted. Undo brings it back`);
+  const on = levelState(l.id), roof = Object.values(on.shapes || {}).some((sh) => !sh.cut && sh.as === 'roof') || Object.keys(on.roofs || {}).length > 0, back = lv.levelBack(project, l.id); if (!lv.removeLevel(project, l.id)) return; lvCache.clear(); ui.selSet.clear();
+  commit({ t: 'dropLevel', id: l.id, back, label: `Deleted ${l.name}` }); renderLevels(); toast(`${l.name} deleted${roof ? ', with the roof on it. Undo brings both back' : '. Undo brings it back'}`);
 }
 // The walls of a level get higher or lower with it: the roofs that rest on them go along
+const restsOn = (sh) => sh.slope?.on || (bentRoof(sh) && sh.bend?.on) || null;
 function seated(change) {
-  const seats = Object.values(state.shapes || {}).filter((sh) => sh.at && !standsOn(sh) && sh.slope?.on?.some((w) => state.walls[w])).map((sh) => { const z = () => Math.max(...sh.slope.on.filter((w) => state.walls[w]).map((w) => topOf(state, state.walls[w]))); return [sh.id, z, z()]; }), s0 = cloneState(state);
-  change(); const up = seats.map(([id, z, was]) => [state.shapes?.[id], z() - was]).filter(([sh]) => sh).flatMap(([sh, d]) => { const slope = restarted(s0, state, sh), set = { ...(Math.abs(d) > 0.01 ? { at: { ...sh.at, o: [sh.at.o[0], sh.at.o[1], sh.at.o[2] + d] } } : {}), ...(slope ? { slope } : {}) }; return Object.keys(set).length ? [{ t: 'setShape', id: sh.id, set }] : []; }); if (up.length) commit({ t: 'batch', ops: up, label: 'The roof went with its walls' });
+  const seats = Object.values(state.shapes || {}).filter((sh) => sh.at && !standsOn(sh) && restsOn(sh)?.some((w) => state.walls[w])).map((sh) => { const z = () => Math.max(...restsOn(sh).filter((w) => state.walls[w]).map((w) => topOf(state, state.walls[w]))); return [sh.id, z, z()]; }), s0 = cloneState(state);
+  change(); const up = seats.map(([id, z, was]) => [state.shapes?.[id], z() - was]).filter(([sh]) => sh).flatMap(([sh, d]) => { const slope = sh.slope && restarted(s0, state, sh), set = { ...(Math.abs(d) > 0.01 ? { at: { ...sh.at, o: [sh.at.o[0], sh.at.o[1], sh.at.o[2] + d] } } : {}), ...(slope ? { slope } : {}) }; return Object.keys(set).length ? [{ t: 'setShape', id: sh.id, set }] : []; }); if (up.length) commit({ t: 'batch', ops: up, label: 'The roof went with its walls' });
 }
 function changeLevel(change, label) { const op = lv.levelStep(project, change, label); if (op) commit(op); return op; }
 function repeatFloor(n, linked) {
@@ -2499,7 +2504,10 @@ function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring)
 function doUndo() {
   if (ui.lotOn && lastSite(0)) { siteC.siteUndo(project); recompute(); return; }      // with the lot picked, what is undone is its last setback
   if (asking) { leaveIt(); return; } const by = lv.bornBy(project, project.activeLevel); if (by) project.activeLevel = by.from;      // nothing was drawn on this level yet: what there is to undo is the level
-  const op = tipOf(); hist.undo(L()); settle(op, 'was', 'set');
+  const op = tipOf();
+  // the roof went up with that level, and the level was drawn on since, so it would stay: taken back here, the house would have the roof twice
+  if (op?.t === 'addLevels' && op.ops) { const on = op.ids.find((id) => project.compartments[id] && !lv.untouched(project, op, id)); if (on) { const n = project.compartments[on].levelName; toast(`The roof went up to ${n}, and ${n} was changed since. Undo that first, on ${n}`); return; } }
+  hist.undo(L()); settle(op, 'was', 'set');
 }
 function doRedo() {
   if (ui.lotOn && lastSite(1)) { siteC.siteRedo(project); recompute(); return; }
@@ -2683,7 +2691,7 @@ function projectBody(el) {
   el.innerHTML = `${studio ? '' : `<div id="roomCard">${roomCard()}</div>`}<div id="proj"><section data-sec="level">` + levelPanel() + `</section><section data-sec="site"><h3>Site</h3>${sitePanel()}
     <div class="row">${sd || state.shell.open ? '' : `<select id="place" style="width:auto">${PLACES.map((pl, i) => `<option value="${i}" ${pl.place === st.place ? 'selected' : ''}>${pl.place}</option>`).join('')}</select>`}
     <button id="nL" class="rot" title="Turn north 45° anticlockwise" aria-label="Turn north 45° anticlockwise"><svg viewBox="0 0 20 20"><path d="M5 9a6 6 0 1 1 2 5M5 4v5h5"/></svg></button><span class="lab">${sd ? 'Turn the plan · ' : ''}Plan up faces ${compass(st.north)} (${Math.round(st.north)}°)</span><button id="nR" class="rot" title="Turn north 45° clockwise" aria-label="Turn north 45° clockwise"><svg viewBox="0 0 20 20"><path d="M15 9a6 6 0 1 0-2 5M15 4v5h-5"/></svg></button></div>
-  </section><section data-sec="rooms"><h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li data-room="${r.id}" title="Name it, say what it is for, or open its floor"><span>${esc(r.name)}</span><b>${r.open ? 'open' : Math.round(r.area) + ' sf'}</b></li>`).join('')}</ul></section>
+  </section><section data-sec="rooms"><h3>Rooms</h3><ul class="rooms">${A.rooms.filter((r) => r.area >= 6).map((r) => `<li data-room="${r.id}" title="Name it, say what it is for, or open its floor"><span>${esc(r.name)}</span><b>${r.open ? 'open' : Math.round(r.area) + ' sf' + highOf(r)}</b></li>`).join('')}</ul></section>
     <section data-sec="checks"><h3>Geometry · ${geom.length}</h3>${geom.length ? rows(geom) : `<p class="muted">No geometry issues found${lv.levelList(project).length > 1 ? ' on this level' : ''}.</p>`}
     ${noted.length ? `<h3>Design notes · ${noted.length}</h3>${rows(noted)}` : ''}
     ${ui.lens.garden ? `<h3>Garden · ${planted.length}</h3>${planted.length ? rows(planted) : '<p class="muted">Nothing to say about the garden.</p>'}` : ''}
@@ -2807,10 +2815,12 @@ function bathBox() {
   const r = cardRoom(); if (!r?.bath) return null; const b = (r.box ||= r.cells.reduce((q, c) => { const i = c % A.W, j = (c / A.W) | 0; return [Math.min(q[0], i), Math.min(q[1], j), Math.max(q[2], i + 1), Math.max(q[3], j + 1)]; }, [Infinity, Infinity, 0, 0]));
   const [x0, y0] = px([b[0] + A.ox, b[1] + A.oy]), [x1, y1] = px([b[2] + A.ox, b[3] + A.oy]), side = 330; return x0 > side || cv.clientWidth - x1 > side ? { x: x0, y: y0, w: x1 - x0, h: y1 - y0 } : null;
 }
+// how much of a room under a low roof is high enough (analyze.js)
+const highOf = (r) => (r.head && !r.open ? `, ${Math.round(r.head.five)} over 5 ft, ${Math.round(r.head.seven)} over 7 ft` : '');
 function roomCard() {
   const r = cardRoom(); if (!r) return '';
   const t = r.said || {}, u = useOf(t.use), ground = lv.activeLevel(project).index === 0;
-  return `<h3>${esc(r.name)}<span class="muted"> · ${Math.round(r.area)} SF</span></h3>
+  return `<h3>${esc(r.name)}<span class="muted"> · ${Math.round(r.area)} SF${highOf(r)}</span></h3>
     <div class="props"><label>Name<input id="rmN" type="text" maxlength="40" value="${esc(t.name || '')}" placeholder="${esc(r.name)}"></label>
       <label class="wide">Use<select id="rmU"><option value="">From what is in it</option>${USE_GROUPS.map((g) => `<optgroup label="${g}">${USES.filter((x) => x.group === g).map((x) => `<option ${x.name === t.use ? 'selected' : ''}>${x.name}</option>`).join('')}</optgroup>`).join('')}</select></label></div>
     ${r.open ? '' : `<div class="props"><label class="wide">Floor<select id="rmF"><option value="">Bare</option>${Object.entries(FLOORS).map(([k, v]) => `<option value="${k}" ${k === t.floor ? 'selected' : ''}>${v.t}</option>`).join('')}</select></label></div><div class="row opts">${['boards'].includes(t.floor) ? `<button id="rmFt" title="Lays the boards the other way">Turn the boards</button>` : ''}<button id="rmFa" title="Boards in the rooms, tiles in the baths and kitchens. Rooms that have a floor keep it">Floors in every room</button></div>

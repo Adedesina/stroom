@@ -6,7 +6,7 @@
 // One rule for all changes: sides that are set alike change together. Pick one side first, and only that side changes.
 import { tooSteep } from './parapet.js';
 import { ShapeTool, normal, spot, onto, level, UNITS, parapet } from './shapetool.js';
-import { frameOf, flat } from './shapes.js';
+import { frameOf, flat, bentRoof } from './shapes.js';
 import { solidOf, faceOf, metOf } from './solids.js';
 import { sideOf, sideFrom, sideKey, withSide, returns, leveled, fallOf, fallTo, paraOf, withOwn } from './slope.js';
 import { inParts, outOfParts, straight, against, underFloor, clearOf, toFace } from './follow.js';
@@ -202,6 +202,12 @@ export function barOf(sh, M, id, s, alone, mark = null) {
   return { id, handle: 'bar', key: s.key, at: side(x1, z1), dir: [0, 0, 1], x: x1, z: z1, low, z0, end, plane: { o: [g.c[0], g.c[1], M.z], u: s.o.map((x) => -x), v: [0, 0, 1] }, spot: side, put: put2, set: (q) => (q.same ? {} : put(q.p)), pull: { word: 'New pitch from', value: (d) => z1 + d, from: (v) => v - z1, set: (d) => { const z = Math.max(z0 + 1, Math.min(end.z - 1, z1 + d)), q = put2(x1, z, n && n[1] == null); return q.same ? {} : put(q.p); } }, mark: n ? null : (d) => z1 + d };
 }
 
+// the outline of a flat roof out to the edge of its eaves. Where one side in a straight line reaches out and the next does not, there is a step between them
+function reached(P, sh, curved) {
+  const over = sh.slope.over || 0, n = P.length, g = areaOf(P) < 0 ? -1 : 1, D = P.map((_, i) => (curved ? over : sideOf(sh.slope, `${i}`).over || 0)), N = P.map((a, i) => { const b = P[(i + 1) % n], l = far(a, b) || 1; return [((b[1] - a[1]) / l) * g, (-(b[0] - a[0]) / l) * g]; }); if (curved) return over ? grow([g < 0 ? [...P].reverse() : P], over, true)[0] : P;
+  return P.flatMap((p, i) => { const h = (i + n - 1) % n, a = N[h], b = N[i], c = a[0] * b[1] - a[1] * b[0], out = (m, d) => [p[0] + m[0] * d, p[1] + m[1] * d]; if (Math.abs(c) < 1e-6) return Math.abs(D[h] - D[i]) < 0.01 ? [out(b, D[i])] : [out(a, D[h]), out(b, D[i])]; return [[p[0] + (D[h] * b[1] - D[i] * a[1]) / c, p[1] + (D[i] * a[0] - D[h] * b[0]) / c]]; });
+}
+
 // ---------- the tool ----------
 // how many quick clicks this one is, as the computer counts them
 let clicks = 1; if (typeof window !== 'undefined') window.addEventListener('mousedown', (e) => { clicks = e.detail || 1; }, true);
@@ -217,9 +223,9 @@ export class RoofTool extends ShapeTool {
   busy() { return !!this.offer || super.busy(); }
   // ---------- a roof over the walls ----------
   // roofs a floor was put over since: one press lays them again, over what is still open to the sky, with the numbers they had
-  old() { const s = this.S.state; return underFloor(s).filter((q) => !q.all && s.shapes[q.id].slope.on?.length && !dormersOf(s, q.id).length).map((q) => s.shapes[q.id]); }      // as it is kept: what is only offered has them gone already
+  old() { const s = this.S.state; return underFloor(s).filter((q) => !q.all && s.shapes[q.id].slope?.on?.length && !dormersOf(s, q.id).length).map((q) => s.shapes[q.id]); }      // as it is kept: what is only offered has them gone already
   // what one press gives: a roof on the walls of each part of this level that has none yet
-  bare() { const no = this.old().map((q) => q.id), L = Object.values(this.shapes).filter((q) => q.slope?.on?.length && !q.cut && !no.includes(q.id)).flatMap((q) => q.slope.on); return this.S.roofRings(true).filter((r) => r.ids && !r.ids.some((id) => L.includes(id))); }
+  bare() { const no = this.old().map((q) => q.id), L = Object.values(this.shapes).filter((q) => (q.slope?.on || (bentRoof(q) && q.bend?.on))?.length && !q.cut && !no.includes(q.id)).flatMap((q) => q.slope?.on || q.bend.on); return this.S.roofRings(true).filter((r) => r.ids && !r.ids.some((id) => L.includes(id))); }
   roofOn(ring, z, ids, by, holes) { const { pitch, over, thick } = this.next.roof, sh = { make: 'extrude', as: 'roof', at: { o: [0, 0, z], u: [1, 0, 0], v: [0, 1, 0] }, profile: pts(ring), ...(holes?.length ? { holes: holes.map(pts) } : {}), slope: { pitch, over, thick, ...(ids ? { on: ids } : {}), ...(by ? { by } : {}) } }; return { ...sh, ...(this.ends === 'gable' ? endsSet(sh, true) || {} : {}) }; }
   overWalls() {
     this.say_ = null; this.d = this.draw = null; this.out = []; const all = this.S.roofRings(), L = this.bare(); if (!L.length && !all.length && this.S.now?.[ABOVE]?.length && Object.keys(this.S.now.walls).length) { this.offer = null; this.S.drop3(); this.sync(); this.warn('There is a floor over all of this level. Go up a level to put a roof on it'); return false; } if (!L.length) { this.offer = null; this.S.drop3(); this.sync(); if (!all.length) this.warn('Draw the walls first, or draw the outline of a roof'); else if (!all.some((r) => r.ids)) this.warn('These walls do not close round anything yet. Close them, or draw the outline of a roof'); else if (!this.roof) { this.S.select([this.first()]); this.sync(); } else this.warn('There is a roof over these walls already'); return false; }
@@ -241,11 +247,12 @@ export class RoofTool extends ShapeTool {
   // the closed walls an outline was drawn round: it was drawn to their middle lines or to their inside, a wall's thickness off at most, and means them
   wallsOf(P) { const Q = straight(P); return this.S.roofRings().find((r) => { const R = straight(r.ring); return r.ids && R.length === Q.length && Q.every((p) => R.some((q) => far(p, q) < 18)); }) || null; }
   rest(on) { const sh = this.sh; if (standsOn(sh)) { this.warn('A dormer has walls of its own, and they stand on the roof'); return; } if (!on || !sh?.slope || bends(sh)) return super.rest(on); const F = frameOf(sh), W = level(F) && this.wallsOf(flat(sh.profile).map((p) => spot(F, p).slice(0, 2))); if (!W || this.S.wallsUnder(flat(sh.profile).map((p) => spot(F, p).slice(0, 2)))) return super.rest(on); const L = inParts(flat(sh.profile), sh.slope.by || {}); L.forEach((s) => { const p = spot(F, s.a), q = W.ring.reduce((b, x) => (far(x, p) < far(b, p) ? x : b)); s.a = onto(F, [q[0], q[1], F.o[2]]).slice(0, 2); }); const set = written(sh, L); this.edit({ ...set, slope: { ...set.slope, on: W.ids } }, 'Set a roof on its walls'); }
-  // A flat roof whose corners can be pulled up or down one by one: a plate as thick as it was, out to its overhang, at the height it was at (shapes.js, bentRoof)
+  // A flat roof whose corners can be pulled up or down one by one: a plate as thick as it was, at the height it was at, out to the overhang each side had: none where it meets
+  // a wall or another roof. It keeps the list of its walls and goes with them (shapes.js, bentRoof; follow.js, bentWith)
   bend() {
     if (this.offer && !this.accept()) return; const sh = this.sh; if (!sh?.slope || sh.slope.pitch || standsOn(sh)) return this.warn('Only a flat roof can be bent. Set its pitch to 0 first');
-    const F = frameOf(sh), over = sh.slope.over || 0, P0 = flat(sh.profile).map((p) => spot(F, p).slice(0, 2)), P = areaOf(P0) < 0 ? [...P0].reverse() : P0, out = over ? grow([P], over, true)[0] : P, r2 = (x) => Math.round(x * 100) / 100, Q = straight(out.map((p) => p.map(r2)));
-    if (this.S.commit({ t: 'setShape', id: this.id, set: { slope: null, h: r2(Math.max(1, sh.slope.thick || 8)), at: { o: [0, 0, r2(F.o[2])], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: Q.map((p) => ({ p })) } }, label: 'Made a flat roof that bends' })) this.S.openShape();
+    const F = frameOf(sh), plan = (p) => spot(F, p).slice(0, 2), P = flat(sh.profile).map(plan), out = reached(P, sh, bends(sh)), r2 = (x) => Math.round(x * 100) / 100, Q = straight(out.map((p) => p.map(r2))), on = sh.slope.on;
+    if (this.S.commit({ t: 'setShape', id: this.id, set: { slope: null, bend: on?.length ? { on } : {}, ...(sh.holes ? { holes: sh.holes.map((h) => ({ pts: flat(h).map((p) => ({ p: plan(p).map(r2) })) })) } : {}), h: r2(Math.max(1, sh.slope.thick || 8)), at: { o: [0, 0, r2(F.o[2])], u: [1, 0, 0], v: [0, 1, 0] }, profile: { pts: Q.map((p) => ({ p })) } }, label: 'Made a flat roof that bends' })) this.S.openShape();
   }
   // all ends upright, or sloping. While a roof is only offered it is offered that way
   setEnds(up) { this.ends = up ? 'gable' : 'slope'; if (this.offer) { this.reoffer(); return this.sync(); } const sh = this.roof; if (!sh) return this.sync(); if (standsOn(sh)) return void this.frontEnd(up); const set = endsSet(sh, up); if (!set) return this.warn('It has no end where a ridge could come out: click one of its sides instead'); this.side = this.mark = null; if (!alike(sh, set)) this.edit(set, up ? 'Made the ends of a roof upright' : 'Made the ends of a roof slope'); else this.sync(); }

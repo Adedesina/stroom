@@ -184,6 +184,7 @@ function shapeCopies(shapes, dx, dy, map, out, s, come = []) {
     if (rest.slope?.stands) { rest.slope.stands = { ...rest.slope.stands, on: map[rest.slope.stands.on] || rest.slope.stands.on }; rest.slope.on = rest.slope.on.map((x) => map[x] || x); return { t: 'addShape', id: map[id], shape: rest }; }      // a dormer: on the copy of its roof, or on the same one, further along (dormer.js finds the slope that is there)
     // a roof goes with the copies of its walls. Copied without them it stands by itself, or two roofs would follow the same walls
     if (rest.slope?.on) { const on = rest.slope.on.filter((x) => !s || kindOf(s, x) || map[x]); if (on.length && on.every((x) => map[x])) rest.slope.on = on.map((x) => map[x]); else delete rest.slope.on; }
+    if (rest.bend?.on) { const on = rest.bend.on.filter((x) => !s || kindOf(s, x) || map[x]); rest.bend = on.length && on.every((x) => map[x]) ? { on: on.map((x) => map[x]) } : {}; }
     // and a side that ran into another roof ends by itself where that one was not copied
     if (rest.slope?.by && !shapes.some((o) => o !== sh && o.slope && against(sh, o))) for (const [k, v] of Object.entries(rest.slope.by)) if (v?.meets) { const { meets, ...q } = v; rest.slope.by[k] = Object.keys(q).length ? { p: null, ...q } : null; }
     return { t: 'addShape', id: map[id], shape: rest };

@@ -267,14 +267,15 @@ export function shapeSentences(a = {}, b = {}) {
 const sorted = (x) => (Array.isArray(x) ? x.map(sorted) : x && typeof x === 'object' ? Object.fromEntries(Object.keys(x).sort().map((k) => [k, sorted(x[k])])) : x);
 
 // ---------- a bent roof ----------
-// A roof plate with a corner pulled up or down (29 Dec 2026). The walls under it grow up to its underside or end at it (carve.js), and no flat roof is laid under it. That follows from the shape itself, each time
-export const bentRoof = (sh) => !!sh && sh.as === 'roof' && sh.make === 'extrude' && !sh.slope && !sh.hollow && !sh.cut && !sh.wave && !sh.twist && (sh.taper ?? 1) === 1 && !((sh.repeat?.n ?? 1) > 1) && sh.profile.pts.some((c) => c.up || c.low) && Math.abs(frameOf(sh).n[2]) > 0.999;
-// all that is under it, from the floor up, as a shape: its far end is the underside of the roof. null: it comes down to the floor somewhere
+// A roof plate with a corner pulled up or down (29 Dec 2026). The walls under it grow up to its underside or end at it (carve.js), and no flat roof is laid under it. That follows from the shape itself, each time.
+// bend: { on: [wall ids] }: it was made with Bend it (rooftool.js) and is a roof also while it lies level; on: the walls it goes with (follow.js)
+export const bentRoof = (sh) => !!sh && sh.as === 'roof' && sh.make === 'extrude' && !sh.slope && !sh.hollow && !sh.cut && !sh.wave && !sh.twist && (sh.taper ?? 1) === 1 && !((sh.repeat?.n ?? 1) > 1) && (!!sh.bend || sh.profile.pts.some((c) => c.up || c.low)) && Math.abs(frameOf(sh).n[2]) > 0.999;
+// all that is under it, from the floor up, as a shape: its far end is the underside of the roof. Where the roof comes down to the floor or through it, it begins that much lower: the walls there end lower, or are gone
 const belows = new WeakMap();
 export function belowRoof(sh) {
-  if (belows.has(sh)) return belows.get(sh); const F = frameOf(sh), up = F.n[2] > 0, z = F.o[2] + Math.min(0, sh.h * F.n[2]), near = sh.h * F.n[2] > 0, P = sh.profile.pts.map(({ up: a, low: b, ...c }) => { const v = (near ? b : a) || 0; return v ? { ...c, up: v } : c; }), ok = z + Math.min(...P.map((c) => (c.up || 0) * F.n[2])) > 1;
+  if (belows.has(sh)) return belows.get(sh); const F = frameOf(sh), up = F.n[2] > 0, z = F.o[2] + Math.min(0, sh.h * F.n[2]), near = sh.h * F.n[2] > 0, P = sh.profile.pts.map(({ up: a, low: b, ...c }) => { const v = (near ? b : a) || 0; return v ? { ...c, up: v } : c; }), low = z + Math.min(...P.map((c) => (c.up || 0) * F.n[2])), foot = low > 1 ? 0 : low - 12;
   // the plane keeps its two directions, so it is pulled along them: down from the underside is the same as up from the floor
-  const r = ok ? { id: `${sh.id}~under`, make: 'extrude', as: 'mass', at: { o: [F.o[0], F.o[1], 0], u: F.u, v: F.v }, profile: { ...sh.profile, pts: P }, ...(sh.holes ? { holes: sh.holes } : {}), h: up ? z : -z } : null; belows.set(sh, r); return r;
+  const r = { id: `${sh.id}~under`, make: 'extrude', as: 'mass', at: { o: [F.o[0], F.o[1], foot], u: F.u, v: F.v }, profile: { ...sh.profile, pts: P }, ...(sh.holes ? { holes: sh.holes } : {}), h: up ? z - foot : foot - z }; belows.set(sh, r); return r;
 }
 // the walls it stands over: those whose middle is under it
 export function wallsBelow(s, sh, path) { const F = frameOf(sh), R = flat(sh.profile).map((p) => { const q = inSpace(F, p[0], p[1]); return [q[0] / 6, q[1] / 6]; }), inn = ([x, y]) => { let c = false; for (let i = 0, j = R.length - 1; i < R.length; j = i++) if ((R[i][1] > y) !== (R[j][1] > y) && x < ((R[j][0] - R[i][0]) * (y - R[i][1])) / (R[j][1] - R[i][1]) + R[i][0]) c = !c; return c; }; return Object.values(s.walls || {}).filter((w) => !w.kind && inn(path(w))).map((w) => w.id); }

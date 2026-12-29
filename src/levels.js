@@ -51,9 +51,9 @@ const STORE = ['shell', 'branches', 'current', 'head'];
 // A copy of a level's history leaves out the steps about the building, not this floor: heights and slabs, levels added, deleted or given their own drawing, a material, the name.
 const BUILDING = new Set(['setLevel', 'dropLevel', 'addLevels', 'ownLevel', 'setName']);
 const take = (st, born = 0) => {      // born: when a level that is new began, else it is as old as the one it was copied from
-  const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]])));
+  const c = structuredClone(Object.fromEntries(STORE.map((k) => [k, st[k]]))), own = (o) => (o.t === 'addLevels' && o.ops ? { t: 'batch', ops: o.ops, label: 'The roof went up' } : o);      // what a new level took off this floor stays off its copies
   for (const b of Object.values(c.branches || {})) {
-    const mine = (o) => !BUILDING.has(o.t) && !!bare(o), keep = (n) => b.ops.slice(0, n).filter(mine).length;
+    b.ops = b.ops.map(own); if (b.redo) b.redo = b.redo.map(own); const mine = (o) => !BUILDING.has(o.t) && !!bare(o), keep = (n) => b.ops.slice(0, n).filter(mine).length;
     if (b.id === c.current) c.head = keep(c.head); b.forkAt = keep(b.forkAt || 0); b.ops = b.ops.filter(mine).map(bare); if (b.redo) b.redo = b.redo.filter(mine).map(bare);
   }
   if (born && c.branches?.main) c.branches.main.created = born; return c;
@@ -131,7 +131,8 @@ function insert(p, id, order) { const under = order.slice(0, order.indexOf(id)).
 // Such a step lies on the floor one stood on. Undo takes the levels away and keeps them in the step (now), so that redo puts them back as they were.
 // mark: how a level's drawing stood. A level drawn on since is not taken away: that work is nobody's to lose to an undo.
 const mark = (p, id) => { const c = p.compartments[id]; if (!c) return null; if (c.sameAs) return `=${c.sameAs}`; const st = storeOf(p, id), b = st.branches[st.current], s = JSON.stringify(b.ops[b.ops.length - 1] ?? 0); let h = 0; for (let i = 0; i < s.length; i++) h = (h * 31 + s.charCodeAt(i)) | 0; return [Object.keys(st.branches).length, st.head, b.ops.length, h].join(); };
-export const addedStep = (p, ids, from, go, label) => ({ t: 'addLevels', ids, from, go, marks: Object.fromEntries(ids.map((id) => [id, mark(p, id)])), label });
+// ops: what it takes off the level it lies on, the roofs that went up (roofup.js)
+export const addedStep = (p, ids, from, go, label, ops = null) => ({ t: 'addLevels', ...(ops ? { ops } : {}), ids, from, go, marks: Object.fromEntries(ids.map((id) => [id, mark(p, id)])), label });
 export const untouched = (p, op, id) => !!p.compartments[id] && mark(p, id) === op.marks[id];
 export function takeAdded(p, op) {
   const here = op.ids.filter((id) => p.compartments[id]), kept = here.filter((id) => !untouched(p, op, id)), gone = here.filter((id) => !kept.includes(id)), at = p.activeLevel, names = kept.map((id) => p.compartments[id].levelName);
@@ -207,7 +208,7 @@ export function outsideWallOps(s, A, tall = Infinity) {
     const { id: _, lock, hide, row, i, ...rest } = structuredClone(o);
     ops.push({ t: 'addWin', id: rid('n'), ...rest, wall: map[o.wall] });
   }
-  return { ops, walls: Object.keys(map).length, all: !outside.size };
+  return { ops, map, walls: Object.keys(map).length, all: !outside.size };
 }
 
 // ---------- footprints and slabs ----------

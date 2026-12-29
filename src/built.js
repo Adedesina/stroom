@@ -235,7 +235,7 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const smooth = wellSmooth([...(LA.stairsIn || []), ...(LA.stairs || [])], smoothOf([...LA.geo.walls.values()])), block = (rings, z0, z1, mat, id) => { for (const m of raised(rings, z0, z1, mat === 'slab' ? smooth : () => false)) if (!m.say) out.push({ mesh: up(m), mat, id }); };
   const LEFT = K?.left || LA.geo; for (const p of fillOf(LEFT, clearIn, K?.fit)) { const m = K ? K.piece(p.mesh, p.id) : p.mesh; if (m.t.length) out.push({ ...p, mesh: up(m) }); }
   if (furn) { const f = fittings(LEFT, clearIn, K); for (const m of [f, f.face]) if (m.t.length) out.push({ mesh: up(m), mat: 'frame' }); }
-  if (furn) for (const q of doorPieces(LEFT, { clearIn })) if (q.mesh) out.push({ mesh: up(q.mesh), mat: q.m === 'glass' ? 'glass' : 'frame', id: q.id }); else block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
+  if (furn) for (const q of doorsUnder(LEFT, { clearIn }, K)) if (q.mesh) out.push({ mesh: up(q.mesh), mat: q.m === 'glass' ? 'glass' : 'frame', id: q.id }); else block([q.ring], q.z0, q.z1, q.m === 'glass' ? 'glass' : 'frame', q.id);
   for (const st of LA.stairs || []) if (!st.esc) { const own = inView(st, base); if (own) { out.push(...own); continue; } for (const q of [...st.steps, ...st.landings]) block([q.poly], Math.max(0, q.top - 10), q.top, 'stair', st.id); }
   const solid = (q, mat, id) => out.push({ mesh: up({ v: q.v.map(([x, y, z]) => [x * CELL_IN, y * CELL_IN, z]), t: q.t.map((t) => { const n = [...t]; n.s = 1; return n; }) }), mat, id });
   for (const pl of LA.lifts || []) for (const q of liftMesh(pl, { top: LA.liftTop ?? null })) solid(q, 'stair', pl.id);
@@ -248,6 +248,10 @@ export function partsOf(LA, { base = 0, clearIn = null, slab = null, furn = true
   const R = roofOf(LA.geo.roofs, clearIn ?? 96); if (R?.mesh) out.push({ mesh: up(R.mesh), mat: 'roof' });
   return out;
 }
+// the pieces of every door (doors.js), less what a roof takes off the wall it is in: a door ends at the roof too. One that no roof reaches is the piece it was
+export function doorsUnder(geo, how, K = null) {
+  if (!K?.fit) return doorPieces(geo, how); return [...geo.walls.values()].flatMap((g) => { const L = doorPieces({ walls: new Map([[g.id, g]]) }, how); if (!K.fit.own(g.id)) return L; return L.flatMap((q) => { const { ring, z0, z1, lines, ...rest } = q; let less = false; const M = (q.mesh ? [q.mesh] : raised([ring], z0, z1).filter((m) => !m.say)).map((m) => { const r = K.fit.piece(m, g.id); if (r !== m && volume(r) < volume(m) - 0.5) less = true; return r; }); return less ? M.filter((m) => m.t.length).map((mesh) => ({ ...rest, mesh })) : [q]; }); });
+}
 // ---------- what stands in a plain opening ----------
 // Frames, sashes, bars, sills, lintels, trim, and the threshold of a door that leads outside (joinery.js): one mesh, in inches, less what a roof or a cut takes off the wall they are in (K). The doors
 // themselves are made in doors.js. Openings with a flare or a frame of their own bring theirs from prisms.js.
@@ -256,7 +260,7 @@ export function fittings(geo, clearIn, K = null) {
   const key = `${clearIn}|${K ? (K.cuts || []).map((c) => `${c.id}:${meshNo(c.mesh)}`) : ''}|${K?.fit?.key || ''}`; let by = lined.get(geo); if (!by) lined.set(geo, (by = new Map())); if (by.has(key)) return by.get(key);
   const parts = [], face = [], tints = new Map(), given = new Map(), own = (color) => (given.has(color) || given.set(color, []), given.get(color)); for (const g of geo.walls.values()) { if (!g.w || g.w.kind) continue; const n0 = [parts.length, face.length]; const F = frame(g.w), H = builtTo(g, clearIn), T = g.t * CELL_IN;
     for (const { of: o } of g.openings) {
-      const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const c = K ? K.piece(mesh, g.id) : mesh; if (c.t.length) to.push(c); };
+      const J = o && joineryOf(geo, g, o, F, H); if (!J) continue; const add = (mesh, to = parts) => { const q = K ? K.piece(mesh, g.id) : mesh, c = K?.fit?.trim ? K.fit.trim(q, g.id) : q; if (c.t.length) to.push(c); };
       for (const p of solidsOf(J, F, H, 0.06)) if (p.kind !== 'glass') add(p.mesh, ['sill', 'lintel', 'trim', 'mold'].includes(p.kind) ? face : p.kind === 'iron' || p.kind === 'cut' || o.make?.color ? own(o.make?.color || IRON) : parts);
       const V = /^#[0-9a-f]{6}$/i.test(g.w.look?.color || '') && revealOf(J); if (V) for (const p of solidsOf(V, F, H)) add(p.mesh, own(g.w.look.color));
       // a threshold where a door leads outside

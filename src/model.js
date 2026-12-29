@@ -260,7 +260,8 @@ function applyOne(s, op) {
 function applyOnly(s, op) {
   switch (op.t) {
     case 'setMat': case 'setPiece': break;      // one of the building's materials (materials.js) or a piece kept with it (wallpiece.js), a step here so that undo knows it
-    case 'setLevel': case 'dropLevel': case 'addLevels': case 'ownLevel': case 'setName': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
+    case 'addLevels': for (const o of op.ops || []) applyOp(s, o); break;      // the roofs that went up to the new level (roofup.js)
+    case 'setLevel': case 'dropLevel': case 'ownLevel': case 'setName': break;      // dropLevel: a level deleted, kept whole in the step (levels.js levelBack)      // a level's height, slab or name: kept with the building (levels.js), a step here so that undo knows it
     case 'addWall': {
       const w = { id: op.id, x1: op.x1, y1: op.y1, x2: op.x2, y2: op.y2 };
       for (const k of ['bulge', 'via', 'tan', 'thick', 'height', 'join', 'kind', 'rail', 'glass', 'under', 'stands', 'para', 'made', 'bears', 'look', 'follow', 'past']) if (op[k] != null && !(k === 'under' && typeof op[k] === 'object')) w[k] = structuredClone(op[k]);
