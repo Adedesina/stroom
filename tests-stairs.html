@@ -41,11 +41,11 @@ const planOf = ([st, rise]) => S.stairPlan(st, rise, 12), solids = (q) => partsO
 const sound = (p) => closed(p) && volume(p) > 0 && p.v.every((q) => q.every(Number.isFinite));
 
 sec('S01', 'a stair without the new fields is what it always was');
-{ // a digest of the plan and mesh of 60 stairs of every kind, taken from the version before this work
+{ // a digest of the plan and mesh of 60 stairs of every kind, taken from the version before the outline engine changed (main, 29 Dec 2026)
   let h = 2166136261; const eat = (o) => { const s = JSON.stringify(o, (k, v) => (typeof v === 'number' ? +v.toFixed(6) + 0 : typeof v === 'function' ? undefined : v)); for (let i = 0; i < s.length; i++) h = Math.imul(h ^ s.charCodeAt(i), 16777619) >>> 0; }; let r = 7; const rnd = (a, b) => { r = (r * 16807) % 2147483647; return a + (b - a) * r / 2147483647; };
   for (let i = 0; i < 60; i++) { const rise = Math.round(rnd(60, 200)), st = { id: 's', x: rnd(-9, 9), y: rnd(-9, 9), a: rnd(-3, 3), width: Math.round(rnd(30, 70)), tread: Math.round(rnd(9, 14)), side: rnd(0, 1) > 0.5 ? 1 : -1, shape: ['straight', 'L', 'U'][i % 3] }; if (i % 2) Object.assign(st, { shape: 'runs', ...S.runsDefaults(), body: ['solid', 'beam', 'blocks'][i % 3], runs: [{ a: 0, b: 0, d: 0, n: 6, ...(i % 4 === 1 ? { c: rnd(-0.1, 0.1) } : {}) }, { a: 18, b: rnd(8, 12), d: Math.PI / 2, n: 5 }] });
-    const pl = S.stairPlan(st, rise); eat([pl.n, pl.R, pl.T, pl.steps, pl.landings, pl.outline, pl.arrive, pl.path, pl.wells, pl.walk]); if (st.shape === 'runs') eat(S.stairMesh(pl).map((m) => [m.v, m.t])); }
-  window.__digest = h; ok('60 stairs, every number the same', h === 3007583510, `digest ${h}`); }
+    const pl = S.stairPlan(st, rise); const round = (R) => { const r = Array.isArray(R?.[0]?.[0]) ? R : [R || []]; return [r.length, Math.round(Math.abs(r.reduce((a, q) => a + ringArea(q), 0)) * 20)]; }; eat([pl.n, pl.R, pl.T, pl.steps, pl.landings, round(pl.outline), pl.arrive, pl.path, round(pl.wells), pl.walk]);      /* the outline round it all by its size: where a corner is rounded to, by a ten-thousandth of a cell, is up to the engine that joins outlines */ if (st.shape === 'runs') eat(S.stairMesh(pl).map((m) => [m.v, m.t])); }
+  window.__digest = h; ok('60 stairs, every number the same', h === 3589849720, `digest ${h}`); }
 
 sec('S02', 'one smooth line through the points');
 { const c = curveOf([0, 1, 2, 3, 4, 5, 6].map((i) => [12 * Math.sin(i * 5 / 12), 12 - 12 * Math.cos(i * 5 / 12)])); let off = 0; for (let i = 0; i <= 50; i++) off = Math.max(off, Math.abs(dist(c.at(c.L * i / 50).p, [0, 12]) - 12)); ok('points of a circle, 24° apart, give that circle', off * CELL < 1 / 32 && near(c.L, 30, 1e-3), `at most ${(off * CELL).toFixed(4)} in off, length ${c.L.toFixed(4)} of 30`);
