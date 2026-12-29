@@ -10,7 +10,7 @@ const own = new WeakMap(); let made = 0; export const uid = (o) => { if (!o) ret
 const framed = new WeakMap(), walls = (geo) => { let L = framed.get(geo); if (!L) framed.set(geo, (L = [...geo.walls.values()].filter((g) => g.w && !g.w.stands && (!g.w.kind || glazed(g.w))).map((g) => ({ g, F: frame(g.w), t: g.t, look: glazed(g.w) ? frameLook(g.w) : g.w.look || null })))); return L; };
 const tall = (geo, clear) => walls(geo).filter(({ g }) => builtTo(g, clear) > clear - 0.1);
 // the wall of L that a stretch from a to b is the face of, or null. First the wall whose end it is, where one runs through a corner to the outside; then one that really stands along it; then, no further past
-// its end than a corner is deep, one that runs the same way. A wall is not the face of what lies in line with it but beyond it: that wore the paint of a wall 40 ft away (9832, 29 Dec 2026)
+// its end than a corner is deep, one that runs the same way. A wall is not the face of what lies in line with it but beyond it: that wore the paint of a wall 40 ft away (29 Dec 2026)
 function faceOf(L, a, b) {
   const m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, u = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], deep = Math.max(0, ...L.map((w) => w.t)); let end = null, past = null;
   for (const w of L) { if (l > w.t + NEAR || w.F.arc || w.F.spline) continue; for (const k of [0, 1]) { const E = w.g.ends?.[k]; if (E?.mode !== 'butt' || !E.runs) continue; const s = w.F.along(m), x = k ? s - w.F.L : -s; if (x > NEAR && x < deep + NEAR && w.F.off(m) < w.t / 2 && Math.abs(u[0] * w.F.at(0).t[0] + u[1] * w.F.at(0).t[1]) < 0.3) return w; } }
