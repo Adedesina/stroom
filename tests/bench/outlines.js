@@ -26,7 +26,7 @@ export function curves(n = 400, seed = 5) {
   for (let i = 0; i < n; i++) {
     const m = 60 + Math.floor(rnd() * 500), r = 20 + rnd() * 40, wave = rnd() < 0.5 ? 0 : rnd() * 0.3, t = 1 + rnd() * 2, big = [round(0, 0, r, m, wave, 1), flip(round(0, 0, r - t, m, wave, 1))]; if (rnd() < 0.2) big.push(round(rnd() * 20, rnd() * 20, r * 0.7, 2 * Math.floor(m / 2) + 1, 0, 2)); if (rnd() < 0.3) big.reverse(); if (rnd() < 0.3) big[0] = flip(big[0]);
     const a = rnd() * 7, c = [Math.cos(a) * (r + (rnd() - 0.5) * 6), Math.sin(a) * (r + (rnd() - 0.5) * 6)], w = 0.5 + rnd() * 12, h = 0.5 + rnd() * 12, u = rnd() < 0.5 ? 0 : rnd() * 3, at = (x, y) => [c[0] + x * Math.cos(u) - y * Math.sin(u), c[1] + x * Math.sin(u) + y * Math.cos(u)], small = [[at(-w, -h), at(w, -h), at(w, h), at(-w, h)]]; if (rnd() < 0.4) small[0].reverse();
-    const T = []; for (const [how, x, y] of [['Difference', small, big], ['Intersect', small, big], ['Intersect', big, small], ['Difference', big, small], ['Union', big, small]]) { const o = solve(how, x, y), bad = judge(how, x, y, o); T.push(o); R.asked++; if (bad) { R.wrong++; R.first ||= [how, x, y, bad]; } } if (T[1].length) R.left++;
+    const T = []; for (const [how, x, y] of [['Difference', small, big], ['Intersect', small, big], ['Intersect', big, small], ['Difference', big, small], ['Union', [...big, ...small], []]]) { const o = solve(how, x, y), bad = judge(how, x, y, o); T.push(o); R.asked++; if (bad) { R.wrong++; R.first ||= [how, x, y, bad]; } } if (T[1].length) R.left++;
   }
   return R;
 }
