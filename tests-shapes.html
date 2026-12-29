@@ -248,7 +248,7 @@ sec('K28', 'the straight side of a shell: the wall that stands there runs throug
 sec('K27', 'solids that take up the same space are found and measured: boxes through boxes, walls and a floor, against plain arithmetic');
 { const { run } = await import('./tests/bench/sharing.js'), q = new URLSearchParams(location.search), n = +(q.get('shells') || 100), seed = +(q.get('seed') || 11), r = run(n, seed), b = run(20, seed, { broken: true }); ok(`${n} random drawings`, !r.bad.length && r.found > n, `${r.found} found, ${r.asked} asked, ${r.bad.length} wrong ${JSON.stringify(r.bad.slice(0, 4))}`); ok('the check finds it when nothing is said', b.bad.length > 10, `${b.bad.length} missed`); }
 
-sec('K28', 'where two storeys meet, and on the ground under a shell: a floor's edge wears its walls' paint, one line of wall is one finish, no line at a flush joint, ground goes on under the roof');
+sec('K28', 'where two storeys meet, and on the ground under a shell: the edge of a floor wears the paint of its walls, one line of wall is one finish, no line at a flush joint, ground goes on under the roof');
 { const { run } = await import('./tests/bench/flooredges.js'), q = new URLSearchParams(location.search), n = +(q.get('edges') || 200), r = run(n, +(q.get('seed') || 11)); for (const [k, L] of Object.entries(r.bad)) ok(`${k}: ${n} random houses`, !L.length, `${L.length} wrong ${JSON.stringify(L.slice(0, 4))}`); for (const [k, c] of Object.entries(r.caught)) ok(`${k}: the fault put in is found`, c > n * 0.95, `${c} of ${n}`); }
 
 sec('K30', 'a broken state says so at once: a floor that does not end at its walls, a wall too thick for its curve, a curve through itself; and quiet when all is well');

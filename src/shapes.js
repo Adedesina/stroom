@@ -59,7 +59,7 @@ export function shapeSay(sh) {
     if (sh.taper != null && (!num(sh.taper) || sh.taper < 0)) return 'The far end cannot be smaller than a point';
     if (sh.twist != null && !num(sh.twist)) return 'The twist has to be a number';
     // edge: { near, far: how round the edge at that end is, lean: how far in the near end stands; less than nothing, the far end }
-    if (sh.edge != null) { const { near, far, lean } = sh.edge; if ([near, far].some((x) => x != null && (!num(x) || x < 0)) || (lean != null && !num(lean))) return 'A round edge needs a radius'; if ((sh.taper ?? 1) !== 1 || sh.twist) return 'A shape with round edges or leaning sides cannot also taper or twist'; }
+    if (sh.edge != null) { const { near, far, lean } = sh.edge; if ([near, far].some((x) => x != null && (!num(x) || x < 0)) || (lean != null && !num(lean))) return 'A round edge needs a radius'; if ((sh.taper ?? 1) !== 1 || sh.twist) return 'A shape with round edges or leaning sides cannot also taper or twist'; if (Object.values(sh.edge).some(Boolean) && (sh.hollow || sh.profile.pts.some((c) => c.up || c.low))) return `A shape with round edges or leaning sides cannot also ${sh.hollow ? 'be a shell' : 'have a corner of its own height'} yet: set those to 0 first`; }
   }
   if (sh.make === 'loft') {
     if (!Array.isArray(sh.sections) || !sh.sections.length) return 'A loft needs two outlines or more';

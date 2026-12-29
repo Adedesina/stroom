@@ -114,7 +114,7 @@ export function dressRoof(m, roofs, clear) {
 // shingles starts than the last, in inches; 0 where there are none. face, course: its boards, bricks or tiles, on what stands up; what lies flat is plain. root: whose faces they are where the solid does not say, and in a hole that another shape cuts: the sides of a cut are of what it is cut in
 export function dressShape(m, shapes, root) {
   const N = normals(m), by = new Map(); m.t.forEach((T, i) => {
-    const n = N[i]; if (!n) return; const own = shapes[m.faces?.[T.s]?.id], sh = own && !own.cut ? own : shapes[root], q = okLook(sh?.look) ? sh.look : null, top = n[2] > 0.02, color = !q ? null : sh.slope && !top ? q.trim || q.color : q.color, rise = q && sh.slope && top && n[2] < 0.9999 ? Math.round((q.course ?? ROOF_LOOK.course) * Math.sqrt(1 - n[2] * n[2]) * 100) / 100 : 0, face = q && !sh.slope && Math.abs(n[2]) < 0.72 && FACES[q.face]?.way ? q.face : null, k = `${color}|${rise}|${face}`;
+    const n = N[i]; if (!n) return; const own = shapes[m.faces?.[T.s]?.id], sh = own && !own.cut ? own : shapes[root], q = okLook(sh?.look) ? sh.look : null, top = n[2] > 0.02, color = !q ? null : sh.slope && !top ? q.trim || q.color : q.color, rise = q && sh.slope && top && n[2] < 0.9999 ? Math.round((q.course ?? ROOF_LOOK.course) * Math.sqrt(1 - n[2] * n[2]) * 100) / 100 : 0, face = q && !sh.slope && (sh.hollow || Math.abs(n[2]) < 0.72) && FACES[q.face]?.way ? q.face : null, k = `${color}|${rise}|${face}`;
     if (!by.has(k)) by.set(k, { color, rise, ...(face ? { face, course: q.course } : {}), idx: [] }); by.get(k).idx.push(i);
   }); return [...by.values()].map(({ idx, ...q }) => ({ ...q, mesh: sub(m, idx) }));
 }
