@@ -61,7 +61,7 @@ const TRAY = { select: SelectTray, wall: WallTray, opening: OpeningTray, shape: 
 const PHONE = [['changes', 'Changes', 'fork'], ['all', 'More', 'more']], SLIM = 620;
 const TITLES = { site: 'Site', rooms: 'Rooms', materials: 'Materials', level: 'This level', checks: 'Everything found', ideas: 'Suggestions', versions: 'Versions', all: '' };
 const SOLID = new Set(['shape', 'roof', 'frame', 'lights']), DRAWN = new Set(['shape', 'roof']);      // the trays that work in the plan and in 3D, with the same tool under them
-const LINES = new Set(['wall', 'arc', 'curve', 'circle']);
+const LINES = new Set(['wall', 'arc', 'curve', 'circle', 'room']);
 export const nice = (t) => String(t || '').split(',')[0].toLowerCase().replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
 
 export class Studio {

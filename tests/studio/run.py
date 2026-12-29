@@ -2930,7 +2930,7 @@ def _(a):
 
 @test('SH80', 'A wing with walls at 84 in beside a house at 108 in: Roof shows two roofs that already meet, in the plan and in 3D, and a click makes both. The low one stops at the wall; its walls raised, it climbs; at one height it cuts its valleys')
 def _(a):
-    a.reset(WING); storey(a, "14'"); o, seen = {}, {}; a.key('j'); a.w(450); q = met(a, True); o['nothing made yet, two are shown'] = a.n('shapes') == 0 and len(q['roofs']) == 2 and '2 roofs' in tray(a); m, w = sorted(q['roofs'], key=lambda r: -r['z']); o['each at its own height, on its own walls'] = (m['z'], m['on'], w['z'], w['on']) == (108, 4, 84, 3); o['what is shown meets already'] = q['bad'] == [] and q['notes'] == [] and list(w['by'].values()) == [{'meets': True}]; a.shot('SH80-offer'); in3(a); a.shot('SH80-offer-3d'); a.key('1'); a.w(500)
+    a.reset(WING); storey(a, "14'"); o, seen = {}, {}; a.key('j'); a.w(450); q = met(a, True); o['nothing made yet, two are shown'] = a.n('shapes') == 0 and len(q['roofs']) == 2 and '2 roofs' in tray(a); m, w = sorted(q['roofs'], key=lambda r: -r['z']); o['each at its own height, on its own walls'] = (m['z'], m['on'], w['z'], w['on']) == (108, 4, 84, 3); o['what is shown meets already'] = q['bad'] == [] and q['notes'] == [] and list(w['by'].values()) == [{'meets': True}]; a.shot('SH80-offer'); in3(a); a.shot('SH80-offer-3d'); a.p.click('#sPlan'); a.w(500)
     a.click(20, 20); a.w(300); q = met(a); m, w = sorted(q['roofs'], key=lambda r: -r['z']); X = 288 + 24; o['made as shown'] = a.n('shapes') == 2 and q['bad'] == []; o['the low roof stops at the wall'] = near(w['lo'][0], X, 1e-4) and w['run'] == {'1': 0}; seen['low'] = (w['lo'], w['run'], w['x0'], w['lines']); o['shut'] = shut(a); in3(a); a.shot('SH80-3d'); a.key('1'); a.w(400); undo1(a); o['one step back: no roof'] = a.n('shapes') == 0; a.key('Meta+Shift+z'); a.w(300); [a.key('Escape') for _ in range(3)]
     for h, name in ((102, 'up'), (108, 'level')):
         [wall_height(a, i, f'{h}"') for i in ('wn', 'we', 'ws')]; q = met(a); m, w = [next(r for r in q['roofs'] if r['on'] == n) for n in (4, 3)]; V = lines_of(w, 'valley') + lines_of(m, 'valley'); seen[name] = (w['z'], w['lo'][0], len(V), q['bad'], q['notes']); o[f'{h} in: the roof rose with its walls'] = w['z'] == h and m['z'] == 108; o[f'{h} in: it climbs the other one, two valleys'] = w['lo'][0] < X - 20 and len(V) >= 2; o[f'{h} in: sound and shut'] = q['bad'] == [] and shut(a); a.shot(f'SH80-{name}'); in3(a); a.shot(f'SH80-{name}-3d'); a.key('1'); a.w(400)
@@ -5106,6 +5106,60 @@ def _(a):
     o = {}; N = {'t': 'addWin', 'id': 'n1', 'wall': 's', 's': 10, 'width': 10, 'sill': 40, 'head': 70, 'fill': 'solid', 'side': 1, 'into': True, 'outs': [{'id': 'e', 'd': 3.5, 'l': 0, 'r': 0, 'b': 0, 't': 0}]}; a.face([{**w, 'thick': 6} for w in ROOM] + [N]); go = lambda m, i=None: (a.ev('([m, i]) => (__rg.studio.go(m, i), 0)', [m, i]), a.w(400))
     o['opens with it'] = bool(a.ev('!!__rg.studio.api.elev')); go('plan'); go('elev', 'e'); go('plan'); go('elev', 's'); o['again from the plan'] = bool(a.ev('!!__rg.studio.api.elev')); a.tap(90, 50); o['and it can be picked'] = a.ids() == ['n1'] or a.ids()
     a.key('Escape'); go('axon'); a.w(1200); go('elev', 's'); o['again from 3D'] = bool(a.ev('!!__rg.studio.api.elev')); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+# ---------- the everyday jobs, in fewer clicks ----------
+def lines(a): return sorted([w['x1'], w['y1'], w['x2'], w['y2']] for w in a.st('walls').values())
+@test('QK01', 'A room in one go: a corner and 40 x 30 typed, by a drag, over the outside; one undo; then straight on to divide it; one number alone is asked about')
+def _(a):
+    a.reset(ops=None); a.tool('wall'); a.tile('Room'); a.p.mouse.click(300, 150); a.p.mouse.move(500, 243, steps=5); a.p.keyboard.type("40' x 30'6"); a.w(150); a.shot('QK01'); a.key('Enter'); a.w(300); L = lines(a); X = [q for l in L for q in l[::2]]; Y = [q for l in L for q in l[1::2]]; o = {'four walls': len(L) == 4, 'the size': (max(X) - min(X), max(Y) - min(Y)) == (80, 61), 'square': all(l[0] == l[2] or l[1] == l[3] for l in L)}
+    seen = a.ev("Object.values(__rg.state.walls).every(w => document.elementFromPoint(...__rg.toScreen(w.x2, w.y2)) === document.getElementById('plan'))"); o['all of it in view'] = seen
+    m = (min(X) + max(X)) / 2; a.click(m, min(Y)); a.click(m, max(Y)); o['divided at once'] = a.n('walls') == 5 and a.ev('__rg.A.rooms.length') == 2; a.key('Escape'); a.key('Meta+z'); a.key('Meta+z'); o['one step'] = a.n('walls') == 0
+    a.tile('Room'); a.p.mouse.move(300, 150); a.p.mouse.down(); a.p.mouse.move(523, 281, steps=8); a.p.mouse.up(); a.w(200); L = lines(a); o['dragged, and square'] = len(L) == 4 and all(l[0] == l[2] or l[1] == l[3] for l in L); a.key('Meta+z')
+    a.tile('Room'); a.p.locator('.tac').get_by_text('Along the outside').click(); a.p.mouse.click(300, 150); a.p.mouse.move(500, 243, steps=5); a.p.keyboard.type('20x10'); a.key('Enter'); a.w(300); X = [q for l in lines(a) for q in l[::2]]; t = a.ev('Object.values(__rg.state.walls)[0].thick ?? 4.5'); o['over the outside'] = abs((max(X) - min(X)) * 6 + t - 240) < 1e-6; a.key('Meta+z'); o['one step as well'] = a.n('walls') == 0
+    a.tile('Room'); a.p.mouse.click(300, 150); a.p.mouse.move(400, 243, steps=3); a.p.keyboard.type('40'); a.key('Enter'); o['one number is asked about'] = a.n('walls') == 0 and 'both sides' in a.ev('document.body.innerText') and a.ev('!!__rg.ui.room'); a.key('Escape'); a.key('Escape'); o['Esc drops it'] = not a.ev('!!__rg.ui.room') and a.n('walls') == 0; return res(o)
+
+@test('QK02', 'A room against a room shares its wall, and is a second room')
+def _(a):
+    a.reset(); a.tool('wall'); a.tile('Room'); a.click(40, 0); a.click(60, 20); o = {'three walls more': a.n('walls') == 7, 'two rooms': a.ev('__rg.A.rooms.length') == 2, 'nothing wrong': not a.ev("__rg.A.checks.filter(c => c.kind === 'geometry' && c.level === 'red').length")}; return res(o)
+
+@test('QK03', 'A typed length goes level when pointed within 5 degrees of it; with Alt held it goes where it is pointed; a polygon does the same')
+def _(a):
+    a.reset(ops=None); a.tool('wall'); a.p.mouse.click(300, 150); a.p.mouse.move(600, 163, steps=5); a.p.keyboard.type('20'); a.key('Enter'); a.key('Escape'); w = lines(a); o = {'level': len(w) == 1 and w[0][1] == w[0][3] and w[0][2] - w[0][0] == 40}
+    a.p.mouse.click(300, 350); a.p.keyboard.down('Alt'); a.p.mouse.move(600, 363, steps=5); a.p.keyboard.type('20'); a.key('Enter'); a.p.keyboard.up('Alt'); w = [q for q in lines(a) if q not in w]; o['as pointed'] = len(w) == 1 and w[0][1] != w[0][3]
+    make(a); pickt(a, 'poly'); a.p.mouse.click(300, 150); a.p.mouse.move(600, 163, steps=5); a.p.keyboard.type('20'); a.key('Enter'); P = a.ev('__rg.studio.api.shapes.d.pts.map(q => q.p)'); o['a polygon'] = len(P) == 2 and P[0][1] == P[1][1] and P[1][0] - P[0][0] == 240; return res(o)
+
+@test('QK04', 'A number typed while a door or a window is dragged is how far it goes, exactly, by Enter or by letting go; too far is refused')
+def _(a):
+    a.reset(ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 10, 'width': 6}, {'t': 'addWin', 'id': 'g', 'wall': 's', 's': 10, 'width': 6, 'sill': 30, 'head': 84}]); o = {}
+    def go(x, y, to, t, end): a.still(); p, q = a.at(x, y), a.at(to, y); a.p.mouse.move(*p, steps=4); a.p.mouse.down(); a.p.mouse.move(*q, steps=8); a.p.keyboard.type(t); a.key('Enter') if end else None; a.p.mouse.up(); a.w(250)
+    go(13, 0, 18.3, "2'", True); o['2 ft on'] = a.st('doors')['d']['s'] == 14; go(17, 0, 12, '18"', False); o['18 in back, let go'] = a.st('doors')['d']['s'] == 11; go(14, 0, 17, "60'", True); o['no room'] = a.st('doors')['d']['s'] == 11 and 'No room to move it' in a.ev('document.body.innerText')
+    s = a.st('wins')['g']['s']; x = 40 - s - 3; go(x, 32, x - 4, "3'", True); o['a window'] = abs(a.st('wins')['g']['s'] - s) == 6; a.key('Meta+z'); o['one step'] = a.st('wins')['g']['s'] == s; return res(o)
+
+@test('QK05', 'From start on the card of a door: a click takes the old number, and what is typed stands in its place')
+def _(a):
+    a.reset(ROOM + [{'t': 'addDoor', 'id': 'd', 'wall': 'n', 's': 10.25, 'width': 6}]); a.click(13, 0); a.p.click('#sMoreSet'); a.w(300); i = a.p.locator('#oA'); o = {'a fraction or not': bool(i.input_value())}; i.click(); a.w(80); o['all of it taken'] = a.ev('(() => { const i = document.activeElement; return i.id === "oA" && i.selectionStart === 0 && i.selectionEnd === i.value.length; })()'); a.p.keyboard.type("6'"); a.key('Enter'); a.w(200); o['6 ft from the inside of the corner'] = a.st('doors')['d']['s'] * 6 == 75
+    a.p.locator('#oB').click(); a.w(80); o['the other end too'] = a.ev('(() => { const i = document.activeElement; return i.selectionStart === 0 && i.selectionEnd === i.value.length; })()'); return res(o)
+
+@test('QK06', 'Raising a corner in 3D: an arrow with room for a finger; its head raises, the square at its foot moves the corner; the hint names both')
+def _(a):
+    make(a); box(a, '6', (0, 0), (30, 22)); in3(a); H = a.ev("__rg.studio.api.shapes.handles().filter(h => h.kind === 'lift' && h.from).map(h => [h.from, h.at].map(p => __rg.v3d.toClient(p)))"); o = {'four': len(H) == 4, 'long enough': all(abs(p[1] - q[1]) > 24 for p, q in H), 'told': 'arrow' in tray(a) and 'raises' in tray(a)}; p, q = H[1]; x, y = q[0] + 8, q[1] + 10; a.shot('QK06')
+    a.p.mouse.move(x, y, steps=4); a.w(150); a.p.mouse.down(); a.p.mouse.move(x, y - 40, steps=6); a.p.mouse.up(); a.w(300); P = one(a)['profile']['pts']; o['raised, not moved'] = P[1].get('up', 0) > 0 and P[1]['p'] == [180, 0]; a.key('Meta+z'); a.p.mouse.move(*p, steps=4); a.w(150); a.p.mouse.down(); a.p.mouse.move(p[0] + 30, p[1], steps=6); a.p.mouse.up(); a.w(300); P = one(a)['profile']['pts']; o['moved, not raised'] = not P[1].get('up') and P[1]['p'] != [180, 0]; return res(o)
+
+@test('QK07', 'Window types run on past the edge: an arrow says so and goes there; the one chosen is marked and named; a click beside them says that it hit none')
+def _(a):
+    a.reset(size=(1280, 800)); a.tool('opening'); a.tile('Window'); a.w(200); m = a.p.locator('.ty-go.r'); o = {'more this way': m.is_visible() and not a.p.locator('.ty-go.l').is_visible(), 'the next one named': 'flat top' in tray(a)}; t = a.p.locator('.ty-b[data-tip^="Round top"]').first
+    a.ev("document.querySelector('.ty[aria-label=Types]').scrollLeft = 99999, 0"); a.w(200); o['the end'] = not m.is_visible() and a.p.locator('.ty-go.l').is_visible(); a.ev("document.querySelector('.ty[aria-label=Types]').scrollLeft = 0, 0"); a.w(200); m.click(); a.p.wait_for_function("document.querySelector('.ty[aria-label=Types]').scrollLeft > 600", timeout=15000); a.w(400); o['it goes there'] = True
+    b = a.p.locator('.ty[aria-label=Types]').bounding_box(); a.p.mouse.click(b['x'] + 300, b['y'] + b['height'] - 1); a.w(150); o['a click that hits none'] = 'No type there' in a.ev('document.body.innerText')
+    t.click(); a.w(250); a.shot('QK07'); o['marked'] = t.get_attribute('aria-pressed') == 'true'; o['named'] = 'Round top' in tray(a); a.key('Escape'); a.tool('opening') if not a.p.locator('.tac-opening').count() else None; a.tile('Window'); a.click(20, 0); o['round it is'] = [(w.get('shape') or {}).get('k') for w in a.st('wins').values()] == ['arch']; return res(o)
+
+@test('QK08', 'A number typed while a roof is offered is its pitch: Roof, 9, Enter; one no roof has is refused; Esc gives the old one back')
+def _(a):
+    a.reset(); a.tool('roof'); a.w(200); P = lambda: a.ev('__rg.studio.api.shapes.next.roof.pitch'); was = P(); a.p.keyboard.type('99'); a.key('Enter'); o = {'refused': a.n('shapes') == 0 and '36 in 12' in tray(a)}; a.key('Escape'); o['as it was'] = P() == was and a.ev('!!__rg.studio.api.shapes.offer'); a.p.keyboard.type('9'); a.w(150); a.shot('QK08'); o['seen at once'] = P() == 9; a.key('Enter'); S = list(a.st('shapes').values()); o['9 in 12'] = len(S) == 1 and S[0]['slope']['pitch'] == 9; a.key('Meta+z'); o['one step'] = a.n('shapes') == 0; return res(o)
+
+@test('QK09', 'Stairs asked for on the top level: the level below opens, the stair climbs up to it; put away with nothing drawn, one is back; with no level above none is named')
+def _(a):
+    a.reset(); a.tool('stairs'); a.p.mouse.move(*a.at(8, 8), steps=3); a.w(150); one_ = a.ev('__rg.ui.stairTip?.text || ""'); o = {'none above': 'level you add above' in one_}; a.key('Escape'); a.key('Escape'); a.ev('(__rg.studio.api.addLevel(), 0)'); a.w(500); L = lambda: a.ev('__rg.studio.api.project.activeLevel'); up = L(); a.tool('stairs'); low = L(); o['the level below'] = low != up and 'Level 2' in a.ev('document.body.innerText'); a.key('Escape'); a.key('Escape'); o['back up'] = L() == up
+    a.tool('stairs'); a.click(8, 8); a.click(37, 8); a.w(300); o['drawn below'] = L() == low and a.n('stairs') == 1; a.shot('QK09'); a.ev('i => (__rg.studio.api.switchLevel(i), 0)', up); a.w(300); a.tool('stairs'); o['one is there: it stays up'] = L() == up; return res(o)
 
 # ---------- what to order ----------
 @test('TK01', 'Materials: the drywall of a room, by hand: 302.25 sq ft of ceiling and 630 of wall are 33 sheets of 4 by 8; a door drawn while the sheet is open comes off; a typed price, the size and the crew count at once and are kept; nothing in the drawing changes')

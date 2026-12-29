@@ -37,6 +37,8 @@ function lengthInches(s) {
   if (v == null || isNaN(v)) return null;
   return neg ? -v : v;
 }
+// both sides of something, each in any way a length is written: 40 x 30, 40' x 30'6. null where one of them cannot be read
+export const sizes = (t) => { const m = String(t).trim().split(/\s*[x×*,]\s*/i).filter(Boolean).map((q) => parseLength(q)?.inches); return m.length && m.every((v) => v > 0) ? m : null; };
 // inches -> 12′-6½″ (to the nearest 1/8 in)
 export function fmtIn(inches) {
   const neg = inches < 0; inches = Math.abs(Math.round(inches * 8) / 8);

@@ -2,7 +2,7 @@ import { isLighting } from './lighting/lamps.js';
 import { drawGround, nameGround, drawSiteEdge, drawFence, tagBeds, cutGround, drawLand } from './groundplan.js';
 import { bedPieces, plantingOf, nameOfKind } from './planting.js';
 import { landOf, levelOfGround } from './ground.js';
-import { readOf } from './units.js';
+import { readOf, sizes, fmtIn } from './units.js';
 import { runPoint } from './stairs.js';
 import { drawPlan, isMade, cutFill, groundsOf } from './stairdraw.js';
 import { DRIVES } from './lifts.js';
@@ -518,7 +518,7 @@ export function draw(cv, view, s, A, ui) {
   }
   // a number being typed: the field next to the cursor (Enter applies, Esc clears)
   if (ui.numeric != null && ui.numAt) {
-    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏' + (ui.numPrompt === 'Turn' ? '' : `  ${readOf(ui.numeric, 'ft')}`);
+    const x = X(ui.numAt[0]) + 16, y = Y(ui.numAt[1]) + 18, t = (ui.numPrompt || 'Length') + ' ' + ui.numeric + '▏' + (ui.numPrompt === 'Turn' ? '' : ui.numPrompt === 'Room' && sizes(ui.numeric)?.length === 2 ? `  = ${sizes(ui.numeric).map(fmtIn).join(' × ')}` : `  ${readOf(ui.numeric, 'ft')}`);
     g.font = `400 11px ${FACE}`; const w = g.measureText(t).width + 14;
     g.fillStyle = '#fff'; g.strokeStyle = INK; g.lineWidth = 1; g.beginPath(); g.roundRect(x, y - 10, w, 20, 5); g.fill(); g.stroke();
     g.textAlign = 'left'; g.fillStyle = INK; g.textBaseline = 'middle'; g.fillText(t, x + 7, y); g.textAlign = 'center';
