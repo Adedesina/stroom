@@ -117,9 +117,18 @@ class Answer:
         self.answer(accept(self.rfile.read(max(0, n)), self.headers.get('Origin'), self.headers.get('Host')))
 
 
+def known(headers):
+    """on Vercel the store's pass comes with each request, in its headers; its library looks for it there"""
+    if os.environ.get('BLOB_STORE_ID'):
+        from vercel.headers import set_headers
+        set_headers(headers)
+
+
 class handler(Answer, BaseHTTPRequestHandler):
     def do_GET(self):
+        known(self.headers)
         self.answer(respond(urlparse(self.path).query))
 
     def do_POST(self):
+        known(self.headers)
         self.take()

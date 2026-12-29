@@ -6,7 +6,7 @@
 - **It is a copy**, as the drawing was when you made the link. What you change on the phone stays on the phone, until you make a link back. A drawing that was open there is kept.
 - **It is locked before it leaves your browser**, and only the link has the key. Whoever has the link can open the drawing; the site that keeps it cannot read it. Links do not run out yet, and cannot be taken back yet.
 
-## Not released yet · your wall pieces go with the drawing
+## 29 Dec 2026 · your wall pieces go with the drawing
 - **A piece you save from a wall is kept in the drawing itself.** Save the drawing to a file, open it on another computer or on your phone, and your pieces are there, ready to tap onto a wall.
 - Your pieces show as soon as you face a wall, on a phone as well. You no longer have to choose Solid first.
 - They are still in this browser too, for every other drawing you make here. Put one of those on a wall and it is kept with that drawing from then on.
