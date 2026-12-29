@@ -1,5 +1,11 @@
 # Changelog
 
+## Not released yet · open a drawing on another device
+- **Open on another device** is new in the drawing's menu. On a computer it shows a code: point your phone's camera at it, tap the link, and the drawing opens on the phone. You can also copy the link, or send it from the phone.
+- All of it comes along: every level, the site, your materials, your wall pieces and the history.
+- **It is a copy**, as the drawing was when you made the link. What you change on the phone stays on the phone, until you make a link back. A drawing that was open there is kept.
+- **It is locked before it leaves your browser**, and only the link has the key. Whoever has the link can open the drawing; the site that keeps it cannot read it. Links do not run out yet, and cannot be taken back yet.
+
 ## Not released yet · your wall pieces go with the drawing
 - **A piece you save from a wall is kept in the drawing itself.** Save the drawing to a file, open it on another computer or on your phone, and your pieces are there, ready to tap onto a wall.
 - Your pieces show as soon as you face a wall, on a phone as well. You no longer have to choose Solid first.

@@ -1,17 +1,18 @@
 """Dev server (LIVE=1 adds the security headers of vercel.json, so the page runs under the same rules as the live site): static files with caching turned off, so edits show on reload, plus /api/* (the same code
 Vercel runs, api/*.py), with answers kept in memory so repeated lookups are instant."""
-import http.server, json, os, sys, importlib.util
+import http.server, json, os, sys, tempfile, importlib.util
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 APIS = {}
-for _n in ('site', 'parcels', 'geocode', 'tile', 'heights'):
+for _n in ('site', 'parcels', 'geocode', 'tile', 'heights', 'drawing'):
     _spec = importlib.util.spec_from_file_location(f'api_{_n}', os.path.join(ROOT, 'api', f'{_n}.py'))
     APIS[_n] = importlib.util.module_from_spec(_spec); _spec.loader.exec_module(APIS[_n])
 CACHE = {}
+os.environ.setdefault('STROOM_DRAWINGS', os.path.join(tempfile.gettempdir(), 'stroom-drawings'))      # drawings sent by link, on this machine only
 HEADERS = [(h['key'], h['value']) for h in json.load(open(os.path.join(ROOT, 'vercel.json')))['headers'][0]['headers']] if os.environ.get('LIVE') else []
 
 
-class NoCache(http.server.SimpleHTTPRequestHandler):
+class NoCache(APIS['drawing'].Answer, http.server.SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
         for k, v in HEADERS:
@@ -20,6 +21,8 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
 
     def do_GET(self):
         name = self.path.partition('?')[0][len('/api/'):] if self.path.startswith('/api/') else None
+        if name == 'drawing':
+            return self.answer(APIS[name].respond(self.path.partition('?')[2]))
         if name in APIS:
             q = self.path.partition('?')[2]
             if (name, q) not in CACHE or CACHE[(name, q)][0] != 200:
@@ -33,6 +36,9 @@ class NoCache(http.server.SimpleHTTPRequestHandler):
             self.wfile.write(body)
             return
         super().do_GET()
+
+    def do_POST(self):
+        return self.take() if self.path == '/api/drawing' else self.send_error(404)
 
 
 if __name__ == "__main__":

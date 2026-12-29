@@ -65,6 +65,7 @@ import { KINDS as CASES, FRONTS, FITS, LIMITS as CASE_LIMITS, START as caseStart
 import { FACES, PAINTS, WALL_LOOK, ROOF_LOOK, lookName, paintName, okLook } from './finish.js';
 import * as mt from './materials.js';
 import { piecesIn, pieceStep, pieceSteps, putPieces } from './wallpiece.js';
+import { fromLink, carries, TOLD } from './link.js';
 import { shelve } from './studio/pieces.js';
 import { comingUp, storeys, atGlass } from './through.js';
 import { DENSITIES } from './labels.js';
@@ -3250,17 +3251,28 @@ $('bIfc').onclick = async () => {
 };
 $('bImport').onclick = () => $('file').click();
 $('file').onchange = async (e) => {
-  const f = e.target.files[0]; if (!f) return; e.target.value = '';
+  const f = e.target.files[0]; if (!f) return; e.target.value = ''; let text = ''; try { text = await f.text(); } catch (err) { /* said below */ }
+  await openText(text, f.name.replace(/(\.stroom)?\.json$/i, '').replace(/-/g, ' ').trim(), "That file isn't a Stroom project");
+};
+// open a drawing from its text, from a file or from a link. true when it is open
+async function openText(text, name, no) {
   try {
-    const data = JSON.parse(await f.text()); const p = data.project || data;
+    const data = JSON.parse(text); const p = data.project || data;
     if (!p.branches || !p.shell || !p.branches.main) throw new Error('shape');
     // the drawing that was open is put aside first, and offered again: opening a file never replaces work
-    const blank = blankNow(); if (!p.name) { const n = f.name.replace(/(\.stroom)?\.json$/i, '').replace(/-/g, ' ').trim(); if (!/^(stroom|x$)/i.test(n)) p.name = n; }
-    if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return; } }
+    const blank = blankNow(); if (!p.name && name && !/^(stroom|x$)/i.test(name)) p.name = name;
+    if (!blank) { hist.save(project); if (!(await hist.swapIn(JSON.stringify(p)))) { toast('Not opened: no room to keep the drawing you have'); return false; } }
     openProject(p); for (const c of Object.values(project.compartments || {})) if (c.branches) hist.countFrom(c, false); hist.countFrom(project, false);      // what is changed is counted from the file as it came
-    renderLevels(); ui.sel = null; recompute(); fit(); paint(); fit(); renderAll(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar();
-  } catch { toast("That file isn't a Stroom project"); }
-};
+    renderLevels(); ui.sel = null; recompute(); fit(); paint(); fit(); renderAll(); toast(blank ? 'Project opened' : 'Project opened. The drawing you had is kept'); versionsBar(); return true;
+  } catch { toast(no); return false; }
+}
+// a link that carries a drawing (link.js): it is opened like a file, and then the address is Stroom's own again, so that loading the page anew does not bring the old copy back
+async function openLink() {
+  if (!carries(location.hash)) return; const hash = location.hash; toast('Opening the drawing from the link'); let text;
+  try { text = await fromLink(hash); } catch (e) { return toast(TOLD[e.why] || TOLD.offline); }
+  if (location.hash === hash && await openText(text, '', TOLD.broken)) history.replaceState(null, '', location.pathname + location.search);
+}
+window.addEventListener('hashchange', openLink);
 
 // ---------- what was changed since the drawing was opened, or since the person said so (changes.js) ----------
 const changing = { key: '', L: [] };
@@ -3423,6 +3435,7 @@ pull = new StairPull(api, { look: stairLook, need: stairNeed, left: runsLeft, dr
 if (STUDIO) studio = new Studio(api);
 renderLevels();
 recompute(); fit(); paint();
+openLink();
 // the start card: find the site first
 {
   const go = () => { const v = $('startQ').value.trim(); if (v) findSite(v); };

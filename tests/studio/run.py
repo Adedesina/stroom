@@ -5082,6 +5082,30 @@ def _(a):
     a.p.click('#s3d'); a.w(2500); r['3D, no cards'] = V('.rd') == 0 and V('.tac') == 0; a.p.click('#s3d'); a.w(500); r['3D again: its tray'] = V('.tac-view') == 1; a.p.click('#sPlan'); a.p.set_viewport_size({'width': 1440, 'height': 900}); a.w(600); r['wide again: as ever'] = V('.dock .ti') == 16 and V('#sElev') == 1
     return all(r.values()), json.dumps(r)
 
+@test('LK1', 'Open on another device: a link and a code; opened elsewhere the whole drawing is there, with the work that was open kept; the key never goes to the site; a link that is cut off, gone or changed is said, and so is a site that keeps none')
+def _(a):
+    import urllib.request, urllib.error
+    o = {}; a.reset([{**w, 'thick': 6} for w in ROOM]); a.ev("(p) => (__rg.commit(__rg.studio.api.pieceStep('p1', p, 'Kept a piece')), __rg.studio.api.rename('A house to carry'), 0)", {'name': 'Bed console', 'w': 96, 'h': 60, 'sill': 0, 'parts': [{'u': 0, 'v': 0, 'w': 96, 'h': 60, 'fill': 'solid', 'outs': [{'id': 'e', 'd': 2, 'l': 0, 'r': 0, 'b': 0, 't': 0}]}]}); a.w(300)
+    sent = []; a.p.on('request', lambda r: sent.append((r.method, r.url, r.post_data_buffer or b''))); a.p.click('#sJob'); a.w(300); m = a.ev("(() => { const r = (q) => document.querySelector(q).getBoundingClientRect(); return [Math.round(r('.menu-p').bottom), Math.round(r('.dock').top)]; })()"); o['the menu ends over the tools'] = m[0] <= m[1] or m
+    a.p.click('#mLink'); a.p.wait_for_selector('#lkUrl', timeout=15000); u = a.p.input_value('#lkUrl'); base, key = u.split('#')[0], u.split('.')[-1]; o['a short link'] = len(u) < 120 and len(key) == 22 or u; a.shot('LK1')
+    o['a code, black on white'] = a.ev("(() => { const c = document.querySelector('.lnk-q'), d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data, s = new Set(); for (let i = 0; i < d.length; i += 4) s.add(d.slice(i, i + 4).join()); return c.width > 20 && [...s].sort().join('|'); })()") == '0,0,0,255|255,255,255,255'
+    posts = [q for q in sent if q[0] == 'POST']; o['locked before it goes, the key not sent'] = len(posts) == 1 and posts[0][2][:5] == b'STRM1' and b'console' not in posts[0][2] and not any(key in q[1] or key.encode() in q[2] for q in sent) or [q[:2] for q in posts]
+    W = "[Object.keys(__rg.state.walls).length, __rg.project.name || '', Object.values(__rg.project.pieces || {}).map((p) => p.name).join(), location.hash]"; said = lambda q: q.evaluate("document.querySelector('#say')?.innerText || ''"); c = a.ctx.browser.new_context(viewport={'width': 390, 'height': 844}); q = c.new_page(); bad = []; q.on('pageerror', lambda e: bad.append(str(e)))
+    try:
+        q.goto(u); q.wait_for_function("window.__rg?.project?.name === 'A house to carry'", timeout=15000); q.wait_for_timeout(500); v = q.evaluate(W); o['elsewhere: all of it, the address its own again'] = v == [len(ROOM), 'A house to carry', 'Bed console', ''] or v
+        q.evaluate("(__rg.commit({ t: 'delWall', id: Object.keys(__rg.state.walls)[0] }), 0)"); q.wait_for_timeout(900); n = q.evaluate(W)[0]; q.reload(); q.wait_for_function('window.__rg?.project'); q.wait_for_timeout(1500); o['loaded anew: what was changed there stays'] = q.evaluate(W)[0] == n < len(ROOM) or [n, q.evaluate(W)]
+        q.goto(u); q.wait_for_timeout(2500); o['the link again: the copy is as it was, the changed one is kept'] = [q.evaluate(W)[0], 'kept' in said(q)] == [len(ROOM), True] or [q.evaluate(W), said(q)]
+        for what, link, word in (('cut off', u[:-4], 'not whole'), ('another key', u[:-22] + ('A' * 22), 'not whole'), ('gone', base + '#d=' + 'A' * 12 + '.' + key, 'no drawing behind')):
+            q.goto('about:blank'); q.goto(link); q.wait_for_function('window.__rg?.project'); q.wait_for_timeout(1500); o[what] = word in said(q) and q.evaluate(W)[0] == len(ROOM) or said(q)
+        o['no error'] = bad == [] and a.errors == [] or [bad, a.errors]
+    finally: c.close()
+    a.p.click('.s-link header button'); a.w(300); a.p.route('**/api/drawing', lambda r: r.fulfill(status=503, body='{}')); a.p.click('#sJob'); a.w(300); a.p.click('#mLink'); a.p.wait_for_selector('#lkNo'); t = a.p.inner_text('.s-link'); o['a site that keeps none says so, and offers a file'] = 'not switched on' in t and 'Save to a file' in t or t; a.p.unroute('**/api/drawing'); a.p.click('.s-link header button')
+    def ask(path, body=None, **hd):
+        try: return urllib.request.urlopen(urllib.request.Request(base.rstrip('/') + path, data=body, headers={k.replace('_', '-'): v for k, v in hd.items()}), timeout=10).status
+        except urllib.error.HTTPError as e: return e.code
+    good = b'STRM1' + b'x' * 60; me = base.rstrip('/'); r = [ask('/api/drawing', good, Origin=me), ask('/api/drawing', good, Origin='https://elsewhere.example'), ask('/api/drawing', good), ask('/api/drawing', b'hello' * 20, Origin=me), ask('/api/drawing', good + b'x' * 3_000_000, Origin=me), ask('/api/drawing?id=../../etc/pw'), ask('/api/drawing')]; o['the site takes only locked drawings, from its own pages'] = r == [200, 403, 403, 400, 413, 400, 400] or r
+    return yes(o)
+
 @test('PH3', 'On a phone, a drawing with a kept piece in it: tap a wall, look at it square on, and the piece is on the screen without sliding anything; a tap puts it on the wall')
 def _(a):
     part = lambda u, v, w, h, **k: {'u': u, 'v': v, 'w': w, 'h': h, 'fill': 'solid', 'outs': [{'id': 'e', 'd': 2, 'l': 0, 'r': 0, 'b': 0, 't': 0}], **k}; o = {}; a.reset([{**w, 'thick': 6} for w in ROOM]); a.ev("(p) => (__rg.commit(__rg.studio.api.pieceStep('p1', p, 'Kept a piece')), 0)", {'name': 'Bed console', 'w': 96, 'h': 60, 'sill': 0, 'parts': [part(0, 0, 96, 60), part(12, 20, 36, 30, into=True)]}); a.p.set_viewport_size({'width': 390, 'height': 844}); a.w(700)
