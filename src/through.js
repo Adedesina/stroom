@@ -28,7 +28,7 @@ function above(o, a, b, on, dz) {
 export function comingUp(levels, i) {
   const me = levels[i], out = [];
   for (let j = 0; j < i; j++) {
-    const below = levels[j], dz = me.elev - below.elev, tall = Object.values(below.state.wins || {}).filter((o) => o.fill !== 'solid' && o.head > dz + EPS); if (!tall.length) continue;
+    const below = levels[j], dz = me.elev - below.elev, tall = Object.values(below.state.wins || {}).filter((o) => o.fill !== 'solid' && !o.make?.cut && o.head > dz + EPS); if (!tall.length) continue;
     const lines = new Map();
     for (const o of tall) {
       const host = below.state.walls[o.wall]; if (!host || host.kind) continue;

@@ -5271,4 +5271,68 @@ def _(a):
     if n: a.p.click('#simHold'); a.w(600); o['the sheet'] = a.p.locator('#toHold').count() == 1
     o['no errors'] = not a.errors or a.errors; return yes(o)
 
+# patterned panels and gates (pattern.js)
+def cutf(a, k, v): i = f'#sCut input[data-cut={k}]'; a.p.fill(i, v); a.p.press(i, 'Enter'); a.w(450)
+CUTS = "() => __rg.A.geo && [...__rg.A.geo.walls.values()].flatMap((g) => g.openings).length"
+def say(a): return a.p.locator('#sCutSay').inner_text()
+
+@test('PN01', 'A patterned panel in a wall, by hand: pick Pattern, draw it, choose the shape, its size, the space and the border, and the holes stay whole and inside the border')
+def _(a):
+    a.face(); o = {}; a.tile('Pattern'); o['its row shows before it is drawn'] = a.p.is_visible('#sCut'); a.tile('Flat'); a.pull((60, 12), (156, 96)); a.w(500); a.shot('PN01'); w = list(a.st('wins').values())
+    o['one opening, open, with a design'] = len(w) == 1 and w[0]['fill'] == 'none' and w[0]['make']['cut']['k'] == 'flower' or w; o['said'] = '11 across, 10 up' in say(a) or say(a); o['named'] = 'Pattern' in a.p.locator('.tac-opening [role=radio][aria-checked=true]').all_inner_texts() or a.p.locator('.tac-opening [role=radio][aria-checked=true]').all_inner_texts()
+    a.tile('Diamond'); o['diamond'] = list(a.st('wins').values())[0]['make']['cut']['k'] == 'diamond'; cutf(a, 'size', '10'); cutf(a, 'edge', '6'); cutf(a, 'gap', '2'); o['bigger, so fewer'] = say(a).startswith('7 across, 6 up') or say(a)
+    cutf(a, 'up', '8'); o['rows further apart, so fewer rows'] = say(a).startswith('7 across, 4 up') or say(a); cutf(a, 'up', '2')
+    a.p.click('#sCut [data-cut=band]'); a.w(300); a.p.click('#sCut [data-cut=shift]'); a.w(300); c = list(a.st('wins').values())[0]['make']['cut']; o['slots and shifted rows'] = c.get('band') is True and c.get('shift') is True or c; a.shot('PN01b')
+    before = a.whole(); cutf(a, 'size', '300'); o['a size that is none is refused'] = a.whole() == before; cutf(a, 'size', '40'); cutf(a, 'edge', '30'); o['too big says so and cuts nothing'] = 'too big' in say(a) or say(a)
+    for _ in range(2): a.key('Control+z')
+    a.w(300); o['undo'] = a.whole() == before; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('PN02', 'A shape of your own: drawn with the pointer on a small sheet, repeated round the middle, and it is what is cut out of the panel')
+def _(a):
+    a.face(); o = {}; a.tile('Pattern'); a.tile('Flat'); a.pull((60, 12), (156, 96)); a.w(400); a.p.locator('#sCut').get_by_role('radio', name='Draw', exact=True).click(); a.w(300); o['a sheet to draw on'] = a.p.is_visible('#sCutDraw'); a.p.select_option('#sCutTurn', '5'); b = a.p.locator('#sCutDraw').bounding_box(); P = lambda x, y: (b['x'] + b['width'] * x, b['y'] + b['height'] * y)
+    a.p.mouse.move(*P(.5, .44)); a.p.mouse.down(); [a.p.mouse.move(*P(*q), steps=3) for q in ((.4, .3), (.42, .14), (.5, .05), (.58, .14), (.6, .3), (.5, .44))]; a.p.mouse.up(); a.w(500); c = list(a.st('wins').values())[0]['make']['cut']; a.shot('PN02')
+    o['kept as an outline of few points'] = c['k'] == 'own' and 4 <= len(c['own']) <= 40 or c; o['five round the middle'] = c.get('turn') == 5 or c; o['said'] = 'across' in say(a) or say(a); was = a.whole(); a.p.locator('#sCut').get_by_role('radio', name='Draw', exact=True).click(); a.p.mouse.move(*P(.5, .5)); a.p.mouse.down(); a.p.mouse.move(*P(.51, .5)); a.p.mouse.up(); a.w(200); o['a dot is no shape'] = a.whole() == was
+    n = a.ev("async () => { const m = await import('/src/pattern.js'), o = Object.values(__rg.state.wins)[0], H = m.holesOf([[0, 0], [96, 0], [96, 84], [0, 84]], o.make.cut); return [H.n, H.holes.length, H.across * H.up]; }"); o['five holes for each'] = n[0] == n[2] and n[1] == n[0] * 5 or n; o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+GATE_ROOM = [{**q, 'thick': 8, 'height': 78} for q in ROOM]
+@test('PN03', 'A gate: a door as high as a garden wall with Pattern as its leaf. It has posts and no bar over it, two leaves when it is wide, and it is seen through in 3D')
+def _(a):
+    a.reset(GATE_ROOM); o = {}; a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); d = list(a.st('doors')); o['a door'] = len(d) == 1 or d; f = lambda k, v: (a.p.locator('.tac').get_by_label(k, exact=True).first.press('Enter'), a.p.keyboard.type(v), a.p.keyboard.press('Enter'), a.w(400))
+    a.p.locator('.tac-opening .made').get_by_role('radio', name='Pattern', exact=True).click(); a.w(500); q = a.st('doors')[d[0]]; o['cut'] = q.get('make', {}).get('cut', {}).get('k') == 'flower' or q; o['its row shows'] = a.p.is_visible('#sCut'); f('Width', "8'"); f('Head', '78'); q = a.st('doors')[d[0]]; o['8 ft wide and as high as the wall'] = (q['width'], q['head']) == (16, 78) or q; o['said for each leaf'] = say(a).startswith('Each leaf: ') or say(a); o['its name'] = 'Gate' in a.p.inner_text('#studio') ; a.shot('PN03')
+    r = a.ev("""async () => { const D = await import('/src/doors.js'), P = await import('/src/pattern.js'), L = await import('/src/loft.js'), g = __rg.A.geo.walls.get('s'), d = Object.values(__rg.state.doors)[0], q = D.doorPieces(__rg.A.geo, { clearIn: __rg.state.clearH ?? 96 }), leaf = q.filter((p) => p.m === 'leaf'), C = D.cutLeaf(d, true), H = P.holesOf(C.ring, d.make.cut); return { leaves: leaf.length, n: C.n, vol: leaf.map((p) => Math.abs(L.volume(p.mesh))), want: (Math.abs(L.areaOf(C.ring)) - H.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * 1.75, frames: q.filter((p) => p.m === 'frame').length }; }""")
+    o['two leaves, posts and no head'] = (r['leaves'], r['n'], r['frames']) == (2, 2, 2) or r; o['the holes are really out of them, as counted'] = all(abs(v - r['want']) < 0.01 for v in r['vol']) or r
+    in3(a); a.w(1200); a.shot('PN03b'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('PN04', 'What a panel is and is not: nobody walks through it, on the plan it is a line across the opening, Glass and Open take it out, and choosing another leaf makes a gate a plain door again')
+def _(a):
+    a.face(); o = {}; a.tile('Pattern'); a.pull((60, 0), (120, 84)); a.w(400); i = list(a.st('wins'))[0]; ways = lambda: a.ev("async () => { const P = await import('/src/pattern.js'); return Object.values(__rg.state.wins).map((x) => P.isOpen(x)); }"); o['not a way through'] = ways() == [False]; o['in the plan as well'] = a.ev("async () => { const P = await import('/src/pattern.js'), S = await import('/src/solid.js'); return [__rg.A.wins.map((g) => P.isOpen(g)), S.bodiesOf(__rg.A.geo).gaps.length]; }") == [[False], 0]
+    a.tile('Open'); a.w(300); q = a.st('wins')[i]; o['Open takes the panel out'] = q['fill'] == 'none' and not (q.get('make') or {}).get('cut') and ways() == [True] or q; a.tile('Pattern'); a.w(300); o['and Pattern puts it back'] = bool(a.st('wins')[i]['make'].get('cut')); a.tile('Glass'); a.w(300); q = a.st('wins')[i]; o['Glass: a window'] = not q.get('fill') and not (q.get('make') or {}).get('cut') or q
+    a.reset(); a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); M = a.p.locator('.tac-opening .made'); M.get_by_role('radio', name='Pattern', exact=True).click(); a.w(300); M.get_by_role('radio', name='Flush', exact=True).click(); a.w(300); q = list(a.st('doors').values())[0]; o['another leaf'] = q['make'] == {'style': 'flush'} or q; o['its row is gone'] = not a.p.is_visible('#sCut'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('PN05', 'An arched panel and an arched gate: only shapes that go in whole are cut, and never into the border')
+def _(a):
+    a.face(); o = {}; a.tile('Pattern'); a.tile('Tall'); a.pull((40, 0), (112, 108)); a.w(400); a.shot('PN05'); w = list(a.st('wins').values())[0]
+    r = a.ev("""async () => { const P = await import('/src/pattern.js'), Q = await import('/src/profile.js'), o = Object.values(__rg.state.wins)[0], O = Q.facets(Q.outline(o), 0.05), H = P.holesOf(O, o.make.cut), d = ([x, y], [a, b], [c, e]) => { const L = (c - a) ** 2 + (e - b) ** 2, t = Math.max(0, Math.min(1, ((x - a) * (c - a) + (y - b) * (e - b)) / L)); return Math.hypot(x - a - t * (c - a), y - b - t * (e - b)); }; let m = 1e9; for (const h of H.holes) for (const p of h) O.forEach((q, i) => { m = Math.min(m, d(p, q, O[(i + 1) % O.length])); }); return [H.n, H.across * H.up, m, o.make.cut.edge]; }"""); o['an arch'] = (w.get('shape') or {}).get('k') == 'arch' or w; o['corners left out'] = 0 < r[0] < r[1] or r; o['never into the border'] = r[2] >= r[3] - 0.06 or r
+    a.reset(); a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); a.p.locator('.tac-opening .made').get_by_role('radio', name='Pattern', exact=True).click(); a.w(300); a.p.locator('.ctx [aria-label="Make its top round"]').click(); a.w(500)
+    q = a.ev("async () => { const D = await import('/src/doors.js'), L = await import('/src/loft.js'), P = await import('/src/pattern.js'), d = Object.values(__rg.state.doors)[0], C = D.cutLeaf(d, false), H = P.holesOf(C.ring, d.make.cut), p = D.doorPieces(__rg.A.geo, { clearIn: 108 }).filter((x) => x.m === 'leaf'); return [p.length, Math.abs(L.volume(p[0].mesh)), (Math.abs(L.areaOf(C.ring)) - H.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * 1.75, H.n, C.arch]; }"); o['a door with a round top: its leaf less the holes'] = q[0] == 1 and abs(q[1] - q[2]) < 0.01 and q[3] > 3 and q[4] is True or q; a.shot('PN05b'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('PN07', 'However a door opens, its leaves are cut: the holes counted in the tray are the ones that are gone from every leaf')
+def _(a):
+    a.reset(); o = {}; a.tool('opening'); a.tile('Door'); a.click(20, 32); a.w(300); M = a.p.locator('.tac-opening .made'); M.get_by_role('radio', name='Pattern', exact=True).click(); a.w(300)
+    for name, n in (('Slides past', 2), ('Into the wall', 1), ('On a rail', 1), ('Folds', 2), ('Swings', 1)):
+        M.get_by_role('radio', name=name, exact=True).click(); a.w(400); r = a.ev("async () => { const D = await import('/src/doors.js'), P = await import('/src/pattern.js'), L = await import('/src/loft.js'), d = Object.values(__rg.state.doors)[0], q = D.doorPieces(__rg.A.geo, { clearIn: 108 }).filter((p) => p.m === 'leaf'), C = D.cutLeaf(d, false), H = P.holesOf(C.ring, d.make.cut); return [q.length, C.n, q.map((p) => Math.abs(L.volume(p.mesh))), (Math.abs(L.areaOf(C.ring)) - H.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * 1.75, H.n]; }"); o[name] = r[0] == r[1] == n and r[4] > 0 and all(abs(v - r[3]) < 0.01 for v in r[2]) or r
+    a.shot('PN07'); o['no error'] = a.errors == [] or a.errors; return yes(o)
+
+@test('PN06', 'IFC: a panel is a plate in its opening and a gate is a door, each with the holes really out of it; read back with another library')
+def _(a):
+    a.face(); o = {}; a.tile('Pattern'); a.tile('Flat'); a.pull((60, 12), (132, 84)); a.w(400); a.key('Escape'); a.key('1'); a.w(500); a.tool('opening'); a.tile('Door'); a.click(20, 0); a.w(300); a.p.locator('.tac-opening .made').get_by_role('radio', name='Pattern', exact=True).click(); a.w(400); f = SHOTS / 'PN06.ifc'
+    want = a.ev("async () => { const P = await import('/src/pattern.js'), L = await import('/src/loft.js'), w = Object.values(__rg.state.wins)[0], W = w.width * 6, H = w.head - w.sill, h = P.holesOf([[0, w.sill], [W, w.sill], [W, w.head], [0, w.head]], w.make.cut); return (W * H - h.holes.reduce((a, r) => a + Math.abs(L.areaOf(r)), 0)) * w.make.cut.thick * 0.0254 ** 3; }")
+    a.ev("(document.querySelector('#bIfc').click(), 0)"); a.p.wait_for_selector('#ifcDlg'); a.w(300)
+    with a.p.expect_download(timeout=60000) as d: a.p.click('#ifcGo')
+    d.value.save_as(str(f)); py = Path.home() / '.venvs/stroom-ifc/bin/python'; T = f.read_text(); o['one plate, one door, no window'] = (T.count('IFCPLATE('), T.count('IFCDOOR('), T.count('IFCWINDOW(')) == (1, 1, 0) or (T.count('IFCPLATE('), T.count('IFCDOOR('), T.count('IFCWINDOW(')); o['said on the door'] = 'Cut through: Flower' in T
+    if py.exists():
+        code = "import sys, json, ifcopenshell, ifcopenshell.geom as G, ifcopenshell.validate as V, logging, numpy as np\nf = ifcopenshell.open(sys.argv[1]); lg = logging.getLogger('v'); L = []; h = logging.Handler(); h.emit = lambda r: L.append(r.getMessage()); lg.addHandler(h); lg.propagate = False; V.validate(f, lg); s = G.settings(); p, = f.by_type('IfcPlate'); q = G.create_shape(s, p).geometry; v = np.array(q.verts).reshape(-1, 3); t = np.array(q.faces).reshape(-1, 3); a, b, c = v[t[:, 0]], v[t[:, 1]], v[t[:, 2]]; print(json.dumps([len(L), L[:2], abs(float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum() / 6))]))"
+        e = subprocess.run([str(py), '-c', code, str(f)], capture_output=True, text=True); r = json.loads(e.stdout.strip().splitlines()[-1]) if e.stdout.strip() else [-1, e.stderr[-300:], 0]; o['another library: no complaints'] = r[0] == 0 or r; o['its volume is the sheet less the holes'] = abs(r[2] - want) < 0.01 * want or [r[2], want]
+    o['no error'] = a.errors == [] or a.errors; return yes(o)
+
 if __name__ == '__main__': main()

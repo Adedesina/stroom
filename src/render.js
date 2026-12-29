@@ -344,7 +344,7 @@ export function draw(cv, view, s, A, ui) {
   for (const wg of geo.walls.values()) for (const o of wg.openings) {
     const J = o.of && wg.w && !(s.doors[o.id]?.hide || s.wins?.[o.id]?.hide) ? joineryOf(geo, wg, o.of, frame(wg.w)) : null; g.strokeStyle = INK;
     if (J && J.sort !== 'own') {
-      const P = planOfParts(J, frame(wg.w)), door = J.sort === 'door'; if (J.sort === 'hole') { for (const r of P.over) stroke([...r, r[0]], 0.7, [4, 3]); continue; }
+      const P = planOfParts(J, frame(wg.w)), door = J.sort === 'door'; if (J.sort === 'hole') { for (const r of P.over) stroke([...r, r[0]], 0.7, [4, 3]); for (const { kind, ring } of P.cut) if (kind === 'cut') { ringPath([ring]); g.fillStyle = INK; g.fill(); stroke([...ring, ring[0]], 0.9); } continue; }
       if (inch >= 1.2) for (const r of P.below) { ringPath([r]); g.fillStyle = white; g.fill(); stroke([...r, r[0]], 0.8); }
       // over a door the wall runs on: its two faces, dashed as all that is overhead. Under a window it is seen, and drawn full
       for (const f of P.faces) stroke(f, door ? 0.7 : 0.8, door ? [4, 3] : null);

@@ -1,6 +1,7 @@
 // night.js: the house at night, with its lights on (2026-12-27). Every surface is given the light of the lamps in its own room, worked out in the shader at each point: I cos / d2, as calc.js does it, and
 // what the room sends back as one figure. No lamp casts a shadow, and no light goes through a wall or a window: that is what makes it quick enough for a whole house, and it is a likeness, not a measurement.
 // How it is done: the lamps stand in a small picture, sorted by room; a second one says for every half foot of every floor which room it is; so each point only asks the lamps of its own room.
+import { isOpen } from '../pattern.js';
 import * as THREE from '../../vendor/three.module.js';
 import { sourcesOf, lightOf } from './calc.js';
 import { tintOf, isLamp } from './lamps.js';
@@ -31,7 +32,7 @@ const tex = (a, w, h, f, t) => { const q = new THREE.DataTexture(a, w, h, f, t);
 // rooms that are open to each other are lit as one: Int32Array room -> the first of its company
 function company(A) { const P = A.rooms.map((_, i) => i), top = (i) => { while (P[i] !== i) i = P[i] = P[P[i]]; return i; }, { W, H, roomOf, vE, hE } = A, join = (a, b) => { if (a >= 0 && b >= 0 && a !== b && !A.rooms[a].out === !A.rooms[b].out) P[top(b)] = top(a); };
   for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) { const c = j * W + i, r = roomOf[c]; if (r < 0) continue; if (i + 1 < W && roomOf[c + 1] !== r && !vE?.[(i + 1) * H + j]) join(r, roomOf[c + 1]); if (j + 1 < H && roomOf[c + W] !== r && !hE?.[(j + 1) * W + i]) join(r, roomOf[c + W]); }
-  for (const g of A.wins || []) if (g.valid !== false && g.fill === 'none' && g.P && !(g.sill > 12)) { const a = g.P[0], b = g.P[g.P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], at = (k) => { const x = Math.floor(m[0] + n[0] * k * 1.1) - (A.ox || 0), y = Math.floor(m[1] + n[1] * k * 1.1) - (A.oy || 0); return x >= 0 && y >= 0 && x < W && y < H ? roomOf[y * W + x] : -1; }; join(at(1), at(-1)); }
+  for (const g of A.wins || []) if (g.valid !== false && isOpen(g) && g.P && !(g.sill > 12)) { const a = g.P[0], b = g.P[g.P.length - 1], L = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [-(b[1] - a[1]) / L, (b[0] - a[0]) / L], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], at = (k) => { const x = Math.floor(m[0] + n[0] * k * 1.1) - (A.ox || 0), y = Math.floor(m[1] + n[1] * k * 1.1) - (A.oy || 0); return x >= 0 && y >= 0 && x < W && y < H ? roomOf[y * W + x] : -1; }; join(at(1), at(-1)); }
   return P.map((_, i) => top(i)); }
 const backs = new WeakMap();
 // levels: [{ A, s, y: feet, dim: (f) => 0..1 }]. Gives { sky, halos: [{ p, c, r, k }], on: how bright a lamp is, count }

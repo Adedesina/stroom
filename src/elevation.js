@@ -3,6 +3,8 @@
 // It edits nothing itself: every change is an op handed to the app (commit), and while something is dragged or pointed at, the same op is
 // only tried (preview), so plan and 3D show it on the real building. x runs along the wall in cells, z is inches above the floor.
 // Every drag has a field or a button that does the same.
+import { panelCut, doorCut, holesOf, nextPanel } from './pattern.js';
+import { cutLeaf, isGate } from './doors.js';
 import { finger } from './finger.js';
 import { frame, standing, bays, doorIn, FRAME, openingGeom } from './openings.js';
 import { wallT, wallHs, pastBy, centerline, dist, CELL_IN, peers } from './walls.js';
@@ -20,7 +22,7 @@ import { simple } from './loft.js';
 import { isSolid, EXTRA } from './form.js';
 import { isNiche, deepOf, mostIn, riders, hostOf, coverOf, within } from './niche.js';
 import { takePiece, layPiece, roomFor, stretched, SHORT } from './wallpiece.js';
-import { outOf, joineryOf, marksOf, designOf, besideOf, archDoor, archParts, doorTopOp } from './joinery.js';
+import { outOf, joineryOf, marksOf, designOf, besideOf, leafIn, archDoor, archParts, doorTopOp } from './joinery.js';
 import { piecesOf, hasPieces } from './bay.js';
 import { FACES, paintName } from './finish.js';
 import { hue } from './materials.js';
@@ -49,7 +51,7 @@ export function openElevation(app, wallId, sel = null) {
   const box = el(`<section id="elev" class="float elev" aria-label="Elevation of one wall">
     <header><b id="evT"></b><span class="segs" role="group" aria-label="Shape to draw">
       <button data-sh="arch" title="Drag on the wall to draw an arch">Arch</button><button data-sh="rect" title="Drag on the wall to draw a rectangle">Rectangle</button><button data-sh="free" title="Click corner after corner to draw any outline">Draw</button></span>
-      <span class="segs" role="group" aria-label="What fills it"><button data-fi="glass">Glass</button><button data-fi="none">Open</button><button data-fi="solid" title="A body that stands on the face of the wall, instead of a cut in it">Solid</button><button data-fi="shelf" title="Drag along the wall: a shelf that stands out from it">Shelf</button><button data-fi="niche" title="A recess in the wall, or in a panel on it, that does not go through">Niche</button></span>
+      <span class="segs" role="group" aria-label="What fills it"><button data-fi="glass">Glass</button><button data-fi="none">Open</button><button data-fi="pattern" title="A sheet with a design cut through it">Pattern</button><button data-fi="solid" title="A body that stands on the face of the wall, instead of a cut in it">Solid</button><button data-fi="shelf" title="Drag along the wall: a shelf that stands out from it">Shelf</button><button data-fi="niche" title="A recess in the wall, or in a panel on it, that does not go through">Niche</button></span>
       <i></i><label class="ev-up" hidden>Show <select id="evUp" title="How far up this wall is drawn"></select></label><button id="evSide" title="Look at the wall from its other side">Other side</button><button id="evBig" title="Give the elevation more room">Larger</button><button id="evX" title="Back to the plan (Esc)" aria-label="Close the elevation">Close</button></header>
     <div class="ev-main"><canvas id="evC" aria-label="The wall, seen square on. Drag on it to draw an opening."></canvas><input id="evIn" data-len="ft" type="text" hidden aria-label="Exact size"></div>
     <div id="evP" class="ev-p"></div><div id="evS" class="ev-p" aria-label="Outlines and frame" hidden></div><div id="evO" class="ev-o" hidden></div></section>`);
@@ -205,18 +207,20 @@ export function openElevation(app, wallId, sel = null) {
   const line = (x0, y0, x1, y1) => { g.beginPath(); g.moveTo(x0, y0); g.lineTo(x1, y1); g.stroke(); };
   // what a window or a door is made of (joinery.js), as seen from this side: the parts that stand on the other face of the wall are not
   const madeIn = (s, o, H) => { const w = s.walls[wallId], A = app.A(), q = o.door === true ? s.doors[o.id] : s.wins[o.id]; if (!w || !A?.geo || !q || q.hide) return null; const G = openingGeom(s, q, o.door === true ? 'door' : 'window'); return G ? joineryOf(A.geo, { ...(A.geo.walls.get(wallId) || {}), id: wallId, w, t: wallT(w), h: H }, G, frame(w), H) : null; };
+  const HOLE = '#8e8b84';
   function drawMade(J, o) {
+    const s0 = (trial || st()).walls[wallId];
     const from = flip ? -1 : 1, U = (u) => X(o.s + u / CELL_IN), ring = (r) => { r.forEach(([u, z], i) => g[i ? 'lineTo' : 'moveTo'](U(u), Z(z))); g.closePath(); }, box = (a, b, c, d) => { g.beginPath(); ring([[a, b], [c, b], [c, d], [a, d]]); }, W = o.width * CELL_IN, fine = V.k / CELL_IN;
     g.save(); g.setLineDash([]); g.strokeStyle = '#111211'; const over = J.list.filter((p) => ['lintel', 'trim', 'sill', 'mold'].includes(p.kind));
     const put = (p) => { g.beginPath(); ring(p.outer); for (const h of p.holes) ring(h); g.fillStyle = p.kind === 'glass' ? 'rgba(120,150,165,.28)' : over.includes(p) ? '#e9e6df' : '#f4f2ed'; g.fill('evenodd'); if (p.kind !== 'glass' && fine > 0.5) { g.lineWidth = p.kind === 'bar' ? 0.6 : 0.8; g.stroke(); } };
     if (J.sort === 'door' && J.q.shape) {      // with a curved top: the same parts as in 3D
-      const d = (trial || {}).doors?.[o.id] || st().doors[o.id] || o, two = W > 48, Q = archParts({ L: W, head: J.q.head, shape: J.q.shape, two, glazed: d.glass, style: d.make?.style }), k = RULES.doorLeaf.handle, all = (R, hinge, fill) => { g.beginPath(); for (const r of R) ring(hinge ? r.map(([u, z]) => [W - u, z]) : r); if (fill) { g.fillStyle = fill; g.fill('evenodd'); } g.stroke(); };
-      g.lineWidth = 0.8; all(Q.frame, 0, '#f4f2ed'); for (const hinge of two ? [0, 1] : [d.hinge]) { g.lineWidth = 0.7; all(Q.body, hinge, '#f4f2ed'); for (const P of Q.panels) all(P, hinge); for (const P of Q.panes) all(P, hinge, 'rgba(120,150,165,.28)'); const e = RULES.doorLeaf.lining + Q.w, [a, b] = [e - 7, e - 2.3].map((u) => (hinge ? W - u : u)); box(a, k - 0.45, b, k + 0.45); g.fillStyle = '#111211'; g.fill(); }
+      const d = (trial || {}).doors?.[o.id] || st().doors[o.id] || o, two = W > 48, Q = archParts({ L: W, head: J.q.head, shape: J.q.shape, two, glazed: d.glass, style: doorCut(d) ? 'flush' : d.make?.style }), k = RULES.doorLeaf.handle, all = (R, hinge, fill) => { g.beginPath(); for (const r of R) ring(hinge ? r.map(([u, z]) => [W - u, z]) : r); if (fill) { g.fillStyle = fill; g.fill('evenodd'); } g.stroke(); };
+      g.lineWidth = 0.8; all(Q.frame, 0, '#f4f2ed'); for (const hinge of two ? [0, 1] : [d.hinge]) { g.lineWidth = 0.7; all(Q.body, hinge, '#f4f2ed'); for (const P of Q.panels) all(P, hinge); if (doorCut(d) && Q.body.length === 1) all(holesOf(Q.body[0], d.make.cut).holes, hinge, HOLE); for (const P of Q.panes) all(P, hinge, 'rgba(120,150,165,.28)'); const e = RULES.doorLeaf.lining + Q.w, [a, b] = [e - 7, e - 2.3].map((u) => (hinge ? W - u : u)); box(a, k - 0.45, b, k + 0.45); g.fillStyle = '#111211'; g.fill(); }
     } else if (J.sort === 'door') {      // its frame, one leaf or a pair, the panels and the handle
-      const D = RULES.doorLeaf, f = D.lining, d = (trial || {}).doors?.[o.id] || st().doors[o.id] || o, [bl, br, bo] = besideOf(d), h = J.q.head - bo, x1 = W - br, way = d.make?.opens, two = x1 - bl > 48 || way === 'slide'; g.lineWidth = 0.8; g.fillStyle = '#f4f2ed'; box(bl, 0, x1, h); g.fill(); g.stroke(); box(bl + f, 0, x1 - f, h - f); g.stroke();
+      const D = RULES.doorLeaf, f = D.lining, d = (trial || {}).doors?.[o.id] || st().doors[o.id] || o, [bl, br, bo] = besideOf(d), h = J.q.head - bo, x1 = W - br, way = d.make?.opens, two = x1 - bl > 48 || way === 'slide', cut = doorCut(d), gate = isGate(d, s0, st().clearH), CL = cut && cutLeaf(leafIn(d), gate), CH = CL && holesOf(CL.ring, cut).holes; g.lineWidth = 0.8; g.fillStyle = '#f4f2ed'; box(bl, 0, x1, h); g.fill(); g.stroke(); box(bl + f, 0, x1 - f, h - (gate ? 0 : f)); g.stroke();
       for (const [a, b, hinge] of two ? [[bl + f, (bl + x1) / 2, 0], [(bl + x1) / 2, x1 - f, 1]] : [[bl + f, x1 - f, d.hinge]]) {
         const w = b - a, at = (u) => (hinge ? b - u : a + u); g.lineWidth = 0.7; if (way === 'fold') { g.beginPath(); g.moveTo(U((a + b) / 2), Z(0)); g.lineTo(U((a + b) / 2), Z(h - f)); g.stroke(); } if (two && a > bl + f) { g.beginPath(); g.moveTo(U(a), Z(0)); g.lineTo(U(a), Z(h - f)); g.stroke(); }
-        if (d.glass) { const s = Math.min(4, w / 4); box(at(s), Math.min(9, h / 4), at(w - s), h - f - 4); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } else { const Q = designOf(d.make?.style, w, h - f); for (const [u0, z0, u1, z1] of Q.lines) { box(at(u0), z0, at(u1), z1); g.stroke(); } for (const [u0, z0, u1, z1] of Q.panes) { box(at(u0), z0, at(u1), z1); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } }
+        if (CH) { const e = hinge ? x1 : bl; for (const m of CL.from) { g.beginPath(); for (const r of CH) ring(r.map(([u, z]) => [hinge ? e - m - u : e + m + u, z])); g.fillStyle = HOLE; g.fill(); if (fine > 1.5) { g.lineWidth = 0.5; g.stroke(); } } } else if (d.glass) { const s = Math.min(4, w / 4); box(at(s), Math.min(9, h / 4), at(w - s), h - f - 4); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } else { const Q = designOf(d.make?.style, w, h - f); for (const [u0, z0, u1, z1] of Q.lines) { box(at(u0), z0, at(u1), z1); g.stroke(); } for (const [u0, z0, u1, z1] of Q.panes) { box(at(u0), z0, at(u1), z1); g.fillStyle = 'rgba(120,150,165,.28)'; g.fill(); g.stroke(); } }
         box(at(w - 7), D.handle - 0.45, at(w - 2.3), D.handle + 0.45); g.fillStyle = '#111211'; g.fill();
       }
     }
@@ -360,7 +364,7 @@ export function openElevation(app, wallId, sel = null) {
   // Drawn in one drag: the area is shared out in blocks as near to the usual size as goes in whole, with an open hole in the middle of each
   const blocks = (v) => { const B = RULES.blockWall, W = v.width * CELL_IN, H = v.head - v.sill, n = Math.max(1, Math.round(W / B.value)), m = Math.max(1, Math.round(H / B.value)); return { n, m, w: Math.max(LEAST, W / n - Math.min(B.rib, W / n / 2)), h: Math.max(LEAST, H / m - Math.min(B.rib, H / m / 2)) }; };
   function drewBlocks(v) {
-    const { n, m, w, h } = blocks(v), L = frame(wall()).L, id = rid('p'), ops = Array.from({ length: m }, (_, k) => { const up = { id, k, m, z0: v.sill, z1: v.head }; return { t: 'addRow', id: rid('r'), row: { wall: wallId, a: v.s, b: r6(L - v.s - v.width), n, width: r6(w / CELL_IN), ends: 'half', glaze: 'curved', ...(fill === 'none' ? { fill: 'none' } : {}), ...tierAt(up, h), up } }; });
+    const { n, m, w, h } = blocks(v), L = frame(wall()).L, id = rid('p'), ops = Array.from({ length: m }, (_, k) => { const up = { id, k, m, z0: v.sill, z1: v.head }; return { t: 'addRow', id: rid('r'), row: { wall: wallId, a: v.s, b: r6(L - v.s - v.width), n, width: r6(w / CELL_IN), ends: 'half', glaze: 'curved', ...(fill === 'none' ? { fill: 'none' } : fill === 'pattern' ? nextPanel(app.ui) : {}), ...tierAt(up, h), up } }; });
     const past = goesPast(v); if (past) ops.unshift(past); return { t: 'batch', ops, label: `Drew a block wall, ${n} by ${m}` };
   }
   // the wall itself has to go on past the floor for the pattern not to break there
@@ -391,19 +395,19 @@ export function openElevation(app, wallId, sel = null) {
   const snapZ = (z, free) => (free ? z : Math.round(z)), snapS = (s, free) => (free ? s : Math.round(s * CELL_IN) / CELL_IN);
 
   let deep = false; const extra = (o) => isSolid(o) || o.shape?.k === 'free' || EXTRA.some((k) => k !== 'make' && o[k] != null);      // the second row of fields: shown for what has more to it than size and head, or when asked for
-  const FINE = 0.25, least = (o) => (isSolid(o) ? FINE : MIN), solid_ = () => ['solid', 'shelf', 'niche'].includes(fill), nameIt = (k) => ({ solid: 'solid', shelf: 'shelf', niche: 'niche' }[k] || 'opening');      // what stands on a wall can be as fine as a groove
+  const FINE = 0.25, least = (o) => (isSolid(o) ? FINE : MIN), solid_ = () => ['solid', 'shelf', 'niche'].includes(fill), nameIt = (k) => ({ solid: 'solid', shelf: 'shelf', niche: 'niche', pattern: 'patterned panel' }[k] || 'opening');      // what stands on a wall can be as fine as a groove
   const onIt = (d) => ({ fill: 'solid', side: flip ? -1 : 1, outs: [{ id: rid('e'), d: r6(d), l: 0, r: 0, b: 0, t: 0 }] });
   // what a tool makes of a place on the wall. v: that place. A shelf in a niche comes out as far as the niche is deep, a niche goes in as far as there is room for
   const PANEL = 2, solidOn = (v = null) => { const as = { id: '', wall: wallId, fill: 'solid', side: flip ? -1 : 1, outs: [], ...v }; if (fill === 'niche') return { ...onIt(v ? Math.max(FINE, Math.min(RULES.wallNiche.value, mostIn(st(), { ...as, into: true }))) : RULES.wallNiche.value), into: true }; if (fill === 'shelf') { const n = v && within(st(), as); return onIt(n ? deepOf(n) : RULES.wallShelf.value); } return onIt(full && rooms().length ? PANEL : 12); };      // in a room it starts as a panel, outdoors as something to stand under
-  const kindOf_ = (o) => (isNiche(o) ? 'niche' : !isSolid(o) ? o.fill || 'glass' : !o.shape && o.head - o.sill <= 4 && deepOf(o) > o.head - o.sill && widthIn(o) > o.head - o.sill ? 'shelf' : 'solid');      // a shelf is a solid that is flat
+  const kindOf_ = (o) => (isNiche(o) ? 'niche' : !isSolid(o) ? (panelCut(o) ? 'pattern' : o.fill || 'glass') : !o.shape && o.head - o.sill <= 4 && deepOf(o) > o.head - o.sill && widthIn(o) > o.head - o.sill ? 'shelf' : 'solid');      // a shelf is a solid that is flat
   const outer = (o) => o.outs.reduce((a, b) => (b.d >= a.d ? b : a));
   const outs = outlineEditor({ g, X, Z, V: () => V, T: () => wallT(wall()) * CELL_IN, L: () => frame(wall()).L, H: () => reachH(), flip: () => flip, cur, change, keep, tryIt, refresh, paint, toast: app.toast, blue: BLUE, hits: () => hits,
-    made: (v) => { const id = rid('n'); app.select(id, true); const ok = keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...v, ...(fill === 'glass' ? app.nextMade?.() : {}), ...(fill === 'none' ? { fill: 'none' } : solid_() ? solidOn(v) : {}), label: `Drew ${solid_() ? 'a' : 'an'} ${nameIt(fill)}` }); if (ok) shape = 'free'; else app.select(null, true); return ok; } });
+    made: (v) => { const id = rid('n'); app.select(id, true); const ok = keep({ t: 'addWin', id, wall: wallId, glaze: 'curved', ...v, ...(fill === 'glass' ? app.nextMade?.() : {}), ...(fill === 'none' ? { fill: 'none' } : fill === 'pattern' ? nextPanel(app.ui) : solid_() ? solidOn(v) : {}), label: `Drew ${solid_() ? 'a' : 'an'} ${nameIt(fill)}` }); if (ok) shape = 'free'; else app.select(null, true); return ok; } });
   function newShape(a, b, free) {
     const e0 = up_ ? wallT(wall()) / 2 : 0, s0 = Math.max(e0, snapS(Math.max(0, Math.min(a.s, b.s)), free)), s1 = Math.min(V.L - e0, snapS(Math.min(V.L, Math.max(a.s, b.s)), free)), near = 9 / V.k * CELL_IN, H = reachH();
     let lo = Math.max(0, Math.min(a.z, b.z)), hi = Math.min(H, Math.max(a.z, b.z)); if (lo < near) lo = 0; for (const h of [builtH(st(), wall()), ...shownUp().map((u) => u.z1)]) if (Math.abs(h - hi) < near / 2) { hi = h; break; } lo = snapZ(lo, free); hi = snapZ(hi, free); const width = s1 - s0;
     if (fill === 'shelf') return shelf(a, b, s0, s1, free); const v = (z) => ({ s: r6(s0), width: r6(width), sill: lo, head: z, ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, z - lo)) } } : {}) }); hi = underRoof(hi, lo + MIN, v);
-    return { s: r6(s0), width: r6(width), sill: lo, head: hi, ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, hi - lo)) } } : {}), ...(fill === 'none' ? { fill: 'none' } : solid_() ? solidOn({ s: r6(s0), width: r6(width), sill: lo, head: hi }) : {}) };
+    return { s: r6(s0), width: r6(width), sill: lo, head: hi, ...(shape === 'arch' ? { shape: { k: 'arch', rise: r6(Math.min(width * 3, hi - lo)) } } : {}), ...(fill === 'none' ? { fill: 'none' } : fill === 'pattern' ? nextPanel(app.ui) : solid_() ? solidOn({ s: r6(s0), width: r6(width), sill: lo, head: hi }) : {}) };
   }
   // a shelf: as long as one drags, at the height one starts at. Begun in a niche it stays in it, and near its sides it goes from side to side
   function shelf(a, b, s0, s1, free) {
@@ -656,7 +660,7 @@ export function openElevation(app, wallId, sel = null) {
   box.querySelectorAll('[data-sh]').forEach((b) => (b.onclick = () => { put = null; shape = b.dataset.sh; if (shape === 'free') { app.select(null, true); outs.start(); return refresh(); } outs.stop(); const o = cur(); if (o && (o.shape?.k === 'free' || !!o.shape !== (shape === 'arch'))) keep(change(o, { shape: shape === 'arch' ? { k: 'arch', rise: r6(Math.min(widthIn(o) / 2, o.head - o.sill)) } : null }, shape === 'arch' ? 'Made it an arch' : 'Made it a rectangle')); refresh(); }));
   box.querySelectorAll('[data-fi]').forEach((b) => (b.onclick = () => {
     put = null; const o = cur(), was = o && kindOf_(o), k = (fill = b.dataset.fi); if (!o && shape === 'grid') shape = 'rect'; if (!o || was === k) return refresh(); const v = { s: o.s, width: o.width, sill: o.sill, head: o.head }, clear = { deep: null, frame: null, door: null, into: null, make: null };
-    keep(change(o, solid_() ? { ...clear, ...(k === 'shelf' && o.head - o.sill > 4 ? { sill: r6(o.head - RULES.wallShelf.thick), shape: null } : {}), ...solidOn({ ...v, id: o.id }) } : { fill: k === 'none' ? 'none' : null, ...(isSolid(o) ? { side: null, outs: null, into: null, look: null } : {}) }, solid_() ? `Made it a ${nameIt(k)}` : k === 'none' ? 'Took the glass out' : 'Put glass in')); refresh();
+    keep(change(o, k === 'pattern' ? { ...(isSolid(o) ? { ...clear, side: null, outs: null, look: null } : {}), ...nextPanel(app.ui) } : solid_() ? { ...clear, ...(k === 'shelf' && o.head - o.sill > 4 ? { sill: r6(o.head - RULES.wallShelf.thick), shape: null } : {}), ...solidOn({ ...v, id: o.id }) } : { fill: k === 'none' ? 'none' : null, ...(was === 'pattern' ? { make: null } : {}), ...(isSolid(o) ? { side: null, outs: null, into: null, look: null } : {}) }, solid_() || k === 'pattern' ? `Made it a ${nameIt(k)}` : k === 'none' ? (was === 'pattern' ? 'Took the panel out' : 'Took the glass out') : 'Put glass in')); refresh();
   }));
   $('evSide').onclick = () => { flip = !flip; zoom = null; look(); refresh(); full?.zoomed?.(); }; $('evX').onclick = () => close(); $('evBig').onclick = () => { big = !big; box.classList.toggle('big', big); $('evBig').textContent = big ? 'Smaller' : 'Larger'; paint(); };
   $('evUp').onchange = (e) => { asked = +e.target.value; refresh(); if (floors() > asked) app.toast('An opening here reaches higher, so its levels stay in view'); };

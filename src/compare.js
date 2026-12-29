@@ -19,7 +19,7 @@ const LEFT = { id: 1, lock: 1, hide: 1 };      // said by themselves, below
 
 // each kind of thing: what one is called, and what changed on it, most telling first. [the fields it speaks for, the words]
 const wallName = (w) => low(WALL_KINDS[w.kind || 'wall']?.name || 'Wall');
-const opening = (o) => (o.into ? 'niche' : o.fill === 'solid' ? 'solid on a wall' : o.fill === 'none' ? 'arch' : 'window');
+const opening = (o) => (o.into ? 'niche' : o.fill === 'solid' ? 'solid on a wall' : o.fill === 'none' ? (o.make?.cut ? 'patterned panel' : 'arch') : 'window');
 const KINDS = {
   walls: { name: wallName, tell: (a, b, sa, sb) => [
     [['kind', 'glass'], (a.kind || 'wall') !== (b.kind || 'wall') && `now ${wallName(b)}`],
@@ -28,7 +28,7 @@ const KINDS = {
     [['x1', 'y1', 'x2', 'y2', 'bulge', 'via', 'tan'], differ(a, b, ['x1', 'y1', 'x2', 'y2', 'bulge', 'via', 'tan']) && 'moved, longer, shorter or bent']] },
   doors: { name: (d) => (d.up ? 'garage door' : 'door'), tell: (a, b) => [
     [['width'], from('wide', a.width, b.width, wide)], [['head', 'up'], differ(a, b, ['head', 'up']) && 'of another height or kind'], [['wall', 's', 'at'], differ(a, b, ['wall', 's']) && 'moved'],
-    [['swing', 'hinge'], differ(a, b, ['swing', 'hinge']) && 'opening the other way'], [['glass', 'look'], differ(a, b, ['glass', 'look']) && 'finished another way']] },
+    [['swing', 'hinge'], differ(a, b, ['swing', 'hinge']) && 'opening the other way'], [['glass', 'look', 'make'], differ(a, b, ['glass', 'look', 'make']) && 'finished another way']] },
   wins: { name: opening, tell: (a, b) => [
     [['width'], from('wide', a.width, b.width, wide)], [['sill'], from('sill', a.sill ?? 30, b.sill ?? 30, len)], [['head'], from('head', a.head ?? 84, b.head ?? 84, len)], [['wall', 's'], differ(a, b, ['wall', 's']) && 'moved'],
     [['shape', 'fill', 'door', 'glaze'], differ(a, b, ['shape', 'fill', 'door', 'glaze']) && 'of another form']] },
