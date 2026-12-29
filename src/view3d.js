@@ -873,7 +873,7 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       camera.position.set(t.x + v.x * c + v.z * sn, camera.position.y, t.z - v.x * sn + v.z * c); aimN = Math.abs(d) < 1e-5 ? aimN + 1 : 0; if (aimN > 12 && performance.now() > aimTo) aim = null; if (Math.abs(d) > 1e-5) bump();      // let go once the drag has stopped coasting
     }
     if (fall) { const F = last[5].fall; fall.light(F.lit()); if (fall.move(F.now())) { turn++; F.moved?.(); } }
-    if (arrow) arrow.fit(); layout();
+    if (arrow) arrow.fit(); if (ups) ups.fit(); layout();
     if (shot) { if (shot.ms) shot.u = Math.min(1, (performance.now() - shot.t0) / shot.ms); aimShot(shot.ms ? shot.u * shot.u * (3 - 2 * shot.u) : shot.u); if (shot.ms && shot.u === 1) { const { done } = shot; shot.ms = 0; shot.done = null; done(true); } }
     else if (inside.on) { if (inside.frame()) bump(); } else controls.update(); const c = lens(), D = renderer.domElement; if (rest.due(c, `${turn}|${ex}|${moving}|${D.width}x${D.height}|${el.clientWidth}x${el.clientHeight}`)) { shade.look(moving);
     sec.draw(c); showHeights(); letGo(); if (api.onframe) told(); } requestAnimationFrame(loop);
@@ -908,9 +908,15 @@ export function create3D(el, style = null) {      // style: the one chosen in th
   }
   const toClient = (p) => { const v = at3(p); v.y += toolY; const cam = lens(); if (cam !== camera && v.clone().applyMatrix4(cam.matrixWorldInverse).z > -0.15) return [-1e5, -1e5]; v.project(cam); const r = renderer.domElement.getBoundingClientRect(); return [r.left + ((v.x + 1) / 2) * r.width, r.top + ((1 - v.y) / 2) * r.height]; };
   // what a tool shows: one thing in each place, gone when set to null. It lies over the building and stays when the building is drawn again
-  const shown = { ghost: null, face: null, draft: null, arrow: null }; let arrow = null;
+  const shown = { ghost: null, face: null, draft: null, arrow: null }; let arrow = null, ups = null;
   function put(k, make) { const was = shown[k]; if (was) { gTool.remove(was); was.traverse((q) => { if (!q.userData.kept) q.geometry?.dispose(); if (q.material) { const i = toolMats.indexOf(q.material); if (i >= 0) toolMats.splice(i, 1); q.material.dispose(); } }); } shown[k] = make ? make() : null; if (shown[k]) { gTool.add(shown[k]); setWidths(); } turn++; }
   const toolLine = (segs, cls = 'silhouette', over = false, dir = '') => { const m = lineMat(L0.deep, cls, dir); lineMats.splice(lineMats.indexOf(m), 1); toolMats.push(m); if (over) { m.depthTest = false; m.transparent = true; } if (!segs) return m; const q = fatLines(segs, m); if (q) q.renderOrder = 20; return q; };
+  // small arrows with a pale rim, as long as they were asked for (px) however near one looks
+  function risers(U) {
+    const g = new THREE.Group(), one = (r, h, y, top, look, order) => { const q = new THREE.Mesh(new THREE.CylinderGeometry(top, r, h, 14), ink({ color: look, depthTest: false, opacity: 1 })); q.position.y = y; q.renderOrder = order; q.frustumCulled = false; return q; }, wide = () => (inside.on ? 0 : (camera.right - camera.left) / camera.zoom / (el.clientWidth || 1)), w0 = wide() || 1;
+    for (const q of U) { const a = at3(q.from), d = at3(q.at).sub(a), L = d.length() / w0, k = L / q.px, H = Math.min(13, q.px * 0.6) * k, R = (q.hot ? 8 : 6.5) * Math.min(1, q.px / 20 + 0.2), A = new THREE.Group(); A.add(one(R + 2.2, H + 4 * k, L - H / 2 + 0.4 * k, 0.4, L0.paper, 21), one(2.6, L - H, (L - H) / 2, 2.6, L0.paper, 21), one(1.3, L - H, (L - H) / 2, 1.3, L0.deep, 24), one(R, H, L - H / 2, 0, L0.deep, 24)); A.position.copy(a); A.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()); g.add(A); }
+    g.fit = () => { const s = wide() || w0; for (const A of g.children) A.scale.setScalar(s); }; g.fit(); return g;
+  }
   const ink = (o) => new THREE.MeshBasicMaterial({ color: L0.deep, transparent: true, side: THREE.DoubleSide, depthWrite: false, ...o });
   const tool = {
     pick, ray: rayAt, toClient,
@@ -928,15 +934,16 @@ export function create3D(el, style = null) {      // style: the one chosen in th
       const segs = []; for (const r of [F.outline, ...(F.holes || [])]) r.forEach((p, i) => { const a = P(p), b = P(r[(i + 1) % r.length]); segs.push(a.x, a.y, a.z, b.x, b.y, b.z); }); g.add(toolLine(segs, 'silhouette')); return g; })); },
     // an outline or a path while it is drawn: points in space, dots on them. closed: joined up at the end; open: the points that carry a dot (all of them unless told)
     // more: other outlines beside it; small: lesser points, like the middles of its sides
-    draft(P, { closed = false, dots = P, small = [], more = [] } = {}) { put('draft', P?.length && (() => { const g = new THREE.Group(), segs = []; for (const [L, shut] of [[P, closed], ...more.map((q) => [q.L, q.closed])]) { const Q = L.map(at3); Q.forEach((a, i) => { const b = Q[i + 1] || (shut && Q.length > 2 ? Q[0] : null); if (b) segs.push(a.x, a.y, a.z, b.x, b.y, b.z); }); } dots = [...(dots || []), ...more.flatMap((q) => q.dots || [])]; const l = toolLine(segs, 'section', true); if (l) g.add(l);
-      for (const [size, color, L] of [[9, L0.deep, dots], [6, L0.paper, dots], [5, L0.deep, small]]) { if (!L.length) continue; const p = new THREE.Points(new THREE.BufferGeometry().setFromPoints(L.map(at3)), new THREE.PointsMaterial({ color, size: size * PR, sizeAttenuation: false, depthTest: false, transparent: true })); p.renderOrder = size > 8 ? 21 : 22; p.frustumCulled = false; g.add(p); } return g; })); },
+    draft(P, { closed = false, dots = P, small = [], more = [], ups: U = [] } = {}) { ups = null; put('draft', P?.length && (() => { const g = new THREE.Group(), segs = []; for (const [L, shut] of [[P, closed], ...more.map((q) => [q.L, q.closed])]) { const Q = L.map(at3); Q.forEach((a, i) => { const b = Q[i + 1] || (shut && Q.length > 2 ? Q[0] : null); if (b) segs.push(a.x, a.y, a.z, b.x, b.y, b.z); }); } dots = [...(dots || []), ...more.flatMap((q) => q.dots || [])]; const l = toolLine(segs, 'section', true); if (l) g.add(l);
+      for (const [size, color, L] of [[9, L0.deep, dots], [6, L0.paper, dots], [5, L0.deep, small]]) { if (!L.length) continue; const p = new THREE.Points(new THREE.BufferGeometry().setFromPoints(L.map(at3)), new THREE.PointsMaterial({ color, size: size * PR, sizeAttenuation: false, depthTest: false, transparent: true })); p.renderOrder = size > 8 ? 21 : 22; p.frustumCulled = false; g.add(p); } if (U.length) g.add((ups = risers(U))); return g; })); },
+    // ups: an arrow over a corner that raises it, { from, at, px long, hot }
     // the arrow one takes hold of to pull: at a point, the way dir. It keeps its size on the screen
     arrow(at, dir) { arrow = null; put('arrow', at && (() => { const g = new THREE.Group(), v = at3(dir).normalize(), M = () => ink({ depthTest: false }), a = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.7, 10), M()), b = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.32, 20), M()); a.position.y = 0.35; b.position.y = 0.84; a.renderOrder = b.renderOrder = 23; g.add(a, b); g.position.copy(at3(at)); g.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v); g.fit = () => g.scale.setScalar(inside.on ? (116 * Math.tan(lens().fov * Math.PI / 360) * lens().position.distanceTo(g.getWorldPosition(new THREE.Vector3()))) / (el.clientHeight || 1) : (58 * (camera.right - camera.left)) / camera.zoom / (el.clientWidth || 1)); g.fit(); g.at = at; g.dir = dir; arrow = g; return g; })); },
     // is the pointer on that arrow?
     onArrow(x, y, near = 12) { if (!arrow) return false; const a = toClient(arrow.at), l = Math.hypot(...arrow.dir) || 1, b = toClient(on3(arrow.at, arrow.dir, (arrow.scale.x * 12) / l)), w = [b[0] - a[0], b[1] - a[1]], q = w[0] ** 2 + w[1] ** 2, t = q ? Math.max(0, Math.min(1, ((x - a[0]) * w[0] + (y - a[1]) * w[1]) / q)) : 0; return Math.hypot(x - a[0] - w[0] * t, y - a[1] - w[1] * t) < near; },
     // false while something is dragged, so that the view keeps still. Say it before the view hears of the pointer going down (a listener that captures), or in the middle of a turn
     orbit(on) { controls.enabled = !!on && !inside.on; inside.hold(!on); if (!on) aim = null; },
-    clear() { for (const k of Object.keys(shown)) put(k, null); arrow = null; controls.enabled = !inside.on; inside.hold(false); },
+    clear() { for (const k of Object.keys(shown)) put(k, null); arrow = ups = null; controls.enabled = !inside.on; inside.hold(false); },
   };
   // ---------- standing inside ----------
   const inside = createInside({
@@ -974,10 +981,10 @@ export function create3D(el, style = null) {      // style: the one chosen in th
     // everything that is drawn seen square on from one side, nothing cut away: where a corner is pulled straight up. look as in section; null: back to where the camera was. It only slides and zooms until then
     square(look) {
       endShot(); if (inside.on) this.stand(false); if (sec.at) this.section(null); const unlock = () => { controls.enableRotate = true; sq = null; };
-      if (!look || !extent || !framed) { if (sq && kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); eyeY = sq.eyeY; kept = null; lockIso(iso); } unlock(); bump(); return null; }
+      if (!look || !extent || !framed) { if (sq && kept) { controls.target.copy(kept.t); camera.position.copy(kept.p); camera.zoom = kept.z; camera.updateProjectionMatrix(); eyeY = sq.eyeY; kept = null; lockIso(iso); } unlock(); controls.update(); camera.updateMatrixWorld(); bump(); return null; }      // where things are seen is asked for at once, before the next picture
       const { x0, x1, z0, z1, top } = extent, n = LOOK[look] || LOOK.up, wide = n[0] ? z1 - z0 : x1 - x0; if (!sq) { kept ||= { t: controls.target.clone(), p: camera.position.clone(), z: camera.zoom }; } sq = { look, eyeY: sq?.eyeY ?? eyeY }; lockIso(false); aim = null; controls.enableDamping = false; controls.enableRotate = false;
       const d = camera.position.distanceTo(controls.target); eyeY = top / 2 - top * 0.15; controls.target.set((x0 + x1) / 2, eyeY, (z0 + z1) / 2); camera.position.set(controls.target.x + n[0] * d, eyeY, controls.target.z + n[1] * d);
-      camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.6) / Math.max(wide, 1), ((camera.top - camera.bottom) * 0.4) / Math.max(top, 1)); camera.updateProjectionMatrix(); controls.update(); setWidths(); bump(); return look;
+      camera.zoom = Math.min(8, ((camera.right - camera.left) * 0.6) / Math.max(wide, 1), ((camera.top - camera.bottom) * 0.4) / Math.max(top, 1)); camera.updateProjectionMatrix(); controls.update(); camera.updateMatrixWorld(); setWidths(); bump(); return look;
     },
     squared: () => sq?.look || null,
     // the building cut through from top to bottom, seen square on. o: { look: 'up' | 'right' | 'down' | 'left' as on the plan, at: where, in feet of the plan }; null: as it was. Moving the cut leaves the eye where it is

@@ -208,7 +208,9 @@ let clicks = 1; if (typeof window !== 'undefined') window.addEventListener('mous
 const NEAR = 10, WORD = (v, flat) => (v == null ? (flat ? 'Level' : 'Upright') : `${say(v)}`);
 export class RoofTool extends ShapeTool {
   constructor(S, tell) { super(S, tell); this.next.roof = { pitch: 6, over: 12, thick: 8 }; this.ends = 'slope'; this.offer = null; this.part = 0; this.mark = null; }
-  off() { super.off(); this.offer = null; this.part = 0; this.mark = null; this.at_ = null; this.cue = null; }
+  // put away with a pitch typed and not kept: the next roof has the pitch it had before, as with Esc
+  unpitch() { if (this.offer && this.typed) { this.next.roof.pitch = this.pitch0; this.typed = ''; this.number(''); } }
+  off() { this.unpitch(); super.off(); this.offer = null; this.part = 0; this.mark = null; this.at_ = null; this.cue = null; }
   // the roof in hand, while the Roof tray is open and nothing is being drawn
   get roof() { const sh = this.roofing && !this.offer && !this.drawing() && this.sh; return sh && sh.slope ? sh : null; }
   get form() { const sh = this.roof && this.now; return sh?.slope ? formOf(sh) : null; }
@@ -229,7 +231,13 @@ export class RoofTool extends ShapeTool {
   // the walls changed under it while it was only offered: it is laid over them as they are now
   fresh_() { const O = this.offer; if (O.st === this.S.state) return; if (O.st) { const L = this.bare(); if (!L.length) { this.offer = null; return; } O.rings = L.map((r, i) => ({ id: O.rings[i]?.id || this.S.rid(), ...r, z: r.z ?? this.S.roofSeat().z })); } O.st = this.S.state; }
   reoffer() { if (this.offer) this.fresh_(); if (this.offer) { const no = this.S.tryOp(this.offered()); this.offer.no = no; this.trouble(no); } }
-  accept() { const O = this.offer; if (!O) return false; const op = this.offered(), ids = O.rings.map((r) => r.id); this.offer = null; if (!this.S.commit(op)) { this.offer = O; this.reoffer(); return true; } this.S.select([ids.sort((a, b) => Math.abs(areaOf(flat(this.shapes[b].profile))) - Math.abs(areaOf(flat(this.shapes[a].profile))))[0]]); this.make = 'slope'; this.sync(); return true; }
+  // a number typed while a roof is offered is its pitch: the roof on offer follows as one types. null: it cannot be read, or no roof is that steep
+  pitchTyped() { const v = UNITS.pitch.read(this.typed); return Number.isFinite(v) && Math.abs(v) <= 36 ? v : null; }
+  typePitch(c) {
+    const R = this.next.roof; if (!this.typed) this.pitch0 = R.pitch; this.typed = c === '\b' ? this.typed.slice(0, -1) : this.typed + c; const v = this.typed ? this.pitchTyped() : null; R.pitch = v ?? this.pitch0; this.say_ = null; this.reoffer();
+    this.number(this.typed ? `Pitch ${this.typed}▏${v != null ? `  = ${say(v)}` : ''}` : '', this.last || { clientX: innerWidth / 2, clientY: innerHeight / 2 }); this.sync(); return true;
+  }
+  accept() { const O = this.offer; if (!O) return false; if (this.typed) { if (this.pitchTyped() == null) { this.warn('Type a pitch like 9, 9/12 or 34 deg, up to 36 in 12'); return true; } this.typed = ''; this.number(''); } const op = this.offered(), ids = O.rings.map((r) => r.id); this.offer = null; if (!this.S.commit(op)) { this.offer = O; this.reoffer(); return true; } this.S.select([ids.sort((a, b) => Math.abs(areaOf(flat(this.shapes[b].profile))) - Math.abs(areaOf(flat(this.shapes[a].profile))))[0]]); this.make = 'slope'; this.sync(); return true; }
   // the closed walls an outline was drawn round: it was drawn to their middle lines or to their inside, a wall's thickness off at most, and means them
   wallsOf(P) { const Q = straight(P); return this.S.roofRings().find((r) => { const R = straight(r.ring); return r.ids && R.length === Q.length && Q.every((p) => R.some((q) => far(p, q) < 18)); }) || null; }
   rest(on) { const sh = this.sh; if (standsOn(sh)) { this.warn('A dormer has walls of its own, and they stand on the roof'); return; } if (!on || !sh?.slope || bends(sh)) return super.rest(on); const F = frameOf(sh), W = level(F) && this.wallsOf(flat(sh.profile).map((p) => spot(F, p).slice(0, 2))); if (!W || this.S.wallsUnder(flat(sh.profile).map((p) => spot(F, p).slice(0, 2)))) return super.rest(on); const L = inParts(flat(sh.profile), sh.slope.by || {}); L.forEach((s) => { const p = spot(F, s.a), q = W.ring.reduce((b, x) => (far(x, p) < far(b, p) ? x : b)); s.a = onto(F, [q[0], q[1], F.o[2]]).slice(0, 2); }); const set = written(sh, L); this.edit({ ...set, slope: { ...set.slope, on: W.ids } }, 'Set a roof on its walls'); }
@@ -251,13 +259,13 @@ export class RoofTool extends ShapeTool {
     if (!level(O.F)) return null; if (W) return this.roofOn(W.ring, z, W.ids, W.by, W.holes); const Q = flat(O.profile).map((p) => spot(O.F, p).slice(0, 2)), P = clearOf(this.S.state, bends({ profile: O.profile }) ? Q : toFace(Q, this.S.roofRings().filter((r) => lies(Q, r.ring)).map((r) => r.ring))), A = bends({ profile: O.profile }) ? { P, by: {} } : against(P, [...this.S.roofRings().map((r) => r.ring).filter((r) => !lies(P, r)), ...(this.S.state[ABOVE] || []).map((r) => r.map(([x, y]) => [x * 6, y * 6]))]); return { ...this.roofOn(A.P, z, null, Object.keys(A.by).length < A.P.length && Object.keys(A.by).length ? A.by : null), ...(bends({ profile: O.profile }) ? { profile: O.profile, at: { o: [O.F.o[0], O.F.o[1], z], u: [...O.F.u], v: [...O.F.v] } } : {}) };
   }
   settle(h) { return this.offer ? this.accept() : super.settle(h); }
-  take(k) { if (!this.roofing) return super.take(k); const on = this.draw === k; this.offer = null; this.side = this.mark = null; super.take(k); this.make = 'slope'; if (on) this.S.drop3(); this.sync(); }
+  take(k) { if (!this.roofing) return super.take(k); const on = this.draw === k; this.unpitch(); this.offer = null; this.side = this.mark = null; super.take(k); this.make = 'slope'; if (on) this.S.drop3(); this.sync(); }
   begin(roof = false) {
     this.roofing = !!roof; if (!roof) { this.offer = null; if (this.make0) this.make = this.make0; this.make0 = null; return super.begin(); } this.make0 ??= this.make; this.open = true; this.part = 0; this.mark = null; if (isRoof(this.sh)) { this.make = 'slope'; return this.sync(); }
     this.make = 'slope'; if (this.S.ids().length) this.S.select([]); const id = this.first(); if (this.bare().length || (!id && this.S.now?.[ABOVE]?.length)) return void this.overWalls(); if (id) this.S.select([id]); this.sync();
   }
-  leave() { const was = this.offer; super.leave(); this.offer = null; this.roofing = false; if (was) this.S.drop3(); }
-  drop() { this.offer = null; const r = super.drop(); if (this.roofing) { this.make = 'slope'; this.sync(); } return r; }
+  leave() { this.unpitch(); const was = this.offer; super.leave(); this.offer = null; this.roofing = false; if (was) this.S.drop3(); }
+  drop() { this.unpitch(); this.offer = null; const r = super.drop(); if (this.roofing) { this.make = 'slope'; this.sync(); } return r; }
   born(shape) { const r = super.born(shape); if (r && this.roofing) this.make = 'slope'; return r; }
 
   // ---------- which side ----------
@@ -493,7 +501,7 @@ export class RoofTool extends ShapeTool {
   pullOp(t, d) { if (t?.handle === 'dormer') { const r = t.op(d); if (r.say) { this.S.toast(r.say); return null; } return r.op; } const op = super.pullOp(t, d); if (op && t?.handle) { op.label = { eave: `${t.pull.word} of a roof ${fmtIn(t.pull.value(d))}`, bar: `Changed the slope of a roof at ${fmtIn(t.pull.value(d))}`, ridge: t.pull.unit ? op.label : 'Moved the ridge of a roof', part: 'Moved where a gable ends' }[t.handle] || op.label; if (!Object.keys(op.set).length) return null; } return op; }
   dbl() { return this.roof ? true : super.dbl(); }
   back() {
-    if (!this.roofing) return super.back(); this.say_ = null; if (this.offer) { this.offer = null; this.S.drop3(); this.number(''); this.sync(); return true; } if (this.held && !this.typed && !this.drag) { this.held = null; this.number(''); if (this.side == null) { this.show(); return true; } }
+    if (!this.roofing) return super.back(); this.say_ = null; if (this.offer && this.typed) { this.typed = this.typed[0]; return this.typePitch('\b'); } if (this.offer) { this.offer = null; this.S.drop3(); this.number(''); this.sync(); return true; } if (this.held && !this.typed && !this.drag) { this.held = null; this.number(''); if (this.side == null) { this.show(); return true; } }
     if (this.side != null && !this.typed && !this.drag && !this.drawing()) { this.side = this.mark = null; this.part = 0; this.S.drop3(); this.sync(); return true; } return super.back();
   }
   key(e) {
@@ -501,12 +509,13 @@ export class RoofTool extends ShapeTool {
     // a number is asked for: a letter is no number, and it is no other tool either
     if (this.roofing && this.held && !this.typed && /^[a-z]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) { this.S.toast('Type a number, or press Esc first'); return true; }
     const mod = e.metaKey || e.ctrlKey; if (this.roofing && mod && e.key.toLowerCase() === 'z' && !this.typed && !this.drag) { if (this.held) { this.held = null; this.number(''); } this.mark = null; if (this.offer) return e.shiftKey ? false : this.back(); if (!this.drawing()) return false; }
+    if (this.roofing && this.offer && !mod && !e.altKey && !e.target?.closest?.('.tac .kn, .ctx')) { const c = e.key; if (c === 'Backspace' && this.typed) return this.typePitch('\b'); if (c.length === 1 && (/[0-9.\-−]/.test(c) || (this.typed && /[/:° degrsino]/i.test(c)))) return this.typePitch(c); }
     if (this.roofing && this.offer && e.key === 'Enter' && !mod) return this.accept(); return super.key(e);
   }
 
   // ---------- what is shown ----------
   prompt() {
-    if (!this.roofing || this.drawing() || this.say_) return super.prompt(); if (this.offer) return [this.offer.rings.length > 1 ? `${this.offer.rings.length} roofs, one for each ${this.offer.rings.some((r) => Object.values(r.by || {}).some((v) => v.meets)) ? 'part that has walls of its own height' : 'house'}. Click the drawing or press Enter to keep them` : 'This is the roof. Click the drawing or press Enter to keep it. Its numbers can be changed first'];
+    if (!this.roofing || this.drawing() || this.say_) return super.prompt(); if (this.offer) return [this.offer.rings.length > 1 ? `${this.offer.rings.length} roofs, one for each ${this.offer.rings.some((r) => Object.values(r.by || {}).some((v) => v.meets)) ? 'part that has walls of its own height' : 'house'}. Type their pitch, like 9. Click the drawing or press Enter to keep them` : 'This is the roof. Type its pitch, like 9 for 9 in 12. Click the drawing or press Enter to keep it'];
     const sh = this.roof; if (!sh) return [this.S.roofRings().some((r) => r.ids) ? this.bare().length ? 'Over the walls puts a roof on them. Or draw the outline of one' : 'Click a roof to change it, or drag across its slope to make a dormer. Or draw the outline of another' : 'Draw the walls first, or draw the outline of a roof'];
     if (isFlat(this.now)) { const w = this.flatSay(); if (w) return [w]; }
     if (this.side != null) { const s = this.sideKept(this.side), m = this.markOf(this.side); if (m != null) return [`Now click this side above the bar, and it ${s?.S.p[0][1] == null ? 'slopes' : 'stands up'} from ${fmtIn(m)} on`]; const w = this.now.slope && this.eaveSay(); if (w) return [w]; if (s?.S.meets && s.S.eave != null) return ['Water runs against the wall or the roof this side lies on. Click it again to make it upright']; if (s?.S.meets) return ['This side runs into the roof or the wall beside it']; if (s?.own) return ['This side is picked: the slope of a gable over a part of the wall. Type its pitch']; return [`This side is picked: only it changes now. Click it again to make ${this.part ? 'its upper part ' : 'it '}${this.pitchOf(s, this.part) == null ? 'slope' : `upright. ${joins(sh) && !standsOn(sh) ? 'Drag across it to make a dormer' : ''}`}`.trim()]; }

@@ -59,7 +59,7 @@ import { wallSeat } from './stairseat.js';
 import { StairPull, treadSet, widthSet, shapesNear } from './stairpull.js';
 import { stairPlan, turnsFor, stairDefaults, stairSummary, sizeOk, sizeSay, SHAPES as STAIR_SHAPES, runsDefaults, fitRuns, asRuns, MATS, RAIL_MATS, runEnd, arcRun, tangentArc, alongRun, runPoint, bendRun, landingRuns, BODIES, RAIL_KINDS } from './stairs.js';
 import { infer, atLength, TOL } from './infer.js';
-import { parseLength, fmtIn, asTyped } from './units.js';
+import { parseLength, sizes, fmtIn, asTyped } from './units.js';
 import * as lv from './levels.js';
 import { KINDS as ROOFS, DIRS as ROOF_DIRS, LIMITS as ROOF_LIMITS, START as ROOF_START, over as roofOver, coverRings, asKind, nextDir, pitchName, slopeDeg, solved as roofNumbers } from './roof.js';
 import { roofOf } from './roofbuilt.js';
@@ -433,7 +433,7 @@ ui.model = (LA) => {
 };
 function switchLevel(id) {
   if (id === project.activeLevel) return;
-  cancelDrag(); if (chain) endChain();
+  cancelDrag(); if (chain) endChain(); if (ui.room) roomDrop();
   project.activeLevel = id; ui.selSet.clear(); preview = null; forks = [];
   recompute(); renderLevels();
 }
@@ -1275,6 +1275,7 @@ function wallFit(st) {
   const { runs, ...set } = q.set; return { ...st, ...set, ...(runs ? { runs: st.runs.map((r, k) => ({ ...r, a: runs[k].a, b: runs[k].b })) } : {}), fits: q.sides };
 }
 const fitSay = (st) => (st?.fits ? `, ${st.fits > 1 ? `${fmtIn(st.width)} between the walls` : 'against the wall'}` : '');
+const levelOver = () => stack?.levels[stack.cur + 1]?.name || 'the level you add above';
 const stairNeed = () => { const d = stairLook(); return Math.max(2, Math.ceil(curHeight() / (d.riser || RULES.stairRiser.value) - 1e-9)); };
 function draftStair(runs, extra = null, fit = false) {
   const all = extra ? [...runs, extra] : runs; if (!all.length) return null; const d = stairLook(), o = all[0].s, a = Math.atan2(all[0].w[1], all[0].w[0]), U = all[0].w, V = [-U[1], U[0]];
@@ -1315,7 +1316,7 @@ function stairHover(p) {
     if (!at) { const sn = snapPoint(p); ui.snap = sn; at = { p: [sn.x, sn.y] }; }
     if (D) D.next = at;
     ui.stairGhost = D?.runs.length ? stairPlan({ id: 'ghost', ...draftStair(D.runs) }, curHeight(), curOver(), { draft: true }) : null;
-    ui.stairTip = { at: at.p, text: D ? `${runsLeft()} risers to go: click where the next run starts` : `${stairNeed()} risers to the level above: click where the first riser stands` };
+    ui.stairTip = { at: at.p, text: D ? `${runsLeft()} risers to go: click where the next run starts` : `${stairNeed()} risers up to ${levelOver()}: click where the first riser stands` };
     paint(); return;
   }
   const left = runsLeft();
@@ -1378,13 +1379,40 @@ function circleClick(p) {
   if (!ui.circle) { const sn = snapPoint(p); ui.circle = { c: [sn.x, sn.y] }; circleHover(p); return; }
   const r = circleRadius(p); if (r < 0.5) return; const op = circleOp(ui.circle.c, r); ui.circle = null; preview = null; ui.hover = null; commit(op); studio?.tray?.say?.();
 }
+// a room in one go: click a corner and the one across from it, drag from one to the other, or type both sides (40 x 30). Its sides run along the axes, so it is square however the hand goes.
+// Where a side lies on a wall that stands there already, that wall is the side. ui.room = { a, w, h }: the first corner, and how far it goes along each axis (cells)
+function roomOp(a, w, h) {
+  const u = ui.cs?.u || [1, 0], v = ui.cs?.v || [0, 1], at = (i, j) => [a[0] + u[0] * i + v[0] * j, a[1] + u[1] * i + v[1] * j], P = [a, at(w, 0), at(w, h), at(0, h)], ops = [];
+  P.forEach((p, i) => {
+    const q = P[(i + 1) % 4], L = dist(p, q), t = unit(sub2(q, p)), along = (e) => (e[0] - p[0]) * t[0] + (e[1] - p[1]) * t[1], off = (e) => Math.abs((e[0] - p[0]) * t[1] - (e[1] - p[1]) * t[0]);
+    const there = Object.values(floorOf(state).walls).filter((o) => !isCurved(o) && !o.stands && o.para == null && off([o.x1, o.y1]) < 0.02 && off([o.x2, o.y2]) < 0.02).map((o) => [along([o.x1, o.y1]), along([o.x2, o.y2])].sort((x, y) => x - y)).sort((x, y) => x[0] - y[0]);
+    let from = 0; const draw = (to) => { if (to - from > 0.05) ops.push(newWallOp(rid('w'), [p[0] + t[0] * from, p[1] + t[1] * from], to === L ? q : [p[0] + t[0] * to, p[1] + t[1] * to], false).op); };
+    for (const [x, y] of there) { if (y <= from || x >= L) continue; draw(x); from = Math.max(from, y); } draw(L);
+  });
+  if (!ops.length) return { say: 'Walls stand on all four sides already' }; let say = null;
+  if (ui.drawOn === 'out') { const s = cloneState(state); for (const o of ops) applyOp(s, o); const r = outsideOp(s, analyze(s, aopts(s)), ops.map((o) => o.id)); say = r?.say || null; for (const q of r?.op?.ops || []) Object.assign(ops.find((o) => o.id === q.id), q.set); }      // the outline is the outside of the house: the walls go in at once, so it is one step
+  return { op: { t: 'batch', ops, label: `Drew a room ${fmtIn(Math.abs(w) * CELL_IN)} × ${fmtIn(Math.abs(h) * CELL_IN)}` }, say };
+}
+const ROOM_MIN = 2;      // cells: a room is at least a foot each way
+function roomHover(p) {
+  const R = ui.room, sn = snapPoint(p); ui.snap = sn; noteHover(sn); if (!R) { ui.hover = null; paint(); return; }
+  const u = ui.cs?.u || [1, 0], v = ui.cs?.v || [0, 1], d = [sn.x - R.a[0], sn.y - R.a[1]], g = gridStep(), step = (n) => (sn.kind === 'grid' ? Math.round(n / g) * g : n); R.w = step(d[0] * u[0] + d[1] * u[1]); R.h = step(d[0] * v[0] + d[1] * v[1]);
+  R.op = null; ui.hover = { x: p.x, y: p.y, text: `${fmtIn(Math.abs(R.w) * CELL_IN)} × ${fmtIn(Math.abs(R.h) * CELL_IN)}` }; if (Math.min(Math.abs(R.w), Math.abs(R.h)) < ROOM_MIN) { preview = null; paint(); return; }
+  const r = roomOp(R.a, R.w, R.h); R.op = r.op; R.say = r.say; if (r.op) previewOp(r.op); else { preview = null; ui.hover.text = r.say; paint(); }
+}
+// the walls are made and the hand goes on with a straight wall, to divide the room. again (Shift): another room
+function roomMake(op, say, again) {
+  ui.room = null; ui.numeric = null; preview = null; ui.hover = null; ui.snap = null; ui.refs = null; setState('idle'); if (!commit(op)) return; if (say) toast(say); if (!again) setTool('wall'); studio?.tray?.sync?.();
+  const r = cv.getBoundingClientRect(); if (op.ops.some((o) => [[o.x1, o.y1], [o.x2, o.y2]].some(([x, y]) => document.elementFromPoint(r.left + x * view.scale + view.ox, r.top + y * view.scale + view.oy) !== cv))) { fit(); paint(); }      // typed, it can run on under the tray or off the page: then all of it is brought into view
+}
+function roomDrop() { ui.room = null; ui.numeric = null; preview = null; ui.hover = null; ui.refs = null; paint(); studio?.sync(); }
 // the stair as drawn so far becomes the stair: the last run takes any risers not drawn yet
 function finishStair() {
   const D = ui.stairDraft; if (!D?.runs.length) { ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); return false; }
   const st = draftStair(D.runs), id = rid('st'); st.runs = st.runs.map((r, k, all) => (k === all.length - 1 ? { ...r, n: fitRuns(all.map((x) => x.n), stairNeed()).at(-1) } : r)); const { fits, ...at } = wallFit(st); Object.assign(st, at);
   ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null;
   commit(ui.stairLast?.build ? pull.added(pull.dressed(st).st, id) : { t: 'addStair', id, ...st }); setTool('select'); selectIds([id]);
-  const pl = (A.stairs || []).find((x) => x.id === id); const no = pl && pull.saying(pl); if (no) toast(no); else if (pl && !pl.esc) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to the level above`);
+  const pl = (A.stairs || []).find((x) => x.id === id); const no = pl && pull.saying(pl); if (no) toast(no); else if (pl && !pl.esc) toast(`Stair: ${stairSummary(pl)}, climbing ${Math.round(pl.rise)} in to ${levelOver()}`);
   studio?.tray?.say?.(); return true;
 }
 function stairBack() { const D = ui.stairDraft; if (!D) return false; if (D.end) D.end = null; else if (D.start) D.start = null; else D.runs.pop(); D.cur = null; if (!D.runs.length) D.width = null; if (!D.runs.length && !D.start) ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; paint(); studio?.tray?.say?.(); return true; }
@@ -1614,7 +1642,7 @@ cv.addEventListener('pointerdown', (e) => {
   const p = toCell(e), start = { x: e.clientX, y: e.clientY };
   // what one click puts down goes down where a finger is lifted; until then it slides, and a second finger calls it off (finger.js)
   const put = (f, seen) => { if (e.pointerType !== 'touch') return f(p, e); drag = { mode: 'put', start, f, seen }; seen?.(p, e); };
-  if (e.button === 2 && chain) { endChain(); return; }
+  if (e.button === 2 && chain) { endChain(); return; } if (e.button === 2 && ui.room) { cancelDrag(); if (ui.room) roomDrop(); return; }
   // Control on a Mac makes a press a right click: over a door or a window it is still a press on it, to pull a copy off
   const twin = !spaceDown && e.button !== 1 && (e.ctrlKey || e.metaKey) && ui.tool === 'select' && !placing && !framing() && !shaping() && ['door', 'window'].includes((ui.setIn ? underIn(p) : pickAll(p))[0]?.kind);
   if (e.button === 1 || (e.button === 2 && !twin) || spaceDown) { drag = { mode: 'pan', start, ox: view.ox, oy: view.oy }; setState('pan'); return; }
@@ -1637,6 +1665,7 @@ cv.addEventListener('pointerdown', (e) => {
   if (pull.down(p, e)) { drag = { mode: 'pull', start }; setState('drag:stair'); return; }
   if (ui.tool === 'stair' || lifting()) { put((p) => { stairClick(p); studio?.tray?.say?.(); }, stairHover); return; }
   if (ui.tool === 'circle') { put(circleClick, circleHover); return; }
+  if (ui.tool === 'room') { const first = !ui.room; if (first) { const a = snapPoint(p); ui.room = { a: [a.x, a.y], w: 0, h: 0 }; ui.snap = a; acquire([a.x, a.y]); } drag = { mode: 'room', start, first }; if (!first) roomHover(p); setState('drawing'); paint(); studio?.sync(); return; }
   if (ui.tool === 'case') { if (!ui.caseDraft) { const h = caseSpot(p); ui.caseDraft = { pts: [h.p], on: h.r != null ? h : null, was: [], leg: 0, toward: null }; drag = { mode: 'caseDraw', start }; caseHover(p); studio?.tray?.say?.(); } else { drag = { mode: 'caseDraw', start, next: true }; caseHover(p); } return; }
   if (ui.setIn) { const L = underIn(p); if (!L[0] || L[0].kind === 'wall') { put((p) => { const c = pickAll(p).find((x) => x.kind === 'wall'); preview = null; if (c) placeIn(c.id, frame(state.walls[c.id]).along([p.x, p.y])); else { paint(); toast('Click on a wall'); } }, hoverIn); return; } }
   if (DRAWS.has(ui.tool)) {
@@ -1763,6 +1792,7 @@ cv.addEventListener('pointermove', (e) => {
     if (DRAWS.has(ui.tool)) { ui.snap = snapPoint(p); noteHover(ui.snap); paint(); return; }
     if (ui.tool === 'stair' || lifting()) { stairHover(p); return; }
     if (ui.tool === 'circle') { circleHover(p); return; }
+    if (ui.tool === 'room') { roomHover(p); return; }
     if (ui.tool === 'case') { caseHover(p); return; }
     if (h || was) paint();
     return;
@@ -1787,6 +1817,7 @@ cv.addEventListener('pointermove', (e) => {
   const W = state.shell.w, H = state.shell.h;
   if (drag.mode === 'pan') { view.ox = drag.ox + e.clientX - drag.start.x; view.oy = drag.oy + e.clientY - drag.start.y; ui.rounds = roundHandles(); paint(); return; }
   if (drag.mode === 'chainClick') { chainPreview(e); return; }
+  if (drag.mode === 'room') { roomHover(p); return; }
   if (drag.mode === 'caseDraw') { if (ui.caseDraft) caseHover(toCell(e)); return; }
   if (drag.mode === 'casePt') { const c = state.cases[drag.id], q = casePoint(drag, c, toCell(e)); if (!q) return; if (drag.i === 0) Object.assign(q, caseShifted(c, (lengthOf(q.pts) - lengthOf(c.pts)) * CELL_IN)); const Q = solveCase({ ...c, ...q }); ui.stairTip = { plate: true, at: q.pts[drag.i === 0 ? 0 : q.pts.length - 1], text: caseSays({ ...c, ...q }, Q) }; drag.op = Q.say ? null : { t: 'setCase', id: drag.id, set: q, label: 'Drew it longer or shorter' }; if (drag.op) previewOp(drag.op); else { ui.hover = { x: p.x, y: p.y, text: Q.say }; paint(); } return; }
   if (drag.mode === 'box') {
@@ -1976,6 +2007,10 @@ function chainCommit(op, snapKind) {
 }
 cv.addEventListener('pointerup', (e) => {
   if (e.pointerType === 'touch') { touches.delete(e.pointerId); if (pinch) { if (touches.size < 2) { pinch = null; setState('idle'); } return; } }
+  if (ui.numeric != null && drag?.mode === 'opening' && numericTarget()) { applyNumeric(); if (!drag) return; }      // let go with a number typed: the number is what is meant
+  if (ui.numeric != null && ['room', 'chainClick', 'wallDraw'].includes(drag?.mode)) {      // so it is with a wall or a room: a click or letting go keeps what was typed, not where the hand happens to be
+    if (drag.mode === 'chainClick') { drag = null; if (chain) chainPreview(e); } else if (drag.mode === 'room') roomHover(toCell(e)); if (numericTarget()) applyNumeric(e.shiftKey); if (drag) { drag = null; preview = null; } if (!chain && !ui.room) setState('idle'); studio?.sync(); paint(); return;
+  }
   const d = drag; drag = null; if (!d) return; if (d.mode === 'put') { d.f(toCell(e), e); return; }
   const del = ui.deleting; ui.deleting = false;
   setState(chain ? 'chain' : 'idle');
@@ -1995,6 +2030,7 @@ cv.addEventListener('pointerup', (e) => {
     if (d.op) { ui.selSet.clear(); ui.selSet.add(d.op.id); if (commit(d.op) && d.op.t === 'addWall') lineOutside([d.op.id]); } else paint();
     return;
   }
+  if (d.mode === 'room') { if (d.first && !d.moved) { studio?.sync(); return; } roomHover(toCell(e)); if (ui.room.op) roomMake(ui.room.op, ui.room.say, e.shiftKey); return; }
   if (d.mode === 'caseDraw') { setState('idle'); if (!ui.caseDraft) return; const far = Math.hypot(e.clientX - d.start.x, e.clientY - d.start.y) > 8; if (d.next || far) caseTake(toCell(e), { more: e.shiftKey, end: far && !d.next }); return; }
   if (d.mode === 'casePt') { ui.stairTip = null; preview = null; if (d.moved && d.op) commit(d.op); else recompute({ keepForks: true }); return; }
   if (d.mode === 'chainClick') {
@@ -2031,7 +2067,7 @@ cv.addEventListener('pointercancel', (e) => { touches.delete(e.pointerId); if (t
 // Esc, a second finger, or a lost pointer: drop what is not committed and show the model as it was
 function cancelDrag() {
   if (!drag) return false; if (drag.mode === 'setback') { siteKey = null; if (ui.setback) ui.setback.pulling = false; } if (drag.mode === 'frame') { drag = null; frames.cancel(); setState('idle'); return true; } if (drag.mode === 'shape' && !shapes.cancel()) { drag = null; shapes.pressed = false; setState('idle'); return true; }
-  if (drag.mode === 'pull') pull.cancel(); if (drag.mode === 'ground') ground.back(); drag = null; preview = null; ui.touch = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null; ui.turn = null; ui.spacing = null;
+  if (drag.mode === 'room' && drag.first) ui.room = null; if (drag.mode === 'pull') pull.cancel(); if (drag.mode === 'ground') ground.back(); drag = null; preview = null; ui.touch = null; ui.box = null; ui.dims = null; ui.snap = null; ui.hover = null; ui.deleting = false; ui.numeric = null; ui.turn = null; ui.spacing = null;
   setState(chain ? 'chain' : 'idle'); recompute({ keepForks: true }); return true;
 }
 cv.addEventListener('dblclick', (e) => {
@@ -2212,11 +2248,12 @@ function placeFree() {
 const typing = (t) => t && (t.tagName === 'INPUT' || t.tagName === 'SELECT' || t.tagName === 'TEXTAREA' || t.isContentEditable);
 let clip = null;
 // a number typed while drawing or moving (no field to click first): Enter applies it, Esc clears it
-const NUMKEY = /^[0-9.'"\-\/<a-z ]$/i;   // (a turn takes degrees: 30, -45)
+const NUMKEY = /^[0-9.'"\-\/<a-z ×*,]$/i;   // (a turn takes degrees: 30, -45)
 function numericTarget() {
-  if (chain || ui.caseDraft) return 'Length'; const own = pull.asks(); if (own) return own;
+  if (ui.room) return 'Room'; if (chain || ui.caseDraft) return 'Length'; const own = pull.asks(); if (own) return own;
   if (drag && (drag.mode === 'wallDraw')) return 'Length';
   if (drag && drag.mode === 'rotate') return 'Turn';
+  if (drag?.mode === 'opening' && drag.jamb == null && drag.moved) return 'Move';
   if (drag && ['moveSel', 'furn', 'translate', 'wall'].includes(drag.mode) && drag.dv) return 'Move';
   if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return 'Offset';
   return null;
@@ -2231,7 +2268,21 @@ function meetEnd(a, b) {
   toast(`Joined to the wall end: ${Math.abs(off).toFixed(2)} in ${off > 0 ? 'longer' : 'shorter'} than typed`);
   return [a[0] + d[0] * t, a[1] + d[1] * t];
 }
-function applyNumeric() {
+// The way a typed wall goes. Pointed within 5 degrees of level or plumb it is meant to be just that, and a hand is seldom exact; unless it was pointed with Alt or Shift held (a Mac types other signs than numbers with Alt, so one may let go of it first), or the snap has given it a direction or a point of its own
+const POINTS = new Set(['end', 'mid', 'cross', 'center', 'ref', 'corner', 'gcross', 'perp']);
+function squarely(from, to) {
+  if (altDown || lastMove?.altKey || lockDir || !ui.snap || ui.snap.d || POINTS.has(ui.snap.kind) || ui.cs?.free) return to;
+  const u = ui.cs?.u || [1, 0], v = ui.cs?.v || [0, 1], d = [to[0] - from[0], to[1] - from[1]], a = d[0] * u[0] + d[1] * u[1], b = d[0] * v[0] + d[1] * v[1], K = Math.tan((5 * Math.PI) / 180);
+  if (Math.abs(b) <= Math.abs(a) * K) return [from[0] + u[0] * a, from[1] + u[1] * a]; if (Math.abs(a) <= Math.abs(b) * K) return [from[0] + v[0] * b, from[1] + v[1] * b]; return to;
+}
+// an opening moved by a typed distance along its wall, the way it was being dragged. A minus sign: the other way
+function openingBy(inches) {
+  const D = drag, o = D.kind === 'door' ? state.doors[D.id] : state.wins[D.id], F = frame(state.walls[o.wall]), p0 = toCell({ clientX: D.start.x, clientY: D.start.y }), gone = F.along([D.last.x, D.last.y]) - F.along([p0.x, p0.y]);
+  if (D.op?.t !== 'batch' && (D.op?.set?.wall ?? D.op?.wall ?? o.wall) !== o.wall) return { error: 'A typed distance goes along its own wall. Drag it back there first' };
+  const s = o.s + ((gone < 0 ? -1 : 1) * inches) / CELL_IN, pl = placeOn(state, o.wall, s + o.width / 2, o.width, { skip: D.copy ? null : D.id, free: true }); if (!pl || Math.abs(pl.s - s) > 1e-3) return { error: `No room to move it ${fmtIn(Math.abs(inches))} along this wall` };
+  const set = { wall: o.wall, s }; return { op: D.copy ? openingCopyOp(state, D.id, set, D.copy) : { t: D.kind === 'door' ? 'setDoor' : 'setWin', id: D.id, set, label: `Moved a ${D.kind} ${fmtIn(Math.abs(inches))}` } };
+}
+function applyNumeric(again = false) {
   if (!chain && pull.asks()) { const t = ui.numeric; ui.numeric = null; if (pull.typed(t) === null && drag?.mode === 'pull') { drag = null; setState('idle'); } paint(); return; }
   if (numericTarget() === 'Turn') {
     const deg = parseFloat(ui.numeric); ui.numeric = null;
@@ -2240,17 +2291,25 @@ function applyNumeric() {
     const r = turnOp(d0.ids, d0.furnOnly ? Math.round(deg / 90) * 90 : deg, d0.c);
     if (r.error) { toast(r.error); recompute(); return; } commit(r.op); return;
   }
+  if (numericTarget() === 'Room') {      // the way the hand points; right and down when it has not moved yet
+    const m = sizes(ui.numeric), [w, h] = m || []; if (m?.length !== 2) { toast('Type both sides, like 40 x 30'); paint(); return; } if (Math.min(w, h) < ROOM_MIN * CELL_IN) { toast('A room is at least 1 ft each way'); return; }
+    drag = null; const R = ui.room, r = roomOp(R.a, (w / CELL_IN) * (R.w < 0 ? -1 : 1), (h / CELL_IN) * (R.h < 0 ? -1 : 1)); if (!r.op) { toast(r.say); return; } roomMake(r.op, r.say, again); return;
+  }
   const v = parseLength(ui.numeric), kind = numericTarget(); ui.numeric = null;
   if (!v) { toast('Type a length like 12, 12\'6, 150", 3.2m (add <45 for an angle)'); paint(); return; }
   if (kind === 'Length' && ui.caseDraft) { const D = ui.caseDraft, far = v.inches / CELL_IN; if (!D.here || !(D.leg > 0.05)) { toast('Point the way it goes, then type its length'); return; } const leg = caseLeg(D, D.here, far), same = D.on && D.here.r === D.on.r; D.was.push({ pts: D.pts, on: D.on }); D.pts = caseLine([...D.pts, ...leg.slice(1)]); D.on = null; D.way = null; D.leg = 0; if (drag?.mode === 'caseDraw') drag = null; if (same) caseFinish(); else if (lastMove) caseHover(toCell(lastMove)); return; }
   if (kind === 'Length') {
     const from = chain ? chain.a : drag.a, toward = ui.snap ? [ui.snap.x, ui.snap.y] : [from[0] + 1, from[1]];
-    const b0 = atLength(from, toward, v.inches, v.angle, ui.cs);
+    const b0 = atLength(from, chain?.pts ? toward : squarely(from, toward), v.inches, v.angle, ui.cs);
     if (chain?.pts) { curveClick(b0, 'typed'); return; }
     const b = ui.tool === 'arc' ? b0 : meetEnd(from, b0);
     if (chain) { const nw = newWallOp(chain.id, chain.a, b, ui.tool === 'arc', chain.into); chainCommit(nw.op, 'typed'); return; }
     const nw = newWallOp(drag.id, drag.a, b, ui.tool === 'arc', drag.into); drag = null; preview = null; ui.snap = null; ui.refs = null; setState('idle');
     ui.selSet.clear(); ui.selSet.add(nw.op.id); if (commit(nw.op)) lineOutside([nw.op.id]); return;
+  }
+  if (kind === 'Move' && drag.mode === 'opening') {
+    const r = openingBy(v.inches), nid = drag.copy; drag = null; preview = null; ui.dims = null; ui.hover = null; setState('idle'); if (r.error) { toast(r.error); recompute({ keepForks: true }); return; }
+    if (nid) { ui.selSet.clear(); ui.selSet.add(nid); } commit(r.op); return;
   }
   if (kind === 'Move') {
     const [dx, dy] = drag.dv, L = Math.hypot(dx, dy) || 1, k = v.inches / CELL_IN / L, ids = drag.mode === 'moveSel' ? drag.ids : [drag.id];
@@ -2301,14 +2360,15 @@ window.addEventListener('keydown', (e) => {
   if (mod && k === 'g') { e.preventDefault(); e.shiftKey ? ungroupSel() : groupSel(); return; }
   if (mod) return;
   // a number being typed
-  const nt = numericTarget();
-  if (ui.numeric != null || (nt && /^[0-9.]$/.test(e.key))) {
-    if (e.key === 'Enter') { e.preventDefault(); applyNumeric(); return; }
+  const nt = numericTarget(), ch = e.altKey && !e.shiftKey && /^(Digit|Numpad)\d$/.test(e.code) ? e.code.slice(-1) : e.key;      // with Alt held a Mac makes ™ of a 2: the key is what is meant
+  if (ui.numeric != null || (nt && /^[0-9.]$/.test(ch))) {
+    if (e.key === 'Enter') { e.preventDefault(); applyNumeric(e.shiftKey); return; }
     if (e.key === 'Escape') { ui.numeric = null; if (ui.numPrompt === 'Offset') ui.numPrompt = null; paint(); return; }
     if (e.key === 'Backspace') { e.preventDefault(); ui.numeric = ui.numeric.slice(0, -1); if (!ui.numeric && ui.numPrompt !== 'Offset') ui.numeric = null; paint(); return; }
-    if (e.key.length === 1 && NUMKEY.test(e.key)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + e.key; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
+    if (ch.length === 1 && NUMKEY.test(ch)) { e.preventDefault(); ui.numeric = (ui.numeric || '') + ch; ui.numPrompt = nt || ui.numPrompt; paint(); return; }
   }
   if (e.key === 'Escape') {
+    if (ui.room) { cancelDrag(); if (ui.room) roomDrop(); return; }
     if (ui.tool === 'circle' && ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
     if ((ui.tool === 'stair' || lifting()) && ui.stairDraft) { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; pull.why = null; paint(); studio?.tray?.say?.(); return; }
     if (ui.caseDraft) { if (drag?.mode === 'caseDraw') { drag = null; setState('idle'); } caseDrop(); return; }
@@ -2427,13 +2487,14 @@ function rotateSelected(dir = 1) {
 // what a finger ends with a button (finger.js): Enter while a line, a stair or a curve is under way, Esc for what is only being held
 function underWay() {
   if (ui.in3d || drag || elev) return null; if (ui.numPrompt === 'Offset' && ui.sel && state.walls[ui.sel]) return { t: 'Done', field: 'How far, like 12 or 3\'6', go: (v) => { if (!v.trim()) { ui.numeric = null; ui.numPrompt = null; paint(); studio.sync(); return; } ui.numeric = v; applyNumeric(); studio.sync(); } };
+  if (ui.room) return { t: 'Done', field: 'Like 40 x 30', quiet: true, go: (v) => { ui.numeric = v; applyNumeric(); if (ui.room) ui.numeric = null; studio.sync(); } };
   if (placing) return { t: 'Cancel', go: disarm }; if (shapes?.ring && !shapes.ring.pick) return { t: 'Done', field: 'How far, like 4', quiet: true, go: (v) => { for (const c of v.trim()) shapes.type(c); shapes.enter(); } }; if (chain) return { t: chain.was || chain.pts?.length > 1 ? 'Done' : 'Cancel', go: endChain };
   const D = ui.stairDraft, end = () => { ui.stairDraft = null; ui.stairGhost = null; ui.snap = null; ui.stairTip = null; pull.why = null; paint(); studio?.tray?.say?.(); };
   if (D && ui.tool === 'stair') return D.pts?.length > 1 || D.runs?.length ? { t: 'Done', go: () => { if (!ui.stairFree || !pull.finish()) finishStair(); } } : { t: 'Cancel', go: end };
   if (D && ui.tool === 'lift') return { t: 'Cancel', go: end }; if (ui.circle) return { t: 'Cancel', go: backOne }; return null;
 }
 // Undo while something is being drawn takes the last point of it back
-function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring) && shapes.back()) return; if (cancelDrag()) return; if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
+function backOne() { if (shapes?.open && !elev && (shapes.busy() || shapes.ring) && shapes.back()) return; if (cancelDrag()) return; if (ui.room) return roomDrop(); if (chain?.pts) { curveBack(); return; } if (ui.tool === 'stair' && ui.stairDraft) { if (!ui.stairFree || !pull.back()) stairBack(); return; } if (ui.circle) { ui.circle = null; preview = null; ui.hover = null; paint(); return; }
   if (chain) { const { was } = chain; if (!was) { endChain(); return; } doUndo(); chain = { ...was, id: rid('w'), op: null }; ui.chain = was.a; ui.snap = null; setState('chain'); paint(); return; } doUndo(); }
 function doUndo() {
   if (ui.lotOn && lastSite(0)) { siteC.siteUndo(project); recompute(); return; }      // with the lot picked, what is undone is its last setback
@@ -2465,6 +2526,13 @@ function settle(op, to, from) {
   if (op?.t === 'setName') { if ((project.name || '') === (op[from] || '')) { if (op[to]) project.name = op[to]; else delete project.name; } recompute(); studio?.sync(); return; }
   if (op?.t === 'dropLevel') { if (to === 'was') lv.putLevelBack(project, op.back); else lv.removeLevel(project, op.id); lvCache.clear(); ui.selSet.clear(); recompute(); renderLevels(); toast(to === 'was' ? `${op.label.replace(/^Deleted /, '')} is back` : op.label); return; } const kept = op?.t === 'setLevel' ? lv.putLevels(project, op[to], op[from]) : mt.matSteps(op).reduce((n, q) => n + mt.putMats(project, q[to], q[from]), putKept(op, to, from)); recompute(); if (op?.t === 'setLevel') renderLevels(); if (kept) toast('Left as it is: it was changed again from another level since');
 }
+// The stairs tool on the top level, with no stair up to it yet: the stair that is wanted starts on the level below, so that level is opened, and said. Put away with nothing drawn, one is back up
+let cameUp = null;
+function stairsFrom(t) {
+  const L = lv.levelList(project), i = L.findIndex((l) => l.id === project.activeLevel), none = (id) => !Object.values(levelState(id).stairs || {}).some((q) => !isLift(q)), on = (x) => x === 'stair' || x === 'escalator';
+  if (on(t)) { if (i < 1 || i < L.length - 1 || !none(L[i - 1].id)) return; const up = L[i], from = L[i - 1]; cameUp = null; switchLevel(from.id); cameUp = { up: up.id, from: from.id }; toast(`${from.name} is open: ${t === 'stair' ? 'the stair' : 'the escalator'} climbs from here up to ${up.name}`); return; }
+  const c = cameUp; cameUp = null; if (on(ui.tool) && c && c.from === project.activeLevel && none(c.from) && L.some((l) => l.id === c.up)) switchLevel(c.up);
+}
 function setTool(t) {
   disarm(); ground?.drop(); if (catalog?.open) catalog.show(false);
   // switching between the wall and arc tools keeps a chain going (press A mid-chain for a tangent arc)
@@ -2472,7 +2540,8 @@ function setTool(t) {
   if (chain && t === 'select') { chain = null; ui.chain = null; preview = null; ui.refs = null; ui.numeric = null; setState('idle'); }
   if (drag && drag.mode === 'wallDraw' && t === 'select') cancelDrag();
   if (ui.tool === 'lift' && preview) { preview = null; liftKey = ''; renderTop(); }
-  ui.tool = t; ui.snap = null; ui.circle = null; if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
+  if (t !== ui.tool) stairsFrom(t);
+  ui.tool = t; ui.snap = null; ui.circle = null; if (ui.room) { ui.room = null; ui.numeric = null; preview = null; } if (t !== 'select') ui.roomPt = null; ui.hover = null; ui.stairDraft = null; ui.stairGhost = null; ui.stairTip = null; ui.caseDraft = null; ui.caseGhost = null; ui.caseAt = null; if (t === 'select') ui.refs = null; cv.style.cursor = t === 'select' ? 'default' : 'crosshair';
   document.querySelectorAll('[data-tool]').forEach((b) => b.classList.toggle('on', b.dataset.tool === t));
   if (chain) { const ev = lastMove; if (ev) chainPreview(ev); }
   renderDraw(); syncInsp(); paint();
@@ -3336,7 +3405,7 @@ let soonAt = 0, soonFlat = true; const soon = (flat = false) => { if (!flat) soo
 const outs = { A: null, ids: new Set() };
 const api = {
   building: () => buildingNow(), lights, soon: () => soon(), stateOf: (id) => (id === project.activeLevel ? state : levelState(id)),
-  cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || drag?.mode === 'wallDraw'; }, get project() { return project; },
+  cv, ui, view, get A() { return A; }, get state() { return state; }, get now() { return current().s; }, get solved() { return A && current().A; }, get rev() { return ui.rev; }, get elev() { return elev; }, get v3d() { return v3d; }, get placing() { return placing; }, get chain() { return chain; }, get drawingNow() { return !!chain || !!ui.room || drag?.mode === 'wallDraw'; }, get project() { return project; },
   get site() { return siteSt.data; }, get called() { return project.name; }, get level() { return lv.activeLevel(project); }, get canUndo() { return (ui.lotOn && lastSite(0)) || L().head > 0 || !!lv.bornBy(project, project.activeLevel); }, get canRedo() { return (ui.lotOn && lastSite(1)) || L().head < hist.branch(L()).ops.length || !!hist.branch(L()).redo?.length; }, get steps() { return [L().head, hist.branch(L()).ops.length]; }, get versions() { return { name: hist.branch(L()).name, n: Object.keys(L().branches).length }; }, get forks() { return forks; }, get playing() { return !!playTimer; },
   see: (p) => { const e = edgesNow(), r = cv.getBoundingClientRect(), x = view.ox + p[0] * view.scale, y = view.oy + p[1] * view.scale, X0 = e.L, X1 = r.width - e.R, Y0 = e.top, Y1 = r.height - e.bot; if (x > X0 && x < X1 && y > Y0 && y < Y1) return; view.ox += (X0 + X1) / 2 - x; view.oy += (Y0 + Y1) / 2 - y; paint(); },
   changes: { get L() { return levelsChanged(); }, get here() { return changedHere(); }, get against() { const b = otherNow(); return b && { name: b.name, own: hist.branch(L()).name }; }, get unknown() { levelsChanged(); return changing.unknown; }, said: changesSaid, words: () => chg.wordsOf(changesSaid()), picture: changesPicture, file: () => `${drawingName() ? fileName('-changes') : 'stroom-changes'}.png`, count: () => { for (const id of project.levelOrder || [lv.L1]) hist.countFrom(lv.storeOf(project, id)); changing.key = ''; hist.save(project); paint(); } },
@@ -3393,7 +3462,7 @@ const api = {
   layHouse, hoodKind: (id) => hoodKind(state, id), hood: (id, kind, more) => { const d = state.doors[id], w = state.walls[d.wall], F = frame(w), side = outSideOf(w.id, d.s + d.width / 2); if (!side) return toast('This door does not lead outside'); if (F.arc || F.spline) return toast('A roof over a door needs a straight wall'); const n = Date.now().toString(36); commit({ t: 'batch', ops: hoodOps(state, id, kind, side, (p) => `hood${n}${p}`, more), label: kind ? `${HOODS[kind]} over a door` : 'Took the roof over a door away' }); }, section: (o) => { if (!v3d || !ui.in3d) return; if (o && !ui.whole) { ui.whole = true; $('bWhole').classList.add('on'); renderAll(); } if (o && ui.cut) { ui.cut = false; $('bCut').classList.remove('on'); renderAll(); } return v3d.section(o && { ...o, base: baseCut, ground: levelOfGround(state) / 12, clear: studio?.inset() }); }, model3d: async () => { if (!v3d) return; const q = exactly(() => { renderAll(); return v3d.model(project.name || 'Stroom'); }), f = `${project.name ? fileName('-3d') : 'stroom-3d'}.glb`; give(q, f); toast(`Saved ${f}, at its true size: open it in Blender or Rhino`); }, sectionPdf: async (i) => { const q = v3d?.sectioned() && exactly(() => { renderAll(); return sectionPage(v3d, SECTION_SCALES[i], { name: project.name || 'New drawing', north: state?.site?.north || 0 }); }); if (!q) return toast('Turn Section on first'); if (q.say) return toast(q.say); const f = `${project.name ? fileName('-section') : 'stroom-section'}-${q.way}.pdf`; give(await pdfOf([q], `${project.name || 'New drawing'} · ${q.title}`), f); toast(`Saved ${f}: ${SECTION_SCALES[i][2]} in to the foot, on ${q.w} × ${q.h} in. Print it at 100%`); }, see3: (k) => { if (k !== 'whole' && v3d?.sectioned()) v3d.section(null); if (k === 'inside') standIn(!v3d?.standing()); else pick({ whole: 'bWhole', cut: 'bCut', apart: 'bExp' }[k]); studio.sync(); }, applyStyle, styleKey: () => SS.style, styleName: () => ui.look.label, syncStyle, shot: () => pick('bShot'), print: printSheet, planPdf, film: film3, filmed: () => filmed().length, ifc: () => pick('bIfc'), sheet: () => pick('bSheet'), openFile: () => pick('bImport'), exportProject, newDrawing, rename, kept: () => versionsBar(true), drawingName, density: () => pick('bLab'), densityName: () => DENSITIES[ui.density || 'auto'],
   stepTo: (n) => { stopPlay(); L().head = n; preview = null; recompute(); }, stepName: () => { const b = hist.branch(L()), n = L().head; return n > 0 ? describeOp(b.ops[n - 1], names) : state.shell.open ? 'Empty lot' : 'Empty shell'; }, stepWhen: () => { const n = L().head; return n > 0 ? hist.whenOf(hist.branch(L()).ops[n - 1]) || 'Time not known' : ''; }, play: () => pick('play'), fork: doFork,
   roofOpen: () => !!stack?.sky?.length, switchLevel, addLevel: addLevelAbove, projectBody: () => projectBody($('projAll')), findSite, openMap,
-  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.setback || ui.addLot || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
+  empty: () => state.shell.open && !siteSt.data && !hist.branch(L()).ops.length && project.activeLevel === lv.L1, busy: () => !!(placing || frames.busy() || shapes.busy() || drag || chain || ui.room || ui.stairDraft || ui.caseDraft || ui.numeric != null || ui.sitePick || ui.siteMove || ui.setback || ui.addLot || ui.axesPick || asking), typed: () => !!numericTarget() || ui.numeric != null,
   // where the card may stand: the thing itself, what belongs to it, and what lies round it, in pixels
   box: () => { if (ui.in3d || elev) return null; const ids = selIds(); if (!ids.length) { if (!ui.roomPt) return ui.lotOn && ui.siteGeo?.lot ? around(clearOfSizes(ui.siteGeo.others.length && !ui.setback && !ui.near ? [ui.siteGeo.lot, ...ui.siteGeo.others].flatMap((l) => l.P) : ui.siteGeo.lot.P)) : null; const [x, y] = px(ui.roomPt); return bathBox() || { x: x - 44, y: y - 16, w: 88, h: 32 }; } const P = ids.flatMap((id) => outlineOf(id) || []); return P.length ? around(P) : null; },
   sizing: (on) => { ui.sizing = on; if (!on) ui.rounds = roundHandles(); paint(); },
