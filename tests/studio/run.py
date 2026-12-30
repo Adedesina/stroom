@@ -5657,6 +5657,13 @@ def _(a):
     P = ((57, 57), (183, 57), (183, 243), (57, 243)); U = (0, 0, -60, 0); stacked_(a, ring_('a', BOX_), [*ring_('b', BOX_), W('in', (30, 10), (30, 40)), roof_('rf', P, U)]); z = topat_(a, 182.31, 200.17); o = {'the wall between goes up to the flat roof': z == 108 or z, 'nothing to say': not said_by(a, 'roofOpen') or said_by(a, 'roofOpen')}; in3(a); a.shot('RB05')
     put_ops(a, {'t': 'delWall', 'id': 'in'}); L = said_by(a, 'roofOpen'); o['open: said'] = len(L) == 1 and L[0].startswith('h: The bent roof stops') or L; return yes(o)
 
+@test('RB05b', 'The same opening closed by a panel: the red word goes. Pull the panel away with Delete and it is back; one step back and it is gone again')
+def _(a):
+    P = ((57, 57), (183, 57), (183, 243), (57, 243)); U = (0, 0, -60, 0); stacked_(a, ring_('a', BOX_), [*ring_('b', BOX_), roof_('rf', P, U)]); L = said_by(a, 'roofOpen'); o = {'open: said': len(L) == 1 and L[0].startswith('h: The bent roof stops') or L}
+    pan = {'t': 'addShape', 'id': 'pn', 'shape': {'make': 'extrude', 'as': 'panel', 'h': 2, 'at': {'o': [183, 0, 0], 'u': [0, 1, 0], 'v': [0, 0, 1]}, 'profile': {'pts': [{'p': p} for p in ([57, 40], [243, 40], [243, 125], [57, 125])]}}}
+    put_ops(a, pan); o['closed by the panel'] = said_by(a, 'roofOpen') == [] or said_by(a, 'roofOpen'); in3(a); a.shot('RB05b'); click3(a, (185, 150, 118)); o['picked by a click'] = a.ev('__rg.ui.sel') == 'pn' or a.ev('__rg.ui.sel')
+    a.key('Delete'); a.w(300); o['taken away: said again'] = len(said_by(a, 'roofOpen')) == 1 or said_by(a, 'roofOpen'); a.key('Meta+z'); a.w(300); o['one step back: quiet'] = said_by(a, 'roofOpen') == [] or said_by(a, 'roofOpen'); return yes(o)
+
 @test('RB06', 'An upper bent roof that reaches out over a lower part is said to be open there; an eave is not')
 def _(a):
     stacked_(a, [*ring_('a', BOX_), W('in', (30, 10), (30, 40))], [*ring_('b', ((30, 10), (50, 10), (50, 40), (30, 40))), roof_('rf', ((45, 45), (315, 45), (315, 255), (45, 255)), (-60, 60, 60, -60))]); L = said_by(a, 'roofReach'); o = {'said, softly': len(L) == 1 and L[0].startswith('s: ') or L}; put_ops(a, {'t': 'setShape', 'id': 'rf', 'set': {'profile': roof_('x', ((165, 45), (315, 45), (315, 255), (165, 255)), (-60, 60, 60, -60))['shape']['profile']}}); o['an eave is quiet'] = not said_by(a, 'roofReach') or said_by(a, 'roofReach'); return yes(o)
